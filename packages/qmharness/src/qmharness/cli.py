@@ -1,4 +1,5 @@
-"""`qm` CLI: `run`, `compare`, `list-cases`, `explain-failure` (WP09 §5, §7).
+"""`qm` CLI: `run`, `compare`, `list-cases`, `explain-failure` (WP09 §5, §7), and
+`hook-stop`, the Claude Code hook (`qmharness.hook`).
 
 `compare` deliberately takes two already-produced reports (`--baseline-report`/
 `--candidate-report` JSON files, or `--baseline-run-id`/`--candidate-run-id` from
@@ -103,6 +104,31 @@ def _cmd_explain_failure(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_hook_stop(args: argparse.Namespace) -> int:
+    """Always exits 0: blocking goes through the JSON on stdout, never the exit code."""
+    import json
+    import sys
+
+    from qmharness.hook import HookOutcome, run_stop_hook
+
+    try:
+        payload = json.loads(sys.stdin.read() or "{}")
+        config = load_qmharness_config()
+        outcome = run_stop_hook(
+            payload,
+            config=config,
+            golden_dir=repo_root() / config.golden_dir,
+            run_quick=lambda root: run_build(
+                root, config=config, mode="quick", timeout_s=config.modes.quick_max_seconds
+            ),
+            harness_command=f"uv run --directory {repo_root()} qm run --root .",
+        )
+    except Exception as exc:  # noqa: BLE001 - a broken hook must never block a session
+        outcome = HookOutcome(message=f"qmharness hook failed: {type(exc).__name__}: {exc}")
+    print(outcome.to_json())
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="qm")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -135,6 +161,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_explain.add_argument("--run-id")
     p_explain.add_argument("--case-id", required=True)
     p_explain.set_defaults(func=_cmd_explain_failure)
+
+    p_hook = sub.add_parser(
+        "hook-stop", help="Claude Code Stop hook: check the pricing code a session edited"
+    )
+    p_hook.set_defaults(func=_cmd_hook_stop)
 
     return parser
 

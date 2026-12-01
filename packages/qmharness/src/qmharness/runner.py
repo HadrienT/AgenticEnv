@@ -48,6 +48,16 @@ def _run_case(case: CaseSpec, client: QuantModelingClient, *, timeout_s: float) 
     raise CaseValidationError(f"unknown check family {case.family!r}", details={"case_id": case.id})
 
 
+def _apply_known_issue(case: CaseSpec, result: CaseResult) -> CaseResult:
+    if case.known_issue is None:
+        return result
+    if result.verdict == "fail":
+        message = f"known issue {case.known_issue}: {result.message}"
+    else:
+        message = f"passes now: if {case.known_issue} is fixed, drop `known_issue` from the case"
+    return result.model_copy(update={"verdict": "warn", "message": message})
+
+
 def run(
     cases: list[CaseSpec],
     *,
@@ -70,7 +80,7 @@ def run(
                 case_id=case.id, family=case.family, verdict="fail", message=exc.message
             )
         result.duration_ms = int((perf_counter() - t0) * 1000)
-        results.append(result)
+        results.append(_apply_known_issue(case, result))
     ended_at = datetime.now(UTC)
     summary = {
         "pass": sum(1 for r in results if r.verdict == "pass"),

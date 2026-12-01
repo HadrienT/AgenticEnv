@@ -39,6 +39,9 @@ class CaseSpec(BaseModel):
     expected: dict[str, float] | None = None
     tolerance: dict[str, float] = Field(default_factory=dict)
     source: str | None = None
+    # A bug already reported (an issue URL): the case still runs, but a failure is a
+    # `warn` that points at the issue instead of a red that hides new regressions.
+    known_issue: str | None = None
     tags: list[str] = Field(default_factory=list)
     family_params: dict[str, Any] = Field(default_factory=dict)
 
@@ -90,6 +93,9 @@ class RunReport(BaseModel):
     fingerprint: BuildFingerprint
     results: list[CaseResult] = Field(default_factory=list)
     summary: dict[str, int] = Field(default_factory=dict)
+    # What makes the run less meaningful than it looks, e.g. a module older than the
+    # sources it was built from.
+    warnings: list[str] = Field(default_factory=list)
 
 
 class ComparisonCaseDiff(BaseModel):

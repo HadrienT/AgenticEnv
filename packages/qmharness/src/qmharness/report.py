@@ -20,6 +20,8 @@ def run_report_to_markdown(report: RunReport) -> str:
         f"**Summary**: {report.summary.get('pass', 0)} pass, "
         f"{report.summary.get('fail', 0)} fail, {report.summary.get('warn', 0)} warn",
         "",
+        *[f"> **Warning**: {warning}" for warning in report.warnings],
+        *([""] if report.warnings else []),
         "| case | family | verdict | message |",
         "|---|---|---|---|",
     ]

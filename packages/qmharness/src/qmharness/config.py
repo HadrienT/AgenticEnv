@@ -38,6 +38,12 @@ class QmharnessConfig(BaseModel):
     golden_dir: str
     build_dir: str
     build_preset: str
+    # Relative to the target repo: the interpreter the module is built for and loaded by.
+    worker_python: str
+    # Relative to the target repo: what the module is compiled from.
+    source_dirs: list[str]
+    # Shown when the module is older than its sources.
+    rebuild_hint: str
     tolerances: TolerancesConfig
     modes: ModesConfig
     api: list[ApiEntry]

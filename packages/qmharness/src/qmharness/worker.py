@@ -26,9 +26,19 @@ def _build_input(module: Any, input_class: str, inputs: dict[str, Any]) -> Any:
         field = _INPUT_ALIASES.get(name, name)
         if not hasattr(instance, field):
             raise ValueError(f"{input_class} has no field {field!r}")
-        # Sweeps hand over floats; pybind11 refuses them for integer fields.
-        setattr(instance, field, type(getattr(instance, field))(value))
+        setattr(instance, field, _convert(getattr(instance, field), value, field))
     return instance
+
+
+def _convert(current: Any, value: Any, field: str) -> Any:
+    members = getattr(type(current), "__members__", None)
+    if members is not None:
+        # A pybind11 enum: cases name the member, e.g. `barrier_type: UpAndOut`.
+        if value not in members:
+            raise ValueError(f"{field} must be one of {sorted(members)}, not {value!r}")
+        return members[value]
+    # Sweeps hand over floats; pybind11 refuses them for integer fields.
+    return type(current)(value)
 
 
 def _handle(module: Any, request: dict[str, Any]) -> Any:

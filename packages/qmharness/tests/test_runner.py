@@ -91,3 +91,42 @@ def test_run_sets_duration_and_fingerprint(fake_client) -> None:
     report = run(cases, mode="quick", client=fake_client, fingerprint=fingerprint)
     assert report.fingerprint == fingerprint
     assert report.results[0].duration_ms >= 0
+
+
+def _golden(case_id: str, known_issue: str | None) -> CaseSpec:
+    return CaseSpec(
+        id=case_id,
+        family="golden",
+        instrument="X",
+        model="m",
+        method="me",
+        engine="e",
+        expected={"price": 1.0},
+        tolerance={"abs": 1e-6},
+        known_issue=known_issue,
+    )
+
+
+def test_a_known_issue_turns_its_failure_into_a_warning_that_names_it(fake_client) -> None:
+    fake_client.price_fn = lambda c: EngineOutcome(price=2.0)
+    cases = [_golden("known", "https://example.test/410"), _golden("new", None)]
+
+    report = run(cases, mode="quick", client=fake_client, fingerprint=_fingerprint())
+
+    assert [r.verdict for r in report.results] == ["warn", "fail"]
+    assert report.results[0].message.startswith("known issue https://example.test/410: price 2")
+    assert report.summary == {"pass": 0, "fail": 1, "warn": 1}
+
+
+def test_a_known_issue_that_passes_asks_for_its_marker_to_go(fake_client) -> None:
+    fake_client.price_fn = lambda c: EngineOutcome(price=1.0)
+
+    report = run(
+        [_golden("known", "https://example.test/410")],
+        mode="quick",
+        client=fake_client,
+        fingerprint=_fingerprint(),
+    )
+
+    assert report.results[0].verdict == "warn"
+    assert "drop `known_issue`" in report.results[0].message
