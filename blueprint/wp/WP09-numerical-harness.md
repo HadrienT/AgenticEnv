@@ -303,6 +303,29 @@ validated against published numbers before it prices anything, and neither re-do
 what the site does (no Monte Carlo, no script engine, no calibration). A reference
 that would need one of those belongs in quant-modeling's own tests.
 
+**Calibrations.** A case whose market is an option chain
+(`inputs.market.chain_file`, a JSON under `benchmarks/golden/markets/`) replaces
+only the database reads (`db.options_chain_iv*`, `db.price_on_or_before`): the site
+then cleans the chain, fits its eSSVI surface and Dupire grid, fits Heston to that
+surface and SLV's leverage by particles, exactly as on SPY. The chains are generated
+from Heston markets of the literature at their exact prices: Cui, del Baño Rollin &
+Germano (2017), whose Table 1 set is the one a calibration must recover (Feller
+holds), and Broadie & Kaya's S&P 500 fit (Feller violated). Every calibrated model
+must reprice the chain's options within a tenth of a vol point (times the vega) plus
+the noise, and the Heston fit must recover the generating parameters (5 %, rho
+within 0.05, fit error under a quarter of a vol point). Other keys of `expected`
+(`heston.kappa`, ...) are checked against `tolerance.<key>`.
+
+Measured on the 2026-12-01 module: Heston recovered to 1 % (kappa 2.97 for 3, rho
+-0.783 for -0.80; fit error 0.02 vol points); local vol and Heston reprice within
+the noise; SLV prices 0.04 to 0.05 vol points low across strikes and maturities (up
+to 6.7 standard errors, inside the tenth of a point): a small, systematic bias of
+the particle leverage, worth knowing, not a failure. Two simulated regressions are
+caught: a local-vol grid 2 % too high fails all ten local-vol and SLV cases; Heston
+targets placed on forwards without the carry fail three of the five Heston cases
+on price, while the recovered parameters stay within 5 % -- the repricing, not the
+parameters, is what guards a calibration.
+
 **Not covered yet**: the arithmetic Asian (no exact reference on monthly calendar
-fixings), several underlyings, Hull-White and rough Bergomi, and a live smile (the
-calibrations themselves are replaced, not tested).
+fixings), several underlyings, Hull-White and rough Bergomi, and real chains (the
+cleaning of stale or crossed quotes, American de-Americanization at ingestion).

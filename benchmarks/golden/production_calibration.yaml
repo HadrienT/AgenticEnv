@@ -1,0 +1,741 @@
+# The site's calibrations, end to end: an option chain generated from a Heston
+# market of the literature (benchmarks/golden/markets/*.json, exact prices) stands
+# in for the database, and the site cleans it, fits its eSSVI surface and Dupire
+# grid, fits Heston to that surface and SLV's leverage by particles, then prices
+# the Price page's request. Every calibrated model must reprice the chain's own
+# options (a tenth of a vol point times the vega, plus 4 standard errors), and the
+# Heston fit must recover the parameters the chain came from (5 %, rho +- 0.05,
+# fit error under a quarter of a vol point: the site refuses fits above 4).
+# Written by benchmarks/golden/tools/production_references.py.
+
+- id: prod_calib_cui2017_european-call_K100_T1_local_vol
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 12.907852300458476
+  tolerance:
+    abs: 0.039
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 38.96"
+  tags: [production, calibration, local_vol, cui2017]
+
+- id: prod_calib_cui2017_european-call_K100_T1_heston
+  family: golden
+  mode: quick
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 12.907852300458476
+    heston.v0: 0.08
+    heston.kappa: 3.0
+    heston.theta: 0.1
+    heston.xi: 0.25
+    heston.rho: -0.8
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.039
+    std_errors: 4
+    heston.v0: 0.004
+    heston.kappa: 0.15
+    heston.theta: 0.005
+    heston.xi: 0.0125
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 38.96"
+  tags: [production, calibration, heston, cui2017]
+
+- id: prod_calib_cui2017_european-call_K100_T1_slv
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 12.907852300458476
+  tolerance:
+    abs: 0.039
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 38.96"
+  tags: [production, calibration, slv, cui2017]
+
+- id: prod_calib_cui2017_european-call_K100_T1_black_scholes
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 12.907852300458476
+  tolerance:
+    abs: 0.039
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 38.96"
+  tags: [production, calibration, black_scholes, cui2017]
+
+- id: prod_calib_cui2017_european-call_K110_T1_local_vol
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 8.676616539667778
+  tolerance:
+    abs: 0.0397
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 39.66"
+  tags: [production, calibration, local_vol, cui2017]
+
+- id: prod_calib_cui2017_european-call_K110_T1_heston
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 8.676616539667778
+    heston.v0: 0.08
+    heston.kappa: 3.0
+    heston.theta: 0.1
+    heston.xi: 0.25
+    heston.rho: -0.8
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.0397
+    std_errors: 4
+    heston.v0: 0.004
+    heston.kappa: 0.15
+    heston.theta: 0.005
+    heston.xi: 0.0125
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 39.66"
+  tags: [production, calibration, heston, cui2017]
+
+- id: prod_calib_cui2017_european-call_K110_T1_slv
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 8.676616539667778
+  tolerance:
+    abs: 0.0397
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 39.66"
+  tags: [production, calibration, slv, cui2017]
+
+- id: prod_calib_cui2017_european-put_K90_T1_local_vol
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 6.619606948742742
+  tolerance:
+    abs: 0.0341
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 34.11"
+  tags: [production, calibration, local_vol, cui2017]
+
+- id: prod_calib_cui2017_european-put_K90_T1_heston
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 6.619606948742742
+    heston.v0: 0.08
+    heston.kappa: 3.0
+    heston.theta: 0.1
+    heston.xi: 0.25
+    heston.rho: -0.8
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.0341
+    std_errors: 4
+    heston.v0: 0.004
+    heston.kappa: 0.15
+    heston.theta: 0.005
+    heston.xi: 0.0125
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 34.11"
+  tags: [production, calibration, heston, cui2017]
+
+- id: prod_calib_cui2017_european-put_K90_T1_slv
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 6.619606948742742
+  tolerance:
+    abs: 0.0341
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 34.11"
+  tags: [production, calibration, slv, cui2017]
+
+- id: prod_calib_cui2017_european-call_K100_T0.5_local_vol
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 8.8232482747979
+  tolerance:
+    abs: 0.0279
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 27.92"
+  tags: [production, calibration, local_vol, cui2017]
+
+- id: prod_calib_cui2017_european-call_K100_T0.5_heston
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 8.8232482747979
+    heston.v0: 0.08
+    heston.kappa: 3.0
+    heston.theta: 0.1
+    heston.xi: 0.25
+    heston.rho: -0.8
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.0279
+    std_errors: 4
+    heston.v0: 0.004
+    heston.kappa: 0.15
+    heston.theta: 0.005
+    heston.xi: 0.0125
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 27.92"
+  tags: [production, calibration, heston, cui2017]
+
+- id: prod_calib_cui2017_european-call_K100_T0.5_slv
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 8.8232482747979
+  tolerance:
+    abs: 0.0279
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 27.92"
+  tags: [production, calibration, slv, cui2017]
+
+- id: prod_calib_cui2017_european-call_K100_T0.5_black_scholes
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 8.8232482747979
+  tolerance:
+    abs: 0.0279
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 27.92"
+  tags: [production, calibration, black_scholes, cui2017]
+
+- id: prod_calib_cui2017_european-put_K80_T0.5_local_vol
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 0.8}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 1.5669548919520508
+  tolerance:
+    abs: 0.0147
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 14.66"
+  tags: [production, calibration, local_vol, cui2017]
+
+- id: prod_calib_cui2017_european-put_K80_T0.5_heston
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 0.8}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 1.5669548919520508
+    heston.v0: 0.08
+    heston.kappa: 3.0
+    heston.theta: 0.1
+    heston.xi: 0.25
+    heston.rho: -0.8
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.0147
+    std_errors: 4
+    heston.v0: 0.004
+    heston.kappa: 0.15
+    heston.theta: 0.005
+    heston.xi: 0.0125
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 14.66"
+  tags: [production, calibration, heston, cui2017]
+
+- id: prod_calib_cui2017_european-put_K80_T0.5_slv
+  family: golden
+  mode: quick
+  instrument: european-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 0.8}, "market": {"chain_file": "markets/cui2017.json"}}
+  expected:
+    price: 1.5669548919520508
+  tolerance:
+    abs: 0.0147
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the Heston model, Table 1 (kbase: heston-fast-calibration): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 14.66"
+  tags: [production, calibration, slv, cui2017]
+
+- id: prod_calib_broadie_kaya_european-call_K100_T1_local_vol
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 6.806113313462058
+  tolerance:
+    abs: 0.038
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 38.01"
+  tags: [production, calibration, local_vol, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K100_T1_heston
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 6.806113313462058
+    heston.v0: 0.010201
+    heston.kappa: 6.21
+    heston.theta: 0.019
+    heston.xi: 0.61
+    heston.rho: -0.7
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.038
+    std_errors: 4
+    heston.v0: 0.00051
+    heston.kappa: 0.31
+    heston.theta: 0.00095
+    heston.xi: 0.0305
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 38.01"
+  tags: [production, calibration, heston, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K100_T1_slv
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 6.806113313462058
+  tolerance:
+    abs: 0.038
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 38.01"
+  tags: [production, calibration, slv, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K100_T1_black_scholes
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 6.806113313462058
+  tolerance:
+    abs: 0.038
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 38.01"
+  tags: [production, calibration, black_scholes, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K110_T1_local_vol
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 2.0393538624340213
+  tolerance:
+    abs: 0.035
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 34.97"
+  tags: [production, calibration, local_vol, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K110_T1_heston
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 2.0393538624340213
+    heston.v0: 0.010201
+    heston.kappa: 6.21
+    heston.theta: 0.019
+    heston.xi: 0.61
+    heston.rho: -0.7
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.035
+    std_errors: 4
+    heston.v0: 0.00051
+    heston.kappa: 0.31
+    heston.theta: 0.00095
+    heston.xi: 0.0305
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 34.97"
+  tags: [production, calibration, heston, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K110_T1_slv
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 2.0393538624340213
+  tolerance:
+    abs: 0.035
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 34.97"
+  tags: [production, calibration, slv, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-put_K90_T1_local_vol
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 1.3556012635534103
+  tolerance:
+    abs: 0.0244
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 24.38"
+  tags: [production, calibration, local_vol, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-put_K90_T1_heston
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 1.3556012635534103
+    heston.v0: 0.010201
+    heston.kappa: 6.21
+    heston.theta: 0.019
+    heston.xi: 0.61
+    heston.rho: -0.7
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.0244
+    std_errors: 4
+    heston.v0: 0.00051
+    heston.kappa: 0.31
+    heston.theta: 0.00095
+    heston.xi: 0.0305
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 24.38"
+  tags: [production, calibration, heston, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-put_K90_T1_slv
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 1.3556012635534103
+  tolerance:
+    abs: 0.0244
+    std_errors: 4
+  family_params:
+    maturity_years: 1.0
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 24.38"
+  tags: [production, calibration, slv, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K100_T0.5_local_vol
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 4.262419559310625
+  tolerance:
+    abs: 0.0275
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 27.52"
+  tags: [production, calibration, local_vol, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K100_T0.5_heston
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 4.262419559310625
+    heston.v0: 0.010201
+    heston.kappa: 6.21
+    heston.theta: 0.019
+    heston.xi: 0.61
+    heston.rho: -0.7
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.0275
+    std_errors: 4
+    heston.v0: 0.00051
+    heston.kappa: 0.31
+    heston.theta: 0.00095
+    heston.xi: 0.0305
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 27.52"
+  tags: [production, calibration, heston, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K100_T0.5_slv
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 4.262419559310625
+  tolerance:
+    abs: 0.0275
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 27.52"
+  tags: [production, calibration, slv, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-call_K100_T0.5_black_scholes
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 1.0}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 4.262419559310625
+  tolerance:
+    abs: 0.0275
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 27.52"
+  tags: [production, calibration, black_scholes, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-put_K80_T0.5_local_vol
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 0.8}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 0.1594276260334908
+  tolerance:
+    abs: 0.0048
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 4.80"
+  tags: [production, calibration, local_vol, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-put_K80_T0.5_heston
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 0.8}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 0.1594276260334908
+    heston.v0: 0.010201
+    heston.kappa: 6.21
+    heston.theta: 0.019
+    heston.xi: 0.61
+    heston.rho: -0.7
+    heston.iv_rmse: 0.0
+  tolerance:
+    abs: 0.0048
+    std_errors: 4
+    heston.v0: 0.00051
+    heston.kappa: 0.31
+    heston.theta: 0.00095
+    heston.xi: 0.0305
+    heston.rho: 0.05
+    heston.iv_rmse: 0.0025
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 4.80"
+  tags: [production, calibration, heston, broadie_kaya]
+
+- id: prod_calib_broadie_kaya_european-put_K80_T0.5_slv
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 0.5, "terms": {"strike": 0.8}, "market": {"chain_file": "markets/broadie_kaya.json"}}
+  expected:
+    price: 0.1594276260334908
+  tolerance:
+    abs: 0.0048
+    std_errors: 4
+  family_params:
+    maturity_years: 0.5013698630136987
+  source: "Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston price of the chain's market (Andersen 2008, Prop. 3), vega 4.80"
+  tags: [production, calibration, slv, broadie_kaya]

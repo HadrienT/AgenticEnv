@@ -9,24 +9,36 @@ and model (`api/app/page_requests.json`), and it goes through
 `pricing_service.price_scripted_product`, the function the `/api/price/scripted`
 route calls: the template rendered from its terms and started today, the model's
 steps a year, Heston's QE price run beside its Euler risks run, the device choice,
-multilevel Monte Carlo under local vol, the market's forward curve. Only the market
-is replaced, at the two functions that read the database: the stored snapshot
-(`market_snapshot.local_vol_market`) and the stochastic-vol calibration
-(`stochastic_vol.calibrate`). The case gives that market: a spot, a flat rate and
-dividend yield (as a flat forward curve, the shape `QM_OPTION_DATA=chain_iv` hands
-the models), a flat local vol, Heston parameters, and an SLV leverage of 1 (SLV is
-then Heston).
+multilevel Monte Carlo under local vol, the market's forward curve. The process runs
+with production's market settings (`QM_OPTION_DATA=chain_iv`, `QM_VOL_SURFACE=essvi`)
+and a throw-away calibration store (`QM_DATA_DIR`), so that nothing it calibrates
+lands in the target's store.
 
-Black-Scholes is priced on typed inputs (spot, vol, rate, dividend): with a ticker,
-the site reads its vol off the stored SVI smile, which a flat market does not need.
+A case's market is one of two kinds:
+
+- a flat market (`spot`, `rate`, `dividend`, `local_vol`, `heston`): the database
+  reads are replaced all the same (none reaches the target's database; the
+  snapshot is dated on the valuation date), and the two functions that build a
+  market from them are replaced, the stored snapshot
+  (`market_snapshot.local_vol_market`: a flat forward curve, a flat local vol) and
+  the stochastic-vol calibration (`stochastic_vol.calibrate`: those Heston
+  parameters, SLV leverage 1). Black-Scholes is then priced on typed inputs.
+- an option chain (`chain`: rows of `options.chain_iv`, its accepted expiries, the
+  spot): only the database reads are replaced (`db.options_chain_iv*`,
+  `db.price_on_or_before`), and the site calibrates as it does on SPY -- cleaning,
+  eSSVI surface, Dupire grid, the Heston fit to that surface, SLV's leverage by
+  particles; Black-Scholes reads its vol off the smile, as the page's request does
+  with a ticker.
 """
 
 from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -40,13 +52,63 @@ _state: dict[str, Any] = {}
 def _setup(root: Path) -> dict[str, Any]:
     if _state:
         return _state
+    os.environ.update(
+        QM_OPTION_DATA="chain_iv",
+        QM_VOL_SURFACE="essvi",
+        QM_STORAGE="local",
+        QM_DATA_DIR=tempfile.mkdtemp(prefix="qmharness-store-"),
+    )
     sys.path.insert(0, str(root / "api"))
-    from app import chain_iv, market_snapshot, pricing_service, stochastic_vol  # type: ignore
+    from app import chain_iv, db, market_snapshot, pricing_service, stochastic_vol  # type: ignore
     from app.schemas import ScriptedProductRequest  # type: ignore
 
     current: dict[str, Any] = {}
+    stored_market = market_snapshot.local_vol_market
+    stored_calibration = stochastic_vol.calibrate
+
+    def chain() -> dict[str, Any]:
+        found = current["market"].get("chain")
+        if found is None:
+            raise RuntimeError("a flat market reads no database")
+        return found  # type: ignore[no-any-return]
+
+    def rows() -> list[Any]:
+        if "rows" not in current:
+            current["rows"] = [
+                db.ChainIvRow(**{**r, "expiry": date.fromisoformat(r["expiry"])})
+                for r in chain()["rows"]
+            ]
+        return current["rows"]  # type: ignore[no-any-return]
+
+    def load(ticker: str, as_of: date) -> Any:
+        # A flat market is "stored" on the valuation date: the site asks for the
+        # snapshot's date (the product's horizon) before it builds the market.
+        flat = "chain" not in current["market"]
+        snapshot = date.fromisoformat(
+            current["valuation_date"] if flat else chain()["valuation_date"]
+        )
+        return db.ChainIvLoad(
+            snapshot_date=snapshot,
+            row_count=0 if flat else len(rows()),
+            checksum=None,
+            method_version=1,
+            curve_source="parity",
+        )
+
+    db.options_chain_iv_load_on_or_before = load
+    db.price_on_or_before = lambda ticker, as_of: (
+        date.fromisoformat(chain()["valuation_date"]),
+        float(chain()["spot"]),
+    )
+    db.options_chain_iv_expiries = lambda ticker, as_of: [
+        db.ChainIvExpiry(**{**e, "expiry": date.fromisoformat(e["expiry"])})
+        for e in chain()["expiries"]
+    ]
+    db.options_chain_iv = lambda ticker, as_of: rows()
 
     def local_vol_market(ticker: str, rate: Any, valuation_date: date, horizon: Any) -> Any:
+        if "chain" in current["market"]:
+            return stored_market(ticker, rate, valuation_date, horizon)
         m = current["market"]
         spot, r, q = float(m["spot"]), float(m["rate"]), float(m.get("dividend", 0.0))
         vol = float(m.get("local_vol", 0.2))
@@ -75,6 +137,8 @@ def _setup(root: Path) -> dict[str, Any]:
         )
 
     def calibrate(market: Any) -> Any:
+        if "chain" in current["market"]:
+            return stored_calibration(market)
         heston = current["market"].get("heston")
         if not heston:
             raise stochastic_vol.CalibrationUnavailable("the case gives no Heston parameters")
@@ -125,7 +189,7 @@ def price(root: Path, product: str, model: str, inputs: dict[str, Any]) -> dict[
     for field in ("terms", "maturity"):
         if field in inputs:
             body[field] = inputs[field]
-    if model == "black_scholes":
+    if model == "black_scholes" and "chain" not in market:
         del body["ticker"]
         body.update(
             spot=market["spot"],
@@ -133,11 +197,25 @@ def price(root: Path, product: str, model: str, inputs: dict[str, Any]) -> dict[
             rate=market["rate"],
             dividend=market.get("dividend", 0.0),
         )
+    if state["current"].get("market") is not market:
+        state["current"].pop("rows", None)
     state["current"]["market"] = market
+    state["current"]["valuation_date"] = valuation_date
     response = state["service"].price_scripted_product(state["request_class"](**body))
     dates = _DATE.findall(response.script or "")
     maturity = (date.fromisoformat(dates[-1]) - date.fromisoformat(valuation_date)).days / 365.0
+    calibrated: dict[str, float] = {}
+    calibration = response.model_choice.calibration if response.model_choice else None
+    if calibration is not None:
+        raw = calibration if isinstance(calibration, dict) else calibration.model_dump()
+        for key in ("v0", "kappa", "theta", "xi", "rho", "iv_rmse", "iv_worst"):
+            value = (raw.get("heston") or {}).get(key)
+            if isinstance(value, (int, float)):
+                calibrated[f"heston.{key}"] = float(value)
+        if isinstance(raw.get("flat_vol"), (int, float)):
+            calibrated["flat_vol"] = float(raw["flat_vol"])
     return {
+        "calibration": calibrated,
         "npv": response.npv,
         "mc_std_error": response.mc_std_error,
         "diagnostics": response.diagnostics or "",

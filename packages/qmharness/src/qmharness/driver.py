@@ -167,6 +167,7 @@ class SubprocessQuantModelingClient:
         raw = self._price_raw(case, timeout_s=timeout_s)
         std_error = raw.get("mc_std_error")
         extra = {"maturity_years": float(raw["maturity_years"])} if "maturity_years" in raw else {}
+        extra.update({k: float(v) for k, v in raw.get("calibration", {}).items()})
         diagnostics: dict[str, Any] = {"message": raw.get("diagnostics", "")}
         for key in ("model", "warnings"):
             if key in raw:

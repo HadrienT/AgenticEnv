@@ -616,13 +616,208 @@ def heston_family(root: Path) -> str:
     return "\n".join(out)
 
 
+# ------------------------------------------------------------------ calibration
+
+#: Heston markets the option chains are generated from: Cui, Rollin & Germano
+#: (2017), Table 1 (kbase: heston-fast-calibration), the set their calibration must
+#: recover; Broadie & Kaya (2006), fitted to S&P 500 options (Feller violated).
+CHAIN_MARKETS = {
+    "cui2017": dict(
+        rate=0.02,
+        dividend=0.0,
+        heston=dict(v0=0.08, kappa=3.0, theta=0.10, xi=0.25, rho=-0.8),
+        source="Cui, del Bano Rollin & Germano (2017), Full and fast calibration of the "
+        "Heston model, Table 1 (kbase: heston-fast-calibration)",
+    ),
+    "broadie_kaya": dict(
+        rate=0.0319,
+        dividend=0.0,
+        heston=dict(v0=0.010201, kappa=6.21, theta=0.019, xi=0.61, rho=-0.7),
+        source="Broadie & Kaya (2006), S&P 500 fit, as tabulated by Choi & Kwok (2023), "
+        "arXiv 2301.02800, Table 1 (kbase)",
+    ),
+}
+#: Cui et al.'s maturities (30 to 360 days), then 18 months and 2 years.
+CHAIN_DAYS = (30, 60, 90, 120, 150, 180, 252, 360, 540, 730)
+#: Strikes in standard deviations of the long-run variance from the forward.
+CHAIN_Z = (-2.5, -2.0, -1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0)
+CHAIN_SPOT = 100.0
+#: How far a calibrated model may reprice the chain: a tenth of a vol point, times
+#: the option's vega. SPY's quoted spread is five to ten times that.
+REPRICE_VOL_POINTS = 0.001
+CALIBRATION_PRODUCTS = (
+    ("european-call", 1.0, 1),
+    ("european-call", 1.1, 1),
+    ("european-put", 0.9, 1),
+    ("european-call", 1.0, 0.5),
+    ("european-put", 0.8, 0.5),
+)
+CALIBRATION_QUICK = {
+    ("cui2017", "heston", "european-call", 1.0, 1),
+    ("cui2017", "slv", "european-put", 0.8, 0.5),
+}
+
+
+def _forward_price(spot, k, r, q, t, h, is_call) -> float:
+    call = heston_call_price(spot=spot, strike=k, rate=r, dividend=q, maturity_years=t, **h)
+    return call if is_call else call - spot * math.exp(-q * t) + k * math.exp(-r * t)
+
+
+def _implied_vol(price, spot, k, r, q, t, is_call) -> float:
+    lo, hi = 1e-4, 5.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        p = black_scholes_price(
+            option_type="call" if is_call else "put",
+            spot=spot,
+            strike=k,
+            rate=r,
+            dividend=q,
+            vol=mid,
+            maturity_years=t,
+        )
+        lo, hi = (mid, hi) if p < price else (lo, mid)
+    return 0.5 * (lo + hi)
+
+
+def _vega(spot, k, r, q, t, vol) -> float:
+    d1 = (math.log(spot / k) + (r - q + 0.5 * vol * vol) * t) / (vol * math.sqrt(t))
+    return (
+        spot * math.exp(-q * t) * math.exp(-0.5 * d1 * d1) / math.sqrt(2 * math.pi) * math.sqrt(t)
+    )
+
+
+def heston_chain(name: str) -> dict:
+    """The options.chain_iv rows a data-ingest would store for this Heston market:
+    out-of-the-money puts and calls, mid at the exact Heston price, a spread of 1 %
+    of it (at least a cent), Black-76 vols by inversion, flat forwards and discounts."""
+    m = CHAIN_MARKETS[name]
+    r, q, h = m["rate"], m["dividend"], m["heston"]
+    rows, expiries = [], []
+    for days in CHAIN_DAYS:
+        expiry = date.fromordinal(VALUATION.toordinal() + days)
+        t = days / 365.0
+        forward = CHAIN_SPOT * math.exp((r - q) * t)
+        discount = math.exp(-r * t)
+        expiries.append(
+            dict(
+                expiry=expiry.isoformat(),
+                root="SYNTH",
+                ttm=t,
+                forward=forward,
+                discount=discount,
+                spot=CHAIN_SPOT,
+                discount_source="parity",
+            )
+        )
+        width = max(math.sqrt(h["theta"] * t), 0.05)
+        for z in CHAIN_Z:
+            k = forward * math.exp(z * width)
+            is_call = k >= forward
+            price = _forward_price(CHAIN_SPOT, k, r, q, t, h, is_call)
+            if price < 1e-4:
+                continue
+            half = max(0.005 * price, 0.005)
+            rows.append(
+                dict(
+                    expiry=expiry.isoformat(),
+                    root="SYNTH",
+                    option_type="call" if is_call else "put",
+                    strike=k,
+                    ttm=t,
+                    bid=price - half,
+                    ask=price + half,
+                    mid=price,
+                    exercise="european",
+                    forward=forward,
+                    discount=discount,
+                    implied_vol=_implied_vol(price, CHAIN_SPOT, k, r, q, t, is_call),
+                    log_moneyness=math.log(k / forward),
+                    flags=0,
+                )
+            )
+    return dict(valuation_date=VALUATION.isoformat(), spot=CHAIN_SPOT, rows=rows, expiries=expiries)
+
+
+def calibration_family(root: Path, golden: Path) -> str:
+    import json
+
+    out = [
+        "# The site's calibrations, end to end: an option chain generated from a Heston\n"
+        "# market of the literature (benchmarks/golden/markets/*.json, exact prices) stands\n"
+        "# in for the database, and the site cleans it, fits its eSSVI surface and Dupire\n"
+        "# grid, fits Heston to that surface and SLV's leverage by particles, then prices\n"
+        "# the Price page's request. Every calibrated model must reprice the chain's own\n"
+        "# options (a tenth of a vol point times the vega, plus 4 standard errors), and the\n"
+        "# Heston fit must recover the parameters the chain came from (5 %, rho +- 0.05,\n"
+        "# fit error under a quarter of a vol point: the site refuses fits above 4).\n"
+        "# Written by benchmarks/golden/tools/production_references.py.\n"
+    ]
+    (golden / "markets").mkdir(exist_ok=True)
+    for name, m in CHAIN_MARKETS.items():
+        chain = heston_chain(name)
+        (golden / "markets" / f"{name}.json").write_text(json.dumps(chain, indent=0))
+        r, q, h = m["rate"], m["dividend"], m["heston"]
+        for product, strike, maturity in CALIBRATION_PRODUCTS:
+            t = contract_times(root, product, {"strike": strike}, maturity)[-1]
+            is_call = product == "european-call"
+            k = CHAIN_SPOT * strike
+            truth = _forward_price(CHAIN_SPOT, k, r, q, t, h, is_call)
+            vega = _vega(
+                CHAIN_SPOT, k, r, q, t, _implied_vol(truth, CHAIN_SPOT, k, r, q, t, is_call)
+            )
+            models = ("local_vol", "heston", "slv") + (("black_scholes",) if strike == 1.0 else ())
+            for model in models:
+                expected = {"price": truth}
+                tolerance = {"abs": REPRICE_VOL_POINTS * vega, "std_errors": STD_ERRORS}
+                if model == "heston":
+                    for key, value in h.items():
+                        expected[f"heston.{key}"] = value
+                        tolerance[f"heston.{key}"] = 0.05 if key == "rho" else 0.05 * abs(value)
+                    expected["heston.iv_rmse"] = 0.0
+                    tolerance["heston.iv_rmse"] = 0.0025
+                quick = (name, model, product, strike, maturity) in CALIBRATION_QUICK
+                inputs = {
+                    "valuation_date": VALUATION.isoformat(),
+                    "maturity": maturity,
+                    "terms": {"strike": strike},
+                    "market": {"chain_file": f"markets/{name}.json"},
+                }
+                lines = [
+                    f"- id: prod_calib_{name}_{product}_K{int(round(strike * 100))}_T{maturity}_{model}",
+                    "  family: golden",
+                    f"  mode: {'quick' if quick else 'standard'}",
+                    f"  instrument: {product}",
+                    f"  model: {model}",
+                    "  method: production",
+                    "  engine: price_scripted_product",
+                    f"  inputs: {json.dumps(inputs)}",
+                    "  expected:",
+                    *(f"    {key}: {float(v)!r}" for key, v in expected.items()),
+                    "  tolerance:",
+                    *(f"    {key}: {float(v):.3g}" for key, v in tolerance.items()),
+                    "  family_params:",
+                    f"    maturity_years: {float(t)!r}",
+                    f"  source: \"{m['source']}: exact Heston price of the chain's market "
+                    f'(Andersen 2008, Prop. 3), vega {vega:.2f}"',
+                    f"  tags: [production, calibration, {model}, {name}]",
+                ]
+                out.append("\n".join(lines) + "\n")
+    return "\n".join(out)
+
+
 def main() -> None:
     root = Path(sys.argv[1]).expanduser()
     golden = HERE.parent
+    if sys.argv[2:] == ["calibration"]:
+        (golden / "production_calibration.yaml").write_text(calibration_family(root, golden))
+        print("written")
+        return
     _self_checks()
     (golden / "production_heston.yaml").write_text(heston_family(root))
     (golden / "production_black_scholes.yaml").write_text(black_scholes_family(root))
     (golden / "production_american.yaml").write_text(american_family(root))
+    (golden / "production_calibration.yaml").write_text(calibration_family(root, golden))
     print("written")
 
 
