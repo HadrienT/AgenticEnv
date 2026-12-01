@@ -3,7 +3,14 @@ from __future__ import annotations
 import math
 
 import pytest
-from qmharness.oracles.analytic import barrier_price, black_scholes_price, cash_or_nothing_price
+from qmharness.oracles.analytic import (
+    barrier_price,
+    black_scholes_price,
+    cash_or_nothing_price,
+    floating_lookback_call_price,
+    heston_call_price,
+    heston_cash_or_nothing_call_price,
+)
 
 
 def test_black_scholes_call_atm_matches_known_value() -> None:
@@ -134,3 +141,66 @@ def test_cash_or_nothing_call_plus_put_is_the_discounted_cash() -> None:
     put = cash_or_nothing_price(option_type="put", cash_amount=10.0, **kwargs)
 
     assert call + put == pytest.approx(10.0 * math.exp(-0.05 * 0.5), abs=1e-12)
+
+
+@pytest.mark.parametrize(
+    ("maturity", "strike", "rate", "dividend", "params", "published"),
+    [
+        (10, 100.0, 0.0, 0.0, (0.04, 0.5, 0.04, 1.0, -0.9), 13.08467014),
+        (15, 100.0, 0.0, 0.0, (0.04, 0.3, 0.04, 0.9, -0.5), 16.64922292),
+        (1, 100.0, 0.0319, 0.0, (0.010201, 6.21, 0.019, 0.61, -0.7), 6.80611331),
+        (1, 120.0, 0.01, 0.02, (0.04, 4.0, 0.25, 1.0, -0.5), 9.02491348),
+    ],
+)
+def test_heston_call_matches_the_published_exact_prices(
+    maturity: float,
+    strike: float,
+    rate: float,
+    dividend: float,
+    params: tuple[float, ...],
+    published: float,
+) -> None:
+    # Choi & Kwok (2023), arXiv 2301.02800, Table 1: Andersen's cases I and II,
+    # Broadie & Kaya, Lewis's case IV; S = 100, 8 decimals.
+    v0, kappa, theta, xi, rho = params
+    price = heston_call_price(
+        spot=100.0,
+        strike=strike,
+        rate=rate,
+        dividend=dividend,
+        maturity_years=maturity,
+        v0=v0,
+        kappa=kappa,
+        theta=theta,
+        xi=xi,
+        rho=rho,
+    )
+
+    assert price == pytest.approx(published, abs=1e-7)
+
+
+def test_heston_without_vol_of_variance_is_black_scholes() -> None:
+    market = dict(spot=100.0, rate=0.03, dividend=0.01, maturity_years=1.0)
+    heston = dict(v0=0.04, kappa=1.0, theta=0.04, xi=1e-4, rho=0.0)
+
+    call = heston_call_price(strike=110.0, **market, **heston)
+    digital = heston_cash_or_nothing_call_price(cash_amount=100.0, strike=110.0, **market, **heston)
+
+    assert call == pytest.approx(
+        black_scholes_price(option_type="call", strike=110.0, vol=0.2, **market), abs=1e-6
+    )
+    assert digital == pytest.approx(
+        cash_or_nothing_price(
+            option_type="call", strike=110.0, vol=0.2, cash_amount=100.0, **market
+        ),
+        abs=1e-5,
+    )
+
+
+def test_floating_lookback_call_matches_hull_example_26_2() -> None:
+    # Hull 11e, Example 26.2: S = 50, sigma = 40 %, r = 10 %, T = 3 months -> 8.04.
+    price = floating_lookback_call_price(
+        spot=50.0, rate=0.1, dividend=0.0, vol=0.4, maturity_years=0.25
+    )
+
+    assert price == pytest.approx(8.04, abs=5e-3)

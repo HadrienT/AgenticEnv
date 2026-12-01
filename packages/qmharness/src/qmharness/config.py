@@ -42,6 +42,8 @@ class QmharnessConfig(BaseModel):
     worker_python: str
     # Relative to the target repo: what the module is compiled from.
     source_dirs: list[str]
+    # Relative to the target repo: edits there make the Stop hook check prices.
+    trigger_dirs: list[str]
     # Shown when the module is older than its sources.
     rebuild_hint: str
     tolerances: TolerancesConfig

@@ -26,6 +26,11 @@ from qmharness.schemas import BuildFingerprint, CaseSpec, EngineOutcome, GreeksO
 
 CommandRunner = Callable[[list[str], Path], str]
 
+#: A case whose `method` is this goes through the site's own pricing service
+#: (`qmharness.production_adapter`): `instrument` names a library product and
+#: `model` the model the Price page asks for.
+PRODUCTION_METHOD = "production"
+
 
 class QuantModelingClient(Protocol):
     """Everything a check family needs from the built `quantmodeling` module."""
@@ -62,11 +67,17 @@ class SubprocessQuantModelingClient:
     """
 
     def __init__(
-        self, module_path: Path, api: Sequence[ApiEntry], *, python: Path | None = None
+        self,
+        module_path: Path,
+        api: Sequence[ApiEntry],
+        *,
+        python: Path | None = None,
+        target_root: Path | None = None,
     ) -> None:
         self._module_path = module_path
         self._api = {(e.instrument, e.model, e.method): e for e in api}
         self._python = python if python is not None else Path(sys.executable)
+        self._target_root = target_root
         self._process: subprocess.Popen[str] | None = None
 
     def close(self) -> None:
@@ -78,7 +89,13 @@ class SubprocessQuantModelingClient:
     def _worker(self) -> subprocess.Popen[str]:
         if self._process is None or self._process.poll() is not None:
             self._process = subprocess.Popen(
-                [str(self._python), "-I", str(_WORKER_SCRIPT), str(self._module_path)],
+                [
+                    str(self._python),
+                    "-I",
+                    str(_WORKER_SCRIPT),
+                    str(self._module_path),
+                    *([str(self._target_root)] if self._target_root is not None else []),
+                ],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -119,6 +136,18 @@ class SubprocessQuantModelingClient:
         return response["result"]
 
     def _price_raw(self, case: CaseSpec, *, timeout_s: float) -> dict[str, Any]:
+        if case.method == PRODUCTION_METHOD:
+            production: dict[str, Any] = self._call(
+                {
+                    "kind": "production",
+                    "function": f"price_scripted_product:{case.instrument}",
+                    "product": case.instrument,
+                    "model": case.model,
+                    "inputs": case.inputs,
+                },
+                timeout_s=timeout_s,
+            )
+            return production
         entry = self._api.get((case.instrument, case.model, case.method))
         if entry is None:
             raise CaseValidationError(
@@ -137,10 +166,16 @@ class SubprocessQuantModelingClient:
     def price(self, case: CaseSpec, *, timeout_s: float) -> EngineOutcome:
         raw = self._price_raw(case, timeout_s=timeout_s)
         std_error = raw.get("mc_std_error")
+        extra = {"maturity_years": float(raw["maturity_years"])} if "maturity_years" in raw else {}
+        diagnostics: dict[str, Any] = {"message": raw.get("diagnostics", "")}
+        for key in ("model", "warnings"):
+            if key in raw:
+                diagnostics[key] = raw[key]
         return EngineOutcome(
             price=float(raw["npv"]),
             std_error=float(std_error) if std_error and std_error > _MIN_STD_ERROR else None,
-            diagnostics={"message": raw.get("diagnostics", "")},
+            extra=extra,
+            diagnostics=diagnostics,
         )
 
     def greeks(self, case: CaseSpec, which: Sequence[str], *, timeout_s: float) -> GreeksOutcome:

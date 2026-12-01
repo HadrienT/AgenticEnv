@@ -249,3 +249,60 @@ Migration `migrations/0004_schema_eval.sql` conservée pour la persistance des r
 `oracles/analytic.py` se limite à des formules fermées élémentaires servant de
 référence croisée indépendante. Dès qu'on est tenté d'y implémenter un modèle, c'est
 que le test appartient au repo C++, pas ici.
+
+---
+
+## 13. Production cases (2026-12-01)
+
+The checks above call the module's functions one by one. The site does not: a
+Price-page request goes through `api/app/pricing_service.price_scripted_product`,
+which renders a library product (`api/app/product_library/*.qms`) from its terms,
+starts it today, picks the model's steps a year, prices Heston by a QE run beside an
+Euler risks run, uses multilevel Monte Carlo under local vol, steps on the market's
+forward curve, and runs on the GPU. A case with `method: production` checks that
+path.
+
+**What is production.** The request is the Price page's own body for the product
+and model (`api/app/page_requests.json`), sent to `price_scripted_product` in the
+target's interpreter (`qmharness/production_adapter.py`, loaded by the worker). Only
+the market is the case's: the adapter replaces the two functions that read the
+database (`market_snapshot.local_vol_market`, `stochastic_vol.calibrate`) with a
+flat market -- spot, rate and dividend as a flat forward curve (the shape
+`QM_OPTION_DATA=chain_iv` gives the models), a flat local vol, Heston parameters,
+SLV leverage 1. Black-Scholes runs on typed inputs. The worker loads the built
+extension by its path: `import quantmodeling` would go through the editable-install
+finder, which recompiles when the sources moved.
+
+**References.** Never a price from quant-modeling. The contract's dates are the
+target's (they are terms, not prices); prices come from:
+
+| Cases | Reference |
+|---|---|
+| European call, put, digital under Heston and SLV | the exact Heston prices of Choi & Kwok (2023, arXiv 2301.02800, Table 1: Andersen's cases I and II, Broadie-Kaya, Lewis case IV), and Andersen's closed form (Prop. 3, `oracles.analytic.heston_call_price`) at the contract's own maturity |
+| Europeans, digital, down-and-in put, up-and-out call, floating lookback, under BS, local vol, Heston (xi = 1e-3) and SLV | Black-Scholes closed forms (Hull); for what is observed at the contract's closes, a backward quadrature of the exact Black-Scholes density between those dates (`benchmarks/golden/tools/production_references.py`), checked against the continuous formulas and the Broadie-Glasserman-Kou correction |
+| American put (weekly exercise, LSM) | Longstaff & Schwartz (2001), Table 1, as the Bermudan on the contract's 52 dates by the same quadrature, with the paper's measured LSM gap as tolerance |
+
+`tolerance.std_errors` adds that many of the engine's standard errors to `abs`;
+`family_params.maturity_years` fails a case whose rendered dates moved ("the
+contract changed") rather than reporting a price move. Slow cases carry
+`mode: standard`; `quick` keeps one case per model and product family, and
+Andersen's case I, the one a lost QE scheme moves (+10 standard errors under Euler,
+where the one-year cases stay in the noise).
+
+The cases are written by the generator, run with the target's interpreter (numpy,
+scipy):
+
+```text
+~/quant-modeling/.venv/bin/python -I benchmarks/golden/tools/production_references.py ~/quant-modeling
+```
+
+**On §12.** Heston's closed form and the quadrature are more than the elementary
+formulas §12 allows. They stay within its intent: no check calls them at run time
+(the quadrature lives only in the generator, the YAML holds numbers), each is
+validated against published numbers before it prices anything, and neither re-does
+what the site does (no Monte Carlo, no script engine, no calibration). A reference
+that would need one of those belongs in quant-modeling's own tests.
+
+**Not covered yet**: the arithmetic Asian (no exact reference on monthly calendar
+fixings), several underlyings, Hull-White and rough Bergomi, and a live smile (the
+calibrations themselves are replaced, not tested).
