@@ -13,6 +13,18 @@ build_dir: build
 # CMake preset used for the build being harnessed (must match WP02's cppdev presets).
 build_preset: default
 
+# The interpreter quant-modeling builds the module for (its own venv, Python 3.13),
+# relative to the target repo. Not this repo's Python: a build tree also holds stale
+# modules for other versions, and loading one of those tests months-old code.
+worker_python: .venv/bin/python
+
+# What the module is compiled from, relative to the target repo: a source newer than
+# the module means the run tests code that is no longer the one on disk.
+source_dirs: [include, src, bindings]
+
+# scikit-build-core's editable install recompiles what changed on import (incremental).
+rebuild_hint: ".venv/bin/python -c 'import quantmodeling'"
+
 tolerances:
   golden_abs: 1.0e-8
   cross_engine_rel: 1.0e-3
@@ -33,3 +45,10 @@ api:
   - {instrument: EquityEuropeanOption, model: black_scholes, method: binomial, function: price_vanilla_bs_binomial, input_class: VanillaBSInput}
   - {instrument: EquityEuropeanOption, model: black_scholes, method: trinomial, function: price_vanilla_bs_trinomial, input_class: VanillaBSInput}
   - {instrument: EquityEuropeanOption, model: black_scholes, method: pde, function: price_vanilla_bs_pde, input_class: VanillaBSInput}
+  - {instrument: EquityAmericanOption, model: black_scholes, method: binomial, function: price_american_vanilla_bs_binomial, input_class: AmericanVanillaBSInput}
+  - {instrument: EquityAmericanOption, model: black_scholes, method: trinomial, function: price_american_vanilla_bs_trinomial, input_class: AmericanVanillaBSInput}
+  - {instrument: EquityAmericanOption, model: black_scholes, method: monte_carlo, function: price_american_vanilla_bs_mc, input_class: AmericanVanillaBSInput}
+  - {instrument: EquityBarrierOption, model: black_scholes, method: monte_carlo, function: price_barrier_bs_mc, input_class: BarrierBSInput}
+  - {instrument: EquityDigitalOption, model: black_scholes, method: analytic, function: price_digital_bs_analytic, input_class: DigitalBSInput}
+  - {instrument: EquityAsianOption, model: black_scholes, method: analytic, function: price_asian_bs_analytic, input_class: AsianBSInput}
+  - {instrument: EquityLookbackOption, model: black_scholes, method: monte_carlo, function: price_lookback_bs_mc, input_class: LookbackBSInput}

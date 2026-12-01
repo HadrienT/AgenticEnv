@@ -13,7 +13,7 @@ import re
 import select
 import subprocess
 import sys
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from importlib.machinery import EXTENSION_SUFFIXES
 from pathlib import Path
 from typing import Any, Protocol
@@ -47,15 +47,26 @@ _MIN_STD_ERROR = 1.0e-200
 _KEEP_STDERR_CHARS = 2000
 
 
+_WORKER_SCRIPT = Path(__file__).with_name("worker.py")
+
+
 class SubprocessQuantModelingClient:
     """Calls the real `quantmodeling` module through `qmharness.worker`, one process per
     run. `timeout_s` really bounds each call: the worker is killed and restarted past
     it. A crash or a timeout raises `EngineFailureError`, which fails that case only.
+
+    `python` is the interpreter the module was built for, usually not this one: the
+    worker only needs the standard library, so it runs as a plain script, isolated
+    (`-I`) so that neither this package's directory nor the caller's environment
+    leaks into it.
     """
 
-    def __init__(self, module_path: Path, api: Sequence[ApiEntry]) -> None:
+    def __init__(
+        self, module_path: Path, api: Sequence[ApiEntry], *, python: Path | None = None
+    ) -> None:
         self._module_path = module_path
         self._api = {(e.instrument, e.model, e.method): e for e in api}
+        self._python = python if python is not None else Path(sys.executable)
         self._process: subprocess.Popen[str] | None = None
 
     def close(self) -> None:
@@ -67,7 +78,7 @@ class SubprocessQuantModelingClient:
     def _worker(self) -> subprocess.Popen[str]:
         if self._process is None or self._process.poll() is not None:
             self._process = subprocess.Popen(
-                [sys.executable, "-m", "qmharness.worker", str(self._module_path)],
+                [str(self._python), "-I", str(_WORKER_SCRIPT), str(self._module_path)],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -174,19 +185,47 @@ def _read_cmake_cache(build_dir: Path) -> dict[str, str]:
     return values
 
 
-def find_module_file(build_dir: Path) -> Path:
-    """The extension this interpreter can load: a build tree may hold one per Python."""
-    matches = sorted(build_dir.rglob(f"quantmodeling{EXTENSION_SUFFIXES[0]}"))
+def extension_suffix(python: Path, *, run: CommandRunner = _default_run) -> str:
+    """The extension-module suffix `python` loads, e.g. `.cpython-313-x86_64-linux-gnu.so`."""
+    if python == Path(sys.executable):
+        return EXTENSION_SUFFIXES[0]
+    code = "import importlib.machinery as m; print(m.EXTENSION_SUFFIXES[0])"
+    return run([str(python), "-I", "-c", code], Path.cwd())
+
+
+def find_module_file(build_dir: Path, suffix: str = EXTENSION_SUFFIXES[0]) -> Path:
+    """The newest extension with `suffix` under the build tree. A tree holds old builds
+    for other Pythons and copies of the current one (the editable build and its
+    install); the newest file is the one `import quantmodeling` would load."""
+    matches = list(build_dir.rglob(f"quantmodeling{suffix}"))
     if not matches:
         raise ModuleFingerprintError(
-            f"no quantmodeling{EXTENSION_SUFFIXES[0]} found under the build directory",
+            f"no quantmodeling{suffix} found under the build directory",
             details={"build_dir": str(build_dir)},
         )
-    return matches[0]
+    return max(matches, key=lambda path: (path.stat().st_mtime, str(path)))
+
+
+_SOURCE_SUFFIXES = frozenset({".cpp", ".cc", ".cu", ".h", ".hpp", ".cuh", ".inl"})
+
+
+def newest_source_mtime(root: Path, source_dirs: Iterable[str]) -> float:
+    """The latest modification time among the C++ sources the module is built from."""
+    newest = 0.0
+    for name in source_dirs:
+        for path in (root / name).rglob("*"):
+            if path.suffix in _SOURCE_SUFFIXES and path.is_file():
+                newest = max(newest, path.stat().st_mtime)
+    return newest
 
 
 def build_fingerprint(
-    root: Path, build_dir: Path, preset: str, *, run: CommandRunner = _default_run
+    root: Path,
+    build_dir: Path,
+    preset: str,
+    *,
+    module_path: Path | None = None,
+    run: CommandRunner = _default_run,
 ) -> BuildFingerprint:
     """WP09 §8: commit + preset + compiler + version + optimization + `.so` path/hash, so
     `qmharness.compare.compare_builds()` can refuse to compare non-comparable results."""
@@ -201,7 +240,8 @@ def build_fingerprint(
             compiler_version = output_lines[0] if output_lines else "unknown"
         except ModuleFingerprintError:
             compiler_version = "unknown"
-    module_path = find_module_file(build_dir)
+    if module_path is None:
+        module_path = find_module_file(build_dir)
     return BuildFingerprint(
         commit=commit,
         build_preset=preset,

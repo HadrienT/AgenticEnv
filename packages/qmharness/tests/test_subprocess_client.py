@@ -16,15 +16,26 @@ from qmharness.schemas import BuildFingerprint, CaseSpec
 _MODULE = """
 import os, time
 
+class Kind:
+    # Like a pybind11 enum: members on the class, `__members__` maps their names.
+    def __init__(self, name):
+        self.name = name
+
+Kind.Plain = Kind("Plain")
+Kind.Fancy = Kind("Fancy")
+Kind.__members__ = {"Plain": Kind.Plain, "Fancy": Kind.Fancy}
+
 class Input:
     def __init__(self):
         self.spot = 0.0
         self.maturity = 0.0
         self.is_call = False
         self.n_paths = 0
+        self.kind = Kind.Plain
 
 def price_ok(i):
-    return {"npv": i.spot + i.n_paths if i.is_call else -1.0, "mc_std_error": 1e-315,
+    bonus = 100.0 if i.kind is Kind.Fancy else 0.0
+    return {"npv": (i.spot + i.n_paths + bonus) if i.is_call else -1.0, "mc_std_error": 1e-315,
             "diagnostics": str(i.maturity),
             "greeks": {"delta": 0.5, "delta_std_error": 0.01, "gamma": None}}
 
@@ -75,6 +86,15 @@ def test_price_translates_inputs_and_ignores_the_unset_std_error(
     assert outcome.price == 4.0
     assert outcome.std_error is None
     assert outcome.diagnostics == {"message": "2.0"}
+
+
+def test_an_enum_field_takes_its_member_name(client: SubprocessQuantModelingClient) -> None:
+    assert client.price(_case("ok", kind="Fancy"), timeout_s=10).price == 101.0
+
+
+def test_an_unknown_enum_member_is_an_error(client: SubprocessQuantModelingClient) -> None:
+    with pytest.raises(EngineFailureError, match="kind must be one of"):
+        client.price(_case("ok", kind="Weird"), timeout_s=10)
 
 
 def test_greeks_skips_what_the_engine_does_not_give(client: SubprocessQuantModelingClient) -> None:

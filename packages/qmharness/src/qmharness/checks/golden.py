@@ -26,7 +26,10 @@ def check_golden(case: CaseSpec, client: QuantModelingClient, *, timeout_s: floa
         message=(
             "within tolerance"
             if passed
-            else f"price moved by {diff_abs:.3e} (tolerance {tol_abs:.3e})"
+            else (
+                f"price {outcome.price:.6g}, reference {expected_price:.6g}: off by "
+                f"{diff_abs:.3e} (tolerance {tol_abs:.3e})"
+            )
         ),
         observed={"price": outcome.price},
         expected=case.expected,

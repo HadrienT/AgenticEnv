@@ -1,4 +1,8 @@
-# Example Monte Carlo convergence case (WP09 §3.4): error should decay as 1/sqrt(N).
+# Monte Carlo convergence (WP09 §3.4). `price_vanilla_bs_mc` runs Sobol RQMC (16
+# scrambled batches) whatever `rng` says, so the error decays close to 1/N, not the
+# 1/sqrt(N) of pseudo-random paths. Measured with this seed on the 2026-12-01 build:
+# slope -0.88; over five seeds -0.81 to -1.21. The band rejects a fallback to
+# pseudo-random paths (-0.5).
 
 - id: bs_call_mc_convergence
   family: convergence
@@ -16,12 +20,12 @@
     maturity_years: 1.0
     seed: 42
   expected:
-    price: 9.4134
+    price: 9.413403383853016
   family_params:
     sizes: [1000, 4000, 16000, 64000, 256000]
     size_field: n_paths
-    expected_slope: -0.5
+    expected_slope: -1.0
   tolerance:
-    slope_abs: 0.15
+    slope_abs: 0.3
   source: "Hull, Options/Futures/Other Derivatives, 11th ed., eq. 15.20-15.21"
-  tags: [black_scholes, monte_carlo, convergence]
+  tags: [black_scholes, monte_carlo, rqmc, convergence]

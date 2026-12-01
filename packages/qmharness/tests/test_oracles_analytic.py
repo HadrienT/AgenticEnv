@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from qmharness.oracles.analytic import black_scholes_price
+import math
+
+import pytest
+from qmharness.oracles.analytic import barrier_price, black_scholes_price, cash_or_nothing_price
 
 
 def test_black_scholes_call_atm_matches_known_value() -> None:
@@ -45,3 +48,89 @@ def test_black_scholes_zero_vol_is_discounted_intrinsic() -> None:
 
     expected = 110.0 - 100.0 * math.exp(-0.03)
     assert abs(price - expected) < 1.0e-6
+
+
+_BARRIER = dict(spot=50.0, rate=0.1, dividend=0.02, vol=0.3, maturity_years=0.75)
+
+
+@pytest.mark.parametrize(
+    ("option_type", "barrier", "strike"),
+    [
+        ("call", 45.0, 50.0),
+        ("call", 45.0, 40.0),
+        ("call", 60.0, 50.0),
+        ("call", 60.0, 65.0),
+        ("put", 45.0, 50.0),
+        ("put", 45.0, 40.0),
+        ("put", 60.0, 50.0),
+        ("put", 60.0, 65.0),
+    ],
+)
+def test_barrier_in_plus_out_is_the_vanilla(
+    option_type: str, barrier: float, strike: float
+) -> None:
+    side = "Down" if barrier < 50.0 else "Up"
+    knock_in, knock_out = (
+        barrier_price(
+            option_type=option_type,
+            barrier_type=f"{side}And{kind}",
+            strike=strike,
+            barrier=barrier,
+            **_BARRIER,
+        )
+        for kind in ("In", "Out")
+    )
+    vanilla = black_scholes_price(option_type=option_type, strike=strike, **_BARRIER)
+
+    assert knock_in >= 0.0 and knock_out >= 0.0
+    assert knock_in + knock_out == pytest.approx(vanilla, abs=1e-12)
+
+
+def test_barrier_matches_hull_static_replication_example() -> None:
+    # Hull 11e §26.17: S = K = 50, H = 60, r = 10 %, sigma = 30 %, T = 0.75.
+    price = barrier_price(
+        option_type="call",
+        barrier_type="UpAndOut",
+        spot=50.0,
+        strike=50.0,
+        barrier=60.0,
+        rate=0.1,
+        dividend=0.0,
+        vol=0.3,
+        maturity_years=0.75,
+    )
+
+    assert price == pytest.approx(0.31, abs=5e-3)
+
+
+def test_a_far_barrier_leaves_the_vanilla() -> None:
+    out = barrier_price(
+        option_type="put", barrier_type="DownAndOut", strike=55.0, barrier=1.0, **_BARRIER
+    )
+
+    assert out == pytest.approx(
+        black_scholes_price(option_type="put", strike=55.0, **_BARRIER), abs=1e-10
+    )
+
+
+def test_an_up_and_out_call_struck_above_its_barrier_is_worthless() -> None:
+    out = barrier_price(
+        option_type="call", barrier_type="UpAndOut", strike=65.0, barrier=60.0, **_BARRIER
+    )
+
+    assert out == pytest.approx(0.0, abs=1e-12)
+
+
+def test_spot_through_the_barrier_is_refused() -> None:
+    with pytest.raises(ValueError):
+        barrier_price(
+            option_type="call", barrier_type="DownAndOut", strike=50.0, barrier=55.0, **_BARRIER
+        )
+
+
+def test_cash_or_nothing_call_plus_put_is_the_discounted_cash() -> None:
+    kwargs = dict(spot=50.0, strike=52.0, rate=0.05, dividend=0.01, vol=0.25, maturity_years=0.5)
+    call = cash_or_nothing_price(option_type="call", cash_amount=10.0, **kwargs)
+    put = cash_or_nothing_price(option_type="put", cash_amount=10.0, **kwargs)
+
+    assert call + put == pytest.approx(10.0 * math.exp(-0.05 * 0.5), abs=1e-12)

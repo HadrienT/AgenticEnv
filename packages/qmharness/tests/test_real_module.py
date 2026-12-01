@@ -7,16 +7,15 @@ from pathlib import Path
 
 import pytest
 from qmharness.config import load_qmharness_config
-from qmharness.driver import find_module_file
 from qmharness.errors import ModuleFingerprintError
-from qmharness.session import run_build
+from qmharness.session import locate_build, run_build
 
 _ROOT = Path(os.environ.get("QM_REPO", str(Path.home() / "quant-modeling")))
 
 
 def _has_build() -> bool:
     try:
-        find_module_file(_ROOT / "build")
+        locate_build(_ROOT, load_qmharness_config())
     except ModuleFingerprintError:
         return False
     return True
@@ -30,7 +29,9 @@ def test_full_run_passes_on_the_real_module() -> None:
 
     failures = [f"{r.case_id}: {r.message}" for r in report.results if r.verdict == "fail"]
     assert failures == []
-    assert report.summary["pass"] == 9
+    # Only the cases marked `known_issue` may warn.
+    warned = {r.case_id for r in report.results if r.verdict == "warn"}
+    assert all("trinomial" in case_id or "pde" in case_id for case_id in warned)
 
 
 def test_a_wrong_reference_value_is_detected(tmp_path: Path) -> None:

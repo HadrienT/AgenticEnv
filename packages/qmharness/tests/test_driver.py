@@ -1,10 +1,16 @@
 from __future__ import annotations
 
+import os
 from importlib.machinery import EXTENSION_SUFFIXES
 from pathlib import Path
 
 import pytest
-from qmharness.driver import build_fingerprint, find_module_file
+from qmharness.driver import (
+    build_fingerprint,
+    extension_suffix,
+    find_module_file,
+    newest_source_mtime,
+)
 from qmharness.errors import ModuleFingerprintError
 
 _MODULE_NAME = f"quantmodeling{EXTENSION_SUFFIXES[0]}"
@@ -64,3 +70,38 @@ def test_find_module_file_needs_a_module_for_this_python(tmp_path: Path) -> None
 
     with pytest.raises(ModuleFingerprintError):
         find_module_file(tmp_path)
+
+
+def test_find_module_file_takes_the_newest_build_for_the_suffix(tmp_path: Path) -> None:
+    old = tmp_path / "a" / "quantmodeling.cpython-313-x86_64-linux-gnu.so"
+    new = tmp_path / "b" / "quantmodeling.cpython-313-x86_64-linux-gnu.so"
+    other = tmp_path / "c" / "quantmodeling.cpython-312-x86_64-linux-gnu.so"
+    for path, mtime in ((old, 1_000.0), (new, 2_000.0), (other, 3_000.0)):
+        path.parent.mkdir()
+        path.write_bytes(b"")
+        os.utime(path, (mtime, mtime))
+
+    assert find_module_file(tmp_path, ".cpython-313-x86_64-linux-gnu.so") == new
+
+
+def test_extension_suffix_asks_the_other_interpreter(tmp_path: Path) -> None:
+    calls: list[list[str]] = []
+
+    def run(args: list[str], cwd: Path) -> str:
+        calls.append(args)
+        return ".cpython-313-x86_64-linux-gnu.so"
+
+    suffix = extension_suffix(tmp_path / "python3.13", run=run)
+
+    assert suffix == ".cpython-313-x86_64-linux-gnu.so"
+    assert calls[0][:2] == [str(tmp_path / "python3.13"), "-I"]
+
+
+def test_newest_source_mtime_only_looks_at_cpp_sources(tmp_path: Path) -> None:
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.cpp").write_text("")
+    (tmp_path / "src" / "notes.md").write_text("")
+    os.utime(tmp_path / "src" / "a.cpp", (5.0, 5.0))
+    os.utime(tmp_path / "src" / "notes.md", (9.0, 9.0))
+
+    assert newest_source_mtime(tmp_path, ["src", "missing"]) == 5.0
