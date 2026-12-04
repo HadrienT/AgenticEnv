@@ -6625,3 +6625,24 @@ documents:
   topic: performance-cuda
   source_url: https://arxiv.org/abs/2203.06139v2
   license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1904.04554
+  path: arxiv/md/1904.04554.md
+  title: From (Martingale) Schrodinger bridges to a new class of Stochastic Volatility Models
+  authors:
+  - Pierre Henry-Labordere
+  year: 2019
+  doc_type: research_paper
+  topic: volatility-local
+  source_url: https://arxiv.org/abs/1904.04554v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2510.10860
+  path: arxiv/md/2510.10860.md
+  title: Martingale Optimal Transport and Martingale Schrödinger Bridges for Calibration of Stochastic
+    Volatility Models
+  authors:
+  - Antonios Zitridis
+  year: 2025
+  doc_type: research_paper
+  topic: volatility-local
+  source_url: https://arxiv.org/abs/2510.10860v1
+  license: arXiv preprint; terms on the abs page
