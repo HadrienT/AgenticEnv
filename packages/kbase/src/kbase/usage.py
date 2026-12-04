@@ -287,6 +287,21 @@ def _read_session(
     return uses, results, texts, cwd
 
 
+def _doc_keys_used(use: _Use, results: dict[str, Any]) -> set[str]:
+    """The documents a `kb.*` call read: its `doc_key` argument, or the provenance its
+    result reports (`kb.get_section` called with a section id alone). A search's
+    provenance lists what it found, not what the agent read."""
+    keys = {str(use.input["doc_key"])} if use.input.get("doc_key") else set()
+    if _kb_tool(use.name) == "kb.search":
+        return keys
+    payload = _result_payload((results.get(use.id) or {}).get("content"))
+    meta = payload.get("meta") if isinstance(payload, dict) else None
+    provenance = meta.get("provenance") if isinstance(meta, dict) else None
+    if isinstance(provenance, list):
+        keys.update(str(p) for p in provenance if isinstance(p, str))
+    return keys
+
+
 def _web_target(use: _Use) -> str:
     return str(use.input.get("query") or use.input.get("url") or "")
 
@@ -336,9 +351,11 @@ def load_transcripts(
             call.web_after = [_web_target(u) for u in after if u.name in _WEB_TOOLS]
             call.opened = sorted(
                 {
-                    str(u.input.get("doc_key"))
+                    key
                     for u in after
-                    if u.name.startswith(_KB_PREFIX) and u.input.get("doc_key") in hit_keys
+                    if u.name.startswith(_KB_PREFIX)
+                    for key in _doc_keys_used(u, results)
+                    if key in hit_keys
                 }
             )
             calls.append(call)

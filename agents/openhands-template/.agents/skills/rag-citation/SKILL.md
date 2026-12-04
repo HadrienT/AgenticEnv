@@ -19,7 +19,9 @@ source of truth, not the model's training data.
 
 1. Before writing or explaining a formula, call `kb.search` (and
    `kb.get_equation` if a specific equation ID is known) to retrieve the
-   authoritative source.
+   authoritative source. When an excerpt is not enough (an algorithm to
+   implement, a derivation to follow), `kb.get_section` with the result's
+   `citation.section` returns the whole section with its equations.
 2. Cite the document/section the formula or assumption comes from in your
    answer. If `kb.search` returns nothing relevant, say so explicitly instead
    of falling back to an unverified answer.

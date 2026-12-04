@@ -19,6 +19,7 @@ mcp_tools:                      # allowlist stricte
   - kb.search
   - kb.list_paragraphs
   - kb.list_documents
+  - kb.get_section
   - mem.recall
   - mem.remember
 

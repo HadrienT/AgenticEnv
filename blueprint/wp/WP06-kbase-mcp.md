@@ -26,6 +26,7 @@
 | `kb.search` | Recherche hybride, retourne chunks + citations + scores | 30 s |
 | `kb.get_document` | Metadata + arbre de sections d'un document | 10 s |
 | `kb.get_equation` | Équation par numéro ou par chunk, avec contexte et citation | 10 s |
+| `kb.get_section` | Full text of one section (subsections, equations, tables) with its citation, by section_id or doc_key + printed number; long sections in parts (issue #92) | 10 s |
 | `kb.list_topics` | Thèmes, classes d'actifs, plage d'années couvertes | 5 s |
 | `kb.stats` | Volumétrie et date de dernière ingestion | 5 s |
 

@@ -767,6 +767,7 @@ En erreur :
 | `kb.search` | text, k, filters, strategy, rerank | chunks + citations + scores |
 | `kb.get_document` | doc_key \| document_version_id | metadata + arbre de sections |
 | `kb.get_equation` | doc_key, equation_number \| chunk_id | latex + contexte + citation |
+| `kb.get_section` | section_id \| doc_key + section_number, include_subsections, offset, max_chars | section text + subsections + citation, next_offset when cut |
 | `kb.list_topics` | — | topics, asset_classes, années couvertes |
 | `kb.stats` | — | nb documents/chunks, date de dernière ingestion |
 
