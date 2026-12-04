@@ -31,10 +31,12 @@ _DESCRIPTIONS: dict[str, str] = {
     "cpp.test": (
         "Run ctest on a configured build at low priority with bounded parallelism; tests with "
         "a serial label (e.g. gpu) always run one at a time. Returns counts and parsed failures "
-        "from JUnit. Omit preset and build_dir to use the project's main tree."
+        "from JUnit; ok is false when the selection matches no test. Omit preset and "
+        "build_dir to use the project's main tree."
     ),
     "cpp.targets": (
-        "List CMake presets, build targets, and configure state (of the project's main build "
+        "List CMake presets, the project's build targets (executables, libraries, custom "
+        "targets; Ninja or Makefiles), and configure state (of the project's main build "
         "tree when no preset is given)."
     ),
     "cpp.format_check": "Check clang-format compliance without rewriting files.",

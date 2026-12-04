@@ -154,6 +154,8 @@ class TestReport(BaseModel):
     cases: list[TestCaseResult] = Field(default_factory=list)
     # Whole output of each failed or crashed test, when the caller asked for it.
     failure_outputs: dict[str, str] = Field(default_factory=dict)
+    # Why `ok` is false when no test failed: the selection matched no test.
+    note: str | None = None
 
 
 class ProjectInfo(BaseModel):
