@@ -6,7 +6,7 @@ document *and* that section, which scores retrieval of the passage, not only of 
 book. Questions that copy five consecutive words of the passage are rejected: they
 would only measure lexical overlap.
 
-    AGX_KBASE_CONFIG=kbase-v2.yaml uv run python benchmarks/retrieval/make_section_queries.py
+    uv run python benchmarks/retrieval/make_section_queries.py
 
 Generated once and versioned; regenerate only when the corpus changes.
 """

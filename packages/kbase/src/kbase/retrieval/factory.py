@@ -7,15 +7,12 @@ from corelib.errors import ConfigError
 
 from kbase.config import EmbeddingsConfig, KbaseConfig, RerankConfig
 from kbase.embeddings.base import Embedder
-from kbase.embeddings.hashing import HashingEmbedder
 from kbase.embeddings.http import HttpEmbedder
 from kbase.retrieval.hybrid import HybridRetriever
-from kbase.retrieval.rerank import HttpReranker, LexicalOverlapReranker, Reranker
+from kbase.retrieval.rerank import HttpReranker, Reranker
 
 
 def build_embedder(config: EmbeddingsConfig) -> Embedder:
-    if config.provider == "local":
-        return HashingEmbedder(dim=config.dim, normalize=config.normalize)
     if config.provider == "http" and config.base_url:
         return HttpEmbedder(
             base_url=config.base_url,
@@ -30,7 +27,7 @@ def build_embedder(config: EmbeddingsConfig) -> Embedder:
             max_input_chars=config.max_input_chars,
         )
     raise ConfigError(
-        f"cannot build embedder {config.provider!r}: needs local, or http with a base_url",
+        f"cannot build embedder {config.provider!r}: needs http with a base_url",
         details={"provider": config.provider},
     )
 
@@ -38,8 +35,6 @@ def build_embedder(config: EmbeddingsConfig) -> Embedder:
 def build_reranker(config: RerankConfig) -> Reranker | None:
     if config.provider == "none":
         return None
-    if config.provider == "lexical":
-        return LexicalOverlapReranker()
     if config.provider == "http" and config.base_url:
         return HttpReranker(
             base_url=config.base_url,
@@ -49,7 +44,7 @@ def build_reranker(config: RerankConfig) -> Reranker | None:
             max_document_chars=config.max_document_chars,
         )
     raise ConfigError(
-        f"cannot build reranker {config.provider!r}: needs none, lexical, or http with a base_url",
+        f"cannot build reranker {config.provider!r}: needs none, or http with a base_url",
         details={"provider": config.provider},
     )
 

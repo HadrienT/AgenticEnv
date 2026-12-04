@@ -14,7 +14,6 @@ set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 set -a; . ./.env; set +a
-export AGX_KBASE_CONFIG="${AGX_KBASE_CONFIG:-kbase-v2.yaml}"
 export CUDA_VISIBLE_DEVICES="${KBASE_MINERU_GPU:-1}"   # MinerU only; kbase itself uses no GPU
 unset VIRTUAL_ENV
 

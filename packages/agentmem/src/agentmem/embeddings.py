@@ -1,5 +1,5 @@
 """Embedders for episode text: `HttpEmbedder` for a real model behind a local
-`llama-server --embedding`, `HashingEmbedder` for tests and offline use.
+`llama-server --embedding`, `HashingEmbedder` for tests only (no configuration selects it).
 
 Deliberately **not** imported from `kbase.embeddings` even though the algorithms are
 identical: `agentmem` (experience) and `kbase` (knowledge) are kept architecturally
@@ -86,8 +86,6 @@ class HttpEmbedder:
 
 
 def build_embedder(config: EmbeddingsConfig) -> Embedder:
-    if config.provider == "local":
-        return HashingEmbedder(dim=config.dim, normalize=config.normalize)
     if config.provider == "http" and config.base_url:
         return HttpEmbedder(
             base_url=config.base_url,
@@ -96,6 +94,6 @@ def build_embedder(config: EmbeddingsConfig) -> Embedder:
             dim=config.dim,
         )
     raise ConfigError(
-        f"cannot build embedder {config.provider!r}: needs local, or http with a base_url",
+        f"cannot build embedder {config.provider!r}: needs http with a base_url",
         details={"provider": config.provider},
     )

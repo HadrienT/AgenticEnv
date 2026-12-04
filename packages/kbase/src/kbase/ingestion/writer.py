@@ -58,6 +58,27 @@ def assert_dimension_matches(session: Session, expected_dim: int) -> None:
         )
 
 
+def assert_model_matches(session: Session, model_name: str, model_version: str) -> None:
+    """Guard: the base must already hold vectors of the configured model, unless it holds
+    none at all. Both models of a mix-up can share a dimension (bge-m3 and the hashing
+    test embedder are both 1024), so `assert_dimension_matches` lets it through; chunks
+    embedded with another model are invisible to vector search, which only compares the
+    query with vectors of its own model. Changing model goes through `kbase reindex`."""
+    indexed = [
+        f"{name}:{version}"
+        for name, version in session.execute(
+            text("SELECT DISTINCT model_name, model_version FROM kb.chunk_embeddings")
+        ).all()
+    ]
+    if indexed and f"{model_name}:{model_version}" not in indexed:
+        raise ConfigError(
+            f"the base is indexed with {', '.join(sorted(indexed))}, the configuration "
+            f"embeds with {model_name}:{model_version}: check AGX_KBASE_CONFIG, or change "
+            "model with `kbase reindex --model`",
+            details={"indexed": sorted(indexed), "configured": f"{model_name}:{model_version}"},
+        )
+
+
 def _upsert_document_id(session: Session, doc: ParsedDocument) -> uuid.UUID:
     row = session.execute(
         text("SELECT id FROM kb.documents WHERE doc_key = :doc_key"),

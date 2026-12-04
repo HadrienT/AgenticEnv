@@ -8,11 +8,11 @@ from typing import Any
 
 import pytest
 from corelib.errors import ConfigError, DependencyError
-from kbase.config import EmbeddingsConfig, RerankConfig
-from kbase.embeddings.hashing import HashingEmbedder
+from kbase.config import EmbeddingsConfig, RerankConfig, load_kbase_config
 from kbase.embeddings.http import HttpEmbedder
 from kbase.retrieval.factory import build_embedder, build_reranker
-from kbase.retrieval.rerank import HttpReranker, LexicalOverlapReranker
+from kbase.retrieval.rerank import HttpReranker
+from pydantic import ValidationError as PydanticValidationError
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -114,30 +114,51 @@ def test_an_unreachable_server_is_a_dependency_error() -> None:
 
 def test_factory_picks_the_configured_embedder() -> None:
     config = EmbeddingsConfig(
-        provider="local",
-        model_name="hashing-bow",
+        provider="http",
+        base_url="http://x",
+        model_name="bge-m3",
         model_version="1",
         dim=8,
         batch_size=1,
         normalize=True,
     )
 
-    assert isinstance(build_embedder(config), HashingEmbedder)
-    assert isinstance(
-        build_embedder(config.model_copy(update={"provider": "http", "base_url": "http://x"})),
-        HttpEmbedder,
-    )
+    assert isinstance(build_embedder(config), HttpEmbedder)
     with pytest.raises(ConfigError):
-        build_embedder(config.model_copy(update={"provider": "http"}))
+        build_embedder(config.model_copy(update={"base_url": None}))
+
+
+def test_the_test_embedder_cannot_be_configured() -> None:
+    # The hashing embedder once filled the real base from a shell that missed the
+    # production file: vectors that mean nothing, invisible to vector search.
+    with pytest.raises(PydanticValidationError):
+        EmbeddingsConfig.model_validate(
+            {
+                "provider": "local",
+                "model_name": "hashing-bow",
+                "model_version": "1",
+                "dim": 8,
+                "batch_size": 1,
+                "normalize": True,
+            }
+        )
+    with pytest.raises(PydanticValidationError):
+        RerankConfig.model_validate(
+            {"provider": "lexical", "model_name": "m", "top_k": 8, "candidates": 50}
+        )
+
+
+def test_the_production_configuration_uses_the_model_servers() -> None:
+    config = load_kbase_config()
+    assert config.embeddings.provider == "http" and config.embeddings.model_name == "bge-m3"
+    assert config.retrieval.rerank.provider == "http"
+    assert config.chunking.strategy == "section"
 
 
 def test_factory_picks_the_configured_reranker() -> None:
     config = RerankConfig(provider="none", model_name="m", top_k=8, candidates=50)
 
     assert build_reranker(config) is None
-    assert isinstance(
-        build_reranker(config.model_copy(update={"provider": "lexical"})), LexicalOverlapReranker
-    )
     assert isinstance(
         build_reranker(config.model_copy(update={"provider": "http", "base_url": "http://x"})),
         HttpReranker,

@@ -2,7 +2,7 @@
 
 Rework of the kbase pipeline before growing the corpus from ~40 to thousands of
 documents (WP18). Every change below was measured on `kbase eval` (§6); configuration
-in `configs/kbase-v2.yaml`.
+in `configs/kbase-v2.yaml` (since 2026-12-04 the production `configs/kbase.yaml`).
 
 ## 1. What was wrong
 

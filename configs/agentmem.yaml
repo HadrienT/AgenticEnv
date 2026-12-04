@@ -1,16 +1,19 @@
 # agentmem config (WP07). See blueprint/06-CONFIG.md §4 and
 # blueprint/wp/WP07-agentmem.md §4/§5.
+# bge-m3 on the embed server (agenticenv-embed@embed), the same model as the kbase. There is
+# no offline fallback: tests build their own embedder (`agentmem.embeddings.HashingEmbedder`).
 embeddings:
-  provider: local
-  model_name: hashing-bow
-  model_version: "1"
+  provider: http
+  base_url: http://127.0.0.1:8310/v1
+  model_name: bge-m3
+  model_version: "q8_0-cls"     # WP19: CLS pooling; `agentmem reembed` after the switch
   dim: 1024                     # DOIT correspondre à mem.episodes.embedding vector(D)
   normalize: true
 
 episodic:
   embed_summary: true
   recall_default_k: 5
-  min_similarity: 0.3
+  min_similarity: 0.45
 
 procedural:
   source_dir: agents/procedures

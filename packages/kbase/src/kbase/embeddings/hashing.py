@@ -1,12 +1,7 @@
-"""`HashingEmbedder`: the local, offline `Embedder` implementation delivered by WP04.
-
-This is a deterministic feature-hashing bag-of-words embedding, **not** a semantic
-model — it exists so the ingestion pipeline (and WP05's retrieval layer) have a
-concrete, dependency-free, fully offline `Embedder` to write and test against.
-Swapping in a real sentence embedding model later is a config change
-(`configs/kbase.yaml → embeddings.provider/model_name`) plus a new `Embedder`
-implementation; `kb.chunk_embeddings`'s composite PK already supports both
-coexisting during a `kbase reindex --model <name>` migration (WP04 §9).
+"""`HashingEmbedder`: a deterministic feature-hashing bag-of-words embedding, **not** a
+semantic model. Tests only: it gives the ingestion pipeline and the retrieval layer a
+dependency-free, offline `Embedder` to run against. No configuration can select it
+(`embeddings.provider` only takes `http`), so the real base never holds its vectors.
 """
 
 from __future__ import annotations

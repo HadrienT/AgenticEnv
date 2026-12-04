@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import os
+from typing import Literal
 
 from corelib.config import load_yaml_config
 from pydantic import BaseModel, ConfigDict
 
 
 class EmbeddingsConfig(BaseModel):
-    provider: str = "local"
+    # Only a real model server: `HashingEmbedder` is for tests, never configured.
+    provider: Literal["http"]
     base_url: str | None = None
     model_name: str
     model_version: str
@@ -37,5 +39,6 @@ class AgentmemConfig(BaseModel):
 
 
 def load_agentmem_config() -> AgentmemConfig:
-    """`AGX_AGENTMEM_CONFIG` picks another file of `configs/`, e.g. `agentmem-bge.yaml`."""
+    """`configs/agentmem.yaml`, the production configuration; `AGX_AGENTMEM_CONFIG` may
+    name another file of `configs/` for an experiment."""
     return load_yaml_config(os.environ.get("AGX_AGENTMEM_CONFIG", "agentmem.yaml"), AgentmemConfig)

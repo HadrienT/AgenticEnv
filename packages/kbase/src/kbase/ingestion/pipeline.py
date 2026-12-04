@@ -108,6 +108,7 @@ def ingest(
     try:
         with session_scope() as session:
             writer.assert_dimension_matches(session, embedder.dim)
+            writer.assert_model_matches(session, embedder.model_name, embedder.model_version)
             session.execute(
                 text(
                     "INSERT INTO kb.ingestion_runs (id, started_at, status, config_sha) "

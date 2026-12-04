@@ -110,9 +110,10 @@ stack on every change.
 
 ## Current limitations
 
-- **Retrieval quality:** the default configuration embeds text with a deterministic feature-hashing
-  model, which is offline but not semantic. `configs/kbase-bge.yaml` and `configs/agentmem-bge.yaml`
-  switch to bge-m3 on a local `llama-server`.
+- **Model servers required:** `configs/kbase.yaml` and `configs/agentmem.yaml` embed with bge-m3 and
+  rerank with bge-reranker-v2-m3 on local `llama-server`s (`agenticenv-embed@embed`,
+  `agenticenv-embed@rerank`). There is no offline mode; only the test suite uses a hashing
+  embedder, which no configuration can select.
 - **Sessions:** one active session at a time, with no resume yet
   ([#10](https://github.com/HadrienT/AgenticEnv/issues/10)).
 
