@@ -1,0 +1,5 @@
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+93.7,228541816,1,228541816.0,228541816.0,228541816,228541816,0.0,cudaMalloc
+6.2,15055973,1,15055973.0,15055973.0,15055973,15055973,0.0,cudaMemcpy
+0.1,285662,12,23805.2,3909.5,3481,192204,54960.0,cudaLaunchKernel
+0.0,2750,1,2750.0,2750.0,2750,2750,0.0,cuModuleGetLoadingMode

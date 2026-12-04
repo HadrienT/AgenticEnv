@@ -1,0 +1,7 @@
+========= COMPUTE-SANITIZER
+========= Error: Race reported between Write access at race(double *)+0xa0 in /workspace/src/gpu/san.cu:3
+=========     and Write access at race(double *)+0xa0 in /workspace/src/gpu/san.cu:3 [50 hazards]
+=========     and Read access at race(double *)+0xb0 in /workspace/src/gpu/san.cu:3 [256 hazards]
+========= 
+sync: no error
+========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)

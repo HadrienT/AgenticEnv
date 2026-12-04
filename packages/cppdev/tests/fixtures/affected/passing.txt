@@ -1,0 +1,7 @@
+1 changed file(s); build dir build-cuda; level 1
+== build (quantModeling_tests quantModeling_gpu_tests): ok, 2 step(s), 12 s
+CPU: 1 test file(s), 1 suite(s): tests/testThreadPool.cpp
+GPU: no GPU test depends on the change
+== CPU suites: 3 passed, 0 failed, 3 s
+full log: build-cuda/test-runs/20261204-173200.log
+result: all passed

@@ -1,0 +1,32 @@
+3 changed file(s); build dir build-cuda; level 2 (--pr)
+== build (quantModeling_tests quantModeling_gpu_tests): ok, 2 step(s), 51 s
+CPU: the whole suite (level 2)
+GPU: the change reaches the CUDA code -- the whole GPU suite
+== CPU suite (all): 12 passed, 1 failed, 3 skipped (ctest counted 1526: 1510 result(s) unread, see the log), exit 8, 1 min 34 s
+   FAILED Mlmc.MilsteinBeforeTheDatesKeepsTheClosedFormsAndLiftsBeta (Failed)
+     Note: Google Test filter = Mlmc.MilsteinBeforeTheDatesKeepsTheClosedFormsAndLiftsBeta
+     [==========] Running 1 test from 1 test suite.
+     [----------] Global test environment set-up.
+     [----------] 1 test from Mlmc
+     [ RUN      ] Mlmc.MilsteinBeforeTheDatesKeepsTheClosedFormsAndLiftsBeta
+     /repo/tests/testMlmc.cpp:458: Failure
+     Value of: m->describe_device(d)
+       Actual: true
+     Expected: false
+
+     [  FAILED  ] Mlmc.MilsteinBeforeTheDatesKeepsTheClosedFormsAndLiftsBeta (21273 ms)
+     [----------] 1 test from Mlmc (21273 ms total)
+
+     [----------] Global test environment tear-down
+     [==========] 1 test from 1 test suite ran. (21274 ms total)
+     [  PASSED  ] 0 tests.
+     [  FAILED  ] 1 test, listed below:
+     [  FAILED  ] Mlmc.MilsteinBeforeTheDatesKeepsTheClosedFormsAndLiftsBeta
+
+      1 FAILED TEST
+== GPU suite (all): 1 passed, 1 failed, exit 8, 29 min 00 s
+   FAILED GpuRisksTest.DualStats32 (SEGFAULT)
+     CUDA error: out of memory at src/gpu/script.cu:300
+== pytest (all): 431 passed, 0 failed, 13 s
+full log: build-cuda/test-runs/20261204-173200.log
+result: FAILED (CPU suite (all), GPU suite (all)), exit 8

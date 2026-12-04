@@ -2,13 +2,15 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Sequence
 from pathlib import Path
 
 from cppdev.errors import ProjectDiscoveryError
 from cppdev.runner import run_command
 from cppdev.schemas import ProjectInfo
 
-_VAR_RE = re.compile(r"\$\{source(?P<what>Dir|ParentDir)\}")
+_VAR_RE = re.compile(r"\$\{(?P<what>sourceDir|sourceParentDir|presetName)\}")
+_PRESET_FILES = ("CMakePresets.json", "CMakeUserPresets.json")
 
 
 def _read_presets_file(root: Path, name: str) -> dict[str, object]:
@@ -24,23 +26,32 @@ def _read_presets_file(root: Path, name: str) -> dict[str, object]:
     return data
 
 
+def _configure_presets(root: Path) -> dict[str, dict[str, object]]:
+    """Every `configurePreset` by name, `CMakeUserPresets.json` after `CMakePresets.json`."""
+    presets: dict[str, dict[str, object]] = {}
+    for filename in _PRESET_FILES:
+        entries = _read_presets_file(root, filename).get("configurePresets", [])
+        if not isinstance(entries, list):
+            continue
+        for entry in entries:
+            if isinstance(entry, dict) and isinstance(entry.get("name"), str):
+                presets[entry["name"]] = entry
+    return presets
+
+
 def list_presets(root: Path) -> list[str]:
     """Names of every `configurePreset` from `CMakePresets.json` + `CMakeUserPresets.json`."""
-    names: list[str] = []
-    for filename in ("CMakePresets.json", "CMakeUserPresets.json"):
-        data = _read_presets_file(root, filename)
-        presets = data.get("configurePresets", [])
-        if not isinstance(presets, list):
-            continue
-        for preset in presets:
-            if isinstance(preset, dict) and isinstance(preset.get("name"), str):
-                names.append(preset["name"])
-    return names
+    return list(_configure_presets(root))
 
 
-def _resolve_binary_dir(binary_dir: str, root: Path) -> Path:
+def _resolve_binary_dir(binary_dir: str, root: Path, preset: str) -> Path:
     def substitute(match: re.Match[str]) -> str:
-        return str(root) if match.group("what") == "Dir" else str(root.parent)
+        what = match.group("what")
+        if what == "sourceDir":
+            return str(root)
+        if what == "sourceParentDir":
+            return str(root.parent)
+        return preset
 
     resolved = _VAR_RE.sub(substitute, binary_dir)
     if "$" in resolved:
@@ -49,25 +60,126 @@ def _resolve_binary_dir(binary_dir: str, root: Path) -> Path:
             "explicitly first",
             details={"binaryDir": binary_dir},
         )
-    return Path(resolved)
+    path = Path(resolved)
+    # CMake resolves a relative binaryDir against the source directory.
+    return path if path.is_absolute() else root / path
+
+
+def _inherited_binary_dir(
+    presets: dict[str, dict[str, object]], name: str, seen: tuple[str, ...] = ()
+) -> str | None:
+    """`binaryDir` of `name`, else of the first preset it inherits from that has one
+    (CMake's rule: `inherits` is searched in order, depth first)."""
+    if name in seen:
+        raise ProjectDiscoveryError(
+            f"preset inheritance cycle through {name!r}", details={"presets": [*seen, name]}
+        )
+    entry = presets.get(name)
+    if entry is None:
+        raise ProjectDiscoveryError(f"unknown preset: {name}", details={"preset": name})
+    binary_dir = entry.get("binaryDir")
+    if isinstance(binary_dir, str):
+        return binary_dir
+    parents = entry.get("inherits", [])
+    if isinstance(parents, str):
+        parents = [parents]
+    if not isinstance(parents, list):
+        return None
+    for parent in parents:
+        if isinstance(parent, str):
+            found = _inherited_binary_dir(presets, parent, (*seen, name))
+            if found is not None:
+                return found
+    return None
 
 
 def resolve_build_dir(root: Path, preset: str) -> Path:
-    """Best-effort resolution of a preset's `binaryDir`, supporting `${sourceDir}` macros."""
-    for filename in ("CMakePresets.json", "CMakeUserPresets.json"):
-        data = _read_presets_file(root, filename)
-        entries = data.get("configurePresets", [])
-        if not isinstance(entries, list):
+    """Best-effort resolution of a preset's `binaryDir`, following `inherits` and supporting
+    the `${sourceDir}`, `${sourceParentDir}` and `${presetName}` macros."""
+    presets = _configure_presets(root)
+    if preset not in presets:
+        raise ProjectDiscoveryError(f"unknown preset: {preset}", details={"preset": preset})
+    binary_dir = _inherited_binary_dir(presets, preset)
+    if binary_dir is None:
+        raise ProjectDiscoveryError(
+            f"preset {preset!r} has no binaryDir", details={"preset": preset}
+        )
+    # `${presetName}` is the preset being configured, even when binaryDir is inherited.
+    return _resolve_binary_dir(binary_dir, root, preset)
+
+
+def preset_for_build_dir(root: Path, build_dir: Path) -> str | None:
+    """The one preset whose `binaryDir` is `build_dir`, `None` if none or several are.
+
+    Several presets often share a tree (quant-modeling's `default`, `debug` and `release`
+    all build into `build/`): naming one of them would be a guess.
+    """
+    target = build_dir.resolve()
+    matches: list[str] = []
+    for name in _configure_presets(root):
+        try:
+            if resolve_build_dir(root, name).resolve() == target:
+                matches.append(name)
+        except ProjectDiscoveryError:
             continue
-        for entry in entries:
-            if isinstance(entry, dict) and entry.get("name") == preset:
-                binary_dir = entry.get("binaryDir")
-                if not isinstance(binary_dir, str):
-                    raise ProjectDiscoveryError(
-                        f"preset {preset!r} has no binaryDir", details={"preset": preset}
-                    )
-                return _resolve_binary_dir(binary_dir, root)
-    raise ProjectDiscoveryError(f"unknown preset: {preset}", details={"preset": preset})
+    return matches[0] if len(matches) == 1 else None
+
+
+def select_build_dir(
+    root: Path,
+    *,
+    preset: str | None = None,
+    build_dir: str | None = None,
+    preferred_build_dirs: Sequence[str] = (),
+) -> tuple[Path, str | None]:
+    """Which build tree a tool works on, and the preset it belongs to (if one is known).
+
+    In order: an explicit `build_dir` (relative to `root`), then the preset's `binaryDir`,
+    then the first of `preferred_build_dirs` that exists under `root`, as quant-modeling's
+    `scripts/test_affected.py` picks `build-cuda/` when it exists.
+    """
+    if build_dir is not None:
+        path = Path(build_dir)
+        path = path if path.is_absolute() else root / path
+        return path, preset if preset is not None else preset_for_build_dir(root, path)
+    if preset is not None:
+        return resolve_build_dir(root, preset), preset
+    for candidate in preferred_build_dirs:
+        path = root / candidate
+        if path.is_dir():
+            return path, preset_for_build_dir(root, path)
+    raise ProjectDiscoveryError(
+        "no preset or build_dir given, and none of the preferred build directories exists; "
+        "pass a preset",
+        details={
+            "preferred_build_dirs": list(preferred_build_dirs),
+            "presets": list_presets(root),
+        },
+    )
+
+
+def require_configured(build_dir: Path, *, preset: str | None) -> None:
+    """Fails with a message the caller can act on, rather than a cmake/ctest error."""
+    if not (build_dir / "CMakeCache.txt").is_file():
+        hint = f"run cpp.configure with preset {preset!r}" if preset else "configure it first"
+        raise ProjectDiscoveryError(
+            f"build tree {build_dir} is not configured: {hint}",
+            details={"build_dir": str(build_dir), "preset": preset},
+        )
+
+
+def read_cmake_cache(build_dir: Path) -> dict[str, str]:
+    """`CMakeCache.txt`'s entries, `NAME:TYPE=value` -> {NAME: value}; empty if none."""
+    cache = build_dir / "CMakeCache.txt"
+    if not cache.is_file():
+        return {}
+    entries: dict[str, str] = {}
+    for line in cache.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line or line.startswith(("#", "//")) or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        entries[key.split(":", 1)[0]] = value
+    return entries
 
 
 def list_targets(build_dir: Path, *, timeout_s: int = 30) -> list[str]:
@@ -85,19 +197,31 @@ def list_targets(build_dir: Path, *, timeout_s: int = 30) -> list[str]:
     return targets
 
 
-def describe_project(root: Path, *, preset: str | None = None) -> ProjectInfo:
-    """`cpp.targets`: presets, targets (if a configured preset is given), build state."""
+def describe_project(
+    root: Path,
+    *,
+    preset: str | None = None,
+    preferred_build_dirs: Sequence[str] = (),
+) -> ProjectInfo:
+    """`cpp.targets`: presets, targets (of the selected build tree, if configured), state.
+
+    Without a preset, the build tree is the first existing preferred one, if any.
+    """
     presets = list_presets(root)
     build_dir: Path | None = None
+    resolved_preset = preset
     targets: list[str] = []
     configured = False
-    if preset is not None:
-        build_dir = resolve_build_dir(root, preset)
+    if preset is not None or any((root / d).is_dir() for d in preferred_build_dirs):
+        build_dir, resolved_preset = select_build_dir(
+            root, preset=preset, preferred_build_dirs=preferred_build_dirs
+        )
         configured = (build_dir / "CMakeCache.txt").is_file()
         if configured:
             targets = list_targets(build_dir)
     return ProjectInfo(
         presets=presets,
+        preset=resolved_preset,
         targets=targets,
         build_dir=str(build_dir) if build_dir is not None else None,
         configured=configured,

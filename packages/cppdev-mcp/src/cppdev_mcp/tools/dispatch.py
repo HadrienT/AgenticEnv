@@ -8,24 +8,38 @@ from corelib.errors import AppError
 from corelib.ids import new_id
 from corelib.obs import ToolInvocation, record_tool_invocation
 from corelib.time import utc_now
+from cppdev.config import CppdevConfig
 from mcp.server.mcpserver.exceptions import ToolError
 
 from cppdev_mcp.policy import check_allowlisted, resolve_timeout_s, truncate_data
 from cppdev_mcp.schemas import McpServerConfig
 
 _config: McpServerConfig | None = None
+_tuning: CppdevConfig | None = None
 
 
-def init(config: McpServerConfig) -> None:
-    """Binds the process-wide server config. One `cppdev-mcp` server per process (06-CONFIG.md)."""
-    global _config
+def init(config: McpServerConfig, tuning: CppdevConfig | None = None) -> None:
+    """Binds the process-wide server config and `configs/cppdev.yaml`'s build/test settings.
+
+    One `cppdev-mcp` server per process (06-CONFIG.md). Without `tuning` (tests), the
+    defaults apply: no parallelism cap, no `nice`.
+    """
+    global _config, _tuning
     _config = config
+    _tuning = tuning if tuning is not None else CppdevConfig()
 
 
 def _current_config() -> McpServerConfig:
     if _config is None:
         raise RuntimeError("cppdev_mcp.tools.dispatch.init() must be called before dispatch()")
     return _config
+
+
+def tuning() -> CppdevConfig:
+    """The `configs/cppdev.yaml` settings every tool applies (parallelism, nice, layout)."""
+    if _tuning is None:
+        raise RuntimeError("cppdev_mcp.tools.dispatch.init() must be called before tuning()")
+    return _tuning
 
 
 def dispatch(tool: str, run: Callable[[int], dict[str, Any]]) -> dict[str, Any]:

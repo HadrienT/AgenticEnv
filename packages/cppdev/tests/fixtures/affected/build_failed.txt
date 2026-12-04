@@ -1,0 +1,9 @@
+1 changed file(s); build dir build-cuda; level 1
+== build (quantModeling_tests quantModeling_gpu_tests): 1 command(s) failed, exit 1, 40 s
+   FAILED: [code=1] CMakeFiles/quantModeling.dir/src/gpu/script.cu.o 
+     /usr/bin/nvcc -ccbin=/usr/bin/g++-13 -O3 -x cu -c /repo/src/gpu/script.cu -o script.cu.o
+     /repo/src/gpu/script.cu(212): error: identifier "undefined_helper" is undefined
+
+     1 error detected in the compilation of "/repo/src/gpu/script.cu".
+full log: build-cuda/test-runs/20261204-173200.log
+result: FAILED (build (quantModeling_tests quantModeling_gpu_tests)), exit 1

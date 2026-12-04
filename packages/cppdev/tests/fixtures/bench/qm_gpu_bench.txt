@@ -1,0 +1,12 @@
+Vanilla BS, ATM call, antithetic, Philox pseudo-random, all six estimators per path
+target relative std err 1.0e-04 -> 62320601 antithetic pairs (1.25e+08 paths)
+
+  CPU 1 thread       8.181 s   price 9.226547   std err 9.23e-04 (1.00e-04 relative)
+  CPU 8 threads      1.170 s   price 9.226547   std err 9.23e-04 (1.00e-04 relative)
+  1 x Tesla V100     0.026 s   price 9.226547   std err 9.23e-04 (1.00e-04 relative)
+
+  |GPU - CPU| / std err = 0.00e+00
+
+| | CPU 1 thread | CPU 8 threads | 1 V100 |
+|---|---|---|---|
+| Vanilla BS | 8.18 s | 1.17 s | 0.025 s |

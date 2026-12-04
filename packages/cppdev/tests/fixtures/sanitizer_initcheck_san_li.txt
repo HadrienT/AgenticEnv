@@ -1,0 +1,19 @@
+========= COMPUTE-SANITIZER
+========= Uninitialized __global__ memory read of size 8 bytes
+=========     at uninit(const double *, double *)+0x50 in /workspace/src/gpu/san.cu:4
+=========     by thread (0,0,0) in block (0,0,0)
+=========     Address 0x7ff32aa00000
+========= 
+========= Uninitialized __global__ memory read of size 8 bytes
+=========     at uninit(const double *, double *)+0x50 in /workspace/src/gpu/san.cu:4
+=========     by thread (1,0,0) in block (0,0,0)
+=========     Address 0x7ff32aa00008
+========= 
+========= Uninitialized __global__ memory read of size 8 bytes
+=========     at uninit(const double *, double *)+0x50 in /workspace/src/gpu/san.cu:4
+=========     by thread (2,0,0) in block (0,0,0)
+=========     Address 0x7ff32aa00010
+========= 
+sync: no error
+========= ERROR SUMMARY: 64 errors
+========= ERROR SUMMARY: 61 errors were not printed. Use --print-limit option to adjust the number of printed errors

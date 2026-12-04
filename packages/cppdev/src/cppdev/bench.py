@@ -1,29 +1,20 @@
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 
+from cppdev.cuda.gpu import busy_gpus, query_gpus
 from cppdev.runner import run_command
 from cppdev.schemas import BenchReport, BenchRequest, BenchResult
 
 _DEFAULT_TIMEOUT_S = 1800
-_GPU_BUSY_THRESHOLD_PCT = 5
+_DEFAULT_GPU_BUSY_THRESHOLD_PCT = 5.0
 
 
-def _gpu_is_busy(*, timeout_s: int = 10) -> bool:
+def _gpu_is_busy(*, threshold_pct: float) -> bool:
     """Best-effort check: benchmarks on this box are only meaningful with `llama-server` idle."""
-    if shutil.which("nvidia-smi") is None:
-        return False
-    result = run_command(
-        ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"],
-        cwd=Path.cwd(),
-        timeout_s=timeout_s,
-    )
-    if result.returncode != 0:
-        return False
-    utilizations = [int(v) for v in result.stdout.split() if v.strip().isdigit()]
-    return any(u > _GPU_BUSY_THRESHOLD_PCT for u in utilizations)
+    gpus = query_gpus()
+    return bool(gpus) and bool(busy_gpus(gpus or [], threshold_pct=threshold_pct))
 
 
 def _load_reference(reference_path: str | None) -> dict[str, float]:
@@ -37,7 +28,12 @@ def _load_reference(reference_path: str | None) -> dict[str, float]:
 
 
 def run_bench(
-    request: BenchRequest, *, binary: Path, root: Path, timeout_s: int = _DEFAULT_TIMEOUT_S
+    request: BenchRequest,
+    *,
+    binary: Path,
+    root: Path,
+    timeout_s: int = _DEFAULT_TIMEOUT_S,
+    gpu_busy_threshold_pct: float = _DEFAULT_GPU_BUSY_THRESHOLD_PCT,
 ) -> BenchReport:
     """Runs a Google Benchmark executable and flags regressions past `threshold_pct`."""
     args = [str(binary), "--benchmark_format=json"]
@@ -64,5 +60,5 @@ def run_bench(
     return BenchReport(
         ok=result.returncode == 0 and not any(r.regression for r in results),
         results=results,
-        llama_server_busy=_gpu_is_busy(),
+        llama_server_busy=_gpu_is_busy(threshold_pct=gpu_busy_threshold_pct),
     )

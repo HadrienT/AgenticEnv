@@ -1,0 +1,13 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z8noboundsPd' for 'sm_70'
+ptxas info    : Function properties for _Z8noboundsPd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 8 registers, 360 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z5plainPd' for 'sm_70'
+ptxas info    : Function properties for _Z5plainPd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 8 registers, 360 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z6cappedPKdPdi' for 'sm_70'
+ptxas info    : Function properties for _Z6cappedPKdPdi
+    8976 bytes stack frame, 8804 bytes spill stores, 18972 bytes spill loads
+ptxas info    : Used 64 registers, 8976 bytes cumulative stack size, 372 bytes cmem[0]
