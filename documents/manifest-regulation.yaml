@@ -70,13 +70,13 @@ documents:
   title: 'CRE20 Standardised approach: individual exposures'
   authors:
   - Basel Committee on Banking Supervision
-  year: 2025
+  year: 2026
   doc_type: standard
   topic: reg-credit-sa
-  source_url: https://www.bis.org/committees/bcbs/basel-framework/standard/cre/20/inforce/2023-01-01/published/2025-06-10
+  source_url: https://www.bis.org/committees/bcbs/basel-framework/standard/cre/20/inforce/2026-11-30/published/2026-11-30
   license: (c) Bank for International Settlements; excerpts may be reproduced with the source stated.
     Kept local, not redistributed.
-  valid_from: '2023-01-01'
+  valid_from: '2026-11-30'
 - doc_key: bcbs-cre21
   path: basel/md/CRE21.md
   title: 'CRE21 Standardised approach: use of external ratings'

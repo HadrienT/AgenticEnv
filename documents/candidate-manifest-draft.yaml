@@ -109,3 +109,133 @@ candidates:
   - doc_key: hendriks-martini-2019-essvi
     title: "The extended SSVI volatility surface (J. Computational Finance 22(5), 2019)"
     topic: volatility-local
+
+  # --- Missing for quant-modeling's Products page (2026-11-23) ---
+  # Cited by the "How it is implemented" panel (web/src/shared/products/methodRefs.ts)
+  # and by the product sheets, but absent from the kbase. Most are journal papers
+  # or books outside arXiv: they need a PDF obtained by hand, not `kbase harvest`.
+  # Methods behind the engine:
+  - doc_key: sobol-1967-distribution-points-cube
+    doi: "10.1016/0041-5553(67)90144-9"
+    title: "On the distribution of points in a cube and the approximate evaluation of integrals"
+    topic: numerical-qmc
+  - doc_key: joe-kuo-2008-sobol-2d-projections
+    doi: "10.1137/070709359"
+    title: "Constructing Sobol sequences with better two-dimensional projections"
+    topic: numerical-qmc
+    note: "Preprint on Frances Kuo's UNSW page (web.maths.unsw.edu.au/~fkuo/sobol/)."
+  - doc_key: lecuyer-lemieux-2002-rqmc-advances
+    doi: "10.1007/0-306-48102-2_20"
+    title: "Recent advances in randomized quasi-Monte Carlo methods"
+    topic: numerical-qmc
+  - doc_key: moskowitz-caflisch-1996-brownian-bridge
+    doi: "10.1016/0895-7177(96)00038-6"
+    title: "Smoothness and dimension reduction in quasi-Monte Carlo methods"
+    topic: numerical-qmc
+  - doc_key: salmon-2011-philox-random123
+    doi: "10.1145/2063384.2063405"
+    title: "Parallel random numbers: as easy as 1, 2, 3"
+    topic: performance-cuda
+    note: "Free PDF on thesalmons.org/john/random123/."
+  - doc_key: talay-tubaro-1990-global-error-expansion
+    doi: "10.1080/07362999008809220"
+    title: "Expansion of the global error for numerical schemes solving stochastic differential equations"
+    topic: numerical-monte-carlo
+    note: "INRIA report version on HAL (inria-00075490)."
+  - doc_key: burgos-giles-2012-mlmc-greeks
+    title: "Computing Greeks using multilevel path simulation (MCQMC 2010, Springer 2012)"
+    topic: numerical-monte-carlo
+    note: "Its arXiv precursor arxiv-1102.1348 is already ingested; the published version is optional."
+  - doc_key: glasserman-heidelberger-shahabuddin-1999-is
+    doi: "10.1111/1467-9965.00065"
+    title: "Asymptotically optimal importance sampling and stratification for pricing path-dependent options"
+    topic: numerical-monte-carlo
+  - doc_key: broadie-glasserman-kou-1997-continuity-correction
+    doi: "10.1111/1467-9965.00035"
+    title: "A continuity correction for discrete barrier options"
+    topic: exotic-options
+  - doc_key: heston-1993-closed-form-stochastic-vol
+    doi: "10.1093/rfs/6.2.327"
+    title: "A closed-form solution for options with stochastic volatility with applications to bond and currency options"
+    topic: volatility-heston
+  - doc_key: dupire-1994-pricing-with-a-smile
+    title: "Pricing with a smile (Risk 7(1), 1994)"
+    topic: volatility-local
+  - doc_key: gatheral-2004-svi
+    title: "A parsimonious arbitrage-free implied volatility parameterization (Global Derivatives 2004 presentation)"
+    topic: volatility-local
+    note: "Gatheral & Jacquier 2014, 'Arbitrage-free SVI volatility surfaces' (arXiv 1204.0646), is an open substitute."
+  - doc_key: guyon-henry-labordere-2012-particle-calibration
+    title: "Being particular about calibration (Risk, January 2012)"
+    topic: volatility-local
+    note: "SSRN preprint 'The smile calibration problem solved' (2011) is the open version."
+  - doc_key: hull-white-1990-interest-rate-derivatives
+    doi: "10.1093/rfs/3.4.573"
+    title: "Pricing interest-rate-derivative securities"
+    topic: derivatives-general
+  - doc_key: jamshidian-1989-exact-bond-option
+    doi: "10.2307/2328284"
+    title: "An exact bond option formula"
+    topic: derivatives-general
+  - doc_key: andersen-piterbarg-2010-interest-rate-modeling-2
+    title: "Interest Rate Modeling, Volume II: Term Structure Models (book)"
+    topic: derivatives-general
+  - doc_key: andreasen-savine-2021-scripting
+    title: "Modern Computational Finance: Scripting for Derivatives and xVA (book)"
+    topic: numerical-aad
+  - doc_key: brigo-mercurio-2006-interest-rate-models
+    title: "Interest Rate Models - Theory and Practice, 2nd ed. (book)"
+    topic: derivatives-general
+  # Founding papers of the products (product sheets and script headers):
+  - doc_key: black-scholes-1973
+    doi: "10.1086/260062"
+    title: "The pricing of options and corporate liabilities"
+    topic: derivatives-general
+  - doc_key: merton-1973-rational-option-pricing
+    doi: "10.2307/3003143"
+    title: "Theory of rational option pricing"
+    topic: derivatives-general
+  - doc_key: black-1976-commodity-contracts
+    doi: "10.1016/0304-405X(76)90024-6"
+    title: "The pricing of commodity contracts"
+    topic: derivatives-general
+  - doc_key: kemna-vorst-1990-asian
+    title: "A pricing method for options based on average asset values (J. Banking & Finance, 1990)"
+    topic: exotic-options
+  - doc_key: rubinstein-reiner-1991-barriers
+    title: "Breaking down the barriers (Risk, 1991)"
+    topic: exotic-options
+  - doc_key: reiner-rubinstein-1991-binary
+    title: "Unscrambling the binary code (Risk, 1991)"
+    topic: exotic-options
+  - doc_key: goldman-sosin-gatto-1979-lookback
+    title: "Path dependent options: buy at the low, sell at the high (J. Finance, 1979)"
+    topic: exotic-options
+  - doc_key: stulz-1982-min-max-options
+    title: "Options on the minimum or the maximum of two risky assets (J. Financial Economics, 1982)"
+    topic: exotic-options
+  - doc_key: margrabe-1978-exchange-option
+    title: "The value of an option to exchange one asset for another (J. Finance, 1978)"
+    topic: exotic-options
+  - doc_key: geske-1979-compound
+    title: "The valuation of compound options (J. Financial Economics, 1979)"
+    topic: exotic-options
+  - doc_key: rubinstein-1991-chooser
+    title: "Options for the undecided (Risk, 1991)"
+    topic: exotic-options
+  - doc_key: kunitomo-ikeda-1992-double-barrier
+    title: "Pricing options with curved boundaries (Mathematical Finance, 1992)"
+    topic: exotic-options
+  - doc_key: demeterfi-derman-kamal-zou-1999-variance-swaps
+    title: "A guide to volatility and variance swaps (J. Derivatives, 1999)"
+    topic: exotic-options
+    note: "Goldman Sachs Quantitative Strategies research note version (1999) is freely available."
+  - doc_key: bossu-strasser-guichard-2005-variance-swaps
+    title: "Just what you need to know about variance swaps (JPMorgan, 2005)"
+    topic: exotic-options
+  - doc_key: wilmott-2002-cliquets
+    title: "Cliquet options and volatility models (Wilmott Magazine, 2002)"
+    topic: exotic-options
+  - doc_key: reiner-1992-quanto
+    title: "Quanto mechanics (Risk 5(3), 1992)"
+    topic: exotic-options
