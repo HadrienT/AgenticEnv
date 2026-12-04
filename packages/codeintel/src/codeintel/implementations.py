@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from codeintel.client import ClangdClient
-from codeintel.index import check_index_status
+from codeintel.client import ClangdClient, ClangdOptions
+from codeintel.index import check_index_status, with_readiness
 from codeintel.lspkinds import symbol_kind_name
 from codeintel.paths import cap_list, from_uri, to_relative
 from codeintel.positions import from_lsp_position, to_lsp_position
@@ -24,12 +24,14 @@ def implementations(
     compile_commands_dir: Path,
     timeout_s: float,
     client: ClangdClient | None = None,
+    options: ClangdOptions | None = None,
 ) -> ImplementationsReport:
     """`textDocument/implementation`, e.g. every class deriving `IInstrumentVisitor`."""
     index_info = check_index_status(root, compile_commands_dir)
     matches: list[SymbolMatch] = []
-    with resolve_client(root, compile_commands_dir, client=client) as session:
+    with resolve_client(root, compile_commands_dir, client=client, options=options) as session:
         uri = session.open_file(root / request.file, timeout_s=timeout_s)
+        index_info = with_readiness(index_info, session.wait_for_index())
         position = to_lsp_position(request.line, request.column)
         raw = session.implementation(
             uri, position["line"], position["character"], timeout_s=timeout_s

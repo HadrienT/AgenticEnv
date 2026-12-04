@@ -13,3 +13,31 @@ registry_matrix:
     InstrumentKind: instrument
     ModelKind: model
     EngineKind: engine
+  # Scanned when the caller passes no `paths`. clangd parses each file in full, so the
+  # whole tree (729 .cpp files on the server, build trees included) is not a usable
+  # default; every pricer is registered in this one file.
+  default_paths:
+    - src/pricers/registry.cpp
+
+clangd:
+  # clangd's -j, which is also the background indexer's worker count. Unset, clangd takes
+  # all 56 hardware threads and each worker holds a translation unit's AST: on
+  # quant-modeling, 16 workers peak at ~5.4 GB and index the 336 translation units of
+  # build-cuda/ from scratch in ~53 s (measured 2026-12-04). The host also runs the
+  # production site and quant-platform's Kafka (an unbounded build starved it on 2026-11-25).
+  jobs: 16
+  background_index_priority: low
+  # A fresh clangd answers references / implementations / workspace symbols from whatever
+  # part of its on-disk index it has loaded so far, with no error: an index-dependent tool
+  # waits for clangd's background-index progress to end first (~1 s on a warm index).
+  # Past this, the answer is returned with `index.complete: false` and a warning.
+  index_wait_s: 120
+  begin_grace_s: 5
+
+build:
+  # Used when a tool gets no build_dir: the first that holds a compile_commands.json.
+  # quant-modeling's only build tree on the server is build-cuda/ (preset `cuda`, which
+  # also builds the CPU code); build/ is the CPU-only preset's.
+  preferred_build_dirs:
+    - build-cuda
+    - build

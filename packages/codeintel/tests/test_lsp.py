@@ -58,3 +58,33 @@ def test_missing_binary_raises_not_found(tmp_path: Path) -> None:
     client = LspClient(["definitely-not-a-real-binary-xyz"], cwd=tmp_path)
     with pytest.raises(ClangdNotFoundError):
         client.start()
+
+
+def test_progress_create_is_acknowledged_and_notifications_are_delivered(tmp_path: Path) -> None:
+    seen: list[tuple[str, object]] = []
+    client = LspClient(
+        [sys.executable, str(_FIXTURE)],
+        cwd=tmp_path,
+        on_notification=lambda method, params: seen.append((method, params)),
+    )
+    client.start()
+    try:
+        result = client.request(
+            "askClient", {"method": "window/workDoneProgress/create"}, timeout_s=5.0
+        )
+        assert result["reply"] == {"jsonrpc": "2.0", "id": "srv-1", "result": None}
+        assert seen == [
+            ("$/progress", {"token": "backgroundIndexProgress", "value": {"kind": "end"}})
+        ]
+    finally:
+        client.stop()
+
+
+def test_an_unknown_server_request_gets_method_not_found(tmp_path: Path) -> None:
+    client = _start_fake_server(tmp_path)
+    try:
+        result = client.request("askClient", {"method": "workspace/configuration"}, timeout_s=5.0)
+        assert result["reply"]["error"]["code"] == -32601
+        assert "result" not in result["reply"]
+    finally:
+        client.stop()

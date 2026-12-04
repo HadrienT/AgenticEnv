@@ -4,10 +4,10 @@ import re
 from bisect import bisect_right
 from pathlib import Path
 
-from codeintel.paths import cap_list, extract_context, to_relative
+from codeintel.paths import cap_list, extract_context, to_relative, walk_sources
 from codeintel.schemas import GrepMatch, GrepReport, GrepRequest
 
-_SOURCE_SUFFIXES = {".cpp", ".cc", ".cxx", ".hpp", ".hh", ".hxx", ".h", ".ipp"}
+_SOURCE_SUFFIXES = {".cpp", ".cc", ".cxx", ".cu", ".hpp", ".hh", ".hxx", ".h", ".ipp", ".cuh"}
 
 _CODE, _LINE_COMMENT, _BLOCK_COMMENT, _STRING, _CHAR = range(5)
 _COMMENT_CATEGORIES = {_LINE_COMMENT, _BLOCK_COMMENT}
@@ -29,9 +29,7 @@ def _iter_search_files(root: Path, paths: list[str]) -> list[Path]:
     for entry in paths:
         candidate = root / entry
         if candidate.is_dir():
-            files.extend(
-                p for p in candidate.rglob("*") if p.is_file() and p.suffix in _SOURCE_SUFFIXES
-            )
+            files.extend(walk_sources(candidate, _SOURCE_SUFFIXES))
         elif candidate.is_file():
             files.append(candidate)
         else:

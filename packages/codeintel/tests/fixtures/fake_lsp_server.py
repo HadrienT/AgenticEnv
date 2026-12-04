@@ -36,7 +36,20 @@ def main() -> None:
         method = message.get("method")
         if "id" not in message:
             continue  # notification, no response expected
-        if method == "boom":
+        if method == "askClient":
+            # Server-to-client request, then a notification; the reply the client sent back
+            # is the answer to `askClient`.
+            _write({"jsonrpc": "2.0", "id": "srv-1", "method": message["params"]["method"]})
+            reply = _read_message()
+            _write(
+                {
+                    "jsonrpc": "2.0",
+                    "method": "$/progress",
+                    "params": {"token": "backgroundIndexProgress", "value": {"kind": "end"}},
+                }
+            )
+            _write({"jsonrpc": "2.0", "id": message["id"], "result": {"reply": reply}})
+        elif method == "boom":
             _write(
                 {"jsonrpc": "2.0", "id": message["id"], "error": {"code": -1, "message": "boom"}}
             )

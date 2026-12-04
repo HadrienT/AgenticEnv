@@ -4,9 +4,9 @@ import re
 import subprocess
 from pathlib import Path
 
-from codeintel.client import ClangdClient
+from codeintel.client import ClangdClient, ClangdOptions
 from codeintel.errors import ProjectDiscoveryError
-from codeintel.index import check_index_status
+from codeintel.index import check_index_status, with_readiness
 from codeintel.paths import cap_list
 from codeintel.positions import from_lsp_position
 from codeintel.schemas import DiffContextReport, DiffContextRequest, ImpactedSymbol, Location
@@ -24,12 +24,14 @@ def diff_context(
     compile_commands_dir: Path,
     timeout_s: float,
     client: ClangdClient | None = None,
+    options: ClangdOptions | None = None,
 ) -> DiffContextReport:
     """Symbols enclosing every changed line between `base_ref` and `head_ref`, with ref counts."""
     index_info = check_index_status(root, compile_commands_dir)
     changed = _changed_ranges(root, request.base_ref, request.head_ref, timeout_s=timeout_s)
     impacted: list[ImpactedSymbol] = []
-    with resolve_client(root, compile_commands_dir, client=client) as session:
+    with resolve_client(root, compile_commands_dir, client=client, options=options) as session:
+        index_info = with_readiness(index_info, session.wait_for_index())
         for file, ranges in changed.items():
             path = root / file
             if not path.is_file():

@@ -61,6 +61,43 @@ graph LR
 > heuristique et devra être validé une fois branché sur le vrai `quant-modeling`.
 > Le contrat des outils ci-dessous n'en dépend pas.
 
+> **Measured on quant-modeling (2026-12-04, quant-modeling#436).** A clangd per call is kept,
+> with what that choice requires:
+>
+> - **Waiting for the index (I3).** A fresh clangd answers `references`, `implementation`,
+>   `workspace/symbol` and the call hierarchy from whatever part of its on-disk index it has
+>   loaded, with no error: right after startup, `references(IModel)` returned 1 site out of
+>   12 and `implementation(IModel)` 0 classes out of 8. Index-dependent tools now wait for
+>   clangd's `backgroundIndexProgress` to end (the client declares
+>   `window.workDoneProgress` and answers `window/workDoneProgress/create`; ~0.9 s on a warm
+>   index), opening a file first when the tool has none (`workspace/symbol` alone leaves the
+>   compilation database unloaded). Past `clangd.index_wait_s` the answer carries
+>   `index.complete: false` and a warning. `outline`, `signature` and `registry_matrix`
+>   answer from the file they open and do not wait (`index.complete: null`). A clangd per
+>   call also re-reads the files from disk, so edits made between calls are re-indexed
+>   before the answer, which a long-lived clangd without file-change notifications would not do.
+> - **Bounded indexer.** clangd's `-j` (also its indexer's worker count) comes from
+>   `configs/codeintel.yaml`: 16 workers index the 336 translation units of `build-cuda/`
+>   from scratch in ~53 s at a ~5.4 GB peak; unset, clangd would take all 56 threads on a
+>   host that also runs production. `--limit-references=0`: clangd stops at 1000 references
+>   otherwise, and `total_found` is promised exhaustive.
+> - **Build tree.** Without `build_dir`, the first of `build.preferred_build_dirs` holding a
+>   `compile_commands.json` (quant-modeling: `build-cuda`, then `build`).
+> - **`code.includes`** resolves an include as the compiler does, through the `-I`,
+>   `-isystem` and `-iquote` directories of `compile_commands.json`; it used to fall back on
+>   a search by file name over the whole tree for every unresolved include, which was both
+>   wrong (the first `base.hpp` found) and, on quant-modeling, did not finish in 10 minutes.
+>   `includes`, `grep` and `registry_matrix` skip build trees (a directory holding a
+>   `CMakeCache.txt`), hidden directories and `node_modules`.
+> - **`code.registry_matrix`** without `paths` scans `registry_matrix.default_paths`
+>   (`src/pricers/registry.cpp`, 4 s) rather than the whole tree.
+> - **Hover**: the client accepts markdown, and the signature is clangd's last fenced block
+>   (clangd 22 puts the title, return type, parameters and doc comment first).
+>
+> Per call, on quant-modeling's warm index: 3 to 4 s (clangd startup, the opened file's
+> parse, ~0.9 s of index wait), 8 s for `implementations` (it opens each implementing file),
+> under 1 s for `includes` and `grep`.
+
 ---
 
 ## 3. Catalogue d'outils MCP
@@ -201,3 +238,4 @@ Cas d'usage réels sur `quant-modeling` :
 | Extraction du registry par regex | faux dès que l'enregistrement est indirect |
 | Ignorer les instanciations de templates | `references` incomplet sur les noyaux templatés — vérifier explicitement |
 | `compile_commands.json` désynchronisé | régénérer via `cpp.configure` avant indexation |
+| Interroger un clangd qui vient de démarrer | il répond depuis la partie de l'index déjà chargée, sans erreur : attendre la fin de `backgroundIndexProgress` (`wait_for_index`) |

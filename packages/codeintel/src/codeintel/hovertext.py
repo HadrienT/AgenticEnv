@@ -27,13 +27,43 @@ def _hover_text(contents: Any) -> str | None:
 
 
 def _split_signature_and_doc(value: str) -> tuple[str | None, str | None]:
+    """The signature is the last fenced code block; the doc is the prose around it.
+
+    clangd's markdown hover is a `### kind `name`` title, `---`, the return type,
+    parameters and doc comment, `---`, then the declaration as a ```cpp block, whose
+    first lines may be scope comments (`// In namespace quantModeling`). Older layouts put
+    the fenced block first; both are handled the same way.
+    """
     lines = value.splitlines()
-    if lines and lines[0].startswith("```"):
-        try:
-            end = lines.index("```", 1)
-        except ValueError:
-            end = len(lines)
-        signature = "\n".join(lines[1:end]).strip() or None
-        rest = "\n".join(lines[end + 1 :]).strip() or None
-        return signature, rest
-    return None, value.strip() or None
+    fence = _last_fenced_block(lines)
+    if fence is None:
+        return None, _clean_doc(lines)
+    start, end = fence
+    body = lines[start + 1 : end]
+    while body and body[0].lstrip().startswith("//"):
+        body = body[1:]
+    signature = "\n".join(body).strip() or None
+    return signature, _clean_doc([*lines[:start], *lines[end + 1 :]])
+
+
+def _last_fenced_block(lines: list[str]) -> tuple[int, int] | None:
+    """(opening, closing) line indexes of the last ``` block; an unclosed one runs to the end."""
+    opening: int | None = None
+    last: tuple[int, int] | None = None
+    for i, line in enumerate(lines):
+        if not line.startswith("```"):
+            continue
+        if opening is None:
+            opening = i
+        else:
+            last = (opening, i)
+            opening = None
+    if opening is not None:
+        last = (opening, len(lines))
+    return last
+
+
+def _clean_doc(lines: list[str]) -> str | None:
+    """Drops the markdown title and `---` rules; keeps return type, parameters and doc."""
+    kept = [line for line in lines if line.strip() != "---" and not line.startswith("### ")]
+    return "\n".join(kept).strip() or None

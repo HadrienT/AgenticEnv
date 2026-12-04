@@ -4,7 +4,7 @@ import contextlib
 import json
 import subprocess
 import threading
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from queue import Empty, Queue
 from typing import IO, Any
@@ -14,6 +14,14 @@ from corelib.errors import TimeoutError_
 from codeintel.errors import ClangdCrashedError, ClangdNotFoundError
 
 _ENCODING = "utf-8"
+
+# Server-to-client requests this client answers with a `null` result. clangd asks
+# `window/workDoneProgress/create` before it reports background-index progress, and sends
+# no progress at all until that request is answered.
+_ACKNOWLEDGED_SERVER_REQUESTS = frozenset({"window/workDoneProgress/create"})
+_METHOD_NOT_FOUND = -32601
+
+NotificationHandler = Callable[[str, Mapping[str, Any]], None]
 
 
 def _read_headers(stream: IO[bytes]) -> dict[str, str] | None:
@@ -33,12 +41,22 @@ def _read_headers(stream: IO[bytes]) -> dict[str, str] | None:
 class LspClient:
     """Generic JSON-RPC/LSP transport over stdio. No knowledge of clangd-specific methods."""
 
-    def __init__(self, args: Sequence[str], *, cwd: Path) -> None:
+    def __init__(
+        self,
+        args: Sequence[str],
+        *,
+        cwd: Path,
+        on_notification: NotificationHandler | None = None,
+    ) -> None:
         self._args = list(args)
         self._cwd = cwd
+        self._on_notification = on_notification
         self._process: subprocess.Popen[bytes] | None = None
         self._next_id = 1
         self._lock = threading.Lock()
+        # The reader thread answers server requests while the caller's thread sends its own:
+        # one message must never interleave with another on stdin.
+        self._write_lock = threading.Lock()
         self._pending: dict[int, Queue[Mapping[str, Any]]] = {}
         self._reader_thread: threading.Thread | None = None
         self._stopped = threading.Event()
@@ -87,8 +105,25 @@ class LspClient:
                 queue = self._pending.pop(message["id"], None)
             if queue is not None:
                 queue.put(message)
-        # Server->client requests/notifications (e.g. `window/logMessage`) are intentionally
-        # dropped: this client only ever waits on request/response pairs it initiated.
+            return
+        method = message.get("method")
+        if not isinstance(method, str):
+            return
+        if "id" in message:
+            self._answer_server_request(message["id"], method)
+        elif self._on_notification is not None:
+            params = message.get("params")
+            self._on_notification(method, params if isinstance(params, Mapping) else {})
+
+    def _answer_server_request(self, msg_id: Any, method: str) -> None:
+        """A server that waits on an unanswered request may hold back what follows it."""
+        reply: dict[str, Any] = {"jsonrpc": "2.0", "id": msg_id}
+        if method in _ACKNOWLEDGED_SERVER_REQUESTS:
+            reply["result"] = None
+        else:
+            reply["error"] = {"code": _METHOD_NOT_FOUND, "message": f"unsupported: {method}"}
+        with contextlib.suppress(ClangdCrashedError):
+            self._write(reply)
 
     def request(self, method: str, params: Mapping[str, Any], *, timeout_s: float) -> Any:
         """Sends a request and blocks for its response. Raises `TimeoutError_` past `timeout_s`."""
@@ -127,8 +162,9 @@ class LspClient:
         encoded = json.dumps(message).encode(_ENCODING)
         header = f"Content-Length: {len(encoded)}\r\n\r\n".encode("ascii")
         try:
-            self._process.stdin.write(header + encoded)
-            self._process.stdin.flush()
+            with self._write_lock:
+                self._process.stdin.write(header + encoded)
+                self._process.stdin.flush()
         except (BrokenPipeError, OSError) as exc:
             raise ClangdCrashedError(
                 "language server process closed its stdin", details={}

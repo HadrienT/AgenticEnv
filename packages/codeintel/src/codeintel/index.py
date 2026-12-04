@@ -7,9 +7,10 @@ from pathlib import Path
 from corelib.hashing import sha256_file
 
 from codeintel.errors import IndexUnavailableError
-from codeintel.schemas import IndexInfo
+from codeintel.schemas import IndexInfo, IndexReadiness
 
 _META_FILENAME = "agenticenv-index-meta.json"
+_NO_INDEX_YET = "no background index found yet; the first call may be slow while clangd builds one"
 
 
 def _meta_path(compile_commands_dir: Path) -> Path:
@@ -57,7 +58,22 @@ def check_index_status(root: Path, compile_commands_dir: Path) -> IndexInfo:
         encoding="utf-8",
     )
     if not _background_index_dir(compile_commands_dir).is_dir():
-        warning = warning or (
-            "no background index found yet; the first call may be slow while clangd builds one"
-        )
+        warning = warning or _NO_INDEX_YET
     return IndexInfo(stale=stale, warning=warning)
+
+
+def with_readiness(info: IndexInfo, readiness: IndexReadiness) -> IndexInfo:
+    """Adds what clangd's index looked like at query time; an incomplete index is a warning.
+
+    "No index yet" was true before the call; once the wait saw clangd finish, it is not.
+    """
+    before = None if readiness.complete and info.warning == _NO_INDEX_YET else info.warning
+    warnings = [w for w in (before, readiness.warning) if w]
+    return info.model_copy(
+        update={
+            "complete": readiness.complete,
+            "waited_ms": readiness.waited_ms,
+            "progress": readiness.progress,
+            "warning": "; ".join(warnings) or None,
+        }
+    )
