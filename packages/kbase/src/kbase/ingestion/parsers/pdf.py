@@ -50,6 +50,11 @@ class PdfParser:
         """The MinerU Markdown of a PDF (cached by content hash), without parsing it."""
         return self._to_markdown(path)
 
+    def cached_markdown(self, path: Path) -> Path | None:
+        """The MinerU Markdown of a PDF if it is already cached; never runs MinerU."""
+        cached = self._cache_dir / f"{sha256_file(path)}.md"
+        return cached if cached.is_file() else None
+
     def _to_markdown(self, path: Path) -> Path:
         cached = self._cache_dir / f"{sha256_file(path)}.md"
         if cached.is_file():

@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 from kbase.embeddings.base import Embedder
 from kbase.provenance import assert_complete, build_citation
 from kbase.schemas import Chunk, ParsedDocument
+from kbase.sections import own_texts
 
 _VECTOR_DIM_RE = re.compile(r"vector\((\d+)\)")
 
@@ -128,7 +129,8 @@ def upsert(
     require_page: bool,
     require_section: bool,
 ) -> WriteReport:
-    """Writes one document version, its sections, chunks, embeddings, equations and tables."""
+    """Writes one document version, its sections (with their text, `kbase.sections`),
+    chunks, embeddings, equations and tables."""
     document_id = _upsert_document_id(session, doc)
 
     # The new version replaces the previous ones (cascade: sections, chunks, embeddings,
@@ -162,15 +164,16 @@ def upsert(
     )
 
     section_db_id: dict[str, uuid.UUID] = {}
+    contents = own_texts(doc)
     for section in doc.sections:
         new_section_id = new_uuid7()
         session.execute(
             text(
                 "INSERT INTO kb.sections "
                 "(id, document_version_id, parent_id, level, ordinal, title, "
-                " page_start, page_end, path) "
+                " page_start, page_end, path, content) "
                 "VALUES (:id, :document_version_id, :parent_id, :level, :ordinal, :title, "
-                " :page_start, :page_end, :path)"
+                " :page_start, :page_end, :path, :content)"
             ),
             {
                 "id": new_section_id,
@@ -182,6 +185,7 @@ def upsert(
                 "page_start": section.page_start,
                 "page_end": section.page_end,
                 "path": section.path,
+                "content": contents[section.section_id],
             },
         )
         section_db_id[section.section_id] = new_section_id

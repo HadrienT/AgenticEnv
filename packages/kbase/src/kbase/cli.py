@@ -1,5 +1,5 @@
-"""`kbase` CLI: `ingest`, `reindex`, `stats`, `verify`, `search`, `eval`, `harvest`
-(WP04 §10, WP05 §10, WP13, WP18)."""
+"""`kbase` CLI: `ingest`, `reindex`, `backfill-sections`, `stats`, `verify`, `search`,
+`eval`, `harvest` (WP04 §10, WP05 §10, WP13, WP18, issue #92)."""
 
 from __future__ import annotations
 
@@ -34,6 +34,7 @@ from kbase.harvest.runner import HarvestSettings, harvest
 from kbase.harvest.schemas import HarvestProfile
 from kbase.ingestion import ops
 from kbase.ingestion import reindex as reindex_mod
+from kbase.ingestion.backfill import backfill_section_texts
 from kbase.ingestion.chunking import Chunker, SectionChunker, StructuralChunker
 from kbase.ingestion.parsers.base import Parser
 from kbase.ingestion.parsers.markdown import MarkdownParser
@@ -121,6 +122,19 @@ def _cmd_reindex(args: argparse.Namespace) -> int:
         return 1
     print(f"reindexed {count} chunk(s) with model={args.model}")
     return 0
+
+
+def _cmd_backfill_sections(args: argparse.Namespace) -> int:
+    get_settings()
+    config = load_kbase_config()
+    parsers = _build_parsers(config.ingestion)
+    markdown = next(p for p in parsers if isinstance(p, MarkdownParser))
+    pdf = next((p for p in parsers if isinstance(p, PdfParser)), None)
+    report = backfill_section_texts(
+        markdown=markdown, pdf=pdf, doc_keys=args.doc_key, dry_run=args.dry_run
+    )
+    print(report.model_dump_json(indent=2))
+    return 0 if not report.failures else 1
 
 
 def _cmd_eval(args: argparse.Namespace) -> int:
@@ -407,6 +421,20 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         "--replace", action="store_true", help="Drop other models' vectors once done"
     )
     reindex_parser.set_defaults(func=_cmd_reindex)
+
+    backfill_parser = subparsers.add_parser(
+        "backfill-sections",
+        help="Store the section texts kb.get_section reads for documents ingested without them",
+        description=(
+            "Parses each source again and stores its section texts when the parse is the "
+            "stored one (same file hash, parser version, section tree and equations); "
+            "chunks and embeddings are left as they are. A document that fails a check is "
+            "reported: re-ingest it with --force-reparse."
+        ),
+    )
+    backfill_parser.add_argument("--doc-key", action="append", help="Only these (repeatable)")
+    backfill_parser.add_argument("--dry-run", action="store_true", help="Check, write nothing")
+    backfill_parser.set_defaults(func=_cmd_backfill_sections)
 
     delete_parser = subparsers.add_parser(
         "delete", help="Remove documents and all their chunks, embeddings and equations"

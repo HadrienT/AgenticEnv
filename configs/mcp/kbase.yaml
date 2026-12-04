@@ -11,6 +11,7 @@ tools_allowlist:
   - kb.search
   - kb.get_document
   - kb.get_equation
+  - kb.get_section
   - kb.list_topics
   - kb.list_paragraphs
   - kb.list_documents
@@ -19,6 +20,7 @@ per_tool_timeout_s:
   kb.search: 30
   kb.get_document: 10
   kb.get_equation: 10
+  kb.get_section: 10
   kb.list_topics: 5
   kb.list_paragraphs: 10
   kb.list_documents: 10

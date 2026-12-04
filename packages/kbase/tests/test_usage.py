@@ -152,3 +152,26 @@ def test_render_lists_the_query_its_hits_and_the_missing_papers(tmp_path: Path) 
     assert "Paper 0" in out and "Paper 1" not in out
     assert "then on the web: rough Heston QE scheme arXiv" in out
     assert "MISSING  2102.08164" in out
+
+
+def test_a_section_read_by_id_counts_as_opening_the_document(tmp_path: Path) -> None:
+    found = {"ok": True, "data": _search_result([4.0, 3.5]), "meta": {"provenance": ["doc-0"]}}
+    section = {"ok": True, "data": {"content": "### 3.5"}, "meta": {"provenance": ["doc-0"]}}
+    other = {"ok": True, "data": _search_result([1.0]), "meta": {"provenance": ["doc-1"]}}
+    lines = [
+        _line("assistant", "2026-12-04T10:00:00Z", [_use("s1", "mcp__kbase__kb_search", {})]),
+        _line("user", "2026-12-04T10:00:01Z", [_result("s1", found)]),
+        _line(
+            "assistant",
+            "2026-12-04T10:00:02Z",
+            [_use("g1", "mcp__kbase__kb_get_section", {"section_id": "0190-aa"})],
+        ),
+        _line("user", "2026-12-04T10:00:03Z", [_result("g1", section)]),
+        # A later search's provenance is what it found, not what the agent read.
+        _line("assistant", "2026-12-04T10:00:04Z", [_use("s2", "mcp__kbase__kb_search", {})]),
+        _line("user", "2026-12-04T10:00:05Z", [_result("s2", other)]),
+    ]
+    (tmp_path / "abcdef12-0001.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    first = usage.load_transcripts([tmp_path]).calls[0]
+    assert first.tool == "kb.search"
+    assert first.opened == ["doc-0"]

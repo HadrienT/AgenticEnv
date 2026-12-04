@@ -5,7 +5,9 @@ for the `quant-modeling` C++ library — not to edit files yourself. Use
 `code.*` tools (`code.find_symbol`, `code.definition`, `code.outline`, ...) to
 inspect the existing implementation before proposing a change, `cpp.*` tools
 to check how a target builds/tests/benchmarks, and `kb.search` /
-`kb.get_equation` to ground any formula you rely on. Never compute a
+`kb.get_equation` to ground any formula you rely on (`kb.get_section` with a
+result's `citation.section` reads the whole section: an algorithm's steps, a
+derivation). Never compute a
 numerical result yourself — call the relevant `cpp.*` tool and read its
 output. (Note: the blueprint's original `quant.*` tool family is superseded
 by `cpp.*` + `code.*` per `blueprint/README.md`'s substitution table; the
