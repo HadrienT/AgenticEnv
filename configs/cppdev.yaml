@@ -1,4 +1,6 @@
-# cppdev tuning: build/test/diagnostics parameters (WP02).
+# cppdev tuning: build/test/diagnostics parameters (WP02), loaded by cppdev-mcp at startup
+# (packages/cppdev/src/cppdev/config.py; unknown keys are rejected). Per-tool timeouts live
+# in configs/mcp/cppdev.yaml (`per_tool_timeout_s`).
 # No hardcoded values live in packages/cppdev — everything tunable is here.
 
 # quant-modeling has no .clang-tidy; infra/clang-tidy/quant-modeling.clang-tidy is a
@@ -6,18 +8,23 @@
 diagnostics:
   max_warnings: 20             # warnings truncated beyond this; errors never are
 
-timeouts_s:
-  configure: 300
-  build: 900
-  test: 900
-  format_check: 60
-  tidy: 600
-  sanitize: 1800
-  coverage: 1800
-  bench: 1800
-
 build:
-  parallelism_max: null        # null = let cmake/make pick (nproc)
+  # The host's rule for builds (issue #97): an unbounded rebuild on 2026-11-25 starved
+  # the production Kafka. Applied to configure (also as VCPKG_MAX_CONCURRENCY), build, ctest.
+  parallelism_max: 24          # cap on `cmake --build --parallel` and on ctest -j
+  nice: 15                     # `nice -n 15` on configure, build and ctest
+  # Used when a tool gets no preset and no build dir: the first that exists wins.
+  # quant-modeling's only build tree on the server is build-cuda/ (preset `cuda`), which
+  # also holds the CPU tests; scripts/test_affected.py makes the same choice.
+  preferred_build_dirs:
+    - build-cuda
+
+test:
+  jobs_default: 16             # ctest -j when the caller passes none (quant-modeling's measured setting)
+  # Tests with these labels always run in a pass of their own with -j1: quant-modeling's
+  # GPU tests share the two V100s with llama-server.
+  serial_labels:
+    - gpu
 
 bench:
   gpu_busy_threshold_pct: 5.0  # above this, bench results are flagged llama_server_busy

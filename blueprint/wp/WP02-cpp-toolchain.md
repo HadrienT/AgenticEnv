@@ -150,6 +150,15 @@ python3 + pybind11 (pour les bindings du repo cible)
 | B7 | Parallélisme borné par configuration (ne pas saturer la machine qui sert aussi le LLM). |
 | B8 | Timeout strict ; un build qui part en boucle est tué et rapporté. |
 
+B7 as implemented (issue #97): `configs/cppdev.yaml` is loaded by `cppdev-mcp` at startup
+(unknown keys rejected). `build.parallelism_max` caps `cmake --build --parallel` (the value
+used when the caller names none), ctest `-j` and vcpkg's port builds during configure
+(`VCPKG_MAX_CONCURRENCY`); `build.nice` runs configure, build and ctest under `nice -n`.
+On the server: `-j 24`, `nice -n 15`. Without a preset, `cpp.build`, `cpp.test` and
+`cpp.targets` use the first existing `build.preferred_build_dirs` entry (quant-modeling:
+`build-cuda/`, which also holds the CPU tests). Every report states the `build_dir`, `jobs`
+and `nice` it ran with.
+
 ---
 
 ## 6. Tests
@@ -162,6 +171,7 @@ python3 + pybind11 (pour les bindings du repo cible)
 | T4 | `cpp.test` ne modifie jamais le code. |
 | T5 | Un test qui plante (segfault) est distingué d'un test qui échoue. |
 | T6 | La graine et l'environnement sont journalisés : un test MC non déterministe doit être identifiable. |
+| T7 | ctest `-j` defaults to `test.jobs_default` (16), capped by `build.parallelism_max`. Tests carrying a `test.serial_labels` label (`gpu`: the cards are shared with `llama-server`) always run in a pass of their own with `-j1`, whatever the caller asks; the report lists each pass. |
 
 ---
 

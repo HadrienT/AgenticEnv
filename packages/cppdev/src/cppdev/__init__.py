@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from cppdev.config import CppdevConfig, load_cppdev_config
 from cppdev.errors import (
     ProjectDiscoveryError,
     ToolMissingError,
@@ -20,6 +21,7 @@ from cppdev.schemas import (
     ProjectInfo,
     SanitizeReport,
     SanitizeRequest,
+    TestPass,
     TestReport,
     TestRequest,
     TidyReport,
@@ -35,6 +37,7 @@ __all__ = [
     "ConfigureRequest",
     "CoverageReport",
     "CoverageRequest",
+    "CppdevConfig",
     "Diagnostic",
     "DiagnosticsReport",
     "FormatReport",
@@ -43,9 +46,11 @@ __all__ = [
     "ProjectInfo",
     "SanitizeReport",
     "SanitizeRequest",
+    "TestPass",
     "TestReport",
     "TestRequest",
     "TidyReport",
     "TidyRequest",
     "ToolMissingError",
+    "load_cppdev_config",
 ]

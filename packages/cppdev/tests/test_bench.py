@@ -25,7 +25,7 @@ def test_run_bench_flags_a_regression_past_the_threshold(
     reference.write_text(json.dumps(reference_payload))
 
     monkeypatch.setattr(bench_mod, "run_command", fake_run_command)
-    monkeypatch.setattr(bench_mod, "_gpu_is_busy", lambda: False)
+    monkeypatch.setattr(bench_mod, "_gpu_is_busy", lambda **_: False)
 
     report = run_bench(
         BenchRequest(preset="bench", reference_path=str(reference), threshold_pct=10.0),

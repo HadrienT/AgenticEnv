@@ -59,21 +59,28 @@ class ConfigureReport(BaseModel):
     preset: str
     build_dir: str
     compile_commands_path: str | None = None
+    nice: int | None = None
     duration_ms: int
     diagnostics: DiagnosticsReport
 
 
 class BuildRequest(BaseModel):
-    preset: str
+    # None: the first existing preferred build dir (configs/cppdev.yaml).
+    preset: str | None = None
     target: str | None = None
     clean: bool = False
-    jobs: int | None = None
+    # Capped by `build.parallelism_max`.
+    jobs: int | None = Field(default=None, ge=1)
 
 
 class BuildReport(BaseModel):
     ok: bool
-    preset: str
+    preset: str | None = None
+    build_dir: str
     target: str | None = None
+    # What actually ran: `--parallel <jobs>` under `nice -n <nice>` (None = not set).
+    jobs: int | None = None
+    nice: int | None = None
     duration_ms: int
     diagnostics: DiagnosticsReport
 
@@ -99,28 +106,47 @@ class TestCaseResult(BaseModel):
 class TestRequest(BaseModel):
     __test__ = False  # not a pytest test class, just named after the `cpp.test` tool
 
-    preset: str
+    preset: str | None = None
     filter: str | None = None
     label: str | None = None
+    exclude_label: str | None = None
+    # Capped by `build.parallelism_max`; tests with a serial label always run with -j1.
+    jobs: int | None = Field(default=None, ge=1)
+
+
+class TestPass(BaseModel):
+    """One `ctest` invocation. A selection that mixes serial-label tests (quant-modeling's
+    `gpu`) with the others runs as two passes: the others in parallel, then those in series."""
+
+    __test__ = False
+
+    selection: str
     jobs: int | None = None
+    total: int
+    duration_ms: int
+    exit_code: int
 
 
 class TestReport(BaseModel):
     __test__ = False  # not a pytest test class, just named after the `cpp.test` tool
 
     ok: bool
-    preset: str
+    preset: str | None = None
+    build_dir: str | None = None
+    nice: int | None = None
     total: int
     passed: int
     failed: int
     skipped: int
     crashed: int
     duration_ms: int
+    passes: list[TestPass] = Field(default_factory=list)
     cases: list[TestCaseResult] = Field(default_factory=list)
 
 
 class ProjectInfo(BaseModel):
     presets: list[str]
+    preset: str | None = None
     targets: list[str]
     build_dir: str | None = None
     configured: bool
