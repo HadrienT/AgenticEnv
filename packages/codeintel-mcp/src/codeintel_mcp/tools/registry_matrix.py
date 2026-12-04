@@ -5,23 +5,28 @@ from typing import Any
 
 from codeintel.registry_matrix import registry_matrix as run_registry_matrix
 from codeintel.schemas import RegistryMatrixRequest
-from corelib.config import load_yaml_config
 
-from codeintel_mcp.schemas import CodeintelConfig
+from codeintel_mcp.tools import dispatch as dispatch_mod
 from codeintel_mcp.tools.dispatch import dispatch
 
 
 def registry_matrix(
-    root: str, paths: list[str] | None = None, max_results: int = 500, build_dir: str = "build/dev"
+    root: str, paths: list[str] | None = None, max_results: int = 500, build_dir: str | None = None
 ) -> dict[str, Any]:
-    """The real `(instrument, model, engine)` registration matrix, AST-extracted, never by regex."""
+    """The real `(instrument, model, engine)` registration matrix, AST-extracted, never by regex.
+
+    Without `paths`, scans `registry_matrix.default_paths` (configs/codeintel.yaml).
+    """
 
     def _run(timeout_s: int) -> dict[str, Any]:
-        config = load_yaml_config("codeintel.yaml", CodeintelConfig)
+        config = dispatch_mod.tuning()
         report = run_registry_matrix(
-            RegistryMatrixRequest(paths=paths or ["."], max_results=max_results),
+            RegistryMatrixRequest(
+                paths=paths or config.registry_matrix.default_paths, max_results=max_results
+            ),
             root=Path(root),
-            compile_commands_dir=Path(root) / build_dir,
+            compile_commands_dir=dispatch_mod.compile_commands_dir(root, build_dir),
+            options=dispatch_mod.clangd_options(),
             timeout_s=float(timeout_s),
             function_names=config.registry_matrix.function_names,
             key_enums=config.registry_matrix.key_enums,

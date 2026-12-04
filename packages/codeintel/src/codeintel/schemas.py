@@ -8,11 +8,29 @@ CallDirection = Literal["callers", "callees"]
 IncludeDirection = Literal["includes", "included_by"]
 
 
+class IndexReadiness(BaseModel):
+    """Whether clangd had its whole index loaded, and up to date, when the tool queried it."""
+
+    complete: bool
+    waited_ms: int
+    # clangd's last progress message, e.g. "120/336" files indexed.
+    progress: str | None = None
+    warning: str | None = None
+
+
 class IndexInfo(BaseModel):
-    """Attached to every report (I3): a stale/absent index is signalled, never silent (I4)."""
+    """Attached to every report (I3): a stale/absent index is signalled, never silent (I4).
+
+    `complete` is `None` for tools that answer from the file they open alone (`outline`,
+    `signature`, `registry_matrix`), `True` once clangd's whole index was loaded and up to
+    date before the query, `False` when the wait ran out: the answer may then miss files.
+    """
 
     stale: bool = False
     warning: str | None = None
+    complete: bool | None = None
+    waited_ms: int | None = None
+    progress: str | None = None
 
 
 class Location(BaseModel):

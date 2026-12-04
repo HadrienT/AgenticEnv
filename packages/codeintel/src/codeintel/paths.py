@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Collection
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -43,3 +45,27 @@ def extract_context(
     before = lines[max(0, index - context_lines) : index]
     after = lines[index + 1 : index + 1 + context_lines]
     return before, after
+
+
+# Never project sources, wherever they appear: dependency caches and tool directories.
+_PRUNED_DIRS = frozenset({"node_modules", "__pycache__"})
+
+
+def walk_sources(base: Path, suffixes: Collection[str]) -> list[Path]:
+    """Files under `base` with one of `suffixes`, sorted, skipping hidden directories,
+    dependency caches and build trees (a directory holding a `CMakeCache.txt`): a build tree's
+    copies of third-party code (vcpkg's Eigen, googletest) are not the project's sources.
+    `base` itself is walked even if it is a build tree, when a caller names one.
+    """
+    files: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(base):
+        current = Path(dirpath)
+        dirnames[:] = sorted(
+            d
+            for d in dirnames
+            if not d.startswith(".")
+            and d not in _PRUNED_DIRS
+            and not (current / d / "CMakeCache.txt").is_file()
+        )
+        files.extend(current / name for name in sorted(filenames) if Path(name).suffix in suffixes)
+    return files

@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from codeintel.schemas import IndexReadiness
 
 
 class FakeClangdClient:
@@ -20,7 +21,9 @@ class FakeClangdClient:
         self.incoming_calls_result: list[dict[str, Any]] = []
         self.outgoing_calls_result: list[dict[str, Any]] = []
         self.ast_result: dict[str, Any] | None = None
+        self.readiness = IndexReadiness(complete=True, waited_ms=0)
         self.opened: list[Path] = []
+        self.index_waits = 0
 
     def open_file(self, path: Path, *, timeout_s: float) -> str:
         self.opened.append(path)
@@ -63,6 +66,10 @@ class FakeClangdClient:
 
     def ast(self, uri: str, *, timeout_s: float) -> dict[str, Any] | None:
         return self.ast_result
+
+    def wait_for_index(self) -> IndexReadiness:
+        self.index_waits += 1
+        return self.readiness
 
 
 @pytest.fixture

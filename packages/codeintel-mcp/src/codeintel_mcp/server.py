@@ -5,7 +5,7 @@ from typing import Any
 
 from mcp.server import MCPServer
 
-from codeintel_mcp.schemas import McpServerConfig
+from codeintel_mcp.schemas import CodeintelConfig, McpServerConfig
 from codeintel_mcp.tools import (
     callgraph,
     definition,
@@ -52,9 +52,13 @@ _HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {
 }
 
 
-def build_server(config: McpServerConfig) -> MCPServer:
-    """Registers only the tools listed in `config.tools_allowlist` (M1/M8 boundary)."""
-    dispatch.init(config)
+def build_server(config: McpServerConfig, tuning: CodeintelConfig | None = None) -> MCPServer:
+    """Registers only the tools listed in `config.tools_allowlist` (M1/M8 boundary).
+
+    `tuning` is `configs/codeintel.yaml` (clangd's workers, index wait, build dirs); `main`
+    always passes it, so a bad file fails at startup rather than on the first call.
+    """
+    dispatch.init(config, tuning)
     server = MCPServer(config.name)
     for name, handler in _HANDLERS.items():
         if name in config.tools_allowlist:
@@ -67,7 +71,8 @@ def main() -> None:
     from corelib.mcp_http import run_server
 
     config = load_yaml_config("mcp/codeintel.yaml", McpServerConfig)
-    server = build_server(config)
+    tuning = load_yaml_config("codeintel.yaml", CodeintelConfig)
+    server = build_server(config, tuning)
     run_server(server, transport=config.transport, host=config.host, port=config.port)
 
 

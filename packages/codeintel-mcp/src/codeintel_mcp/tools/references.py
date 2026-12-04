@@ -6,6 +6,7 @@ from typing import Any
 from codeintel.references import references as run_references
 from codeintel.schemas import ReferencesRequest
 
+from codeintel_mcp.tools import dispatch as dispatch_mod
 from codeintel_mcp.tools.dispatch import dispatch
 
 
@@ -15,7 +16,7 @@ def references(
     line: int,
     column: int,
     max_results: int = 200,
-    build_dir: str = "build/dev",
+    build_dir: str | None = None,
 ) -> dict[str, Any]:
     """Every call/use site of the symbol at `file:line:column`. Exhaustive; see `total_found`."""
 
@@ -23,7 +24,8 @@ def references(
         report = run_references(
             ReferencesRequest(file=file, line=line, column=column, max_results=max_results),
             root=Path(root),
-            compile_commands_dir=Path(root) / build_dir,
+            compile_commands_dir=dispatch_mod.compile_commands_dir(root, build_dir),
+            options=dispatch_mod.clangd_options(),
             timeout_s=float(timeout_s),
         )
         return report.model_dump(mode="json")

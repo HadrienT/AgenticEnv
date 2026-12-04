@@ -4,9 +4,9 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from codeintel.client import ClangdClient
+from codeintel.client import ClangdClient, ClangdOptions
 from codeintel.index import check_index_status
-from codeintel.paths import cap_list, to_relative
+from codeintel.paths import cap_list, to_relative, walk_sources
 from codeintel.schemas import (
     RegistryCombination,
     RegistryEntry,
@@ -30,11 +30,12 @@ def registry_matrix(
     key_enums: Mapping[str, str],
     expected_combinations: Sequence[RegistryCombination] = (),
     client: ClangdClient | None = None,
+    options: ClangdOptions | None = None,
 ) -> RegistryMatrixReport:
     """AST-based (never regex-over-source) extraction of the `(instrument, model, engine)` grid."""
     index_info = check_index_status(root, compile_commands_dir)
     entries: list[RegistryEntry] = []
-    with resolve_client(root, compile_commands_dir, client=client) as session:
+    with resolve_client(root, compile_commands_dir, client=client, options=options) as session:
         for path in _iter_source_files(root, request.paths):
             uri = session.open_file(path, timeout_s=timeout_s)
             tree = session.ast(uri, timeout_s=timeout_s)
@@ -64,9 +65,7 @@ def _iter_source_files(root: Path, paths: list[str]) -> list[Path]:
     for entry in paths:
         candidate = root / entry
         if candidate.is_dir():
-            files.extend(
-                p for p in candidate.rglob("*") if p.is_file() and p.suffix in _SOURCE_SUFFIXES
-            )
+            files.extend(walk_sources(candidate, _SOURCE_SUFFIXES))
         elif candidate.is_file() and candidate.suffix in _SOURCE_SUFFIXES:
             files.append(candidate)
     return files

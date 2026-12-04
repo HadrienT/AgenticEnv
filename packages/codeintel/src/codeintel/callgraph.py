@@ -3,8 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from codeintel.client import ClangdClient
-from codeintel.index import check_index_status
+from codeintel.client import ClangdClient, ClangdOptions
+from codeintel.index import check_index_status, with_readiness
 from codeintel.paths import from_uri, to_relative
 from codeintel.positions import from_lsp_position, to_lsp_position
 from codeintel.schemas import CallGraphNode, CallGraphReport, CallGraphRequest, Location
@@ -18,11 +18,13 @@ def call_graph(
     compile_commands_dir: Path,
     timeout_s: float,
     client: ClangdClient | None = None,
+    options: ClangdOptions | None = None,
 ) -> CallGraphReport:
     """`callHierarchy/{incoming,outgoing}Calls`, breadth-bounded by `max_depth`/`max_results`."""
     index_info = check_index_status(root, compile_commands_dir)
-    with resolve_client(root, compile_commands_dir, client=client) as session:
+    with resolve_client(root, compile_commands_dir, client=client, options=options) as session:
         uri = session.open_file(root / request.file, timeout_s=timeout_s)
+        index_info = with_readiness(index_info, session.wait_for_index())
         position = to_lsp_position(request.line, request.column)
         items = session.prepare_call_hierarchy(
             uri, position["line"], position["character"], timeout_s=timeout_s

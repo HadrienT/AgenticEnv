@@ -57,3 +57,15 @@ def test_extract_context_clamped_at_start() -> None:
     before, after = extract_context(lines, 1, 3)
     assert before == []
     assert after == ["line2", "line3", "line4"]
+
+
+def test_walk_sources_skips_build_trees_hidden_dirs_and_dependency_caches(tmp_path: Path) -> None:
+    from codeintel.paths import walk_sources
+
+    for rel in ("src/a.cpp", "src/b.txt", "build/x.cpp", ".git/y.cpp", "web/node_modules/z.h"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("", encoding="utf-8")
+    (tmp_path / "build" / "CMakeCache.txt").write_text("", encoding="utf-8")
+    assert walk_sources(tmp_path, {".cpp", ".h"}) == [tmp_path / "src" / "a.cpp"]
+    # A build tree named explicitly is still walked.
+    assert walk_sources(tmp_path / "build", {".cpp"}) == [tmp_path / "build" / "x.cpp"]
