@@ -130,3 +130,15 @@ def test_a_known_issue_that_passes_asks_for_its_marker_to_go(fake_client) -> Non
 
     assert report.results[0].verdict == "warn"
     assert "drop `known_issue`" in report.results[0].message
+
+
+def test_a_standard_case_waits_for_standard_mode(fake_client) -> None:
+    fake_client.price_fn = lambda c: EngineOutcome(price=1.0)
+    slow = _golden("slow", None).model_copy(update={"mode": "standard"})
+    cases = [_golden("fast", None), slow]
+
+    quick = run(cases, mode="quick", client=fake_client, fingerprint=_fingerprint())
+    standard = run(cases, mode="standard", client=fake_client, fingerprint=_fingerprint())
+
+    assert [r.case_id for r in quick.results] == ["fast"]
+    assert [r.case_id for r in standard.results] == ["fast", "slow"]

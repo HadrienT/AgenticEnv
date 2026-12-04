@@ -5,7 +5,7 @@ Code sessions on quant-modeling, `qm_run` was used in one. This hook runs when a
 session in the target repo is about to end its turn, and only acts if that session
 edited the C++ the module is built from:
 
-- module older than those sources -> block once, asking for a rebuild and a run;
+- module older than the C++ -> block once, asking for a rebuild and a run;
 - module up to date -> run the `quick` mode (cached per module and per case set) and
   block if a case fails, listing the failures.
 
@@ -133,6 +133,15 @@ def _cases_digest(golden_dir: Path) -> str:
     return digest.hexdigest()
 
 
+def _newest_mtime(root: Path, dirs: Iterable[str]) -> float:
+    newest = 0.0
+    for name in dirs:
+        for path in (root / name).rglob("*"):
+            if path.is_file() and "__pycache__" not in path.parts:
+                newest = max(newest, path.stat().st_mtime)
+    return newest
+
+
 def _summary_line(summary: dict[str, int]) -> str:
     return (
         f"{summary.get('pass', 0)} pass, {summary.get('fail', 0)} fail, "
@@ -153,7 +162,7 @@ def run_stop_hook(
     transcript = payload.get("transcript_path")
     if root is None or not isinstance(transcript, str):
         return HookOutcome()
-    edited = edited_sources(Path(transcript), root, config.source_dirs)
+    edited = edited_sources(Path(transcript), root, config.trigger_dirs)
     if not edited:
         return HookOutcome()
     try:
@@ -173,9 +182,9 @@ def run_stop_hook(
         _save_state(path, state)
         return HookOutcome(
             block_reason=(
-                f"This session edited the pricing C++ ({len(edited)} file(s), e.g. "
+                f"This session edited the pricing code ({len(edited)} file(s), e.g. "
                 f"{Path(edited[0]).relative_to(root)}), and the quantmodeling module is "
-                "older than it, so no price has been checked against the literature "
+                "older than the C++, so no price has been checked against the literature "
                 "references yet. Rebuild the module from the repo root with "
                 f"`{config.rebuild_hint}` (incremental), then run the harness: the "
                 f"`qm_run` MCP tool, or `{harness_command}`. If the build fails because "
@@ -183,7 +192,11 @@ def run_stop_hook(
             )
         )
 
-    run_key = f"{sha256_file(target.module_path)}:{_cases_digest(golden_dir)}"
+    # The Python of the pricing path changes prices without changing the module.
+    run_key = (
+        f"{sha256_file(target.module_path)}:{_cases_digest(golden_dir)}:"
+        f"{_newest_mtime(root, config.trigger_dirs)}"
+    )
     if state.run_key != run_key:
         report = run_quick(root)
         state.run_key = run_key

@@ -1,11 +1,16 @@
 """Loads versioned test cases from `benchmarks/golden/*.yaml` (WP09 §6, §10).
 
 A malformed case is a `CaseValidationError`, never silently skipped or ignored.
+
+`inputs.market.chain_file` (production cases on an option chain) names a JSON file
+next to the YAML, read into `inputs.market.chain`: one market serves many cases.
 """
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
+from typing import Any
 
 import yaml
 from pydantic import ValidationError as PydanticValidationError
@@ -24,7 +29,20 @@ def load_cases_from_file(path: Path) -> list[CaseSpec]:
             f"{path} must contain a YAML list of cases", details={"path": str(path)}
         )
     cases: list[CaseSpec] = []
+    chains: dict[str, Any] = {}
     for index, entry in enumerate(raw):
+        market = (entry.get("inputs") or {}).get("market") if isinstance(entry, dict) else None
+        if isinstance(market, dict) and "chain_file" in market:
+            name = market.pop("chain_file")
+            if name not in chains:
+                try:
+                    chains[name] = json.loads((path.parent / name).read_text(encoding="utf-8"))
+                except (OSError, ValueError) as exc:
+                    raise CaseValidationError(
+                        f"case at index {index} in {path}: cannot read {name}",
+                        details={"path": str(path), "index": index},
+                    ) from exc
+            market["chain"] = chains[name]
         try:
             cases.append(CaseSpec.model_validate(entry))
         except PydanticValidationError as exc:

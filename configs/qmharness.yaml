@@ -22,6 +22,11 @@ worker_python: .venv/bin/python
 # the module means the run tests code that is no longer the one on disk.
 source_dirs: [include, src, bindings]
 
+# What a session must have edited for the Stop hook to check prices: the C++, and
+# the Python of the site's pricing path (the service, its market code, the product
+# templates), which production cases go through without any rebuild.
+trigger_dirs: [include, src, bindings, api/app]
+
 # scikit-build-core's editable install recompiles what changed on import (incremental).
 rebuild_hint: ".venv/bin/python -c 'import quantmodeling'"
 

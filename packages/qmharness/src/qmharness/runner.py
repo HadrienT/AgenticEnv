@@ -18,6 +18,7 @@ from qmharness.schemas import (
     CaseSpec,
     RunMode,
     RunReport,
+    runs_in,
 )
 
 _STATISTICS_KIND_HANDLERS = {
@@ -70,7 +71,7 @@ def run(
     families = FAMILIES_BY_MODE[mode]
     results: list[CaseResult] = []
     for case in cases:
-        if case.family not in families:
+        if case.family not in families or not runs_in(case.mode, mode):
             continue
         t0 = perf_counter()
         try:

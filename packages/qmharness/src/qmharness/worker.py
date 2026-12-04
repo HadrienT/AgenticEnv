@@ -8,10 +8,11 @@ JSON request per stdin line, one JSON response per stdout line.
 
 from __future__ import annotations
 
-import importlib
+import importlib.util
 import json
 import sys
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 _INPUT_ALIASES = {"maturity_years": "maturity"}
@@ -41,23 +42,56 @@ def _convert(current: Any, value: Any, field: str) -> Any:
     return type(current)(value)
 
 
-def _handle(module: Any, request: dict[str, Any]) -> Any:
+def _load(module_path: Path) -> ModuleType:
+    """The extension at this path, and no other: `import quantmodeling` would go
+    through the target venv's editable-install finder, which recompiles the module
+    when the sources changed (minutes, on someone else's unfinished work)."""
+    spec = importlib.util.spec_from_file_location("quantmodeling", module_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load {module_path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["quantmodeling"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def _production(root: Path) -> Any:
+    """`production_adapter.py`, next to this file, loaded by path (`-I`)."""
+    spec = importlib.util.spec_from_file_location(
+        "qmharness_production_adapter", Path(__file__).with_name("production_adapter.py")
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError("cannot load production_adapter.py")
+    adapter = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(adapter)
+    return adapter
+
+
+def _handle(module: Any, root: Path | None, request: dict[str, Any]) -> Any:
+    if request["kind"] == "production":
+        if root is None:
+            raise ValueError("a production case needs the target repo's root")
+        adapter = _ADAPTER.get("module") or _ADAPTER.setdefault("module", _production(root))
+        return adapter.price(root, request["product"], request["model"], request["inputs"])
     function = getattr(module, request["function"])
     if request["kind"] == "price":
         return function(_build_input(module, request["input_class"], request["inputs"]))
     return function(**request["params"])
 
 
+_ADAPTER: dict[str, Any] = {}
+
+
 def main() -> None:
     module_path = Path(sys.argv[1])
-    sys.path.insert(0, str(module_path.parent))
+    root = Path(sys.argv[2]) if len(sys.argv) > 2 else None
     # The native module may print to stdout, which carries the responses.
     responses = sys.stdout
     sys.stdout = sys.stderr
-    module = importlib.import_module("quantmodeling")
+    module = _load(module_path)
     for line in sys.stdin:
         try:
-            response = {"ok": True, "result": _handle(module, json.loads(line))}
+            response = {"ok": True, "result": _handle(module, root, json.loads(line))}
         except Exception as exc:  # noqa: BLE001 - reported to the parent, per request
             response = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
         responses.write(json.dumps(response) + "\n")

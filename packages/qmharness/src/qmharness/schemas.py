@@ -26,6 +26,13 @@ FAMILIES_BY_MODE: dict[RunMode, tuple[CheckFamily, ...]] = {
 }
 
 
+_MODE_RANK: dict[RunMode, int] = {"quick": 0, "standard": 1, "full": 2}
+
+
+def runs_in(case_mode: RunMode, run_mode: RunMode) -> bool:
+    return _MODE_RANK[case_mode] <= _MODE_RANK[run_mode]
+
+
 class CaseSpec(BaseModel):
     """One versioned test case, loaded from `benchmarks/golden/*.yaml` (WP09 §3, §6)."""
 
@@ -42,6 +49,9 @@ class CaseSpec(BaseModel):
     # A bug already reported (an issue URL): the case still runs, but a failure is a
     # `warn` that points at the issue instead of a red that hides new regressions.
     known_issue: str | None = None
+    # The cheapest mode that runs it: a slow case (a production price under every
+    # model) is in `standard`, so that `quick` stays fast enough for every turn.
+    mode: RunMode = "quick"
     tags: list[str] = Field(default_factory=list)
     family_params: dict[str, Any] = Field(default_factory=dict)
 

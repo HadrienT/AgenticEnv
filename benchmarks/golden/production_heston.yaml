@@ -1,0 +1,295 @@
+# The site's vanillas and digital under Heston and SLV (leverage 1, so Heston),
+# on the parameter sets of the Heston literature, against their exact prices.
+# Request: the Price page's body; Heston priced by Andersen's QE scheme at the
+# site's steps a year. Long-dated cases (10 and 15 years) run 800,000 paths
+# instead of the page's 50,000, whose noise there (0.05 to 0.10) would hide a
+# bias of a few tenths of a percent. Written by
+# benchmarks/golden/tools/production_references.py.
+
+- id: prod_european-call_heston_andersen_case_i
+  family: golden
+  mode: quick
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 10, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.0, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 0.5, "theta": 0.04, "xi": 1.0, "rho": -0.9}}, "overrides": {"n_paths": 800000}}
+  expected:
+    price: 13.093301781096699
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 10.01095890410959
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 13.08467014 at T=10; the contract's maturity is 10.010959 (dates rolled to business days, leap days)"
+  tags: [production, heston, european, call, heston-literature]
+
+- id: prod_european-call_slv_andersen_case_i
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 10, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.0, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 0.5, "theta": 0.04, "xi": 1.0, "rho": -0.9}}, "overrides": {"n_paths": 800000}}
+  expected:
+    price: 13.093301781096699
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 10.01095890410959
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 13.08467014 at T=10; the contract's maturity is 10.010959 (dates rolled to business days, leap days)"
+  tags: [production, slv, european, call, heston-literature]
+
+- id: prod_european-call_heston_andersen_case_ii
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 15, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.0, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 0.3, "theta": 0.04, "xi": 0.9, "rho": -0.5}}, "overrides": {"n_paths": 800000}}
+  expected:
+    price: 16.659626799268437
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 15.016438356164384
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 16.64922292 at T=15; the contract's maturity is 15.016438 (dates rolled to business days, leap days)"
+  tags: [production, heston, european, call, heston-literature]
+
+- id: prod_european-call_slv_andersen_case_ii
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 15, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.0, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 0.3, "theta": 0.04, "xi": 0.9, "rho": -0.5}}, "overrides": {"n_paths": 800000}}
+  expected:
+    price: 16.659626799268437
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 15.016438356164384
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 16.64922292 at T=15; the contract's maturity is 15.016438 (dates rolled to business days, leap days)"
+  tags: [production, slv, european, call, heston-literature]
+
+- id: prod_european-call_heston_broadie_kaya
+  family: golden
+  mode: quick
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.0319, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.010201, "kappa": 6.21, "theta": 0.019, "xi": 0.61, "rho": -0.7}}}
+  expected:
+    price: 6.806113313462058
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 6.80611331 at T=1"
+  tags: [production, heston, european, call, heston-literature]
+
+- id: prod_european-put_heston_broadie_kaya
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.0319, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.010201, "kappa": 6.21, "theta": 0.019, "xi": 0.61, "rho": -0.7}}}
+  expected:
+    price: 3.6664570714720384
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity, by put-call parity; published 6.80611331 at T=1"
+  tags: [production, heston, european, put, heston-literature]
+
+- id: prod_digital-call_heston_broadie_kaya
+  family: golden
+  mode: quick
+  instrument: digital-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "payout": 100}, "market": {"spot": 100.0, "rate": 0.0319, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.010201, "kappa": 6.21, "theta": 0.019, "xi": 0.61, "rho": -0.7}}}
+  expected:
+    price: 62.775247417072855
+  tolerance:
+    abs: 1.0e-05
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity: -100 dC/dK of that closed form"
+  tags: [production, heston, digital, call, heston-literature]
+
+- id: prod_european-call_slv_broadie_kaya
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.0319, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.010201, "kappa": 6.21, "theta": 0.019, "xi": 0.61, "rho": -0.7}}}
+  expected:
+    price: 6.806113313462058
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 6.80611331 at T=1"
+  tags: [production, slv, european, call, heston-literature]
+
+- id: prod_european-put_slv_broadie_kaya
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.0319, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.010201, "kappa": 6.21, "theta": 0.019, "xi": 0.61, "rho": -0.7}}}
+  expected:
+    price: 3.6664570714720384
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity, by put-call parity; published 6.80611331 at T=1"
+  tags: [production, slv, european, put, heston-literature]
+
+- id: prod_digital-call_slv_broadie_kaya
+  family: golden
+  mode: standard
+  instrument: digital-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "payout": 100}, "market": {"spot": 100.0, "rate": 0.0319, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.010201, "kappa": 6.21, "theta": 0.019, "xi": 0.61, "rho": -0.7}}}
+  expected:
+    price: 62.775247417072855
+  tolerance:
+    abs: 1.0e-05
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity: -100 dC/dK of that closed form"
+  tags: [production, slv, digital, call, heston-literature]
+
+- id: prod_european-call_heston_lewis_case_iv
+  family: golden
+  mode: quick
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.2}, "market": {"spot": 100.0, "rate": 0.01, "dividend": 0.02, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 4.0, "theta": 0.25, "xi": 1.0, "rho": -0.5}}}
+  expected:
+    price: 9.024913483457892
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 9.02491348 at T=1"
+  tags: [production, heston, european, call, heston-literature]
+
+- id: prod_european-put_heston_lewis_case_iv
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.2}, "market": {"spot": 100.0, "rate": 0.01, "dividend": 0.02, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 4.0, "theta": 0.25, "xi": 1.0, "rho": -0.5}}}
+  expected:
+    price: 29.81102620268254
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity, by put-call parity; published 9.02491348 at T=1"
+  tags: [production, heston, european, put, heston-literature]
+
+- id: prod_digital-call_heston_lewis_case_iv
+  family: golden
+  mode: quick
+  instrument: digital-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.2, "payout": 100}, "market": {"spot": 100.0, "rate": 0.01, "dividend": 0.02, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 4.0, "theta": 0.25, "xi": 1.0, "rho": -0.5}}}
+  expected:
+    price: 27.303686358526313
+  tolerance:
+    abs: 1.0e-05
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity: -100 dC/dK of that closed form"
+  tags: [production, heston, digital, call, heston-literature]
+
+- id: prod_european-call_slv_lewis_case_iv
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.2}, "market": {"spot": 100.0, "rate": 0.01, "dividend": 0.02, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 4.0, "theta": 0.25, "xi": 1.0, "rho": -0.5}}}
+  expected:
+    price: 9.024913483457892
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 9.02491348 at T=1"
+  tags: [production, slv, european, call, heston-literature]
+
+- id: prod_european-put_slv_lewis_case_iv
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.2}, "market": {"spot": 100.0, "rate": 0.01, "dividend": 0.02, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 4.0, "theta": 0.25, "xi": 1.0, "rho": -0.5}}}
+  expected:
+    price: 29.81102620268254
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity, by put-call parity; published 9.02491348 at T=1"
+  tags: [production, slv, european, put, heston-literature]
+
+- id: prod_digital-call_slv_lewis_case_iv
+  family: golden
+  mode: standard
+  instrument: digital-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.2, "payout": 100}, "market": {"spot": 100.0, "rate": 0.01, "dividend": 0.02, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 4.0, "theta": 0.25, "xi": 1.0, "rho": -0.5}}}
+  expected:
+    price: 27.303686358526313
+  tolerance:
+    abs: 1.0e-05
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity: -100 dC/dK of that closed form"
+  tags: [production, slv, digital, call, heston-literature]

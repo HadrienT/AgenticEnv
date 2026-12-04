@@ -28,9 +28,10 @@ def repo(tmp_path: Path) -> Path:
     root = tmp_path / "quant-modeling"
     (root / ".venv" / "bin").mkdir(parents=True)
     (root / ".venv" / "bin" / "python").symlink_to(sys.executable)
-    for name in ("include", "src", "bindings", "tests"):
-        (root / name).mkdir()
+    for name in ("include", "src", "bindings", "tests", "api/app"):
+        (root / name).mkdir(parents=True)
     (root / "src" / "engine.cpp").write_text("")
+    (root / "api" / "app" / "pricing_service.py").write_text("")
     (root / "tests" / "test_engine.cpp").write_text("")
     module = root / "build" / f"quantmodeling{EXTENSION_SUFFIXES[0]}"
     module.parent.mkdir()
@@ -205,3 +206,19 @@ def test_edited_sources_reads_edit_and_write_inside_the_source_dirs(
     found = edited_sources(transcript, repo, ["include", "src", "bindings"])
 
     assert found == [str((repo / "src" / "engine.cpp").resolve())]
+
+
+def test_an_edit_of_the_pricing_python_reruns_the_harness(
+    repo: Path, golden_dir: Path, tmp_path: Path
+) -> None:
+    runs = _Runs(_report("pass"))
+    service = repo / "api" / "app" / "pricing_service.py"
+    transcript = _transcript(tmp_path, service)
+
+    _hook(repo, golden_dir, transcript, runs)
+    service.write_text("STEPS = 64\n")
+    os.utime(service, (5_000.0, 5_000.0))
+    second = _hook(repo, golden_dir, transcript, runs)
+
+    assert runs.calls == 2  # same module, but the pricing Python moved
+    assert second.message == "qmharness quick: 1 pass, 0 fail, 0 warn"

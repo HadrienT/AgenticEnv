@@ -1,0 +1,461 @@
+# The site's products under each model it offers, on a flat Black-Scholes market
+# (spot 100, rate 3 %, dividend 1 %, vol 20 %), against Black-Scholes references.
+# Every request is the Price page's own body for that product and model
+# (api/app/page_requests.json); only the market is the case's. Written by
+# benchmarks/golden/tools/production_references.py: do not edit by hand.
+
+# Black-Scholes on typed inputs.
+- id: prod_european-call_black_scholes_flat
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 8.827321225352122
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), eq. 15.20"
+  tags: [production, black_scholes, european, call]
+
+# Black-Scholes on typed inputs.
+- id: prod_european-put_black_scholes_flat
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 6.866891205286137
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), eq. 15.21"
+  tags: [production, black_scholes, european, put]
+
+# Black-Scholes on typed inputs.
+- id: prod_digital-call_black_scholes_flat
+  family: golden
+  mode: standard
+  instrument: digital-call
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "payout": 100}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 48.52227667742541
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), §26.10"
+  tags: [production, black_scholes, digital, call]
+
+# Black-Scholes on typed inputs.
+- id: prod_down-and-in-put_black_scholes_flat
+  family: golden
+  mode: quick
+  instrument: down-and-in-put
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "barrier": 0.7}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 1.9938213557941955
+  tolerance:
+    abs: 1.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.9 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, black_scholes, barrier, put]
+
+# Black-Scholes on typed inputs.
+- id: prod_up-and-out-call_black_scholes_flat
+  family: golden
+  mode: standard
+  instrument: up-and-out-call
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "barrier": 1.3}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 3.3301161780972346
+  tolerance:
+    abs: 1.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.9 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, black_scholes, barrier, call]
+
+# Black-Scholes on typed inputs.
+- id: prod_floating-lookback-call_black_scholes_flat
+  family: golden
+  mode: standard
+  instrument: floating-lookback-call
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 15.040834545928504
+  tolerance:
+    abs: 2.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.11 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, black_scholes, lookback, call]
+
+# local vol, a flat 20 % surface (multilevel Monte Carlo, as on the site).
+- id: prod_european-call_local_vol_flat
+  family: golden
+  mode: quick
+  instrument: european-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 8.827321225352122
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), eq. 15.20"
+  tags: [production, local_vol, european, call]
+
+# local vol, a flat 20 % surface (multilevel Monte Carlo, as on the site).
+- id: prod_european-put_local_vol_flat
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 6.866891205286137
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), eq. 15.21"
+  tags: [production, local_vol, european, put]
+
+# local vol, a flat 20 % surface (multilevel Monte Carlo, as on the site).
+- id: prod_digital-call_local_vol_flat
+  family: golden
+  mode: standard
+  instrument: digital-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "payout": 100}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 48.52227667742541
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), §26.10"
+  tags: [production, local_vol, digital, call]
+
+# local vol, a flat 20 % surface (multilevel Monte Carlo, as on the site).
+- id: prod_down-and-in-put_local_vol_flat
+  family: golden
+  mode: standard
+  instrument: down-and-in-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "barrier": 0.7}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 1.9938213557941955
+  tolerance:
+    abs: 1.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.9 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, local_vol, barrier, put]
+
+# local vol, a flat 20 % surface (multilevel Monte Carlo, as on the site).
+- id: prod_up-and-out-call_local_vol_flat
+  family: golden
+  mode: standard
+  instrument: up-and-out-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "barrier": 1.3}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 3.3301161780972346
+  tolerance:
+    abs: 1.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.9 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, local_vol, barrier, call]
+
+# local vol, a flat 20 % surface (multilevel Monte Carlo, as on the site).
+- id: prod_floating-lookback-call_local_vol_flat
+  family: golden
+  mode: quick
+  instrument: floating-lookback-call
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2}}
+  expected:
+    price: 15.040834545928504
+  tolerance:
+    abs: 2.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.11 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, local_vol, lookback, call]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 20 %.
+- id: prod_european-call_heston_flat
+  family: golden
+  mode: quick
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 8.827321225352122
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), eq. 15.20"
+  tags: [production, heston, european, call]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 20 %.
+- id: prod_european-put_heston_flat
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 6.866891205286137
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), eq. 15.21"
+  tags: [production, heston, european, put]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 20 %.
+- id: prod_digital-call_heston_flat
+  family: golden
+  mode: quick
+  instrument: digital-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "payout": 100}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 48.52227667742541
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), §26.10"
+  tags: [production, heston, digital, call]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 20 %.
+- id: prod_down-and-in-put_heston_flat
+  family: golden
+  mode: standard
+  instrument: down-and-in-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "barrier": 0.7}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 1.9938213557941955
+  tolerance:
+    abs: 1.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.9 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, heston, barrier, put]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 20 %.
+- id: prod_up-and-out-call_heston_flat
+  family: golden
+  mode: standard
+  instrument: up-and-out-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "barrier": 1.3}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 3.3301161780972346
+  tolerance:
+    abs: 1.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.9 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, heston, barrier, call]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 20 %.
+- id: prod_floating-lookback-call_heston_flat
+  family: golden
+  mode: standard
+  instrument: floating-lookback-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 15.040834545928504
+  tolerance:
+    abs: 2.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.11 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, heston, lookback, call]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_european-call_slv_flat
+  family: golden
+  mode: standard
+  instrument: european-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 8.827321225352122
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), eq. 15.20"
+  tags: [production, slv, european, call]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_european-put_slv_flat
+  family: golden
+  mode: standard
+  instrument: european-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 6.866891205286137
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), eq. 15.21"
+  tags: [production, slv, european, put]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_digital-call_slv_flat
+  family: golden
+  mode: standard
+  instrument: digital-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "payout": 100}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 48.52227667742541
+  tolerance:
+    abs: 1.0e-06
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase), §26.10"
+  tags: [production, slv, digital, call]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_down-and-in-put_slv_flat
+  family: golden
+  mode: standard
+  instrument: down-and-in-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "barrier": 0.7}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 1.9938213557941955
+  tolerance:
+    abs: 1.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.9 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, slv, barrier, put]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_up-and-out-call_slv_flat
+  family: golden
+  mode: quick
+  instrument: up-and-out-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0, "barrier": 1.3}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 3.3301161780972346
+  tolerance:
+    abs: 1.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.9 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, slv, barrier, call]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_floating-lookback-call_slv_flat
+  family: golden
+  mode: standard
+  instrument: floating-lookback-call
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {}, "market": {"spot": 100.0, "rate": 0.03, "dividend": 0.01, "local_vol": 0.2, "heston": {"v0": 0.04, "kappa": 1.0, "theta": 0.04, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 15.040834545928504
+  tolerance:
+    abs: 2.0e-04
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase) §26.11 on 249 closes; the contract's own dates: backward quadrature of the exact Black-Scholes density (benchmarks/golden/tools), checked against Hull §26.9 with the Broadie-Glasserman-Kou correction"
+  tags: [production, slv, lookback, call]

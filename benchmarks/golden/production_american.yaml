@@ -1,0 +1,313 @@
+# The site's American put (exercise every week, priced by Longstaff-Schwartz)
+# on the market of Longstaff & Schwartz (2001), Table 1: K = 40, r = 6 %, no
+# dividend, T = 1 (kbase: longstaff-schwartz-2001-lsm). The reference is the
+# Bermudan put on the contract's 52 exercise dates, by quadrature; the paper's
+# finite-difference American (continuous exercise) is a little above it, and is
+# given beside it. LSM estimates its exercise rule, so it prices a little below
+# the true Bermudan: 1.5 cents on top of the noise, the gap the paper itself
+# measures between its LSM and finite-difference prices (up to 1.9 cents at T=1).
+# Written by benchmarks/golden/tools/production_references.py.
+
+# Black-Scholes on typed inputs.
+- id: prod_american-put_black_scholes_ls2001_S36_v20
+  family: golden
+  mode: quick
+  instrument: american-put
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1111111111111112}, "market": {"spot": 36.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2}}
+  expected:
+    price: 4.478130875729771
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=36, sigma=0.2, T=1: American 4.478 (FD); Bermudan on the contract's 52 dates 4.4781 (quadrature)"
+  tags: [production, black_scholes, american, put, lsm]
+
+# local vol, a flat 20% surface (multilevel Monte Carlo, as on the site).
+- id: prod_american-put_local_vol_ls2001_S36_v20
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1111111111111112}, "market": {"spot": 36.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2}}
+  expected:
+    price: 4.478130875729771
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=36, sigma=0.2, T=1: American 4.478 (FD); Bermudan on the contract's 52 dates 4.4781 (quadrature)"
+  tags: [production, local_vol, american, put, lsm]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 20%.
+- id: prod_american-put_heston_ls2001_S36_v20
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1111111111111112}, "market": {"spot": 36.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04000000000000001, "kappa": 1.0, "theta": 0.04000000000000001, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 4.478130875729771
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=36, sigma=0.2, T=1: American 4.478 (FD); Bermudan on the contract's 52 dates 4.4781 (quadrature)"
+  tags: [production, heston, american, put, lsm]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_american-put_slv_ls2001_S36_v20
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.1111111111111112}, "market": {"spot": 36.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04000000000000001, "kappa": 1.0, "theta": 0.04000000000000001, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 4.478130875729771
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=36, sigma=0.2, T=1: American 4.478 (FD); Bermudan on the contract's 52 dates 4.4781 (quadrature)"
+  tags: [production, slv, american, put, lsm]
+
+# Black-Scholes on typed inputs.
+- id: prod_american-put_black_scholes_ls2001_S40_v20
+  family: golden
+  mode: quick
+  instrument: american-put
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 40.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2}}
+  expected:
+    price: 2.3142267058413317
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=40, sigma=0.2, T=1: American 2.314 (FD); Bermudan on the contract's 52 dates 2.3142 (quadrature)"
+  tags: [production, black_scholes, american, put, lsm]
+
+# local vol, a flat 20% surface (multilevel Monte Carlo, as on the site).
+- id: prod_american-put_local_vol_ls2001_S40_v20
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 40.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2}}
+  expected:
+    price: 2.3142267058413317
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=40, sigma=0.2, T=1: American 2.314 (FD); Bermudan on the contract's 52 dates 2.3142 (quadrature)"
+  tags: [production, local_vol, american, put, lsm]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 20%.
+- id: prod_american-put_heston_ls2001_S40_v20
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 40.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04000000000000001, "kappa": 1.0, "theta": 0.04000000000000001, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 2.3142267058413317
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=40, sigma=0.2, T=1: American 2.314 (FD); Bermudan on the contract's 52 dates 2.3142 (quadrature)"
+  tags: [production, heston, american, put, lsm]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_american-put_slv_ls2001_S40_v20
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 40.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04000000000000001, "kappa": 1.0, "theta": 0.04000000000000001, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 2.3142267058413317
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=40, sigma=0.2, T=1: American 2.314 (FD); Bermudan on the contract's 52 dates 2.3142 (quadrature)"
+  tags: [production, slv, american, put, lsm]
+
+# Black-Scholes on typed inputs.
+- id: prod_american-put_black_scholes_ls2001_S44_v20
+  family: golden
+  mode: quick
+  instrument: american-put
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9090909090909091}, "market": {"spot": 44.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2}}
+  expected:
+    price: 1.1099366730305449
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=44, sigma=0.2, T=1: American 1.11 (FD); Bermudan on the contract's 52 dates 1.1099 (quadrature)"
+  tags: [production, black_scholes, american, put, lsm]
+
+# local vol, a flat 20% surface (multilevel Monte Carlo, as on the site).
+- id: prod_american-put_local_vol_ls2001_S44_v20
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9090909090909091}, "market": {"spot": 44.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2}}
+  expected:
+    price: 1.1099366730305449
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=44, sigma=0.2, T=1: American 1.11 (FD); Bermudan on the contract's 52 dates 1.1099 (quadrature)"
+  tags: [production, local_vol, american, put, lsm]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 20%.
+- id: prod_american-put_heston_ls2001_S44_v20
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9090909090909091}, "market": {"spot": 44.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04000000000000001, "kappa": 1.0, "theta": 0.04000000000000001, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 1.1099366730305449
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=44, sigma=0.2, T=1: American 1.11 (FD); Bermudan on the contract's 52 dates 1.1099 (quadrature)"
+  tags: [production, heston, american, put, lsm]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_american-put_slv_ls2001_S44_v20
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 0.9090909090909091}, "market": {"spot": 44.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.2, "heston": {"v0": 0.04000000000000001, "kappa": 1.0, "theta": 0.04000000000000001, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 1.1099366730305449
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=44, sigma=0.2, T=1: American 1.11 (FD); Bermudan on the contract's 52 dates 1.1099 (quadrature)"
+  tags: [production, slv, american, put, lsm]
+
+# Black-Scholes on typed inputs.
+- id: prod_american-put_black_scholes_ls2001_S40_v40
+  family: golden
+  mode: quick
+  instrument: american-put
+  model: black_scholes
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 40.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.4}}
+  expected:
+    price: 5.312123505156034
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=40, sigma=0.4, T=1: American 5.312 (FD); Bermudan on the contract's 52 dates 5.3121 (quadrature)"
+  tags: [production, black_scholes, american, put, lsm]
+
+# local vol, a flat 40% surface (multilevel Monte Carlo, as on the site).
+- id: prod_american-put_local_vol_ls2001_S40_v40
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: local_vol
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 40.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.4}}
+  expected:
+    price: 5.312123505156034
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=40, sigma=0.4, T=1: American 5.312 (FD); Bermudan on the contract's 52 dates 5.3121 (quadrature)"
+  tags: [production, local_vol, american, put, lsm]
+
+# Heston with xi = 1e-3, v0 = theta = 4 %: Black-Scholes at 40%.
+- id: prod_american-put_heston_ls2001_S40_v40
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 40.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.4, "heston": {"v0": 0.16000000000000003, "kappa": 1.0, "theta": 0.16000000000000003, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 5.312123505156034
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=40, sigma=0.4, T=1: American 5.312 (FD); Bermudan on the contract's 52 dates 5.3121 (quadrature)"
+  tags: [production, heston, american, put, lsm]
+
+# SLV, leverage 1 on that Heston.
+- id: prod_american-put_slv_ls2001_S40_v40
+  family: golden
+  mode: standard
+  instrument: american-put
+  model: slv
+  method: production
+  engine: price_scripted_product
+  inputs: {"valuation_date": "2027-01-04", "maturity": 1, "terms": {"strike": 1.0}, "market": {"spot": 40.0, "rate": 0.06, "dividend": 0.0, "local_vol": 0.4, "heston": {"v0": 0.16000000000000003, "kappa": 1.0, "theta": 0.16000000000000003, "xi": 0.001, "rho": 0.0}}}
+  expected:
+    price: 5.312123505156034
+  tolerance:
+    abs: 1.5e-02
+    std_errors: 4.0
+  family_params:
+    maturity_years: 1.0
+  source: "Longstaff & Schwartz (2001), Table 1 row S=40, sigma=0.4, T=1: American 5.312 (FD); Bermudan on the contract's 52 dates 5.3121 (quadrature)"
+  tags: [production, slv, american, put, lsm]

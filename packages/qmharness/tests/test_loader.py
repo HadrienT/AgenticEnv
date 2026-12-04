@@ -70,3 +70,42 @@ def test_load_cases_concatenates_all_files(tmp_path: Path) -> None:
     )
     cases = load_cases(discover_golden_files(tmp_path))
     assert [c.id for c in cases] == ["a", "b"]
+
+
+def test_a_chain_file_is_read_into_the_market(tmp_path: Path) -> None:
+    (tmp_path / "markets").mkdir()
+    (tmp_path / "markets" / "m.json").write_text('{"spot": 100.0, "rows": []}')
+    (tmp_path / "cases.yaml").write_text(
+        """
+- id: a
+  family: golden
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {market: {chain_file: markets/m.json}}
+  expected: {price: 1.0}
+"""
+    )
+
+    (case,) = load_cases_from_file(tmp_path / "cases.yaml")
+
+    assert case.inputs["market"] == {"chain": {"spot": 100.0, "rows": []}}
+
+
+def test_a_missing_chain_file_is_a_case_error(tmp_path: Path) -> None:
+    (tmp_path / "cases.yaml").write_text(
+        """
+- id: a
+  family: golden
+  instrument: european-call
+  model: heston
+  method: production
+  engine: price_scripted_product
+  inputs: {market: {chain_file: markets/none.json}}
+  expected: {price: 1.0}
+"""
+    )
+
+    with pytest.raises(CaseValidationError, match="cannot read markets/none.json"):
+        load_cases_from_file(tmp_path / "cases.yaml")

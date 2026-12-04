@@ -67,7 +67,9 @@ def run_build(
         root, resolved_build_dir, preset or config.build_preset, module_path=target.module_path
     )
     cases = load_cases(discover_golden_files(repo_root() / (golden_dir or config.golden_dir)))
-    client = SubprocessQuantModelingClient(target.module_path, config.api, python=target.python)
+    client = SubprocessQuantModelingClient(
+        target.module_path, config.api, python=target.python, target_root=root
+    )
     try:
         report = run(cases, mode=mode, client=client, fingerprint=fingerprint, timeout_s=timeout_s)
     finally:
