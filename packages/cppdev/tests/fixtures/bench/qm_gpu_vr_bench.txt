@@ -1,0 +1,80 @@
+100000 paths per run, 40 seeds, local vol (52 steps/yr), GPU Tesla V100-PCIE-16GB
+
+script             anti  technique      true sd    mean se var / sd var / se   ms/run speed-up
+european-call      yes   plain          0.02676    0.02414     1.00     1.00      7.5     1.00
+european-call      yes   stratified     0.02355    0.02070     1.29     1.36     57.6     0.18
+european-call      yes   control        0.02410    0.02206     1.23     1.20      1.7     5.24
+european-call      yes   both           0.02354    0.02046     1.29     1.39     12.3     0.85
+european-call      yes   sobol          0.00194    0.00197   189.93   149.76      1.8   623.70
+european-call      yes   importance     0.02594    0.02281     1.06     1.12     51.3     0.16
+european-call      no    plain          0.04544    0.03779     1.00     1.00     33.1     0.09
+european-call      no    stratified     0.02696    0.02555     2.84     2.19     41.6     0.16
+european-call      no    control        0.01826    0.01866     6.19     4.10     34.2     0.37
+european-call      no    both           0.01395    0.01533    10.61     6.08     53.5     0.35
+european-call      no    sobol          0.00194    0.00197   547.67   366.99      1.9   591.09
+european-call      no    importance     0.03194    0.02814     2.02     1.80     37.9     0.15
+asian-call         yes   plain          0.01575    0.01561     1.00     1.00      1.0     1.00
+asian-call         yes   stratified     0.01503    0.01439     1.10     1.18     59.1     0.02
+asian-call         yes   control        0.01514    0.01449     1.08     1.16      1.6     0.69
+asian-call         yes   both           0.01467    0.01414     1.15     1.22     12.7     0.09
+asian-call         yes   sobol          0.00189    0.00188    69.48    68.89      1.9    34.35
+asian-call         yes   importance     0.01575    0.01561     1.00     1.00     49.6     0.02
+asian-call         no    plain          0.02572    0.02349     1.00     1.00     33.2     0.01
+asian-call         no    stratified     0.02196    0.01834     1.37     1.64     42.7     0.02
+asian-call         no    control        0.01139    0.01176     5.10     3.99     35.8     0.05
+asian-call         no    both           0.00987    0.01024     6.80     5.26     54.3     0.04
+asian-call         no    sobol          0.00189    0.00188   185.40   156.01      2.0    33.88
+asian-call         no    importance     0.02201    0.02041     1.37     1.32     38.9     0.01
+phoenix-autocall   yes   plain          0.43022    0.47204     1.00     1.00      1.5     1.00
+phoenix-autocall   yes   stratified     0.31547    0.27035     1.86     3.05     66.7     0.07
+phoenix-autocall   yes   control        0.29268    0.35133     2.16     1.81      2.4     1.13
+phoenix-autocall   yes   both           0.33336    0.27255     1.67     3.00     12.2     0.37
+phoenix-autocall   yes   sobol          0.11875    0.12565    13.12    14.11      2.8     7.54
+phoenix-autocall   yes   importance     0.43022    0.47204     1.00     1.00      2.3     0.65
+phoenix-autocall   no    plain          0.44027    0.47378     1.00     1.00     36.6     0.04
+phoenix-autocall   no    stratified     0.29650    0.28506     2.20     2.76     44.7     0.09
+phoenix-autocall   no    control        0.39634    0.42076     1.23     1.27     37.7     0.05
+phoenix-autocall   no    both           0.30710    0.28204     2.06     2.82     56.4     0.07
+phoenix-autocall   no    sobol          0.11875    0.12565    13.74    14.22      2.8     7.57
+phoenix-autocall   no    importance     0.44027    0.47378     1.00     1.00      2.3     0.65
+up-and-out-call    yes   plain          0.01627    0.01904     1.00     1.00     46.9     1.00
+up-and-out-call    yes   stratified     0.02000    0.01777     0.66     1.15     63.5     0.85
+up-and-out-call    yes   control        0.01622    0.01831     1.01     1.08      4.7    10.69
+up-and-out-call    yes   both           0.02011    0.01784     0.65     1.14     12.7     4.20
+up-and-out-call    yes   sobol          0.01005    0.00934     2.62     4.16      6.3    30.76
+up-and-out-call    yes   importance     0.01627    0.01904     1.00     1.00     54.0     0.87
+up-and-out-call    no    plain          0.02294    0.02419     1.00     1.00     35.4     0.82
+up-and-out-call    no    stratified     0.02269    0.01970     1.02     1.51     45.5     0.96
+up-and-out-call    no    control        0.01968    0.02024     1.36     1.43     38.1     1.09
+up-and-out-call    no    both           0.02265    0.01958     1.03     1.53     55.5     0.80
+up-and-out-call    no    sobol          0.01005    0.00934     5.21     6.71      6.3    30.93
+up-and-out-call    no    importance     0.01596    0.01902     2.07     1.62     40.6     1.16
+variance-swap      yes   plain          0.36862    0.31265     1.00     1.00      4.2     1.00
+variance-swap      yes   stratified     0.31175    0.25418     1.40     1.51     74.3     0.09
+variance-swap      yes   control        0.32148    0.26499     1.31     1.39      6.8     0.86
+variance-swap      yes   both           0.24968    0.21176     2.18     2.18     12.8     0.72
+variance-swap      yes   sobol          0.03480    0.03067   112.20   103.91      8.5    51.81
+variance-swap      yes   importance     0.36862    0.31265     1.00     1.00      7.7     0.54
+variance-swap      no    plain          0.85010    0.84629     1.00     1.00     42.7     0.01
+variance-swap      no    stratified     0.44487    0.40998     3.65     4.26     53.7     0.05
+variance-swap      no    control        0.25011    0.22810    11.55    13.76     44.6     0.18
+variance-swap      no    both           0.21549    0.20399    15.56    17.21     60.8     0.16
+variance-swap      no    sobol          0.03480    0.03067   596.75   761.34      8.4    51.92
+variance-swap      no    importance     0.85010    0.84629     1.00     1.00      7.5     0.08
+deep-digital       yes   plain          0.02715    0.02774     1.00     1.00      0.6     1.00
+deep-digital       yes   stratified     0.00205    0.00165   175.59   281.28      0.7   246.09
+deep-digital       yes   control        0.02090    0.02198     1.69     1.59     44.7     0.02
+deep-digital       yes   both           0.00195    0.00190   194.75   212.48     69.5     1.95
+deep-digital       yes   sobol          0.00093    0.00096   860.35   831.17      1.2   443.11
+deep-digital       yes   importance     0.00335    0.00336    65.84    68.34      1.8    24.01
+deep-digital       no    plain          0.02568    0.02782     1.00     1.00     35.3     0.02
+deep-digital       no    stratified     0.00156    0.00167   270.50   278.50     41.7     4.23
+deep-digital       no    control        0.02604    0.02624     0.97     1.12     33.4     0.02
+deep-digital       no    both           0.00156    0.00167   270.50   278.50     54.4     3.24
+deep-digital       no    sobol          0.00093    0.00096   769.57   835.99      1.1   499.39
+deep-digital       no    importance     0.00471    0.00421    29.71    43.77     38.5     0.72
+
+var / sd: variance of the plain run over the technique's, from the spread of the price over
+the seeds (itself uncertain by ~45 % with 40 seeds). var / se: the same ratio from the
+standard errors the runs report, averaged over the seeds (much tighter). speed-up: time to
+reach a given error against the default run (antithetic only), se^2 x time.

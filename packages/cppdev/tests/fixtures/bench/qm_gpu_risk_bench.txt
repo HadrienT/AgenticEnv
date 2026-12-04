@@ -1,0 +1,20 @@
+100000 paths, Philox, one CPU thread (tape) against one Tesla V100-PCIE-16GB
+
+script             model        risks CPU tape ms      GPU ms  speed-up    max |gap|
+european-call      local_vol      363           -        24.8         -            -   (first call 350 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 363 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+up-and-out-call    local_vol      363           -        31.5         -            -   (first call 39 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 363 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+phoenix-autocall   local_vol      363           -        38.7         -            -   (first call 40 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 363 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+variance-swap      local_vol      363           -        36.0         -            -   (first call 38 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 363 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+phoenix-autocall   black_scholes       4           -         0.6         -            -   (first call 1 ms; forward-mode risks on GPU (Tesla V100-PCIE-16GB, 4 directions) + Philox + tangent kernel, compiled script (NVRTC, cached))
+phoenix-autocall   heston          11           -        11.1         -            -   (first call 12 ms; forward-mode risks on GPU (Tesla V100-PCIE-16GB, 8 directions) + Philox + tangent kernel, compiled script (NVRTC, cached))
+up-and-out-call    heston          11           -         8.3         -            -   (first call 9 ms; forward-mode risks on GPU (Tesla V100-PCIE-16GB, 8 directions) + Philox + tangent kernel, compiled script (NVRTC, cached))
+european-call      slv            368           -        16.8         -            -   (first call 17 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 368 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+up-and-out-call    slv            368           -        21.2         -            -   (first call 22 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 368 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+european-call      lv_page      12903           -        27.1         -            -   (first call 28 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 12903 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+phoenix-autocall   lv_page      12903           -        48.1         -            -   (first call 48 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 12903 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+phoenix-autocall   slv_page     12908           -        29.3         -            -   (first call 31 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 12908 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+digital-call       slv_page     12908           -        19.8         -            -   (first call 20 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 12908 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+up-and-out-call    slv_page     12908           -        23.5         -            -   (first call 23 ms; per-path adjoint on GPU (Tesla V100-PCIE-16GB, 12908 risks, batches of 512) + Philox + adjoint kernel, compiled script (NVRTC, cached))
+
+max |gap|: largest difference between the two risk vectors, relative to the largest risk
+(the tape averages batches of 64 paths: exact only when the path count is a multiple of 64).

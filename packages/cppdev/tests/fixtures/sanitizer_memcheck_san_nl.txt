@@ -1,0 +1,22 @@
+========= COMPUTE-SANITIZER
+========= Invalid __global__ write of size 8 bytes
+=========     at oob(double *, int)+0xa0
+=========     by thread (0,0,0) in block (0,0,0)
+=========     Address 0x7fe69e3a1400 is out of bounds
+=========     and is 7,998,977 bytes after the nearest allocation at 0x7fe69dc00200 of size 1,024 bytes
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at oob(double *, int)+0xa0
+=========     by thread (1,0,0) in block (0,0,0)
+=========     Address 0x7fe69e3a1408 is out of bounds
+=========     and is 7,998,985 bytes after the nearest allocation at 0x7fe69dc00200 of size 1,024 bytes
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at oob(double *, int)+0xa0
+=========     by thread (2,0,0) in block (0,0,0)
+=========     Address 0x7fe69e3a1410 is out of bounds
+=========     and is 7,998,993 bytes after the nearest allocation at 0x7fe69dc00200 of size 1,024 bytes
+========= 
+sync: unspecified launch failure
+========= ERROR SUMMARY: 129 errors
+========= ERROR SUMMARY: 126 errors were not printed. Use --print-limit option to adjust the number of printed errors

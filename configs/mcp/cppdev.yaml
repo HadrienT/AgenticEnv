@@ -16,6 +16,13 @@ tools_allowlist:
   - cpp.sanitize
   - cpp.coverage
   - cpp.bench
+  - cuda.build
+  - cuda.resources
+  - cuda.test
+  - cuda.sanitize
+  - cuda.profile
+  - cuda.kernel_metrics
+  - cuda.bench
 per_tool_timeout_s:
   cpp.configure: 300
   cpp.build: 900
@@ -25,3 +32,13 @@ per_tool_timeout_s:
   cpp.sanitize: 1800
   cpp.coverage: 1800
   cpp.bench: 1800
+  # CUDA tools (issue #99). A full build-cuda/ rebuild compiles script.cu alone in ~50 s;
+  # compute-sanitizer and ncu replay kernels many times over: they target one test or
+  # one kernel, never the suite.
+  cuda.build: 1800
+  cuda.resources: 600           # source mode recompiles one .cu file
+  cuda.test: 1800               # the GPU tests at -j1
+  cuda.sanitize: 1800
+  cuda.profile: 900
+  cuda.kernel_metrics: 900
+  cuda.bench: 1800              # all five benchmarks once: ~2.5 min; the lock wait counts too

@@ -1,0 +1,7 @@
+Script engine on one V100, Philox + antithetic: interpreter vs compiled script
+case            paths   interp (ms) compiled (ms)  speedup  compile ms  npv rel gap
+barrier_bs    2261592         14.77         4.13    3.58x        1052      0.0e+00  (npv 3.659455999858698, se 0.0036395838797593943)
+barrier_lv    1877726         17.67         7.77    2.27x        1766      2.1e-16  (npv 4.1358530633541299, se 0.0041217583865784477)
+asian_bs      1163724         31.87        10.64    2.99x        1068      0.0e+00  (npv 5.3173748139248111, se 0.0052513648592679785)
+asian_lv       950442         38.70        18.26    2.12x        1791      0.0e+00  (npv 5.3803776781821142, se 0.0053184857849222075)
+autocall_bs   2000000          7.08         2.53    2.80x        1896      0.0e+00  (npv 986.20226979359893, se 0.12736587770952185)

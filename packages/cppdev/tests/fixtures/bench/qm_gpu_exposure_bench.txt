@@ -1,0 +1,53 @@
+Netting set of 10 trades (8 swaps of 2 to 20 years, 2 swaptions), CSA with a 10-day margin
+period of risk, 198 dates, Hull-White one factor, Philox pseudo-random.
+Target relative std err of the CVA 1.0e-02 -> 317 paths (cube: 0.01 GiB on the host)
+
+  CPU 1 thread                     0.139 s   CVA    -67657.67   std err    706.78 (1.04e-02 relative)   x1
+  CPU 16 threads                   0.110 s   CVA    -67657.67   std err    706.78 (1.04e-02 relative)   x1
+  1 V100, cube to the host         0.028 s   CVA    -67657.67   std err    706.78 (1.04e-02 relative)   x5
+      of which the cube            0.026 s   (the rest is the host: collateral and statistics, one thread)
+  1 V100, reduced on the card      0.028 s   CVA    -67657.67   std err    706.78 (1.04e-02 relative)   x5
+  2 V100, reduced on the cards     0.027 s   CVA    -67657.67   std err    706.78 (1.04e-02 relative)   x5
+
+  CVA: CPU -67657.670852358249, GPU -67657.670852358322 -- |GPU - CPU| / std err = 1.03e-13
+
+| | time | CVA | std err | speed-up |
+|---|---|---|---|---|
+| CPU 1 thread | 0.139 s | -67658 | 707 | x1 |
+| CPU 16 threads | 0.110 s | -67658 | 707 | x1 |
+| 1 V100, cube to the host | 0.028 s | -67658 | 707 | x5 |
+| 1 V100, reduced on the card | 0.028 s | -67658 | 707 | x5 |
+| 2 V100, reduced on the cards | 0.027 s | -67658 | 707 | x5 |
+
+1000000 paths (the cube would take 16 GiB on the host):
+  1 V100      0.387 s   CVA    -67651.02   std err     12.00 (1.77e-04 relative)   2.58e+06 paths/s
+  2 V100      0.230 s   CVA    -67651.02   std err     12.00 (1.77e-04 relative)   4.35e+06 paths/s
+
+The 10 trades' stand-alone and incremental CVA, 50000 paths:
+  1 V100 cube + host xva_report                   4.456 s   (cube 0.903 s, xva_report on 16 threads 3.553 s)
+  1 V100, reduced on the card(s)                 0.096 s   worst |card - host| / |CVA| = 1.5e-14
+    trade  stand-alone CVA (err)        incremental CVA (err)
+        0      -2423.38 (    1.65)       -2192.42 (    2.01)
+        1     -10550.91 (    4.96)       -9390.24 (    7.30)
+        2     -11728.70 (   20.72)       10659.30 (    6.54)
+        3     -28835.64 (   16.70)      -27450.95 (   18.34)
+        4     -13861.96 (    7.48)      -13347.95 (    7.80)
+        5     -17934.19 (   28.43)       17581.56 (   11.69)
+        6     -33437.75 (   25.22)      -30021.95 (   34.72)
+        7     -11163.73 (   20.40)       10654.60 (    6.71)
+        8      -7771.07 (   38.15)       -7168.02 (   36.14)
+        9     -14411.10 (   34.11)      -11714.43 (   37.86)
+  2 V100, reduced on the card(s)                 0.055 s   worst |card - host| / |CVA| = 1.5e-14
+
+With FCA, FBA, FVA and ColVA in the same launch, 50000 paths:
+  1 V100, contributions + running costs          0.093 s   worst relative |card - host| = 1.5e-15
+    FCA -67279.73 (53.44)  FBA 38913.65 (59.64)  FVA -28366.08 (87.73)  ColVA 27532.99 (857.20)
+    host: FCA -67279.73 (53.44)  FBA 38913.65 (59.64)  FVA -28366.08 (87.73)  ColVA 27532.99 (857.20)
+  2 V100, contributions + running costs          0.053 s   worst relative |card - host| = 1.5e-15
+
+Under a dynamic initial margin (FCA, FBA, ColVA and MVA too), 50000 paths:
+  1 V100 cube + host xva_report                  20.151 s   (cube 1.513 s, xva_report on 16 threads 18.637 s)
+    host: CVA -10133.54 (25.52)  MVA -179153.72 (30.85)  IM today 3455017
+  1 V100, pilot fit + reduced on the card(s)     0.872 s   (pilot fit 0.829 s, 16 threads)
+    card: CVA -10151.60 (25.51)  MVA -179100.29 (30.17)  IM today 3457409  (another fit of the margin: a gap of a few errors is expected)
+  2 V100, pilot fit + reduced on the card(s)     0.832 s   (pilot fit 0.803 s, 16 threads)

@@ -1,0 +1,13 @@
+[7/9] Building CUDA object CMakeFiles/big.dir/big.cu.o
+FAILED: CMakeFiles/big.dir/big.cu.o
+ptxas error   : Entry function '_Z3bigPd' uses too much shared data (0x27100 bytes, 0x18000 max)
+ptxas warning : Registers are spilled to local memory in function '_Z6cappedPKdPdi', 8804 bytes spill stores, 18972 bytes spill loads
+FAILED: ext
+nvlink error   : Undefined reference to '_Z11missing_devd' in 'CMakeFiles/ext.dir/ext.cu.o'
+nvcc fatal   : Unsupported gpu architecture 'compute_10'
+FAILED: qm_cli
+/usr/bin/ld: CMakeFiles/qm_cli.dir/main.cpp.o: in function `main':
+main.cpp:(.text.startup+0x1c): undefined reference to `quantModeling::missing()'
+/usr/bin/ld: cannot find -lnosuchlib: No such file or directory
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.

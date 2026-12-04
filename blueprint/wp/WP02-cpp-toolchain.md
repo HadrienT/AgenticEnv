@@ -92,6 +92,8 @@ python3 + pybind11 (pour les bindings du repo cible)
 | `cpp.bench` | Exécution de benchmarks + comparaison à une référence | 1800 s |
 | `cpp.targets` | Liste des cibles, presets, état du build | 30 s |
 
+The `cuda.*` tools (quant-modeling's GPU backend, issue #99) are described in §13.
+
 ---
 
 ## 4. Le point critique : la restitution des diagnostics
@@ -258,3 +260,110 @@ Le repo cible a déjà `benchmarks/`. L'outil doit :
 | Benchmarks lancés pendant que le LLM génère | mesures fausses : l'outil doit avertir |
 | L'agent « répare » un test numérique en changeant la tolérance | interdit par la règle R1 de [10-TARGET-REPO.md](../10-TARGET-REPO.md) ; à détecter en revue de diff |
 | Divergence gcc/clang ignorée | conserver les deux, une divergence est un signal de code fragile |
+
+---
+
+## 13. CUDA tools (issue #99)
+
+quant-modeling's GPU backend (`src/gpu/`, `cmake --preset cuda` → `build-cuda/`, sm_70)
+runs on the server's two V100s, which it shares with `llama-server` (kbase embed/rerank)
+and the site's pricing service. The `cuda.*` tools give the hpc-finance skill's loop
+(measure → change one thing → prove the numbers did not move → record the gain) a
+structured result at each step, in place of raw nvcc, nsys or ncu output.
+
+| Tool | Role | Timeout |
+|---|---|---|
+| `cuda.build` | `cpp.build` on the CUDA tree: nvcc, ptxas and nvlink diagnostics parsed, errors whole, warnings capped | 1800 s |
+| `cuda.resources` | Per-kernel registers, stack, shared/local memory, register cap and register-limited blocks per SM; diff against a saved run | 600 s |
+| `cuda.test` | `ctest -L gpu -j1` after checking that the GPUs are visible; counts, GPU load, full output of failed tests only | 1800 s |
+| `cuda.sanitize` | compute-sanitizer (memcheck, racecheck, initcheck, synccheck) on one test or a few; folded findings | 1800 s |
+| `cuda.profile` | nsys timeline of one run: top kernels, transfers, costliest CUDA API calls | 900 s |
+| `cuda.kernel_metrics` | ncu on one launch of one kernel: throughput, occupancy and its limiter, bound, ncu's rules | 900 s |
+| `cuda.bench` | quant-modeling's five GPU benchmarks: median times, results and risk dumps compared to a saved run | 1800 s |
+
+Code: `packages/cppdev/src/cppdev/cuda/` (library) and
+`packages/cppdev-mcp/src/cppdev_mcp/tools/cuda.py` (tools). Settings: the `cuda` section of
+`configs/cppdev.yaml`. Timeouts: `configs/mcp/cppdev.yaml`, like every other tool's.
+
+### 13.1 Rules
+
+- **Bounded builds**: `cuda.build` and the source mode of `cuda.resources` run under
+  `build.nice` with `--parallel` capped at `build.parallelism_max`, as `cpp.build` does.
+- **One GPU run at a time**: every tool that runs on a GPU (test, sanitize, profile,
+  kernel_metrics, bench) takes a host-wide `flock` on `cuda.lock_file` and waits up to
+  `cuda.lock_wait_s` for it. Sessions do not overlap; a timeout names the holder.
+- **No timing on a busy GPU**: `cuda.bench` samples every GPU three times before each
+  benchmark and refuses above `bench.gpu_busy_threshold_pct`, unless `allow_busy` is set.
+  `nvidia-smi`'s utilisation covers its last sampling window, so right after a benchmark
+  its own GPU still reads busy: a GPU counts as busy only if it stays so over three more
+  samplings, 2 s apart. Another job's load lasts that long.
+- **Never the whole suite under a replaying tool**: on a gtest binary, `cuda.sanitize`
+  requires a filter that selects 1 to `cuda.sanitize.max_tests` tests. `cuda.kernel_metrics`
+  profiles one launch of one kernel. A gtest binary is recognised by reading it, never by
+  running it: the benchmarks read `argv` positionally and would start a full run.
+- **A timeout kills the whole process tree**: each command leads its own process group,
+  so the compilers, tests or profiled program it started never outlive it (and never keep
+  a GPU context alive).
+- **Results must not move**: `cuda.bench` compares result values (prices, standard
+  errors, risk-vector dumps) exactly by default (`cuda.bench.value_rel_tolerance: 0`), and
+  flags a result that differs between the `repeat` runs of one call as nondeterministic.
+  Timings are compared against `threshold_pct`.
+
+### 13.2 Diagnostics
+
+nvcc's front end writes `file(line): error #code-D: message`, with no column. The message
+can go on over the following lines, before the quoted source line and the caret, and the
+template-instantiation trace comes after them. The parser keeps the outermost
+instantiation as a related location ("instantiated from here"), which is the caller's
+line. With a single instantiation in the same file, nvcc writes `at line N` and no file.
+Lines from ptxas, nvlink, the nvcc driver and the linker become errors with a `tool` and no
+location. Ninja's `FAILED:` lines are listed in `failed_steps`. When a build fails and none
+of its errors is recognised, the report carries the last 40 lines of the output
+(`unparsed_output`), so an error is never dropped.
+
+### 13.3 What each source of numbers can and cannot tell
+
+| Source | Gives | Does not give |
+|---|---|---|
+| `cuobjdump --dump-resource-usage` on a binary | registers, stack, shared, local, per kernel and architecture | spills (they are only part of the stack frame) |
+| `cuobjdump -elf` `.nv.info.<kernel>` | register cap (`EIATTR_MAXREG_COUNT`), `__launch_bounds__` threads | |
+| recompiling one `.cu` with `--resource-usage` (source mode) | exact spill stores and loads, per kernel and per device function | speed: 10 to 60 s per file |
+| run-time-compiled kernels (`qm_script_jit_kernel*.fatbin`) | nothing static: they are LTO-IR | use `cuda.kernel_metrics` on them |
+| ncu | achieved occupancy, throughput, the limiter at run time | |
+
+A `cuda.resources` comparison lists added and removed kernels only when the reference
+covers the same file and `kernel` filter. A source run (one `.cu`) compared against a run
+on the whole library compares the kernels the two runs share, and says so in its `note`.
+
+The register-limited blocks per SM that `cuda.resources` computes (sm_70 to sm_90:
+registers per warp rounded up to 256, warp allocation granularity 4, 64K registers per SM)
+matches ncu's "Block Limit Registers".
+
+### 13.4 Host quirks
+
+- Debian's `nsight-systems` package does not find its own `QdstrmImporter`: `nsys profile`
+  leaves a `.qdstrm`. `cuda.profile` then runs the importer itself
+  (`cuda.profile.qdstrm_importer`) and says so in its `note`.
+- ncu matches `--kernel-name` against demangled names with their template arguments as
+  ncu prints them: `work<(int)1000>`, not `work<1000>`. `cuda.profile` lists the names as
+  they appear.
+- ctest's JUnit cuts a failed test's output at 300 KB. `cuda.test` lifts the limit, keeps
+  the head and the tail of each failure within `cuda.max_failure_output_bytes`, and writes
+  everything to `<build>/cppdev/logs/`.
+- nvcc 12.4 does not accept g++ 14, the host's default: the CUDA preset sets
+  `CMAKE_CUDA_HOST_COMPILER=g++-13`.
+
+### 13.5 Files under the build tree
+
+`<build>/<cuda.state_dir>/` (`build-cuda/cppdev/`, ignored by git as part of the build tree):
+`references/{resources,bench}/<label>.json` (saved runs for `compare_to`), `logs/`
+(full output of failed GPU tests), `reports/` (`.nsys-rep` and `.ncu-rep` for the Nsight
+GUIs).
+
+### 13.6 Acceptance
+
+- [x] Each tool runs on `~/quant-modeling/build-cuda` through the MCP dispatch.
+- [x] nvcc errors through CMake and Ninja come back parsed, never truncated (real project in `test_cuda_build.py`).
+- [x] A real out-of-bounds write is found by `cuda.sanitize`, with its kernel and line.
+- [x] `cuda.bench`'s row patterns read the five benchmarks' real output (fixtures).
+- [x] `just lint` and `just test` green.

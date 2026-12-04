@@ -1,0 +1,39 @@
+[3/12] Building CUDA object CMakeFiles/quantModeling.dir/src/gpu/rng.cu.o
+FAILED: CMakeFiles/quantModeling.dir/src/gpu/kernels.cu.o
+/usr/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/usr/bin/g++-13 -I/workspace/include -O3 -DNDEBUG -std=c++20 "--generate-code=arch=compute_70,code=[compute_70,sm_70]" -x cu -c /workspace/src/gpu/kernels.cu -o CMakeFiles/quantModeling.dir/src/gpu/kernels.cu.o
+/workspace/include/gpu/helper.cuh(1): error: class "S" has no member "missing_member"
+                               T twice(T x) { return x.missing_member * 2; }
+                                                       ^
+          detected during:
+            instantiation of "T twice(T) [with T=S]" at line 3 of /workspace/src/gpu/kernels.cu
+            instantiation of "void kern(T *) [with T=S]" at line 4 of /workspace/src/gpu/kernels.cu
+
+/workspace/src/gpu/kernels.cu(9): error: no instance of overloaded function "f" matches the argument list
+            argument types are: (int, int, int)
+            void k(double* o) { o[0] = f(1, 2, 3); }
+                                       ^
+/workspace/src/gpu/kernels.cu(8): note #3322-D: number of parameters of function "f(float)" does not match the call
+            double f(float a) { return a; }
+                   ^
+/workspace/src/gpu/kernels.cu(7): note #3322-D: number of parameters of function "f(double, double)" does not match the call
+            double f(double a, double b) { return a + b; }
+                   ^
+
+/workspace/src/gpu/kernels.cu(12): error: calling a __host__ function("host_only()") from a __device__ function("calls_host") is not allowed
+
+/workspace/src/gpu/kernels.cu(2): warning #177-D: variable "unused" was declared but never referenced
+            void k(double* out) { int unused = 3; out[threadIdx.x] = 1.0; }
+                                      ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/workspace/src/gpu/kernels.cu(2): warning #177-D: variable "unused" was declared but never referenced
+            void k(double* out) { int unused = 3; out[threadIdx.x] = 1.0; }
+                                      ^
+
+/workspace/src/gpu/kernels.cu:14:12: warning: 'int unused_fn()' defined but not used [-Wunused-function]
+   14 | static int unused_fn() { return 1; }
+      |            ^~~~~~~~~
+
+4 errors detected in the compilation of "/workspace/src/gpu/kernels.cu".
+ninja: build stopped: subcommand failed.

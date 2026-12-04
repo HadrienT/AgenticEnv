@@ -168,6 +168,20 @@ def require_configured(build_dir: Path, *, preset: str | None) -> None:
         )
 
 
+def read_cmake_cache(build_dir: Path) -> dict[str, str]:
+    """`CMakeCache.txt`'s entries, `NAME:TYPE=value` -> {NAME: value}; empty if none."""
+    cache = build_dir / "CMakeCache.txt"
+    if not cache.is_file():
+        return {}
+    entries: dict[str, str] = {}
+    for line in cache.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line or line.startswith(("#", "//")) or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        entries[key.split(":", 1)[0]] = value
+    return entries
+
+
 def list_targets(build_dir: Path, *, timeout_s: int = 30) -> list[str]:
     """Generator-agnostic target listing via the synthetic `help` target CMake always creates."""
     args = ["cmake", "--build", str(build_dir), "--target", "help"]

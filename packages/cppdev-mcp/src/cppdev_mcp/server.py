@@ -12,6 +12,7 @@ from cppdev_mcp.tools import (
     bench,
     build,
     coverage,
+    cuda,
     dispatch,
     format,
     sanitize,
@@ -40,6 +41,39 @@ _DESCRIPTIONS: dict[str, str] = {
     "cpp.sanitize": "Run an ASan/UBSan-instrumented binary and parse its findings.",
     "cpp.coverage": "Collect gcovr line/function coverage for a build directory.",
     "cpp.bench": "Run a Google Benchmark binary and compare against a reference.",
+    "cuda.build": (
+        "Build a target of the CUDA build tree (e.g. build-cuda/) at low priority with bounded "
+        "parallelism; nvcc, ptxas, nvlink and host-compiler errors are returned whole, "
+        "warnings capped. Prefer it to running cmake --build in a shell."
+    ),
+    "cuda.resources": (
+        "Per-kernel registers, register cap, stack/shared/local memory and spills, from a "
+        "built binary (fast) or a recompiled .cu file (exact spills); flags spills, kernels "
+        "at their register cap, and changes against a saved run (save_as/compare_to)."
+    ),
+    "cuda.test": (
+        "Run the GPU-labelled tests one at a time after checking both GPUs are visible; "
+        "reports GPU load and memory holders, counts, and the full output of failed tests "
+        "only, flagging out-of-memory failures (the cards are shared)."
+    ),
+    "cuda.sanitize": (
+        "Run one GPU test or a small gtest filter under compute-sanitizer (memcheck, "
+        "racecheck, initcheck, synccheck); returns folded findings: kind, kernel, "
+        "file:line, thread/block."
+    ),
+    "cuda.profile": (
+        "nsys timeline of one run of a binary of the CUDA tree: GPU time by kernel (top N), "
+        "transfers, costliest CUDA API calls. A short table, not the raw report."
+    ),
+    "cuda.kernel_metrics": (
+        "ncu on one launch of one named kernel: duration, throughput, occupancy and its "
+        "limiter, compute/memory/latency-bound, ncu's suggestions. Slow: one kernel only."
+    ),
+    "cuda.bench": (
+        "Run the project's GPU benchmarks (refused while a GPU is busy) and compare with a "
+        "saved run: timing regressions past a threshold, result values that moved, results "
+        "that differ between repeats."
+    ),
 }
 
 _HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {
@@ -52,6 +86,13 @@ _HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {
     "cpp.sanitize": sanitize.sanitize,
     "cpp.coverage": coverage.coverage,
     "cpp.bench": bench.bench,
+    "cuda.build": cuda.build,
+    "cuda.resources": cuda.resources,
+    "cuda.test": cuda.test,
+    "cuda.sanitize": cuda.sanitize,
+    "cuda.profile": cuda.profile,
+    "cuda.kernel_metrics": cuda.kernel_metrics,
+    "cuda.bench": cuda.bench,
 }
 
 

@@ -5,7 +5,7 @@ import shutil
 from collections.abc import Sequence
 from pathlib import Path
 
-from cppdev.diagnostics import parse_compiler_output
+from cppdev.diagnostics import attach_unparsed_output, parse_compiler_output
 from cppdev.errors import ToolMissingError
 from cppdev.project import require_configured, resolve_build_dir, select_build_dir
 from cppdev.runner import run_command
@@ -56,6 +56,9 @@ def configure(
     )
     combined = result.stdout + result.stderr
     diagnostics = parse_compiler_output(combined, workspace_root=root, max_warnings=max_warnings)
+    attach_unparsed_output(
+        diagnostics, combined, failed=result.returncode != 0, workspace_root=root
+    )
     build_dir = resolve_build_dir(root, request.preset)
     compile_commands = build_dir / "compile_commands.json"
     return ConfigureReport(
@@ -78,17 +81,21 @@ def build(
     niceness: int | None = None,
     preferred_build_dirs: Sequence[str] = (),
     max_warnings: int = _DEFAULT_MAX_WARNINGS,
+    build_dir: Path | None = None,
 ) -> BuildReport:
     """Incremental build of one target by default (B3/B6); `clean` is opt-in, never implicit.
 
     Bounded: `--parallel` never exceeds `max_jobs` (and is `max_jobs` when the caller names
-    none), and the build runs under `nice -n <niceness>`.
+    none), and the build runs under `nice -n <niceness>`. `build_dir`, when given, is the
+    tree to build (already selected by the caller, e.g. `cuda.build`).
     """
     if shutil.which("cmake") is None:
         raise ToolMissingError("cmake not found on PATH", details={"tool": "cmake"})
-    build_dir, preset = select_build_dir(
-        root, preset=request.preset, preferred_build_dirs=preferred_build_dirs
-    )
+    preset = request.preset
+    if build_dir is None:
+        build_dir, preset = select_build_dir(
+            root, preset=request.preset, preferred_build_dirs=preferred_build_dirs
+        )
     require_configured(build_dir, preset=preset)
     jobs = bounded_jobs(request.jobs, default=max_jobs, maximum=max_jobs)
 
@@ -105,6 +112,9 @@ def build(
     result = run_command(args, cwd=root, timeout_s=timeout_s, niceness=niceness)
     combined = result.stdout + result.stderr
     diagnostics = parse_compiler_output(combined, workspace_root=root, max_warnings=max_warnings)
+    attach_unparsed_output(
+        diagnostics, combined, failed=result.returncode != 0, workspace_root=root
+    )
     return BuildReport(
         ok=result.returncode == 0,
         preset=preset,

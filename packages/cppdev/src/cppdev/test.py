@@ -67,7 +67,9 @@ def _parse_assertion(message: str) -> AssertionFailure:
     return AssertionFailure(kind="unknown", message=first_line.strip())
 
 
-def _parse_junit(report_path: Path) -> list[TestCaseResult]:
+def _parse_junit(report_path: Path, outputs: dict[str, str] | None = None) -> list[TestCaseResult]:
+    """The cases of a ctest JUnit report; with `outputs`, the output of every failed or
+    crashed case is stored there by name."""
     root = ET.parse(report_path).getroot()  # noqa: S314 - our own ctest output, not untrusted input
     cases: list[TestCaseResult] = []
     for testcase in root.iter("testcase"):
@@ -88,6 +90,9 @@ def _parse_junit(report_path: Path) -> list[TestCaseResult]:
             status = "skipped"
         else:
             status = "passed"
+        if outputs is not None and status in ("failed", "crashed"):
+            system_out = testcase.find("system-out")
+            outputs[name] = (system_out.text or "") if system_out is not None else ""
         cases.append(
             TestCaseResult(name=name, status=status, duration_ms=duration_ms, assertion=assertion)
         )
@@ -186,12 +191,16 @@ def run_tests(
     max_jobs: int | None = None,
     serial_labels: Sequence[str] = (),
     niceness: int | None = None,
+    failure_output: bool = False,
 ) -> TestReport:
     """`ctest`, filtered by name/label (T1), never mutates source (T4).
 
     Bounded like the build: `-j` is the caller's or `jobs_default`, capped at `max_jobs`,
     under `nice -n <niceness>`. Tests carrying a `serial_labels` label run in a pass of
     their own with `-j1`. `timeout_s` covers every pass together.
+
+    `failure_output` keeps the whole output of every failed or crashed test (ctest cuts
+    it at 300 KB otherwise) in the report's `failure_outputs`.
     """
     if shutil.which("ctest") is None:
         raise ToolMissingError("ctest not found on PATH", details={"tool": "ctest"})
@@ -213,6 +222,7 @@ def run_tests(
 
     cases: list[TestCaseResult] = []
     passes: list[TestPass] = []
+    outputs: dict[str, str] | None = {} if failure_output else None
     for planned_pass in planned:
         remaining_s = int(deadline - monotonic())
         if remaining_s <= 0:
@@ -221,7 +231,12 @@ def run_tests(
                 details={"timeout_s": timeout_s, "pass": planned_pass.selection},
             )
         pass_cases, test_pass = _run_pass(
-            request, planned_pass, build_dir=build_dir, timeout_s=remaining_s, niceness=niceness
+            request,
+            planned_pass,
+            build_dir=build_dir,
+            timeout_s=remaining_s,
+            niceness=niceness,
+            outputs=outputs,
         )
         cases += pass_cases
         passes.append(test_pass)
@@ -243,6 +258,7 @@ def run_tests(
         duration_ms=sum(p.duration_ms for p in passes),
         passes=passes,
         cases=cases,
+        failure_outputs=outputs or {},
     )
 
 
@@ -253,6 +269,7 @@ def _run_pass(
     build_dir: Path,
     timeout_s: int,
     niceness: int | None,
+    outputs: dict[str, str] | None = None,
 ) -> tuple[list[TestCaseResult], TestPass]:
     with NamedTemporaryFile(suffix=".xml", delete=False) as tmp:
         junit_path = Path(tmp.name)
@@ -263,10 +280,12 @@ def _run_pass(
         args += planned.label_args
         if planned.jobs is not None:
             args += ["-j", str(planned.jobs)]
+        if outputs is not None:
+            args += ["--test-output-size-failed", "0"]  # 0: never cut
         result = run_command(args, cwd=build_dir, timeout_s=timeout_s, niceness=niceness)
         # Empty when ctest stopped before running anything (e.g. not a build tree).
         has_report = junit_path.is_file() and junit_path.stat().st_size > 0
-        cases = _parse_junit(junit_path) if has_report else []
+        cases = _parse_junit(junit_path, outputs) if has_report else []
     finally:
         junit_path.unlink(missing_ok=True)
     return cases, TestPass(

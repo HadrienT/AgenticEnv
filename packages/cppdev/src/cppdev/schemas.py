@@ -17,13 +17,18 @@ class RelatedLocation(BaseModel):
 
 
 class Diagnostic(BaseModel):
-    """One condensed compiler diagnostic. Never carries a raw multi-hundred-line trace."""
+    """One condensed compiler diagnostic. Never carries a raw multi-hundred-line trace.
+
+    nvcc reports no column; ptxas, nvlink and the linker report no source location at
+    all: `tool` then names who emitted it.
+    """
 
     severity: Severity
-    file: str
-    line: int
-    column: int
+    file: str | None
+    line: int | None
+    column: int | None = None
     code: str | None = None
+    tool: str | None = None
     message: str
     template_trace_omitted: int = 0
     related: list[RelatedLocation] = Field(default_factory=list)
@@ -47,6 +52,11 @@ class DiagnosticsReport(BaseModel):
     errors: list[Diagnostic] = Field(default_factory=list)
     warnings: list[Diagnostic] = Field(default_factory=list)
     truncated_diagnostics: int = 0
+    # Build steps Ninja reported as `FAILED:` (object or target paths).
+    failed_steps: list[str] = Field(default_factory=list)
+    # A failed command whose output held no error the parser knows: its last lines, so
+    # that an unrecognised error is never silently lost.
+    unparsed_output: str | None = None
     log_path: str | None = None
 
 
@@ -142,6 +152,8 @@ class TestReport(BaseModel):
     duration_ms: int
     passes: list[TestPass] = Field(default_factory=list)
     cases: list[TestCaseResult] = Field(default_factory=list)
+    # Whole output of each failed or crashed test, when the caller asked for it.
+    failure_outputs: dict[str, str] = Field(default_factory=dict)
 
 
 class ProjectInfo(BaseModel):

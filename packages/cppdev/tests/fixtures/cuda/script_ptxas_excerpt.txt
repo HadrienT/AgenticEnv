@@ -1,0 +1,40 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece11fold_slicesEPKdilPKiS3_PKhbPdS8_S8_S8_' for 'sm_70'
+ptxas info    : Function properties for _ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece11fold_slicesEPKdilPKiS3_PKhbPdS8_S8_S8_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, 440 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece12fold_batchesEPKdiNS1_9GridOrderElPd' for 'sm_70'
+ptxas info    : Function properties for _ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece12fold_batchesEPKdiNS1_9GridOrderElPd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, 392 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece11fold_trailsEPKiPKdS3_liiNS1_9GridOrderElPdPi' for 'sm_70'
+ptxas info    : Function properties for _ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece11fold_trailsEPKiPKdS3_liiNS1_9GridOrderElPdPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, 432 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece17event_rows_kernelEPKdPKiidS5_S3_iPddS5_S3_i' for 'sm_70'
+ptxas info    : Function properties for _ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece17event_rows_kernelEPKdPKiidS5_S3_iPddS5_S3_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, 444 bytes cmem[0], 88 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece19event_tables_kernelEPKdPKiidS5_S3_PdS6_' for 'sm_70'
+ptxas info    : Function properties for _ZN13quantModeling3gpu41_GLOBAL__N__b49b67d7_9_script_cu_0382dece19event_tables_kernelEPKdPKiidS5_S3_PdS6_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, 416 bytes cmem[0], 88 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu6detail21logical_reduce_kernelINS_18WelfordAccumulatorEdEEvmmmPKT0_PT_' for 'sm_70'
+ptxas info    : Function properties for _ZN13quantModeling3gpu6detail21logical_reduce_kernelINS_18WelfordAccumulatorEdEEvmmmPKT0_PT_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, 192 bytes smem, 392 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu6detail21logical_reduce_kernelINS0_41_GLOBAL__N__b49b67d7_9_script_cu_0382dece9DualStatsILi32EEENS_4dual4DualILi32EEEEEvmmmPKT0_PT_' for 'sm_70'
+ptxas info    : Function properties for _ZN13quantModeling3gpu6detail21logical_reduce_kernelINS0_41_GLOBAL__N__b49b67d7_9_script_cu_0382dece9DualStatsILi32EEENS_4dual4DualILi32EEEEEvmmmPKT0_PT_
+    2784 bytes stack frame, 9272 bytes spill stores, 10352 bytes spill loads
+ptxas info    : Used 32 registers, 2784 bytes cumulative stack size, 6336 bytes smem, 392 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu6detail21logical_reduce_kernelINS0_41_GLOBAL__N__b49b67d7_9_script_cu_0382dece9DualStatsILi8EEENS_4dual4DualILi8EEEEEvmmmPKT0_PT_' for 'sm_70'
+ptxas info    : Function properties for _ZN13quantModeling3gpu6detail21logical_reduce_kernelINS0_41_GLOBAL__N__b49b67d7_9_script_cu_0382dece9DualStatsILi8EEENS_4dual4DualILi8EEEEEvmmmPKT0_PT_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 186 registers, 1728 bytes smem, 392 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu6detail20logical_units_kernelINS1_10ScriptUnitILb0ENS_2mc17InterpretedEventsEEEdEEvmmmmT_PT0_' for 'sm_70'
+ptxas info    : Function properties for _ZN13quantModeling3gpu6detail20logical_units_kernelINS1_10ScriptUnitILb0ENS_2mc17InterpretedEventsEEEdEEvmmmmT_PT0_
+    1664 bytes stack frame, 52 bytes spill stores, 52 bytes spill loads
+ptxas info    : Used 128 registers, 1664 bytes cumulative stack size, 1040 bytes cmem[0], 984 bytes cmem[2]
+ptxas info    : Function properties for __internal_accurate_pow
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compiling entry function '_ZN13quantModeling3gpu6detail20logical_block_kernelINS_18WelfordAccumulatorENS1_10ScriptUnitILb0ENS_2mc17InterpretedEventsEEEEEvmmmT0_PT_' for 'sm_70'
