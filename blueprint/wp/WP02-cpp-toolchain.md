@@ -92,6 +92,8 @@ python3 + pybind11 (pour les bindings du repo cible)
 | `cpp.bench` | Exécution de benchmarks + comparaison à une référence | 1800 s |
 | `cpp.targets` | Liste des cibles, presets, état du build | 30 s |
 
+| `cpp.affected` | quant-modeling's `scripts/test_affected.py`: the tests a change affects, as data (§14) | 5400 s |
+
 The `cuda.*` tools (quant-modeling's GPU backend, issue #99) are described in §13.
 
 ---
@@ -367,3 +369,37 @@ GUIs).
 - [x] A real out-of-bounds write is found by `cuda.sanitize`, with its kernel and line.
 - [x] `cuda.bench`'s row patterns read the five benchmarks' real output (fixtures).
 - [x] `just lint` and `just test` green.
+
+---
+
+## 14. `cpp.affected` (issue #98)
+
+quant-modeling's `scripts/test_affected.py` is the test command its Claude sessions run
+most: it selects the tests a change can affect (Ninja's recorded dependencies, the GPU
+suite when the change reaches the CUDA code, the pytest and web checks it touches),
+builds, and runs them. Since quant-modeling#434 it prints a compact summary itself: one
+line per step, every failure in full, the path of a log with every line of the run.
+`cpp.affected` runs it and returns that summary as data:
+
+- `steps`: name, the script's counts (`passed`, `failed`, `skipped` when it gives them),
+  exit code, duration, and the failures, each with its title, the test it names and its
+  whole output. pytest and vitest print their failures as titles followed by one block
+  of detail for all of them; the tool keeps that block apart, not under the last title.
+- `failed_tests`, `result` ("all passed", "FAILED (GPU suite (all)), exit 8") and
+  `log_path` (the script's log under `<build dir>/test-runs/`).
+- `dry_run`: the `plan`, each step with its command.
+
+Bounds: the script's `--jobs` is `test.jobs_default` capped at `build.parallelism_max`, the
+whole run is under `build.nice`, and it holds the GPU lock (`cuda.lock_file`) since it may
+run the GPU suite. A timeout kills the whole run (the script closes its log on SIGTERM)
+and its message names `test-runs/latest.log`.
+
+The MCP server replaces a result over `max_result_bytes` with `{"truncated": true}`. The
+failures are therefore fitted to `affected.max_failure_output_bytes` (192 KiB): within it
+they are whole; beyond, each keeps its head and its tail and the report says so, the log
+holding every line.
+
+A script that prints no `result:` line (a version before quant-modeling#434, or a crash) is
+not parsed: the report carries its last 60 lines (`unparsed_output`) and the whole output
+goes to `<build dir>/cppdev/logs/`.
+

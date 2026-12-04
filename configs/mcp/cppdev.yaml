@@ -16,6 +16,7 @@ tools_allowlist:
   - cpp.sanitize
   - cpp.coverage
   - cpp.bench
+  - cpp.affected
   - cuda.build
   - cuda.resources
   - cuda.test
@@ -32,6 +33,9 @@ per_tool_timeout_s:
   cpp.sanitize: 1800
   cpp.coverage: 1800
   cpp.bench: 1800
+  # A --pr run: the build, the CPU suite (~2 min), the whole GPU suite at -j1 (~7 to 30
+  # min) and pytest; the GPU lock wait counts too.
+  cpp.affected: 5400
   # CUDA tools (issue #99). A full build-cuda/ rebuild compiles script.cu alone in ~50 s;
   # compute-sanitizer and ncu replay kernels many times over: they target one test or
   # one kernel, never the suite.

@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
 from pathlib import Path
 
 from cppdev.cuda.gpu import gpu_lock, require_gpus
 from cppdev.cuda.schemas import CudaTestFailure, CudaTestReport
-from cppdev.cuda.state import state_path
+from cppdev.outputs import fit_outputs, state_path
 from cppdev.schemas import TestReport, TestRequest
 from cppdev.test import run_tests
 
@@ -18,30 +17,6 @@ _DEFAULT_TIMEOUT_S = 1800
 _OUT_OF_MEMORY_RE = re.compile(
     r"out of memory|cudaErrorMemoryAllocation|CUDA_ERROR_OUT_OF_MEMORY", re.IGNORECASE
 )
-
-
-def fit_outputs(outputs: Sequence[str], budget: int) -> list[tuple[str, int]]:
-    """Each output whole while all of them fit in `budget` bytes; beyond, each is cut to
-    an equal share, its head and tail kept (a gtest failure prints its assertion near the
-    end, the test's setup at the start). Returns (text, bytes omitted) pairs."""
-    if sum(len(o) for o in outputs) <= budget or not outputs:
-        return [(o, 0) for o in outputs]
-    share = max(budget // len(outputs), 512)
-    fitted: list[tuple[str, int]] = []
-    for output in outputs:
-        if len(output) <= share:
-            fitted.append((output, 0))
-            continue
-        head, tail = share // 3, share - share // 3
-        omitted = len(output) - head - tail
-        marker = f"\n[... {omitted} bytes omitted, see log_path ...]\n"
-        fitted.append(
-            (
-                f"{output[:head]}{marker}{output[-tail:]}",
-                omitted,
-            )
-        )
-    return fitted
 
 
 def _write_log(path: Path, report: TestReport) -> None:

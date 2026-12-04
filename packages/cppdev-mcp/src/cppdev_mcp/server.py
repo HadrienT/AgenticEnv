@@ -8,6 +8,7 @@ from mcp.server import MCPServer
 
 from cppdev_mcp.schemas import McpServerConfig
 from cppdev_mcp.tools import (
+    affected,
     analyze,
     bench,
     build,
@@ -41,6 +42,12 @@ _DESCRIPTIONS: dict[str, str] = {
     "cpp.sanitize": "Run an ASan/UBSan-instrumented binary and parse its findings.",
     "cpp.coverage": "Collect gcovr line/function coverage for a build directory.",
     "cpp.bench": "Run a Google Benchmark binary and compare against a reference.",
+    "cpp.affected": (
+        "Build and run the tests a change affects (the project's scripts/test_affected.py: "
+        "working tree by default, pr=True before a pull request) at low priority. Returns "
+        "counts per step, every failed test with its whole output, and the full log's path. "
+        "Prefer it to running test_affected.py in a shell."
+    ),
     "cuda.build": (
         "Build a target of the CUDA build tree (e.g. build-cuda/) at low priority with bounded "
         "parallelism; nvcc, ptxas, nvlink and host-compiler errors are returned whole, "
@@ -86,6 +93,7 @@ _HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {
     "cpp.sanitize": sanitize.sanitize,
     "cpp.coverage": coverage.coverage,
     "cpp.bench": bench.bench,
+    "cpp.affected": affected.affected,
     "cuda.build": cuda.build,
     "cuda.resources": cuda.resources,
     "cuda.test": cuda.test,

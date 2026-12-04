@@ -10,8 +10,9 @@ from pathlib import Path
 import cppdev.cuda.test as cuda_test_mod
 import pytest
 from cppdev.cuda.schemas import GpuStatus
-from cppdev.cuda.test import fit_outputs, run_gpu_tests
+from cppdev.cuda.test import run_gpu_tests
 from cppdev.errors import GpuUnavailableError
+from cppdev.outputs import fit_outputs
 
 needs_cmake = pytest.mark.skipif(
     not (shutil.which("cmake") and shutil.which("ctest")), reason="needs cmake and ctest"

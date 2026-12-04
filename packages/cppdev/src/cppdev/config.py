@@ -157,12 +157,28 @@ class CudaConfig(_Strict):
     bench: CudaBenchConfig = Field(default_factory=CudaBenchConfig)
 
 
+class AffectedConfig(_Strict):
+    """`cpp.affected` (issue #98): the project's own "tests a change affects" script."""
+
+    # The script, relative to the project root, and the interpreter that runs it
+    # (relative to the root too; `python3` on PATH when it does not exist).
+    script: str = "scripts/test_affected.py"
+    python: str = ".venv/bin/python"
+    # The run can reach the GPU tests: it takes `cuda.lock_file` like the cuda.* tools.
+    gpu_lock: bool = True
+    # Inline output of the failures, all together. The MCP server drops a result over its
+    # `max_result_bytes` (256 KiB) entirely: beyond this budget each failure keeps its
+    # head and tail, and the script's own log has everything.
+    max_failure_output_bytes: int = Field(default=196_608, ge=4096)
+
+
 class CppdevConfig(_Strict):
     diagnostics: DiagnosticsConfig = Field(default_factory=DiagnosticsConfig)
     build: BuildConfig = Field(default_factory=BuildConfig)
     test: TestConfig = Field(default_factory=TestConfig)
     bench: BenchConfig = Field(default_factory=BenchConfig)
     cuda: CudaConfig = Field(default_factory=CudaConfig)
+    affected: AffectedConfig = Field(default_factory=AffectedConfig)
 
 
 def load_cppdev_config() -> CppdevConfig:

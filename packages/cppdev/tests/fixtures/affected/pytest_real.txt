@@ -1,0 +1,20 @@
+1 changed file(s); build dir build; level 1
+pytest: scripts/tests/test_zz_cppdev_demo.py
+== pytest: 1 passed, 1 failed, exit 1, 0 s
+   FAILED scripts/tests/test_zz_cppdev_demo.py::test_fails_with_detail - assert ...
+     =================================== FAILURES ===================================
+     ____________________________ test_fails_with_detail ____________________________
+
+         def test_fails_with_detail():
+             expected, actual = 0.123456789012345, 0.123456789012346
+             print("long diagnostic line " * 3)
+     >       assert expected == actual
+     E       assert 0.123456789012345 == 0.123456789012346
+
+     scripts/tests/test_zz_cppdev_demo.py:8: AssertionError
+     ----------------------------- Captured stdout call -----------------------------
+     long diagnostic line long diagnostic line long diagnostic line 
+     =========================== short test summary info ============================
+     FAILED scripts/tests/test_zz_cppdev_demo.py::test_fails_with_detail - assert ...
+full log: build/test-runs/20261204-213526.log
+result: FAILED (pytest), exit 1

@@ -23,8 +23,8 @@ from cppdev.cuda.schemas import (
     RuleFinding,
     TransferTime,
 )
-from cppdev.cuda.state import state_path
 from cppdev.errors import ToolMissingError, ToolRunError
+from cppdev.outputs import state_path
 from cppdev.runner import run_command
 
 _STATS_TIMEOUT_S = 300

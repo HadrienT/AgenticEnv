@@ -30,6 +30,15 @@ bench:
   gpu_busy_threshold_pct: 5.0  # above this, bench results are flagged llama_server_busy
   default_threshold_pct: 10.0  # regression if slower than reference by more than this
 
+# cpp.affected (issue #98): quant-modeling's scripts/test_affected.py, which picks the tests
+# a change affects, builds, runs them and prints a compact summary (quant-modeling#434).
+# Its -j is test.jobs_default capped at build.parallelism_max, under build.nice.
+affected:
+  script: scripts/test_affected.py
+  python: .venv/bin/python
+  gpu_lock: true                # it may run the GPU suite: one GPU run at a time (cuda.lock_file)
+  max_failure_output_bytes: 196608   # under the MCP server's 256 KiB result cap; the log has all
+
 # CUDA tools (issue #99): quant-modeling's GPU backend, src/gpu/, on the server's two V100s.
 # The CI has no GPU: these only ever run here. Builds keep build.parallelism_max and
 # build.nice; GPU runs keep build.nice and go one at a time (lock_file).

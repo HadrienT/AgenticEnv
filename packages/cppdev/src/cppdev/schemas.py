@@ -246,3 +246,52 @@ class BenchReport(BaseModel):
     ok: bool
     results: list[BenchResult] = Field(default_factory=list)
     llama_server_busy: bool = False
+
+
+# --- cpp.affected (issue #98) ---------------------------------------------------------------
+
+
+class AffectedFailure(BaseModel):
+    # The script's title for the failure ("FAILED Suite.Test (Failed)", a failed ninja
+    # command), None for a block of output alone (pytest's FAILURES section).
+    title: str | None = None
+    # The failed test's name when the title names one.
+    test: str | None = None
+    # Printed in full by the script; cut (head and tail kept) only beyond the report's
+    # budget, `output_omitted_bytes` saying how much, the log having everything.
+    output: str = ""
+    output_omitted_bytes: int = 0
+
+
+class AffectedStep(BaseModel):
+    name: str  # "build (...)", "CPU suite (all)", "GPU suites", "pytest", "web lint"…
+    summary: str  # the script's counts: "1638 passed, 1 failed, 3 skipped", "ok, 7 step(s)"
+    passed: int | None = None
+    failed: int | None = None
+    skipped: int | None = None
+    exit_code: int = 0
+    duration_s: int | None = None
+    failures: list[AffectedFailure] = Field(default_factory=list)
+
+
+class AffectedReport(BaseModel):
+    ok: bool
+    exit_code: int
+    level: str | None = None  # "1", "2 (--pr)"
+    changed_files: int | None = None
+    build_dir: str | None = None
+    # What the script chose to run and why ("CPU: the whole suite (level 2)", …).
+    selection: list[str] = Field(default_factory=list)
+    steps: list[AffectedStep] = Field(default_factory=list)
+    failed_tests: list[str] = Field(default_factory=list)
+    result: str | None = None  # "all passed", "FAILED (GPU suite (all)), exit 8"
+    log_path: str | None = None  # the whole run, every line of every step
+    jobs: int | None = None
+    nice: int | None = None
+    duration_ms: int = 0
+    # --dry-run: the steps the script would run, with their commands.
+    plan: list[str] = Field(default_factory=list)
+    # The script printed no summary this tool can read (a version before
+    # quant-modeling#434, or a crash): the last lines of its output; `log_path` has all.
+    unparsed_output: str | None = None
+    note: str | None = None
