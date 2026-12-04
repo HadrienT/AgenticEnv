@@ -172,7 +172,9 @@ def render_equation(latex: str, number: str | None) -> str:
     return f"$$ {latex} $$" + (f" ({number})" if number else "")
 
 
-def _render_block(block: ContentBlock) -> str:
+def render_block(block: ContentBlock) -> str:
+    """A block as chunks and section texts carry it: prose as is, a display equation
+    as `$$ latex $$ (number)`, a table with its caption."""
     if block.kind == "equation" and block.equation is not None:
         return render_equation(block.equation.latex, block.equation.equation_number)
     if block.kind == "table":
@@ -347,7 +349,7 @@ class SectionChunker:
                 if section is not None and section.level > 1:
                     heading = f"{'#' * section.level} {section.title}"
                     parts.append(_Piece(heading, approx_tokens(heading), None))
-            rendered = _render_block(block)
+            rendered = render_block(block)
             if not rendered.strip():
                 continue
             cost = approx_tokens(rendered)

@@ -57,6 +57,9 @@ class VerificationReport(BaseModel):
     chunks_missing_embeddings: int
     chunks_missing_required_section: int
     equations_orphaned: int
+    # Sections whose text was never stored (ingested before migration 0012): fixed by
+    # `kbase backfill-sections`, or by re-ingesting the document.
+    sections_missing_content: int = 0
 
     @property
     def ok(self) -> bool:
@@ -65,6 +68,7 @@ class VerificationReport(BaseModel):
             and self.chunks_missing_embeddings == 0
             and self.chunks_missing_required_section == 0
             and self.equations_orphaned == 0
+            and self.sections_missing_content == 0
         )
 
 
@@ -109,7 +113,12 @@ def verify(
         )
     ).scalar_one()
 
+    sections_missing_content = session.execute(
+        text("SELECT count(*) FROM kb.sections WHERE content IS NULL")
+    ).scalar_one()
+
     return VerificationReport(
+        sections_missing_content=sections_missing_content,
         dimension_ok=dimension_ok,
         chunks_missing_embeddings=chunks_missing_embeddings,
         chunks_missing_required_section=chunks_missing_required_section,

@@ -31,6 +31,12 @@ def _current_config() -> McpServerConfig:
     return _config
 
 
+def max_result_bytes() -> int:
+    """The size past which a tool's data is replaced by a truncation marker (M5): a tool
+    that can shorten its own result keeps under it instead."""
+    return _current_config().max_result_bytes
+
+
 def caller() -> str | None:
     """Who is calling, for the invocation log: `AGX_MCP_CALLER` when the client's MCP
     config sets it, otherwise the directory the client started the server from. `uv run

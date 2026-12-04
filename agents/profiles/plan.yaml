@@ -6,6 +6,7 @@ mcp_tools:                      # allowlist stricte
   - kb.search
   - kb.get_document
   - kb.get_equation
+  - kb.get_section
   - mem.recall
   - mem.list_procedures
   - mem.get_procedure

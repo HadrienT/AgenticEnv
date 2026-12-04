@@ -1,21 +1,36 @@
-"""Single-item lookups backing `kb.get_document` / `kb.get_equation` / `kb.list_topics`
-(blueprint/wp/WP06-kbase-mcp.md §1). Fixed queries only — no dynamic filter ever reaches
-SQL here, so there is no allowlist to enforce (unlike `retrieval.filters`)."""
+"""Single-item lookups backing `kb.get_document` / `kb.get_equation` / `kb.get_section` /
+`kb.list_topics` (blueprint/wp/WP06-kbase-mcp.md §1, issue #92). Fixed queries only — no
+dynamic filter ever reaches SQL here, so there is no allowlist to enforce (unlike
+`retrieval.filters`)."""
 
 from __future__ import annotations
 
+import uuid
 from datetime import date, datetime
 
 from corelib.errors import NotFoundError, ValidationError
+from corelib.hashing import sha256_obj
 from corelib.time import utc_now
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from kbase.contextual import PATH_SEPARATOR
-from kbase.regulatory import matches_prefix
+from kbase.regulatory import matches_prefix, paragraph_id
 from kbase.retrieval.store import load_section_paths
 from kbase.schemas import Citation, DocumentMeta, Equation, Section
+from kbase.sections import (
+    DEFAULT_MAX_CHARS,
+    MIN_MAX_CHARS,
+    SectionNode,
+    assemble,
+    number_matches,
+    page,
+    path_key,
+)
+from kbase.sections import (
+    section_number as number_of,
+)
 
 
 class DocumentDetail(BaseModel):
@@ -142,10 +157,12 @@ def get_document(
     section_rows = session.execute(
         text(
             "SELECT id, parent_id, level, ordinal, title, page_start, page_end, path "
-            "FROM kb.sections WHERE document_version_id = :dv_id ORDER BY ordinal"
+            "FROM kb.sections WHERE document_version_id = :dv_id"
         ),
         {"dv_id": row.id},
     ).all()
+    # `ordinal` is the rank among siblings: the tree path gives document order.
+    section_rows = sorted(section_rows, key=lambda r: path_key(r.path))
     sections = [
         Section(
             section_id=str(r.id),
@@ -506,3 +523,294 @@ def list_documents(
         for r in rows[:_LIST_DOCUMENTS_LIMIT]
     ]
     return DocumentListing(documents=entries, truncated=len(rows) > _LIST_DOCUMENTS_LIMIT)
+
+
+class SectionRef(BaseModel):
+    section_id: str
+    path: str  # position in the section tree (`1.4.5`), not the printed number
+    number: str | None  # what the document prints (`3.5`, `12.2.5`, `MAR21.4`)
+    title: str
+    level: int
+
+
+class SectionText(BaseModel):
+    """One part of a section's text (`kb.get_section`, issue #92). `content` starts at
+    `offset` in the whole text (`total_chars` long); `next_offset` is where the next
+    part starts, None once the end is reached."""
+
+    doc_key: str
+    document_version_id: str
+    section: SectionRef
+    section_path: str
+    include_subsections: bool
+    subsections: list[SectionRef]
+    page_start: int | None
+    page_end: int | None
+    content: str
+    offset: int
+    next_offset: int | None
+    total_chars: int
+    truncated: bool
+    citation: Citation
+
+
+class SectionDocument(BaseModel):
+    """A section's whole text and what describes it; `part` cuts it to one response."""
+
+    doc_key: str
+    document_version_id: str
+    section: SectionRef
+    section_path: str
+    include_subsections: bool
+    subsections: list[SectionRef]
+    page_start: int | None
+    page_end: int | None
+    text: str
+    citation: Citation
+
+    def part(self, *, offset: int = 0, max_chars: int = DEFAULT_MAX_CHARS) -> SectionText:
+        if not 0 <= offset <= len(self.text):
+            raise ValidationError(
+                f"offset must be between 0 and {len(self.text)}, the section's length",
+                details={"offset": offset, "total_chars": len(self.text)},
+            )
+        if max_chars < MIN_MAX_CHARS:
+            raise ValidationError(
+                f"max_chars must be at least {MIN_MAX_CHARS}", details={"max_chars": max_chars}
+            )
+        content, next_offset = page(self.text, offset, max_chars)
+        return SectionText(
+            **self.model_dump(exclude={"text"}),
+            content=content,
+            offset=offset,
+            next_offset=next_offset,
+            total_chars=len(self.text),
+            truncated=next_offset is not None,
+        )
+
+
+_MAX_LISTED_CANDIDATES = 10
+
+
+def read_section(
+    session: Session,
+    *,
+    section_id: str | None = None,
+    doc_key: str | None = None,
+    section_number: str | None = None,
+    include_subsections: bool = True,
+) -> SectionDocument:
+    """The full text of one section, its subsections included unless told otherwise,
+    with its equations and tables inline. Identified by `section_id` (a search result's
+    `citation.section`, or `get_document`), or by `doc_key` + the number the document
+    prints for it (`3.5`, `12.2.5`, `MAR21.4`) in the latest version."""
+    if section_id is not None:
+        if section_number is not None:
+            raise ValidationError(
+                "give section_id, or doc_key with section_number, not both",
+                details={"section_id": section_id, "section_number": section_number},
+            )
+        try:
+            section_id = str(uuid.UUID(section_id))
+        except ValueError as exc:
+            raise ValidationError(
+                f"{section_id!r} is not a section id: take citation.section from a search "
+                "result or section_id from kb.get_document, or give doc_key + section_number",
+                details={"section_id": section_id},
+            ) from exc
+        dv_id = session.execute(
+            text("SELECT document_version_id FROM kb.sections WHERE id = CAST(:id AS uuid)"),
+            {"id": section_id},
+        ).scalar_one_or_none()
+        if dv_id is None:
+            raise NotFoundError(
+                "section not found (a re-ingested document gets new section ids: search "
+                "again or use doc_key + section_number)",
+                details={"section_id": section_id},
+            )
+    elif doc_key is not None and section_number is not None:
+        dv_id = session.execute(
+            text(
+                "SELECT dv.id FROM kb.document_versions dv "
+                "JOIN kb.documents d ON d.id = dv.document_id WHERE d.doc_key = :doc_key "
+                "ORDER BY dv.ingestion_date DESC LIMIT 1"
+            ),
+            {"doc_key": doc_key},
+        ).scalar_one_or_none()
+        if dv_id is None:
+            raise NotFoundError("document not found", details={"doc_key": doc_key})
+    else:
+        raise ValidationError(
+            "either section_id, or doc_key and section_number together, is required",
+            details={
+                "section_id": section_id,
+                "doc_key": doc_key,
+                "section_number": section_number,
+            },
+        )
+
+    head = session.execute(
+        text(
+            "SELECT dv.id, dv.ingestion_date, d.doc_key, d.title, d.authors, d.year, "
+            " d.doc_type, d.source_url, d.collection, d.jurisdiction "
+            "FROM kb.document_versions dv JOIN kb.documents d ON d.id = dv.document_id "
+            "WHERE dv.id = :dv_id"
+        ),
+        {"dv_id": dv_id},
+    ).one()
+    if doc_key is not None and head.doc_key != doc_key:
+        raise ValidationError(
+            f"section {section_id} belongs to {head.doc_key}, not {doc_key}",
+            details={"section_id": section_id, "doc_key": doc_key},
+        )
+
+    rows = session.execute(
+        text(
+            "SELECT id, parent_id, level, title, path, page_start, page_end "
+            "FROM kb.sections WHERE document_version_id = :dv_id"
+        ),
+        {"dv_id": dv_id},
+    ).all()
+    nodes = {
+        str(r.id): SectionNode(
+            section_id=str(r.id),
+            parent_id=str(r.parent_id) if r.parent_id else None,
+            level=r.level,
+            title=r.title,
+            path=r.path,
+        )
+        for r in rows
+    }
+    pages = {str(r.id): (r.page_start, r.page_end) for r in rows}
+
+    if section_id is not None:
+        root = nodes[section_id]
+    else:
+        assert section_number is not None
+        matches = sorted(
+            (n for n in nodes.values() if number_matches(section_number, number_of(n.title))),
+            key=lambda n: path_key(n.path),
+        )
+        if not matches:
+            raise NotFoundError(
+                f"no section numbered {section_number!r} in {head.doc_key}: kb.get_document "
+                "lists its section titles and ids",
+                details={"doc_key": head.doc_key, "section_number": section_number},
+            )
+        if len(matches) > 1:
+            listed = "; ".join(
+                f"{n.title} (section_id {n.section_id})" for n in matches[:_MAX_LISTED_CANDIDATES]
+            )
+            raise ValidationError(
+                f"{len(matches)} sections of {head.doc_key} are numbered {section_number!r}, "
+                f"pass the section_id of the one wanted: {listed}",
+                details={"doc_key": head.doc_key, "section_number": section_number},
+            )
+        root = matches[0]
+
+    children: dict[str, list[SectionNode]] = {}
+    for node in nodes.values():
+        if node.parent_id is not None:
+            children.setdefault(node.parent_id, []).append(node)
+    descendants: list[SectionNode] = []
+    stack = list(children.get(root.section_id, []))
+    while stack:
+        node = stack.pop()
+        descendants.append(node)
+        stack.extend(children.get(node.section_id, []))
+    descendants.sort(key=lambda n: path_key(n.path))
+    included = [root, *descendants] if include_subsections else [root]
+
+    contents: dict[str, str | None] = {
+        str(r.id): r.content
+        for r in session.execute(
+            text("SELECT id, content FROM kb.sections WHERE id = ANY(CAST(:ids AS uuid[]))"),
+            {"ids": [n.section_id for n in included]},
+        ).all()
+    }
+    if any(contents.get(n.section_id) is None for n in included):
+        raise NotFoundError(
+            f"the section texts of {head.doc_key} are not stored: it was ingested before "
+            "they were kept (an operator runs `kbase backfill-sections`)",
+            details={"doc_key": head.doc_key, "section_id": root.section_id},
+        )
+    full_text = assemble(included, {k: v for k, v in contents.items() if v is not None})
+
+    titles: list[str] = []
+    current: SectionNode | None = root
+    while current is not None:
+        if current.level > 1:
+            titles.insert(0, current.title)
+        current = nodes.get(current.parent_id) if current.parent_id else None
+    section_path = PATH_SEPARATOR.join(titles)
+
+    page_starts = [p for n in included if (p := pages[n.section_id][0]) is not None]
+    page_ends = [p for n in included if (p := pages[n.section_id][1]) is not None]
+    validity = session.execute(
+        text(
+            "SELECT valid_from, valid_until FROM kb.chunks "
+            "WHERE document_version_id = :dv_id ORDER BY ordinal LIMIT 1"
+        ),
+        {"dv_id": dv_id},
+    ).first()
+
+    def ref(node: SectionNode) -> SectionRef:
+        return SectionRef(
+            section_id=node.section_id,
+            path=node.path,
+            number=number_of(node.title),
+            title=node.title,
+            level=node.level,
+        )
+
+    citation = Citation(
+        document=head.title,
+        authors=list(head.authors) if head.authors else [],
+        year=head.year,
+        section=root.section_id,
+        page=min(page_starts) if page_starts else None,
+        equation_number=None,
+        source_url=head.source_url,
+        sha256=sha256_obj(full_text),
+        doc_key=head.doc_key,
+        ingested_at=head.ingestion_date,
+        section_path=section_path or None,
+        paragraph_ids=[pid for n in included if (pid := paragraph_id(n.title)) is not None],
+        collection=head.collection,
+        jurisdiction=head.jurisdiction,
+        doc_type=head.doc_type,
+        valid_from=validity.valid_from if validity else None,
+        valid_until=validity.valid_until if validity else None,
+    )
+    return SectionDocument(
+        doc_key=head.doc_key,
+        document_version_id=str(head.id),
+        section=ref(root),
+        section_path=section_path,
+        include_subsections=include_subsections,
+        subsections=[ref(n) for n in descendants],
+        page_start=min(page_starts) if page_starts else None,
+        page_end=max(page_ends) if page_ends else None,
+        text=full_text,
+        citation=citation,
+    )
+
+
+def get_section(
+    session: Session,
+    *,
+    section_id: str | None = None,
+    doc_key: str | None = None,
+    section_number: str | None = None,
+    include_subsections: bool = True,
+    offset: int = 0,
+    max_chars: int = DEFAULT_MAX_CHARS,
+) -> SectionText:
+    """`read_section`, cut to the part starting at `offset` (see `SectionDocument.part`)."""
+    return read_section(
+        session,
+        section_id=section_id,
+        doc_key=doc_key,
+        section_number=section_number,
+        include_subsections=include_subsections,
+    ).part(offset=offset, max_chars=max_chars)

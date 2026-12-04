@@ -27,6 +27,11 @@ valuation), ground it in the knowledge base, never in memory: `kb.search` with
 every paragraph of a document. Rules differ between jurisdictions: cite the
 jurisdiction and paragraph id of each rule in comments and in your answer.
 
+When code implements a method from a paper or a book, read the source in full, not
+a search excerpt: `kb.get_section` with a search result's `citation.section` (or the
+doc_key and the section number the document prints, `3.5`) returns the whole section
+with its equations.
+
 Work in English: the knowledge base is in English, so write every `kb.search` query
 in English whatever the language of the question (translate the user's terms: `Bâle`
 → Basel, `décote` → haircut, `marge initiale` → initial margin), and answer in English.
