@@ -241,12 +241,15 @@ def run_tests(
         cases += pass_cases
         passes.append(test_pass)
 
+    note = _empty_selection_note(request, build_dir) if not cases else None
     passed = sum(1 for c in cases if c.status == "passed")
     failed = sum(1 for c in cases if c.status == "failed")
     skipped = sum(1 for c in cases if c.status == "skipped")
     crashed = sum(1 for c in cases if c.status == "crashed")
     return TestReport(
-        ok=all(p.exit_code == 0 for p in passes),
+        # A run that selects no test is not a green run (a filter typo looks like one).
+        # One pass may be empty (the serial `gpu` pass of a CPU-only filter); all may not.
+        ok=bool(cases) and all(p.exit_code == 0 for p in passes),
         preset=request.preset,
         build_dir=str(build_dir),
         nice=niceness,
@@ -259,7 +262,30 @@ def run_tests(
         passes=passes,
         cases=cases,
         failure_outputs=outputs or {},
+        note=note,
     )
+
+
+def _empty_selection_note(request: TestRequest, build_dir: Path) -> str:
+    parts = [
+        f"{flag} '{value}'"  # as given: repr() would double the backslashes
+        for flag, value in (
+            ("-R", request.filter),
+            ("-L", request.label),
+            ("-LE", request.exclude_label),
+        )
+        if value is not None
+    ]
+    selection = ", ".join(parts) if parts else "no filter"
+    note = f"no test matched ({selection}) in {build_dir}: nothing ran"
+    if request.filter is not None and "\\\\" in request.filter:
+        note += (
+            "; the filter holds a doubled backslash, which ctest reads as a literal "
+            'backslash: `^Suite\\.` is written `"^Suite\\\\."` in JSON, once'
+        )
+    elif parts:
+        note += f"; `ctest --test-dir {build_dir} -N` lists the tests"
+    return note
 
 
 def _run_pass(

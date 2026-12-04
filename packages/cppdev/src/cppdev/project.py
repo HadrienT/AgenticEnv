@@ -5,7 +5,7 @@ import re
 from collections.abc import Sequence
 from pathlib import Path
 
-from cppdev.errors import ProjectDiscoveryError
+from cppdev.errors import ProjectDiscoveryError, ToolRunError
 from cppdev.runner import run_command
 from cppdev.schemas import ProjectInfo
 
@@ -182,19 +182,96 @@ def read_cmake_cache(build_dir: Path) -> dict[str, str]:
     return entries
 
 
-def list_targets(build_dir: Path, *, timeout_s: int = 30) -> list[str]:
-    """Generator-agnostic target listing via the synthetic `help` target CMake always creates."""
+# Targets every CMake tree has, and CTest's dashboard targets (`include(CTest)`): not the
+# project's own, never what a caller wants to build.
+_BUILTIN_TARGETS = frozenset(
+    {
+        "all", "clean", "depend", "help", "test", "edit_cache", "rebuild_cache",
+        "install", "install/local", "install/strip", "list_install_components",
+        "package", "package_source",
+    }
+)  # fmt: skip
+_DASHBOARD_RE = re.compile(
+    r"^(?:Experimental|Nightly|Continuous)"
+    r"(?:Start|Update|Configure|Build|Test|Coverage|MemCheck|MemoryCheck|Submit)?$"
+)
+# Makefile generators list each object file too: `... src/main.cpp.o`, `.i`, `.s`.
+_OBJECT_SUFFIXES = (".o", ".obj", ".i", ".s")
+
+# Ninja: CMake writes one link rule per target, `<LANG>_<KIND>_LINKER__<target>_<config>`,
+# and one `cmake_object_order_depends_target_<target>` phony per target that compiles
+# sources; a custom target is a phony `<target>` built from `CMakeFiles/<target>`.
+_NINJA_LINKER_RE = re.compile(
+    r"^\w+?_(?:EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY)_LINKER__"
+    r"(?P<name>.+)_(?P<config>[^_]*)$"
+)
+_NINJA_OBJECT_ORDER = "cmake_object_order_depends_target_"
+_NINJA_CUSTOM_RE = re.compile(r"(?:^|/)CMakeFiles/(?P<name>[^/]+)$")
+
+
+def _is_project_target(name: str) -> bool:
+    return (
+        name not in _BUILTIN_TARGETS
+        and _DASHBOARD_RE.match(name) is None
+        and "/" not in name
+        and not name.endswith(_OBJECT_SUFFIXES)
+    )
+
+
+def _help_targets(build_dir: Path, *, timeout_s: int) -> list[str]:
+    """Makefile generators: `cmake --build <dir> --target help` prints `... <target>`."""
     args = ["cmake", "--build", str(build_dir), "--target", "help"]
     result = run_command(args, cwd=build_dir, timeout_s=timeout_s)
     targets: list[str] = []
     for line in result.stdout.splitlines():
         stripped = line.strip()
         if stripped.startswith("...") and len(stripped) > 3:
-            name = stripped[3:].strip()
-            name = name.split(" ", 1)[0]
+            name = stripped[3:].strip().split(" ", 1)[0]
             if name:
                 targets.append(name)
     return targets
+
+
+def _ninja_targets(build_dir: Path, ninja: str, *, timeout_s: int) -> list[str]:
+    """Ninja: its `help` lists only the outputs nothing else depends on (not the
+    executables `all` depends on); `ninja -t targets all` lists every output with the
+    rule that builds it, from which the CMake targets are read."""
+    result = run_command([ninja, "-C", str(build_dir), "-t", "targets", "all"], cwd=build_dir,
+                         timeout_s=timeout_s)  # fmt: skip
+    if result.returncode != 0:
+        tail = " | ".join((result.stdout + result.stderr).strip().splitlines()[-5:])
+        raise ToolRunError(
+            f"ninja -t targets failed in {build_dir}: {tail}", details={"build_dir": str(build_dir)}
+        )
+    targets: list[str] = []
+    phony: set[str] = set()
+    custom: list[str] = []
+    for line in result.stdout.splitlines():
+        output, sep, rule = line.rpartition(": ")
+        if not sep:
+            continue
+        if output.startswith(_NINJA_OBJECT_ORDER):
+            targets.append(output.removeprefix(_NINJA_OBJECT_ORDER))
+        elif (linker := _NINJA_LINKER_RE.match(rule)) is not None:
+            targets.append(linker.group("name"))
+        elif rule == "phony" and "/" not in output:
+            phony.add(output)
+        elif rule == "CUSTOM_COMMAND" and (m := _NINJA_CUSTOM_RE.search(output)) is not None:
+            custom.append(m.group("name"))
+    return targets + [name for name in custom if name in phony]
+
+
+def list_targets(build_dir: Path, *, timeout_s: int = 30) -> list[str]:
+    """The project's own targets (executables, libraries, custom targets), sorted, under
+    either generator: CMake's built-in and CTest dashboard targets and object files left
+    out."""
+    cache = read_cmake_cache(build_dir)
+    if "Ninja" in cache.get("CMAKE_GENERATOR", ""):
+        ninja = cache.get("CMAKE_MAKE_PROGRAM") or "ninja"
+        names = _ninja_targets(build_dir, ninja, timeout_s=timeout_s)
+    else:
+        names = _help_targets(build_dir, timeout_s=timeout_s)
+    return sorted({name for name in names if _is_project_target(name)})
 
 
 def describe_project(
