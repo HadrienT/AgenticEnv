@@ -1,0 +1,17 @@
+# Eighth arXiv wave for quant-modeling (2026-12-04): SLV calibration beyond the
+# particle method, for issue #432 (SLV misprices its own surface). Both ids were
+# checked absent from the base; the other references of that review (Muguruza
+# 2019, Cozma et al. 2017, Guo-Loeper-Wang 2019, Reisinger-Tsianni 2023/2025,
+# Guyon & Henry-Labordere 2011) were already in it.
+#
+#   uv run kbase harvest --profile configs/harvest/quant-modeling-wave8.yaml --dry-run
+#   uv run kbase harvest --profile configs/harvest/quant-modeling-wave8.yaml
+#   uv run kbase ingest --target documents/manifest-arxiv.yaml
+name: quant-modeling-wave8
+sort_by: relevance
+queries:
+  # 1904.04554 Henry-Labordere, from (martingale) Schrodinger bridges to a new class of SV models
+  # 2510.10860 martingale optimal transport and martingale Schrodinger bridges for SV calibration
+  - topic: volatility-local
+    query: 'id:1904.04554 OR id:2510.10860'
+    max_results: 2
