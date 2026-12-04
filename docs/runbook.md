@@ -178,17 +178,16 @@ bash infra/scripts/purge-test-residue.sh           # shows what would go
 bash infra/scripts/purge-test-residue.sh --apply
 ```
 
-Real search (about 2 hours on CPU, resumable, the old vectors stay until the end;
-recall@5 goes from 0.75 to 0.93, see WP13):
+Search runs on the model servers `agenticenv-embed@embed` and `agenticenv-embed@rerank`
+(bge-m3 and bge-reranker-v2-m3, see WP19). `configs/kbase.yaml` and `configs/agentmem.yaml`
+are the production configurations, read by every command and service: no variable to set.
+`kbase ingest` and the kbase MCP server refuse a base indexed with another model than
+the configuration's. To change the embedding model, edit the configuration, then
+re-embed (resumable, the old vectors stay until the end):
 
 ```bash
-AGX_KBASE_CONFIG=kbase-bge.yaml uv run kbase reindex --model bge-m3 --replace
-AGX_AGENTMEM_CONFIG=agentmem-bge.yaml uv run agentmem reembed   # vectors of the old model
-mkdir -p ~/.config/agenticenv
-cat > ~/.config/agenticenv/models.env <<ENV
-AGX_KBASE_CONFIG=kbase-bge.yaml
-AGX_AGENTMEM_CONFIG=agentmem-bge.yaml
-ENV
+uv run kbase reindex --model <model_name> --replace
+uv run agentmem reembed
 systemctl --user restart agenticenv-mcp@kbase agenticenv-mcp@agentmem agenticenv-bridge
 ```
 

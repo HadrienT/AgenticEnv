@@ -12,7 +12,10 @@ from kbase.schemas import COLLECTIONS, JURISDICTIONS
 
 
 class EmbeddingsConfig(BaseModel):
-    provider: str
+    # Only a real model server: the hashing embedder of the tests is not configurable, so
+    # no command can fill the base with vectors that mean nothing (it happened three times,
+    # from a shell that did not select the production file).
+    provider: Literal["http"]
     model_name: str
     model_version: str
     dim: int
@@ -41,7 +44,7 @@ class ChunkingConfig(BaseModel):
 
 
 class RerankConfig(BaseModel):
-    provider: str
+    provider: Literal["http", "none"]
     model_name: str
     top_k: int
     # How many fused candidates the reranker sees: with no more than `k`, it can only
@@ -223,5 +226,6 @@ class KbaseConfig(BaseModel):
 
 
 def load_kbase_config() -> KbaseConfig:
-    """`AGX_KBASE_CONFIG` picks another file of `configs/`, e.g. `kbase-bge.yaml`."""
+    """`configs/kbase.yaml`, the production configuration; `AGX_KBASE_CONFIG` may name
+    another file of `configs/` for an experiment."""
     return load_yaml_config(os.environ.get("AGX_KBASE_CONFIG", "kbase.yaml"), KbaseConfig)

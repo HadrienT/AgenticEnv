@@ -1,6 +1,6 @@
 """`Reranker` extension point. `HttpReranker` is the real cross-encoder, behind a
 local `llama-server --reranking`. `LexicalOverlapReranker` scores by token overlap
-(Jaccard): deterministic and offline, for tests, but it favours short chunks.
+(Jaccard): deterministic and offline, for tests only (no configuration selects it).
 """
 
 from __future__ import annotations

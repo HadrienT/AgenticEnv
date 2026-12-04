@@ -118,18 +118,21 @@ def build_server(config: McpServerConfig) -> MCPServer:
     return server
 
 
-def _check_embeddings_dimension(expected_dim: int) -> None:
+def _check_embeddings(expected_dim: int, model_name: str, model_version: str) -> None:
     """Boot-time guard (WP06 §6): refuse to start if `embeddings.dim` disagrees with
-    the database's `vector(D)` column. Never a warning — this is a CRITICAL misconfiguration."""
+    the database's `vector(D)` column, or if the base holds no vector of the configured
+    model (vector search would find nothing). Never a warning — this is a CRITICAL
+    misconfiguration."""
     from corelib.db import session_scope
     from corelib.errors import ConfigError
     from corelib.logging import get_logger
-    from kbase.ingestion.writer import assert_dimension_matches
+    from kbase.ingestion.writer import assert_dimension_matches, assert_model_matches
 
     logger = get_logger(__name__)
     try:
         with session_scope() as session:
             assert_dimension_matches(session, expected_dim)
+            assert_model_matches(session, model_name, model_version)
     except ConfigError as exc:
         logger.critical("refusing to start: %s", exc.message)
         raise SystemExit(1) from exc
@@ -141,7 +144,8 @@ def main() -> None:
     from kbase.config import load_kbase_config
 
     config = load_yaml_config("mcp/kbase.yaml", McpServerConfig)
-    _check_embeddings_dimension(load_kbase_config().embeddings.dim)
+    embeddings = load_kbase_config().embeddings
+    _check_embeddings(embeddings.dim, embeddings.model_name, embeddings.model_version)
     server = build_server(config)
     run_server(server, transport=config.transport, host=config.host, port=config.port)
 
