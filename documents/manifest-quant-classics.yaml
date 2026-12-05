@@ -206,3 +206,14 @@ documents:
     doc_type: research_paper
     topic: cva-xva
     license: author's copy of January 2010 (Risk, 2010), read through OCR (its text layer is unreadable); copy supplied by the maintainer; local copy, not redistributed
+
+  # --- Copies supplied by the maintainer (2026-12-05) ---
+  - doc_key: kruse-noegel-2005-forward-start-heston
+    path: classics/kruse-noegel-2005-forward-start-heston.pdf
+    title: On the pricing of forward starting options in Heston's model on stochastic volatility
+    authors: [Susanne Kruse, Ulrich Nögel]
+    year: 2005
+    doc_type: research_paper
+    topic: volatility-heston
+    source_url: https://doi.org/10.1007/s00780-004-0146-3
+    license: published version (Finance and Stochastics 9(2), 233-250, 2005), copy supplied by the maintainer; local copy, not redistributed
