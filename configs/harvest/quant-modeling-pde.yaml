@@ -1,0 +1,24 @@
+# PDE wave for quant-modeling (2026-12-05, issue #108): the finite-difference work package
+# (vanillas and simple products, then SLV leverage calibration with the forward
+# Fokker-Planck PDE). Only the references of #108 that are on arXiv; the others go through
+# the PDF path (`documents/manifest-quant-classics.yaml`). Each id was checked against the
+# arXiv API and found absent from the base.
+#
+#   uv run kbase harvest --profile configs/harvest/quant-modeling-pde.yaml --dry-run
+#   uv run kbase harvest --profile configs/harvest/quant-modeling-pde.yaml
+#   uv run kbase ingest --target documents/manifest-arxiv.yaml
+name: quant-modeling-pde
+sort_by: relevance
+queries:
+  # Lot 3: 0811.3427 in 't Hout & Foulon 2010, ADI schemes for Heston with correlation.
+  # Lot 4: 1412.1959 in 't Hout & Wyns, convergence of the Modified Craig-Sneyd scheme for
+  # 2D convection-diffusion with a mixed derivative; 1508.04296 Wyns, the same with
+  # nonsmooth initial data (why splitting a Dirac datum is delicate); 1403.1804 Itkin,
+  # high-order splitting methods for forward PDEs and PIDEs (the exact adjoint of ADI)
+  - topic: numerical-pde
+    query: 'id:0811.3427 OR id:1412.1959 OR id:1508.04296 OR id:1403.1804'
+    max_results: 4
+  # Lot 4: 1611.02961 Wyns & du Toit, finite volume ADI calibration of SLV models
+  - topic: volatility-local
+    query: 'id:1611.02961'
+    max_results: 1

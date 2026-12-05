@@ -217,3 +217,95 @@ documents:
     topic: volatility-heston
     source_url: https://doi.org/10.1007/s00780-004-0146-3
     license: published version (Finance and Stochastics 9(2), 233-250, 2005), copy supplied by the maintainer; local copy, not redistributed
+
+  # --- Finite differences for quant-modeling's PDE work package (issue #108) ---
+
+  - doc_key: pooley-vetzal-forsyth-2003-nonsmooth-payoffs
+    path: classics/pooley-vetzal-forsyth-2003-nonsmooth-payoffs.pdf
+    title: Convergence remedies for non-smooth payoffs in option pricing
+    authors: [David M. Pooley, Kenneth R. Vetzal, Peter A. Forsyth]
+    year: 2003
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://cs.uwaterloo.ca/~paforsyt/report.pdf
+    license: authors' report of June 2002 (J. Comp. Finance 6(4), 2003), Forsyth's Waterloo page; local copy, not redistributed
+
+  - doc_key: windcliff-forsyth-vetzal-2004-linear-bc
+    path: classics/windcliff-forsyth-vetzal-2004-linear-bc.pdf
+    title: Analysis of the stability of the linear boundary condition for the Black-Scholes equation
+    authors: [Heath Windcliff, Peter A. Forsyth, Kenneth R. Vetzal]
+    year: 2004
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://cs.uwaterloo.ca/~paforsyt/bc.pdf
+    license: authors' copy (J. Comp. Finance 8(1), 2004), Forsyth's Waterloo page; local copy, not redistributed
+
+  - doc_key: giles-carter-2006-crank-nicolson-rannacher
+    path: classics/giles-carter-2006-crank-nicolson-rannacher.pdf
+    title: Convergence analysis of Crank-Nicolson and Rannacher time-marching
+    authors: [Michael B. Giles, Rebecca Carter]
+    year: 2006
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://people.maths.ox.ac.uk/gilesm/files/giles_carter.pdf
+    license: author's copy (J. Comp. Finance 9(4), 2006), Giles's Oxford page; local copy, not redistributed
+
+  - doc_key: lefloch-2014-tr-bdf2-american
+    path: classics/lefloch-2014-tr-bdf2-american.pdf
+    title: TR-BDF2 for stable American option pricing
+    authors: [Fabien Le Floc'h]
+    year: 2014
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://chasethedevil.github.io/lefloch_trbdf2_draft.pdf
+    license: author's draft of June 2010 (published as "TR-BDF2 for fast stable American option pricing", J. Comp. Finance 17(3), 2014), from the author's site; local copy, not redistributed
+
+  - doc_key: forsyth-vetzal-2002-penalty-american
+    path: classics/forsyth-vetzal-2002-penalty-american.pdf
+    title: Quadratic convergence for valuing American options using a penalty method
+    authors: [Peter A. Forsyth, Kenneth R. Vetzal]
+    year: 2002
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://cs.uwaterloo.ca/~paforsyt/con7.pdf
+    license: authors' copy (SIAM J. Sci. Comput. 23(6), 2002), Forsyth's Waterloo page; local copy, not redistributed
+
+  - doc_key: dhalluin-forsyth-vetzal-2005-jump-diffusion
+    path: classics/dhalluin-forsyth-vetzal-2005-jump-diffusion.pdf
+    title: Robust numerical methods for contingent claims under jump diffusion processes
+    authors: [Yann d'Halluin, Peter A. Forsyth, Kenneth R. Vetzal]
+    year: 2005
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://cs.uwaterloo.ca/~paforsyt/jump.pdf
+    license: authors' version of January 2004 (IMA J. Numer. Anal. 25(1), 2005), Forsyth's Waterloo page; local copy, not redistributed
+
+  - doc_key: capriotti-jiang-macrina-2015-aad-pde
+    path: classics/capriotti-jiang-macrina-2015-aad-pde.pdf
+    title: "Real-time risk management: an AAD-PDE approach"
+    authors: [Luca Capriotti, Yupeng Jiang, Andrea Macrina]
+    year: 2015
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://discovery.ucl.ac.uk/id/eprint/1522613/
+    license: accepted manuscript (Int. J. Financial Engineering 2(4), 2015), UCL Discovery repository; local copy, not redistributed
+
+  - doc_key: giles-et-al-2014-gpu-fd-solvers
+    path: classics/giles-et-al-2014-gpu-fd-solvers.pdf
+    title: GPU implementation of finite difference solvers
+    authors: [Michael B. Giles, Endre László, István Reguly, Jeremy Appleyard, Julien Demouth]
+    year: 2014
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://people.maths.ox.ac.uk/gilesm/files/WHPCF14.pdf
+    license: authors' copy (WHPCF'14, IEEE 2014), Giles's Oxford page; local copy, not redistributed
+
+  - doc_key: zhang-cohen-owens-2010-gpu-tridiagonal
+    path: classics/zhang-cohen-owens-2010-gpu-tridiagonal.pdf
+    title: Fast tridiagonal solvers on the GPU
+    authors: [Yao Zhang, Jonathan Cohen, John D. Owens]
+    year: 2010
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://research.nvidia.com/publication/2010-01_fast-tridiagonal-solvers-gpu
+    license: authors' copy (PPoPP 2010), NVIDIA Research; local copy, not redistributed

@@ -63,3 +63,15 @@ documents:
     topic: volatility-heston
     source_url: https://arxiv.org/abs/0708.2020v2
     license: arXiv preprint; terms on the abs page
+
+  # PDE wave (configs/harvest/quant-modeling-pde.yaml, issue #108): ar5iv returns an
+  # empty page, and v2 on arXiv is a withdrawal notice; v1 is the full paper
+  - doc_key: arxiv-0811.3427
+    path: arxiv/pdf/0811.3427.pdf
+    title: ADI finite difference schemes for option pricing in the Heston model with correlation
+    authors: [Karel J. in 't Hout, Sven Foulon]
+    year: 2010
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://arxiv.org/abs/0811.3427v1
+    license: arXiv preprint v1 (Int. J. Numer. Anal. Model. 7(2), 2010); terms on the abs page
