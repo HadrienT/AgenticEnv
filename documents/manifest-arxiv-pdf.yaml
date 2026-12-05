@@ -52,3 +52,14 @@ documents:
     topic: cva-xva
     source_url: https://arxiv.org/abs/2603.20243v1
     license: arXiv preprint; terms on the abs page
+
+  # Wave 9 (configs/harvest/quant-modeling-wave9.yaml): no HTML
+  - doc_key: arxiv-0708.2020
+    path: arxiv/pdf/0708.2020.pdf
+    title: "Models with time-dependent parameters using transform methods: application to Heston's model"
+    authors: [A. Elices]
+    year: 2007
+    doc_type: research_paper
+    topic: volatility-heston
+    source_url: https://arxiv.org/abs/0708.2020v2
+    license: arXiv preprint; terms on the abs page
