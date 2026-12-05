@@ -217,3 +217,305 @@ documents:
     topic: volatility-heston
     source_url: https://doi.org/10.1007/s00780-004-0146-3
     license: published version (Finance and Stochastics 9(2), 233-250, 2005), copy supplied by the maintainer; local copy, not redistributed
+
+  # --- Finite differences for quant-modeling's PDE work package (issue #108) ---
+
+  - doc_key: pooley-vetzal-forsyth-2003-nonsmooth-payoffs
+    path: classics/pooley-vetzal-forsyth-2003-nonsmooth-payoffs.pdf
+    title: Convergence remedies for non-smooth payoffs in option pricing
+    authors: [David M. Pooley, Kenneth R. Vetzal, Peter A. Forsyth]
+    year: 2003
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://cs.uwaterloo.ca/~paforsyt/report.pdf
+    license: authors' report of June 2002 (J. Comp. Finance 6(4), 2003), Forsyth's Waterloo page; local copy, not redistributed
+
+  - doc_key: windcliff-forsyth-vetzal-2004-linear-bc
+    path: classics/windcliff-forsyth-vetzal-2004-linear-bc.pdf
+    title: Analysis of the stability of the linear boundary condition for the Black-Scholes equation
+    authors: [Heath Windcliff, Peter A. Forsyth, Kenneth R. Vetzal]
+    year: 2004
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://cs.uwaterloo.ca/~paforsyt/bc.pdf
+    license: authors' copy (J. Comp. Finance 8(1), 2004), Forsyth's Waterloo page; local copy, not redistributed
+
+  - doc_key: giles-carter-2006-crank-nicolson-rannacher
+    path: classics/giles-carter-2006-crank-nicolson-rannacher.pdf
+    title: Convergence analysis of Crank-Nicolson and Rannacher time-marching
+    authors: [Michael B. Giles, Rebecca Carter]
+    year: 2006
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://people.maths.ox.ac.uk/gilesm/files/giles_carter.pdf
+    license: author's copy (J. Comp. Finance 9(4), 2006), Giles's Oxford page; local copy, not redistributed
+
+  - doc_key: lefloch-2014-tr-bdf2-american
+    path: classics/lefloch-2014-tr-bdf2-american.pdf
+    title: TR-BDF2 for stable American option pricing
+    authors: [Fabien Le Floc'h]
+    year: 2014
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://chasethedevil.github.io/lefloch_trbdf2_draft.pdf
+    license: author's draft of June 2010 (published as "TR-BDF2 for fast stable American option pricing", J. Comp. Finance 17(3), 2014), from the author's site; local copy, not redistributed
+
+  - doc_key: forsyth-vetzal-2002-penalty-american
+    path: classics/forsyth-vetzal-2002-penalty-american.pdf
+    title: Quadratic convergence for valuing American options using a penalty method
+    authors: [Peter A. Forsyth, Kenneth R. Vetzal]
+    year: 2002
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://cs.uwaterloo.ca/~paforsyt/con7.pdf
+    license: authors' copy (SIAM J. Sci. Comput. 23(6), 2002), Forsyth's Waterloo page; local copy, not redistributed
+
+  - doc_key: dhalluin-forsyth-vetzal-2005-jump-diffusion
+    path: classics/dhalluin-forsyth-vetzal-2005-jump-diffusion.pdf
+    title: Robust numerical methods for contingent claims under jump diffusion processes
+    authors: [Yann d'Halluin, Peter A. Forsyth, Kenneth R. Vetzal]
+    year: 2005
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://cs.uwaterloo.ca/~paforsyt/jump.pdf
+    license: authors' version of January 2004 (IMA J. Numer. Anal. 25(1), 2005), Forsyth's Waterloo page; local copy, not redistributed
+
+  - doc_key: capriotti-jiang-macrina-2015-aad-pde
+    path: classics/capriotti-jiang-macrina-2015-aad-pde.pdf
+    title: "Real-time risk management: an AAD-PDE approach"
+    authors: [Luca Capriotti, Yupeng Jiang, Andrea Macrina]
+    year: 2015
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://discovery.ucl.ac.uk/id/eprint/1522613/
+    license: accepted manuscript (Int. J. Financial Engineering 2(4), 2015), UCL Discovery repository; local copy, not redistributed
+
+  - doc_key: giles-et-al-2014-gpu-fd-solvers
+    path: classics/giles-et-al-2014-gpu-fd-solvers.pdf
+    title: GPU implementation of finite difference solvers
+    authors: [Michael B. Giles, Endre László, István Reguly, Jeremy Appleyard, Julien Demouth]
+    year: 2014
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://people.maths.ox.ac.uk/gilesm/files/WHPCF14.pdf
+    license: authors' copy (WHPCF'14, IEEE 2014), Giles's Oxford page; local copy, not redistributed
+
+  - doc_key: zhang-cohen-owens-2010-gpu-tridiagonal
+    path: classics/zhang-cohen-owens-2010-gpu-tridiagonal.pdf
+    title: Fast tridiagonal solvers on the GPU
+    authors: [Yao Zhang, Jonathan Cohen, John D. Owens]
+    year: 2010
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://research.nvidia.com/publication/2010-01_fast-tridiagonal-solvers-gpu
+    license: authors' copy (PPoPP 2010), NVIDIA Research; local copy, not redistributed
+
+  # --- #108, second batch: PDFs supplied by the maintainer (2026-12-05) ---
+
+  - doc_key: kangro-nicolaides-2000-far-field-bc
+    path: classics/kangro-nicolaides-2000-far-field-bc.pdf
+    title: Far field boundary conditions for Black-Scholes equations
+    authors: [Raul Kangro, Roy Nicolaides]
+    year: 2000
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1137/S0036142999355921
+    license: publisher's version (SIAM J. Numer. Anal. 38(4), 2000), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: lee-kwak-hwang-kim-2022-no-far-field-bc
+    path: classics/lee-kwak-hwang-kim-2022-no-far-field-bc.pdf
+    title: Accurate and efficient finite difference method for the Black-Scholes model with no far-field boundary conditions
+    authors: [Chaeyoung Lee, Soobin Kwak, Youngjin Hwang, Junseok Kim]
+    year: 2022
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1007/s10614-022-10242-w
+    license: publisher's version (Computational Economics, 2022), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: duffy-2004-crank-nicolson-critique
+    path: classics/duffy-2004-crank-nicolson-critique.pdf
+    title: "A critique of the Crank Nicolson scheme: strengths and weaknesses for financial instrument pricing"
+    authors: [Daniel J. Duffy]
+    year: 2004
+    doc_type: research_paper
+    topic: numerical-pde
+    license: Wilmott magazine, 2004, copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: andreasen-huge-2011-volatility-interpolation
+    path: classics/andreasen-huge-2011-volatility-interpolation.pdf
+    title: Volatility interpolation
+    authors: [Jesper Andreasen, Brian Huge]
+    year: 2011
+    doc_type: research_paper
+    topic: volatility-local
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1694972
+    license: SSRN preliminary version of March 2010 (Risk 24(3), 2011), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: brennan-schwartz-1977-american-put
+    path: classics/brennan-schwartz-1977-american-put.pdf
+    title: The valuation of American put options
+    authors: [Michael J. Brennan, Eduardo S. Schwartz]
+    year: 1977
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1111/j.1540-6261.1977.tb03284.x
+    license: publisher's version (J. Finance 32(2), 1977), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: jaillet-lamberton-lapeyre-1990-variational-american
+    path: classics/jaillet-lamberton-lapeyre-1990-variational-american.pdf
+    title: Variational inequalities and the pricing of American options
+    authors: [Patrick Jaillet, Damien Lamberton, Bernard Lapeyre]
+    year: 1990
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1007/BF00047211
+    license: publisher's version (Acta Appl. Math. 21, 1990), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: ikonen-toivanen-2004-operator-splitting-american
+    path: classics/ikonen-toivanen-2004-operator-splitting-american.pdf
+    title: Operator splitting methods for American option pricing
+    authors: [Samuli Ikonen, Jari Toivanen]
+    year: 2004
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1016/j.aml.2004.06.010
+    license: publisher's version (Appl. Math. Letters 17, 2004), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: zvan-vetzal-forsyth-2000-barrier-pde
+    path: classics/zvan-vetzal-forsyth-2000-barrier-pde.pdf
+    title: PDE methods for pricing barrier options
+    authors: [Robert Zvan, Kenneth R. Vetzal, Peter A. Forsyth]
+    year: 2000
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1016/S0165-1889(00)00002-6
+    license: publisher's version (J. Econ. Dyn. Control 24, 2000), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: vellekoop-nieuwenhuis-2006-discrete-dividends
+    path: classics/vellekoop-nieuwenhuis-2006-discrete-dividends.pdf
+    title: Efficient pricing of derivatives on assets with discrete dividends
+    authors: [Michel H. Vellekoop, Johannes W. Nieuwenhuis]
+    year: 2006
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1080/13504860600563077
+    license: version of Applied Mathematical Finance 13(3), 2006, copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: inthout-welfert-2007-adi-stability
+    path: classics/inthout-welfert-2007-adi-stability.pdf
+    title: Stability of ADI schemes applied to convection-diffusion equations with mixed derivative terms
+    authors: ["Karel J. in 't Hout", Bruno D. Welfert]
+    year: 2007
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1016/j.apnum.2005.11.011
+    license: publisher's version (Appl. Numer. Math. 57, 2007), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: inthout-welfert-2009-adi-unconditional-stability
+    path: classics/inthout-welfert-2009-adi-unconditional-stability.pdf
+    title: Unconditional stability of second-order ADI schemes applied to multi-dimensional diffusion equations with mixed derivative terms
+    authors: ["Karel J. in 't Hout", Bruno D. Welfert]
+    year: 2009
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1016/j.apnum.2008.03.016
+    license: publisher's version (Appl. Numer. Math. 59, 2009), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: craig-sneyd-1988-adi-mixed-derivatives
+    path: classics/craig-sneyd-1988-adi-mixed-derivatives.pdf
+    title: An alternating-direction implicit scheme for parabolic equations with mixed derivatives
+    authors: [I. J. D. Craig, A. D. Sneyd]
+    year: 1988
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1016/0898-1221(88)90150-2
+    license: publisher's version (Comput. Math. Appl. 16(4), 1988), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: ekstrom-tysk-2010-bs-equation-sv
+    path: classics/ekstrom-tysk-2010-bs-equation-sv.pdf
+    title: The Black-Scholes equation in stochastic volatility models
+    authors: [Erik Ekström, Johan Tysk]
+    year: 2010
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://doi.org/10.1016/j.jmaa.2010.04.014
+    license: publisher's version (J. Math. Anal. Appl. 368, 2010), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: andreasen-huge-2010-fd-calibration-simulation
+    path: classics/andreasen-huge-2010-fd-calibration-simulation.pdf
+    title: Finite difference based calibration and simulation
+    authors: [Jesper Andreasen, Brian Huge]
+    year: 2010
+    doc_type: research_paper
+    topic: volatility-local
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1697545
+    license: SSRN preliminary version of October 2010, copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: lefloch-kennedy-2017-fd-arbitrage-free-sabr
+    path: classics/lefloch-kennedy-2017-fd-arbitrage-free-sabr.pdf
+    title: Finite difference techniques for arbitrage-free SABR
+    authors: ["Fabien Le Floc'h", Gary Kennedy]
+    year: 2017
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://www.risk.net/journal-of-computational-finance/2465429/finite-difference-techniques-for-arbitrage-free-sabr
+    license: authors' draft of October 2015 (J. Comp. Finance 20(3), 2017), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: ren-madan-qian-2007-embedded-local-vol
+    path: classics/ren-madan-qian-2007-embedded-local-vol.pdf
+    title: Calibrating and pricing with embedded local volatility models
+    authors: [Yong Ren, Dilip Madan, Michael Qinghua Qian]
+    year: 2007
+    doc_type: research_paper
+    topic: volatility-local
+    source_url: https://www.risk.net/node/1500232
+    license: Risk article (September 2007), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: engelmann-koster-oeltz-heston-slv-finite-volume
+    path: classics/engelmann-koster-oeltz-heston-slv-finite-volume.pdf
+    title: "Calibration of the Heston stochastic local volatility model: a finite volume scheme"
+    authors: [Bernd Engelmann, Frank Koster, Daniel Oeltz]
+    year: 2021
+    doc_type: research_paper
+    topic: volatility-local
+    license: authors' version of June 2020 (SSRN 2011; Int. J. Financial Engineering 8(1), 2021), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: tian-et-al-2015-slv-calibration
+    path: classics/tian-et-al-2015-slv-calibration.pdf
+    title: Calibrating and pricing with a stochastic-local volatility model
+    authors: [Yu Tian, Zili Zhu, Geoffrey Lee, Fima Klebaner, Kais Hamza]
+    year: 2015
+    doc_type: research_paper
+    topic: volatility-local
+    source_url: https://doi.org/10.3905/jod.2015.22.3.021
+    license: publisher's version (J. Derivatives 22(3), 2015), copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: lucic-2008-densities-hybrid-pde-bc
+    path: classics/lucic-2008-densities-hybrid-pde-bc.pdf
+    title: Boundary conditions for computing densities in hybrid models via PDE methods
+    authors: [Vladimir Lucic]
+    year: 2008
+    doc_type: research_paper
+    topic: volatility-local
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1191962
+    license: SSRN version of July 2008, copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: homescu-2014-lsv-calibration-pricing
+    path: classics/homescu-2014-lsv-calibration-pricing.pdf
+    title: "Local stochastic volatility models: calibration and pricing"
+    authors: [Cristian Homescu]
+    year: 2014
+    doc_type: research_paper
+    topic: volatility-local
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2448098
+    license: SSRN version of July 2014, copy supplied by the maintainer; local copy, not redistributed
+
+  - doc_key: gyongy-1986-mimicking
+    path: classics/gyongy-1986-mimicking.pdf
+    title: Mimicking the one-dimensional marginal distributions of processes having an Itô differential
+    authors: [István Gyöngy]
+    year: 1986
+    doc_type: research_paper
+    topic: volatility-local
+    source_url: https://doi.org/10.1007/BF00699039
+    license: publisher's version (Probab. Theory Relat. Fields 71, 1986), copy supplied by the maintainer; local copy, not redistributed
