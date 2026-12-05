@@ -1,0 +1,19 @@
+# Ninth arXiv wave for quant-modeling (2026-12-05): a reference price for
+# forward-starting options under Heston, for issue #432 lot 5 (SLV calibrated
+# to a Heston surface must price exotics as Heston does). Kruse & Nogel (2005)
+# has the closed form but is paywalled, and its ITWM preprint (report 53)
+# forbids machine processing without written permission; 0708.2020 gives the
+# forward characteristic function of Heston and prices forward-start
+# vanillas with it. Checked absent from the base.
+#
+#   uv run kbase harvest --profile configs/harvest/quant-modeling-wave9.yaml --dry-run
+#   uv run kbase harvest --profile configs/harvest/quant-modeling-wave9.yaml
+#   uv run kbase ingest --target documents/manifest-arxiv.yaml
+name: quant-modeling-wave9
+sort_by: relevance
+queries:
+  # 0708.2020 Elices, models with time-dependent parameters using transform
+  # methods: application to Heston's model (forward-start vanillas, forward skew)
+  - topic: volatility-heston
+    query: 'id:0708.2020'
+    max_results: 1
