@@ -1,5 +1,5 @@
 # systemd **user** unit: nightly Postgres dump + journal retention (WP16 §3).
-# Installed by infra/scripts/install-desktop-stack.sh.
+# Installed by infra/scripts/install-host-services.sh.
 [Unit]
 Description=AgenticEnv database backup
 

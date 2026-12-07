@@ -1,41 +1,39 @@
 # AgenticEnv
 
-A self-hosted agentic development environment for C++ quantitative libraries. It runs a local LLM,
-an [OpenHands](https://github.com/OpenHands/OpenHands) agent in a disposable Docker sandbox, and a
-set of purpose-built tools for C++ development and numerical verification. No code or prompt leaves
-the machine for inference.
+A self-hosted research knowledge base and tool platform for C++ quantitative development, served to
+coding agents over [MCP](https://modelcontextprotocol.io). It ingests papers (arXiv harvests,
+regulation corpora) into PostgreSQL with hybrid search (pgvector + full-text) and local embedding
+and reranking models, and exposes them alongside C++ build, code-navigation and numerical
+verification tools. No code or prompt leaves the machine for inference.
 
 **[How it works: interactive map](https://hadrient.github.io/atlas-pages/AgenticEnv/)**
 
 AgenticEnv is the workshop, not the product: its target is
 [`quant-modeling`](https://github.com/HadrienT/quant-modeling), a C++ derivatives pricing library.
 
+> The autonomous agent this repository started with (OpenHands in a Docker sandbox, and the
+> WebSocket bridge for the [`agenticenv-chat`](https://github.com/HadrienT/agenticenv-chat) VS Code
+> extension) moved to [`agenticenv-agent`](https://github.com/HadrienT/agenticenv-agent) on
+> 2026-12-07, with its history.
+
 ## Design principles
 
 - **The LLM is not a source of numerical truth.** Financial calculations are performed by
   deterministic C++ code. The model writes code and calls tools; it does not compute results.
-- **Reasoning is separated from execution.** Permissions are enforced at runtime by the harness,
-  never through the prompt.
 - **Knowledge is retrieved, not memorized.** The agent finds, tests and verifies, with cited sources.
-- **The agent loop is not reimplemented.** OpenHands is the harness; this repository provides the
-  infrastructure, tools and integration around it.
+- **The agent loop is not reimplemented.** Any MCP client is the harness; this repository provides
+  the knowledge, the tools and the infrastructure around it.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    client["VS Code extension<br/>agenticenv-chat"] -->|"WebSocket :8300"| bridge["openhands-bridge"]
-    bridge --> adapter["openhands_adapter"]
-    adapter --> sandbox["Docker sandbox<br/>OpenHands agent-server"]
-    sandbox -->|"llama-bridge :8001"| llm["llama-server<br/>127.0.0.1:8000"]
-    cli["OpenHands CLI<br/>headless"] --> llm
-    cli -->|"MCP over stdio"| mcp["MCP servers"]
+    agent["MCP client<br/>(Claude Code, ...)"] -->|"MCP: stdio or HTTP"| mcp["MCP servers<br/>kb.* mem.* cpp.* code.* qm.*"]
     mcp --> pg[("PostgreSQL<br/>pgvector + FTS")]
+    mcp --> embed["embedding + reranking<br/>model servers"]
+    harvest["kbase harvest / ingest"] --> pg
+    harvest --> embed
 ```
-
-**Sandboxed sessions.** The user's folder is mounted read-only and the agent works on a full copy
-inside the container, with a Git checkpoint at each turn. Changes reach the real repository only
-through an explicit apply request; the copy is discarded with the container.
 
 **Model serving.** `llama-server` serves a single GGUF model at a time through an OpenAI-compatible
 API, fully in VRAM, and refuses to start without a CUDA device. Models are declared in a registry
@@ -43,11 +41,10 @@ API, fully in VRAM, and refuses to start without a CUDA device. Models are decla
 
 | Profile | Model | Used by |
 |---|---|---|
-| `code` | Qwen3-Coder 30B-A3B (Q4_K_M) | OpenHands agent, quant-modeling assistant |
+| `code` | Qwen3-Coder 30B-A3B (Q4_K_M) | quant-modeling assistant, agenticenv-agent |
 | `translate` | PLaMo 2 Translate (Q8_0) | live-subs |
 
-**Network exposure.** `llama-server`, PostgreSQL and the bridge bind to `127.0.0.1` only. The
-sandbox reaches the LLM through a proxy bound to the Docker bridge gateway.
+**Network exposure.** `llama-server`, PostgreSQL and the MCP servers bind to `127.0.0.1` only.
 
 ## Repository layout
 
@@ -60,9 +57,7 @@ sandbox reaches the LLM through a proxy bound to the Docker bridge gateway.
 | `packages/agentmem` | Episodic and procedural agent memory (`mem.*`) |
 | `packages/qmharness` | Numerical non-regression through `quant-modeling`'s pybind11 bindings (`qm.*`) |
 | `packages/*-mcp` | Thin MCP servers exposing the five packages above |
-| `packages/openhands_adapter` | OpenHands SDK integration: Docker sandbox and working copy |
-| `packages/openhands-bridge` | WebSocket server for chat clients |
-| `agents/` | Agent profiles, procedures, prompts and the OpenHands repository template |
+| `agents/procedures/` | Reusable procedures served by agentmem (`mem.list_procedures`) |
 | `benchmarks/golden/` | Reference cases for numerical non-regression |
 | `configs/`, `migrations/`, `infra/` | Configuration, SQL schema, Docker, systemd and host scripts |
 | `blueprint/` | Architecture and work package specifications (in French) |
@@ -90,11 +85,9 @@ GGUF models, systemd units and host directories require a one-time setup describ
 
 ```bash
 just llm-use code       # select the model profile
+just install-services   # MCP servers, embedding models, backups (user units)
 just healthcheck        # verify the stack
-just run-bridge         # serve chat clients on 127.0.0.1:8300
 ```
-
-[`agenticenv-chat`](https://github.com/HadrienT/agenticenv-chat) is the matching VS Code client.
 
 ## Development
 
@@ -103,7 +96,6 @@ just run-bridge         # serve chat clients on 127.0.0.1:8300
 | `just lint` | ruff, `mypy --strict` for each package, import-linter |
 | `just test` | Unit and contract tests |
 | `just test-integration` | Adds the tests that require PostgreSQL |
-| `just test-e2e` | OpenHands smoke test; requires Docker and `llama-server` |
 
 Run `just --list` for all recipes. CI runs the lint and the tests that do not need the end-to-end
 stack on every change.
@@ -114,8 +106,6 @@ stack on every change.
   rerank with bge-reranker-v2-m3 on local `llama-server`s (`agenticenv-embed@embed`,
   `agenticenv-embed@rerank`). There is no offline mode; only the test suite uses a hashing
   embedder, which no configuration can select.
-- **Sessions:** one active session at a time, with no resume yet
-  ([#10](https://github.com/HadrienT/AgenticEnv/issues/10)).
 
 ## Documentation
 

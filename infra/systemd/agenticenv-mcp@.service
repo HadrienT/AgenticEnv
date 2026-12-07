@@ -4,7 +4,7 @@
 #
 # Instances: agenticenv-mcp@kbase, agenticenv-mcp@agentmem. Code tools (cppdev,
 # codeintel, qmharness) run inside the sandbox instead: they must see the copy the
-# agent is editing. Installed by infra/scripts/install-desktop-stack.sh.
+# agent is editing. Installed by infra/scripts/install-host-services.sh.
 [Unit]
 Description=AgenticEnv MCP server (%i)
 After=network-online.target
