@@ -70,7 +70,14 @@ def content_list(root: Path, key: str) -> Path | None:
 # --- running MinerU -------------------------------------------------------------------
 
 
-def run_mineru(inputs: list[Path], work: Path, name: str, backend: list[str], gpus: list[str]):
+def run_mineru(
+    inputs: list[Path],
+    work: Path,
+    name: str,
+    backend: list[str],
+    gpus: list[str],
+    extra_env: dict[str, str] | None = None,
+):
     """Shard `inputs` over the GPUs (one MinerU process each, inputs as symlinks)."""
     if not inputs:
         print(f"{name}: nothing to do")
@@ -86,7 +93,12 @@ def run_mineru(inputs: list[Path], work: Path, name: str, backend: list[str], gp
         for pdf in shard:
             (in_dir / pdf.name).symlink_to(pdf.resolve())
         log = (work / f"{name}-gpu{gpu}.log").open("w")
-        env = {**os.environ, "CUDA_VISIBLE_DEVICES": gpu}
+        env = {
+            **os.environ,
+            "CUDA_VISIBLE_DEVICES": gpu,
+            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+            **(extra_env or {}),
+        }
         cmd = [str(MINERU), "-p", str(in_dir), "-o", str(work / name), *backend]
         print(f"{name}: GPU {gpu}, {len(shard)} files")
         procs.append((subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT), log))
@@ -142,7 +154,17 @@ def cmd_vlm(staging: Path, gpus: list[str]) -> None:
         for p in sorted((work / "tables-pdf").glob("*.pdf"))
         if not content_list(work / "vlm", p.stem)
     ]
-    run_mineru(todo, work, "vlm", ["-b", "vlm-engine"], gpus)
+    # The transformers VLM keeps generation state (Qwen2-VL rope deltas) on the model
+    # object: concurrent requests in one server corrupt each other's batches
+    # ("expanded size of the tensor ... must match"), so one request at a time.
+    run_mineru(
+        todo,
+        work,
+        "vlm",
+        ["-b", "vlm-engine"],
+        gpus,
+        extra_env={"MINERU_API_MAX_CONCURRENT_REQUESTS": "1"},
+    )
 
 
 def cmd_cross(staging: Path, gpus: list[str]) -> None:
