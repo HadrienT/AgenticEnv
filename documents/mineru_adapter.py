@@ -45,39 +45,76 @@ def render_runs(runs: list[dict]) -> str:
 
 
 class _TableHTMLToGFM(HTMLParser):
-    """Minimal HTML table -> GFM pipe table. Ignores rowspan/colspan (rare, and
-    tables are an explicitly secondary-priority fidelity target for this corpus)."""
+    """HTML table -> rows of cell texts, spans expanded.
+
+    A cell with rowspan/colspan is repeated in every grid position it covers, so each
+    GFM row stays complete on its own: a numeric table with a merged parameter column
+    (`r = 0.03, sigma = 0.20` over five rows) would otherwise shift every following
+    row one column to the left, putting values under the wrong headers."""
 
     def __init__(self) -> None:
         super().__init__()
         self.rows: list[list[str]] = []
-        self._row: list[str] | None = None
+        self._row: list[tuple[str, int, int]] | None = None
         self._cell: list[str] | None = None
+        self._span = (1, 1)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag == "tr":
             self._row = []
         elif tag in ("td", "th"):
             self._cell = []
+            values = dict(attrs)
+            self._span = (_span(values.get("rowspan")), _span(values.get("colspan")))
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "tr" and self._row is not None:
-            self.rows.append(self._row)
+            self._raw.append(self._row)
             self._row = None
         elif tag in ("td", "th") and self._cell is not None and self._row is not None:
-            text = "".join(self._cell).strip().replace("|", "\\|")
-            self._row.append(text)
+            text = _WS_RE.sub(" ", "".join(self._cell)).strip().replace("|", "\\|")
+            self._row.append((text, *self._span))
             self._cell = None
 
     def handle_data(self, data: str) -> None:
         if self._cell is not None:
             self._cell.append(data)
 
+    def feed(self, data: str) -> None:
+        self._raw: list[list[tuple[str, int, int]]] = []
+        super().feed(data)
+        self.rows = _expand_spans(self._raw)
+
+
+def _span(value: str | None) -> int:
+    try:
+        return max(1, min(int(value or 1), 1000))
+    except ValueError:
+        return 1
+
+
+def _expand_spans(raw: list[list[tuple[str, int, int]]]) -> list[list[str]]:
+    grid: dict[tuple[int, int], str] = {}
+    for r, cells in enumerate(raw):
+        c = 0
+        for text, rowspan, colspan in cells:
+            while (r, c) in grid:
+                c += 1
+            for dr in range(rowspan):
+                for dc in range(colspan):
+                    grid.setdefault((r + dr, c + dc), text)
+            c += colspan
+    if not grid:
+        return []
+    nrows = max(r for r, _ in grid) + 1
+    ncols = max(c for _, c in grid) + 1
+    return [[grid.get((r, c), "") for c in range(ncols)] for r in range(nrows)]
+
 
 def html_table_to_gfm(html: str) -> str:
     parser = _TableHTMLToGFM()
     parser.feed(html)
-    rows = [r for r in parser.rows if r]
+    rows = [r for r in parser.rows if any(r)]
     if not rows:
         return ""
     ncols = max(len(r) for r in rows)
@@ -162,7 +199,14 @@ def convert(content_list_path: Path, output_path: Path) -> list[str]:
             elif btype == "table":
                 caption = render_runs(content.get("table_caption", []))
                 gfm = html_table_to_gfm(content.get("html", ""))
-                lines = ([f"Table: {caption}"] if caption else []) + ([gfm] if gfm else [])
+                # Table notes carry the table's parameters (strike, step counts, what an
+                # asterisk means): a table without them cannot be used as a reference.
+                notes = render_runs(content.get("table_footnote", []))
+                lines = (
+                    ([f"Table: {caption}"] if caption else [])
+                    + ([gfm] if gfm else [])
+                    + ([f"Table notes: {notes}"] if notes else [])
+                )
                 if not gfm:
                     warnings.append(f"page {page_idx}: table could not be converted to GFM")
                 emit("other", lines)

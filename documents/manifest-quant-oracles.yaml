@@ -1,0 +1,669 @@
+# Closed-form and degenerate-case references for the quant-modeling golden corpus: the
+# open copies that could be downloaded on 2026-12-08 (48 documents). Selected by the
+# survey in documents/research/closed-form-oracles/report.md; documents already in the kbase
+# are left out. Paths are relative to AGX_PATHS_DOCUMENTS_DIR (host: /srv/knowledge/documents).
+# The comment above each entry gives the survey's priority and what the reference unlocks.
+#
+#   uv run kbase ingest --target documents/manifest-quant-oracles.yaml
+
+collection: quant
+
+documents:
+
+  # --- Model-free identities, convergence orders and Greek identities ---
+  # Medium priority: Explains why LV ≠ SV on barriers and Asians
+  - doc_key: brunick-shreve-2013-mimicking-ito-process-solution
+    path: oracles/brunick-shreve-2013-mimicking-ito-process-solution.pdf
+    title: Mimicking an Itô process by a solution of a stochastic differential equation
+    authors:
+    - G. Brunick
+    - S. Shreve
+    year: 2013
+    doc_type: research_paper
+    topic: pricing-identities
+    asset_class: options
+    source_url: https://arxiv.org/pdf/1011.0111
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: Independent derivation of the same shift
+  - doc_key: howison-steinberg-2005-continuity-corrections-barrier
+    path: oracles/howison-steinberg-2005-continuity-corrections-barrier.pdf
+    title: 'A matched asymptotic expansions approach to continuity corrections for discretely sampled options. Part 1: barrier options'
+    authors:
+    - S. Howison
+    - M. Steinberg
+    year: 2005
+    doc_type: research_paper
+    topic: pricing-identities
+    asset_class: options
+    source_url: https://people.maths.ox.ac.uk/howison/papers/discbarrier.pdf
+    license: open copy from people.maths.ox.ac.uk; local copy, not redistributed
+  # Medium priority: Wing slope ≤ 2 and its link to moment explosion
+  - doc_key: lee-2004-moment-formula-implied-volatility
+    path: oracles/lee-2004-moment-formula-implied-volatility.pdf
+    title: The moment formula for implied volatility at extreme strikes
+    authors:
+    - R.W. Lee
+    year: 2004
+    doc_type: research_paper
+    topic: pricing-identities
+    asset_class: options
+    source_url: https://www.math.uchicago.edu/~rl/moment.pdf
+    license: open copy from math.uchicago.edu; local copy, not redistributed
+  # Medium priority: ATM BS − Bachelier = O((σ√T)³)
+  - doc_key: schachermayer-teichmann-2008-how-close-are-option
+    path: oracles/schachermayer-teichmann-2008-how-close-are-option.pdf
+    title: How close are the option pricing formulas of Bachelier and Black-Merton-Scholes?
+    authors:
+    - W. Schachermayer
+    - J. Teichmann
+    year: 2008
+    doc_type: research_paper
+    topic: pricing-identities
+    asset_class: options
+    source_url: https://arxiv.org/pdf/0711.1272
+    license: arXiv preprint; local copy, not redistributed
+
+  # --- Benchmark collections and reference books ---
+  # High priority: Reference values: BS European, American and barrier; discrete dividend; LV; Heston; Merton; two-asset spread
+  - doc_key: von-sydow-et-al-2015-benchop-benchmarking-project-option
+    path: oracles/von-sydow-et-al-2015-benchop-benchmarking-project-option.pdf
+    title: BENCHOP - The BENCHmarking project in Option Pricing
+    authors:
+    - L. von Sydow
+    - L.J. Höök
+    - E. Larsson
+    year: 2015
+    doc_type: research_paper
+    topic: pricing-benchmarks
+    asset_class: multi-asset
+    source_url: https://uu.diva-portal.org/smash/get/diva2:848689/FULLTEXT01.pdf
+    license: open copy from uu.diva-portal.org; local copy, not redistributed
+  # High priority: SABR-SLV and QLSV calls and double-no-touch: the only public SLV exotic benchmark
+  - doc_key: von-sydow-et-al-2019-benchopslv
+    path: oracles/von-sydow-et-al-2019-benchopslv.pdf
+    title: 'BENCHOP-SLV: stochastic and local volatility benchmark problems (problem sheet with reference values)'
+    authors:
+    - L. von Sydow
+    - S. Milovanović
+    - E. Larsson
+    - K. in 't Hout
+    year: 2019
+    doc_type: research_paper
+    topic: pricing-benchmarks
+    asset_class: multi-asset
+    source_url: https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/SLV/benchop_slv_0622.pdf
+    license: open copy from it.uu.se; local copy, not redistributed
+
+  # --- Equity single-asset: vanilla, American, discrete dividends ---
+  # High priority: The spot-drop European is exactly a BS basket, so basket engines become dividend oracles
+  - doc_key: healy-2021-pricing-vanilla-options-cash
+    path: oracles/healy-2021-pricing-vanilla-options-cash.pdf
+    title: The pricing of vanilla options with cash dividends as a classic vanilla basket option problem
+    authors:
+    - J. Healy
+    year: 2021
+    doc_type: research_paper
+    topic: options-american-dividends
+    asset_class: options
+    source_url: https://arxiv.org/pdf/2106.12971
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: Cash-dividend comparisons via Healy's reduction
+  - doc_key: le-floc-h-2024-stochastic-expansion-pricing-asian
+    path: oracles/le-floc-h-2024-stochastic-expansion-pricing-asian.pdf
+    title: Stochastic expansion for the pricing of Asian and basket options
+    authors:
+    - F. Le Floc'h
+    year: 2024
+    doc_type: research_paper
+    topic: options-american-dividends
+    asset_class: options
+    source_url: https://arxiv.org/pdf/2402.17684
+    license: arXiv preprint; local copy, not redistributed
+
+  # --- Barriers, digitals and lookbacks ---
+  # High priority: Exact discrete single-barrier prices: the oracle for `testBarrierMonitoring`
+  - doc_key: fusai-et-al-2006-exact-analytical-solution-discrete
+    path: oracles/fusai-et-al-2006-exact-analytical-solution-discrete.pdf
+    title: An exact analytical solution for discrete barrier options
+    authors:
+    - G. Fusai
+    - I.D. Abrahams
+    - C. Sgarra
+    year: 2006
+    doc_type: research_paper
+    topic: exotics-barrier-lookback
+    asset_class: options
+    source_url: https://openaccess.city.ac.uk/id/eprint/5994/4/wienerhopf.pdf
+    license: open copy from openaccess.city.ac.uk; local copy, not redistributed
+  # Medium priority: American up-and-out put, Tables 1-2
+  - doc_key: gao-et-al-2000-valuation-american-barrier-options
+    path: oracles/gao-et-al-2000-valuation-american-barrier-options.pdf
+    title: The valuation of American barrier options using the decomposition technique
+    authors:
+    - B. Gao
+    - J.-Z. Huang
+    - M. Subrahmanyam
+    year: 2000
+    doc_type: research_paper
+    topic: exotics-barrier-lookback
+    asset_class: options
+    source_url: https://archive.nyu.edu/bitstream/2451/26835/2/wpa99002.pdf
+    license: open copy from archive.nyu.edu; local copy, not redistributed
+
+  # --- Asians, forward-starts, choosers, compounds, power options and autocallables ---
+  # High priority: Reprints Linetsky's values (Table 1)
+  - doc_key: willems-2019-asian-option-pricing-orthogonal
+    path: oracles/willems-2019-asian-option-pricing-orthogonal.pdf
+    title: Asian option pricing with orthogonal polynomials
+    authors:
+    - S. Willems
+    year: 2019
+    doc_type: research_paper
+    topic: exotics-path-dependent
+    asset_class: options
+    source_url: https://arxiv.org/pdf/1802.01307
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: Heston discrete geometric Asian, Tables 1-3
+  - doc_key: kim-et-al-2016-recursive-method-discretely-monitored
+    path: oracles/kim-et-al-2016-recursive-method-discretely-monitored.pdf
+    title: A recursive method for discretely monitored geometric Asian option prices
+    authors:
+    - B. Kim
+    - J. Kim
+    - J. Kim
+    - I.-S. Wee
+    year: 2016
+    doc_type: research_paper
+    topic: exotics-path-dependent
+    asset_class: options
+    source_url: https://koreascience.or.kr/article/JAKO201616853627539.pdf
+    license: open copy from koreascience.or.kr; local copy, not redistributed
+
+  # --- Multi-asset: exchange, spread, rainbow, basket, mountain range ---
+  # High priority: Prop. 5: four exactness limits; Bachelier spread formula
+  - doc_key: carmona-durrleman-2003-pricing-hedging-spread-options
+    path: oracles/carmona-durrleman-2003-pricing-hedging-spread-options.pdf
+    title: Pricing and hedging spread options
+    authors:
+    - R. Carmona
+    - V. Durrleman
+    year: 2003
+    doc_type: research_paper
+    topic: exotics-multi-asset
+    asset_class: multi-asset
+    source_url: https://carmona.princeton.edu/document/306
+    license: open copy from carmona.princeton.edu; local copy, not redistributed
+  # High priority: De facto high-precision oracle behind QuantLib's spread/basket benchmark set
+  - doc_key: choi-2018-sum-all-black-scholes
+    path: oracles/choi-2018-sum-all-black-scholes.pdf
+    title: 'Sum of all Black-Scholes-Merton models: an efficient pricing method for spread, basket, and Asian options'
+    authors:
+    - J. Choi
+    year: 2018
+    doc_type: research_paper
+    topic: exotics-multi-asset
+    asset_class: multi-asset
+    source_url: https://arxiv.org/pdf/1805.03172
+    license: arXiv preprint; local copy, not redistributed
+  # High priority: Most accurate closed form; digital-spread bounds
+  - doc_key: li-et-al-2008-closed-form-approximations-spread
+    path: oracles/li-et-al-2008-closed-form-approximations-spread.pdf
+    title: Closed-form approximations for spread option prices and Greeks
+    authors:
+    - M. Li
+    - S.-J. Deng
+    - J. Zhou
+    year: 2008
+    doc_type: research_paper
+    topic: exotics-multi-asset
+    asset_class: multi-asset
+    source_url: https://mpra.ub.uni-muenchen.de/6994/1/MPRA_paper_6994.pdf
+    license: open copy from mpra.ub.uni-muenchen.de; local copy, not redistributed
+  # High priority: N-asset benchmark sets
+  - doc_key: li-et-al-2010-multi-asset-spread-option
+    path: oracles/li-et-al-2010-multi-asset-spread-option.pdf
+    title: Multi-asset spread option pricing and hedging
+    authors:
+    - M. Li
+    - J. Zhou
+    - S.-J. Deng
+    year: 2010
+    doc_type: research_paper
+    topic: exotics-multi-asset
+    asset_class: multi-asset
+    source_url: https://mpra.ub.uni-muenchen.de/8259/1/MPRA_paper_8259.pdf
+    license: open copy from mpra.ub.uni-muenchen.de; local copy, not redistributed
+  # Medium priority: Generalised BjS
+  - doc_key: abudurexiti-et-al-2025-note-closed-form-spread
+    path: oracles/abudurexiti-et-al-2025-note-closed-form-spread.pdf
+    title: A note on closed-form spread option valuation under log-normal models
+    authors:
+    - N. Abudurexiti
+    - K. He
+    - D. Hu
+    - H. Sayit
+    year: 2025
+    doc_type: research_paper
+    topic: exotics-multi-asset
+    asset_class: multi-asset
+    source_url: https://arxiv.org/pdf/2109.05431
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: Moment-matching variants
+  - doc_key: brigo-et-al-2004-approximated-moment-matching-dynamics
+    path: oracles/brigo-et-al-2004-approximated-moment-matching-dynamics.pdf
+    title: Approximated moment-matching dynamics for basket-options pricing
+    authors:
+    - D. Brigo
+    - F. Mercurio
+    - F. Rapisarda
+    - R. Scotti
+    year: 2004
+    doc_type: research_paper
+    topic: exotics-multi-asset
+    asset_class: multi-asset
+    source_url: https://www.ma.imperial.ac.uk/~dbrigo/basketkli.pdf
+    license: open copy from ma.imperial.ac.uk; local copy, not redistributed
+
+  # --- Quanto and FX ---
+  # Medium priority: VV for first-generation exotics
+  - doc_key: bossens-et-al-2010-vanna-volga-methods-applied
+    path: oracles/bossens-et-al-2010-vanna-volga-methods-applied.pdf
+    title: 'Vanna-volga methods applied to FX derivatives: from theory to market practice'
+    authors:
+    - F. Bossens
+    - G. Rayée
+    - N.S. Skantzos
+    - G. Deelstra
+    year: 2010
+    doc_type: research_paper
+    topic: fx-quanto
+    asset_class: fx
+    source_url: https://arxiv.org/pdf/0904.1074
+    license: arXiv preprint; local copy, not redistributed
+
+  # --- Volatility derivatives ---
+  # Medium priority: Implied-correlation identity; Bossu proxy
+  - doc_key: jacquier-slaoui-2010-variance-dispersion-correlation-swaps
+    path: oracles/jacquier-slaoui-2010-variance-dispersion-correlation-swaps.pdf
+    title: Variance dispersion and correlation swaps
+    authors:
+    - A. Jacquier
+    - S. Slaoui
+    year: 2010
+    doc_type: research_paper
+    topic: volatility-derivatives
+    asset_class: options
+    source_url: https://arxiv.org/pdf/1004.0125
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: Discrete → continuous convergence conditions
+  - doc_key: jarrow-et-al-2013-discretely-sampled-variance-volatility
+    path: oracles/jarrow-et-al-2013-discretely-sampled-variance-volatility.pdf
+    title: Discretely sampled variance and volatility swaps versus their continuous approximations
+    authors:
+    - R. Jarrow
+    - Y. Kchia
+    - M. Larsson
+    - P. Protter
+    year: 2013
+    doc_type: research_paper
+    topic: volatility-derivatives
+    asset_class: options
+    source_url: https://arxiv.org/pdf/1103.1374
+    license: arXiv preprint; local copy, not redistributed
+  # Low priority: Jump extension
+  - doc_key: carr-et-al-2021-robust-replication-volatility-hybrid
+    path: oracles/carr-et-al-2021-robust-replication-volatility-hybrid.pdf
+    title: Robust replication of volatility and hybrid derivatives on jump diffusions
+    authors:
+    - P. Carr
+    - R. Lee
+    - M. Lorig
+    year: 2021
+    doc_type: research_paper
+    topic: volatility-derivatives
+    asset_class: options
+    source_url: https://arxiv.org/pdf/2107.00554
+    license: arXiv preprint; local copy, not redistributed
+  # Low priority: VIX methodology
+  - doc_key: carr-wu-2006-tale-two-indices
+    path: oracles/carr-wu-2006-tale-two-indices.pdf
+    title: A tale of two indices
+    authors:
+    - P. Carr
+    - L. Wu
+    year: 2006
+    doc_type: research_paper
+    topic: volatility-derivatives
+    asset_class: options
+    source_url: http://archive.nyu.edu/bitstream/2451/26926/2/CFE-04-01.pdf
+    license: open copy from archive.nyu.edu; local copy, not redistributed
+  # Low priority: Recent dispersion pricing (content unverified)
+  - doc_key: gebresilassie-et-al-2025-pricing-generalized-dispersion-swap
+    path: oracles/gebresilassie-et-al-2025-pricing-generalized-dispersion-swap.pdf
+    title: Pricing generalized dispersion swap for multi-asset stochastic volatility models
+    authors:
+    - S. Gebresilassie
+    - M. Gebreslasie
+    - M. Lin
+    year: 2025
+    doc_type: research_paper
+    topic: volatility-derivatives
+    asset_class: options
+    source_url: https://arxiv.org/pdf/2510.20047
+    license: arXiv preprint; local copy, not redistributed
+
+  # --- Heston and stochastic-volatility mixing ---
+  # High priority: Stress case 4.95212
+  - doc_key: kahl-jackel-2005-not-so-complex-logarithms
+    path: oracles/kahl-jackel-2005-not-so-complex-logarithms.pdf
+    title: Not-so-complex logarithms in the Heston model
+    authors:
+    - C. Kahl
+    - P. Jäckel
+    year: 2005
+    doc_type: research_paper
+    topic: volatility-heston
+    asset_class: options
+    source_url: http://www.jaeckel.org/NotSoComplexLogarithmsInTheHestonModel.pdf
+    license: open copy from jaeckel.org; local copy, not redistributed
+
+  # --- Jumps ---
+  # Low priority: DAX calibration data set
+  - doc_key: kangro-parna-sepp-2004-jump-diffusion-sv-fourier
+    path: oracles/kangro-parna-sepp-2004-jump-diffusion-sv-fourier.pdf
+    title: 'Pricing European-style options under jump diffusion processes with stochastic volatility: applications of Fourier transform'
+    authors:
+    - Raul Kangro
+    - Kalev Pärna
+    - Artur Sepp
+    year: 2004
+    doc_type: research_paper
+    topic: volatility-jumps
+    asset_class: options
+    source_url: https://ojs.utlib.ee/index.php/ACUTM/article/download/ACUTM.2004.08.08/13304
+    license: open copy from ojs.utlib.ee; local copy, not redistributed
+
+  # --- SABR, CEV, Bachelier and rough Bergomi ---
+  # High priority: Exact ρ = 0 price; mimicking model for ρ ≠ 0
+  - doc_key: antonov-et-al-2013-sabr-spreads-wings
+    path: oracles/antonov-et-al-2013-sabr-spreads-wings.pdf
+    title: SABR spreads its wings
+    authors:
+    - A. Antonov
+    - M. Konikov
+    - M. Spector
+    year: 2013
+    doc_type: research_paper
+    topic: volatility-sabr
+    asset_class: options
+    source_url: https://www.numerix.com/sites/default/files/file/2026-05/Numerix_Risk_Research_SABR_Spreads_Its_Wings.pdf
+    license: open copy from numerix.com; local copy, not redistributed
+  # Medium priority: Closed-form normal SV that contains normal SABR
+  - doc_key: choi-et-al-2019-hyperbolic-normal-stochastic-volatility
+    path: oracles/choi-et-al-2019-hyperbolic-normal-stochastic-volatility.pdf
+    title: Hyperbolic normal stochastic volatility model
+    authors:
+    - J. Choi
+    - C. Liu
+    - B.K. Seo
+    year: 2019
+    doc_type: research_paper
+    topic: volatility-sabr
+    asset_class: options
+    source_url: https://arxiv.org/pdf/1809.04035
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: Bachelier price, Greeks and normal-vol inversion
+  - doc_key: choi-et-al-2022-black-scholes-user-s
+    path: oracles/choi-et-al-2022-black-scholes-user-s.pdf
+    title: A Black-Scholes user's guide to the Bachelier model
+    authors:
+    - J. Choi
+    - M. Kwak
+    - C.W. Tee
+    - Y. Wang
+    year: 2022
+    doc_type: research_paper
+    topic: volatility-sabr
+    asset_class: options
+    source_url: https://arxiv.org/pdf/2104.08686
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: When S is a true martingale (governs the put-call parity test)
+  - doc_key: gassiat-2019-martingale-property-rough-bergomi
+    path: oracles/gassiat-2019-martingale-property-rough-bergomi.pdf
+    title: On the martingale property in the rough Bergomi model
+    authors:
+    - P. Gassiat
+    year: 2019
+    doc_type: research_paper
+    topic: volatility-sabr
+    asset_class: options
+    source_url: https://arxiv.org/pdf/1811.10935
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: β → 1 consistency
+  - doc_key: oboj-2008-fine-tune-your-smile
+    path: oracles/oboj-2008-fine-tune-your-smile.pdf
+    title: 'Fine-tune your smile: correction to Hagan et al'
+    authors:
+    - J. Obłój
+    year: 2008
+    doc_type: research_paper
+    topic: volatility-sabr
+    asset_class: options
+    source_url: https://arxiv.org/pdf/0708.0998
+    license: arXiv preprint; local copy, not redistributed
+
+  # --- Rates, short-rate models and hybrids ---
+  # High priority: Exact HW swaption (Theorem 2), closed-form α_i
+  - doc_key: henrard-2009-efficient-swaptions-price-hull
+    path: oracles/henrard-2009-efficient-swaptions-price-hull.pdf
+    title: Efficient swaptions price in Hull-White one factor model
+    authors:
+    - M. Henrard
+    year: 2009
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://arxiv.org/pdf/0901.1776
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: HHW: η_r → 0 gives Heston; ξ → 0 gives BS + HW
+  - doc_key: grzelak-oosterlee-2011-heston-model-stochastic-interest
+    path: oracles/grzelak-oosterlee-2011-heston-model-stochastic-interest.pdf
+    title: On the Heston model with stochastic interest rates
+    authors:
+    - L.A. Grzelak
+    - C.W. Oosterlee
+    year: 2011
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://mpra.ub.uni-muenchen.de/20620/1/MPRA_paper_20620.pdf
+    license: open copy from mpra.ub.uni-muenchen.de; local copy, not redistributed
+  # Medium priority: Conventions, timing and convexity adjustments (contents not read)
+  - doc_key: opengamma-bond-pricing
+    path: oracles/opengamma-bond-pricing.pdf
+    title: Bond pricing
+    authors:
+    - OpenGamma Quantitative Research
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://quant.opengamma.io/Bond-Pricing-OpenGamma.pdf
+    license: open copy from quant.opengamma.io; local copy, not redistributed
+  # Medium priority: Conventions, timing and convexity adjustments (contents not read)
+  - doc_key: opengamma-hull-white-one-factor
+    path: oracles/opengamma-hull-white-one-factor.pdf
+    title: Hull-White one factor model
+    authors:
+    - OpenGamma Quantitative Research
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://quant.opengamma.io/Hull-White-One-Factor-Model-OpenGamma.pdf
+    license: open copy from quant.opengamma.io; local copy, not redistributed
+  # Medium priority: Conventions, timing and convexity adjustments (contents not read)
+  - doc_key: opengamma-in-arrears-payment-delay
+    path: oracles/opengamma-in-arrears-payment-delay.pdf
+    title: In-arrears and payment delay swaps and caps
+    authors:
+    - OpenGamma Quantitative Research
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://quant.opengamma.io/In-Arrears-and-Payment-Delay-Swaps-and-Caps-OpenGamma.pdf
+    license: open copy from quant.opengamma.io; local copy, not redistributed
+  # Medium priority: Conventions, timing and convexity adjustments (contents not read)
+  - doc_key: opengamma-ir-instruments-market-conventions
+    path: oracles/opengamma-ir-instruments-market-conventions.pdf
+    title: Interest rate instruments and market conventions guide
+    authors:
+    - OpenGamma Quantitative Research
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://quant.opengamma.io/Interest-Rate-Instruments-and-Market-Conventions.pdf
+    license: open copy from quant.opengamma.io; local copy, not redistributed
+  # Medium priority: Conventions, timing and convexity adjustments (contents not read)
+  - doc_key: opengamma-my-future-is-not-convex
+    path: oracles/opengamma-my-future-is-not-convex.pdf
+    title: My future is not convex
+    authors:
+    - OpenGamma Quantitative Research
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://quant.opengamma.io/My-Future-Is-Not-Convex-SSRN.pdf
+    license: open copy from quant.opengamma.io; local copy, not redistributed
+  # Medium priority: Conventions, timing and convexity adjustments (contents not read)
+  - doc_key: opengamma-swaption-pricing
+    path: oracles/opengamma-swaption-pricing.pdf
+    title: Swaption pricing
+    authors:
+    - OpenGamma Quantitative Research
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://quant.opengamma.io/Swaption-Pricing-OpenGamma.pdf
+    license: open copy from quant.opengamma.io; local copy, not redistributed
+  # Medium priority: Approximation band against Jamshidian
+  - doc_key: schrager-pelsser-2006-pricing-swaptions-coupon-bond
+    path: oracles/schrager-pelsser-2006-pricing-swaptions-coupon-bond.pdf
+    title: Pricing swaptions and coupon bond options in affine term structure models
+    authors:
+    - D.F. Schrager
+    - A.A.J. Pelsser
+    year: 2006
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://pure.uva.nl/ws/files/1252631/96201_499fulltext.pdf
+    license: open copy from pure.uva.nl; local copy, not redistributed
+  # Low priority: AUD conventions
+  - doc_key: afma-interest-rate-derivative-conventions
+    path: oracles/afma-interest-rate-derivative-conventions.pdf
+    title: Interest Rate Derivative Conventions
+    authors:
+    - AFMA
+    doc_type: research_paper
+    topic: rates-short-rate
+    asset_class: rates
+    source_url: https://afma.com.au/standards/market-conventions/Interest%20Rate%20Derivative%20Conventions.pdf
+    license: open copy from afma.com.au; local copy, not redistributed
+
+  # --- Commodity ---
+  # High priority: Futures eq. (9); futures option §3.2; Gibson-Schwartz map (Table 1); ML parameters (Table 2). The library has `testSchwartzSmithSimModel`
+  - doc_key: schwartz-smith-2000-short-term-variations-long
+    path: oracles/schwartz-smith-2000-short-term-variations-long.pdf
+    title: Short-term variations and long-term dynamics in commodity prices
+    authors:
+    - E. Schwartz
+    - J.E. Smith
+    year: 2000
+    doc_type: research_paper
+    topic: commodity
+    asset_class: commodity
+    source_url: https://jimsmith.host.dartmouth.edu/wp-content/uploads/2022/04/Short-term_Long-term_Model.pdf
+    license: open copy from jimsmith.host.dartmouth.edu; local copy, not redistributed
+  # Low priority: Further parameter sets
+  - doc_key: binkowski-et-al-2019-parameter-estimation-schwartz-smith
+    path: oracles/binkowski-et-al-2019-parameter-estimation-schwartz-smith.pdf
+    title: On the parameter estimation in the Schwartz-Smith's two-factor model
+    authors:
+    - K. Binkowski
+    - P. He
+    - N. Kordzakhia
+    - P. Shevchenko
+    year: 2019
+    doc_type: research_paper
+    topic: commodity
+    asset_class: commodity
+    source_url: https://arxiv.org/pdf/2108.01881
+    license: arXiv preprint; local copy, not redistributed
+
+  # --- Credit ---
+  # High priority: Reference upfronts and accrual rebates
+  - doc_key: isda-cds-standard-model-examples
+    path: oracles/isda-cds-standard-model-examples.pdf
+    title: 'ISDA CDS Standard Model: Standard CDS Examples'
+    authors:
+    - ISDA
+    - Markit
+    doc_type: research_paper
+    topic: credit
+    asset_class: credit
+    source_url: https://www.cdsmodel.com/assets/cds-model/docs/Standard%20CDS%20Examples.pdf
+    license: open copy from cdsmodel.com; local copy, not redistributed
+  # High priority: Reference upfronts and accrual rebates
+  - doc_key: isda-cds-standard-model-numerical-fix-2012
+    path: oracles/isda-cds-standard-model-numerical-fix-2012.pdf
+    title: 'ISDA CDS Standard Model: Numerical Fix (Markit, 2012)'
+    authors:
+    - ISDA
+    - Markit
+    year: 2012
+    doc_type: research_paper
+    topic: credit
+    asset_class: credit
+    source_url: https://www.cdsmodel.com/assets/cds-model/docs/20121115_ISDA%20CDS%20Standard%20Model%20-%20Numerical%20Fix.pdf
+    license: open copy from cdsmodel.com; local copy, not redistributed
+
+  # --- xVA ---
+  # High priority: IRS CVA = LGD·Σ ΔPD_i·Swaption_i (eqs. 5.4-5.6)
+  - doc_key: brigo-masetti-2005-risk-neutral-pricing-counterparty
+    path: oracles/brigo-masetti-2005-risk-neutral-pricing-counterparty.pdf
+    title: Risk neutral pricing of counterparty risk
+    authors:
+    - D. Brigo
+    - M. Masetti
+    year: 2005
+    doc_type: research_paper
+    topic: cva-xva
+    asset_class: multi-asset
+    source_url: https://www.ma.imperial.ac.uk/~dbrigo/chapter_counterparty_riskmag.pdf
+    license: open copy from ma.imperial.ac.uk; local copy, not redistributed
+  # High priority: KVA integral structure
+  - doc_key: green-et-al-2014-kva-capital-valuation-adjustment
+    path: oracles/green-et-al-2014-kva-capital-valuation-adjustment.pdf
+    title: 'KVA: capital valuation adjustment by replication'
+    authors:
+    - A. Green
+    - C. Kenyon
+    - C. Dennis
+    year: 2014
+    doc_type: research_paper
+    topic: cva-xva
+    asset_class: multi-asset
+    source_url: https://arxiv.org/pdf/1405.0515
+    license: arXiv preprint; local copy, not redistributed
+  # Medium priority: Correlation → 0 recovers Brigo-Masetti (wrong-way risk)
+  - doc_key: brigo-pallavicini-2007-counterparty-risk-pricing-correlation
+    path: oracles/brigo-pallavicini-2007-counterparty-risk-pricing-correlation.pdf
+    title: Counterparty risk pricing under correlation between default and interest rates
+    authors:
+    - D. Brigo
+    - A. Pallavicini
+    year: 2007
+    doc_type: research_paper
+    topic: cva-xva
+    asset_class: multi-asset
+    source_url: https://www.ma.imperial.ac.uk/~dbrigo/counterpartycorr.pdf
+    license: open copy from ma.imperial.ac.uk; local copy, not redistributed
