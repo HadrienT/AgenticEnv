@@ -18,7 +18,7 @@ from corelib.errors import AppError
 
 from qmharness.compare import compare_builds
 from qmharness.config import load_qmharness_config
-from qmharness.loader import discover_golden_files, load_cases
+from qmharness.loader import discover_case_files, load_cases
 from qmharness.report import comparison_report_to_markdown, run_report_to_markdown
 from qmharness.schemas import RunReport
 from qmharness.session import run_build
@@ -75,8 +75,9 @@ def _cmd_compare(args: argparse.Namespace) -> int:
 def _cmd_list_cases(args: argparse.Namespace) -> int:
     config = load_qmharness_config()
     golden_dir = repo_root() / (args.golden_dir or config.golden_dir)
+    literature_dir = Path(args.root) / config.literature_dir if config.literature_dir else None
     try:
-        cases = load_cases(discover_golden_files(golden_dir))
+        cases = load_cases(discover_case_files(golden_dir, literature_dir))
     except AppError as exc:
         print(f"qm list-cases failed: {exc.code}: {exc.message}")
         return 1
