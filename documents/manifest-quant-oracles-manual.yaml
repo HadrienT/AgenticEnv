@@ -13,8 +13,9 @@ documents:
   # --- Model-free identities, convergence orders and Greek identities ---
   # High priority: Standard American comparison grid; BBS/BBSR trees
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/broadie-detemple-1996-american-option-valuation-new.pdf; tables read by MinerU VLM and pipeline, 522 values, 1 unconfirmed
   - doc_key: broadie-detemple-1996-american-option-valuation-new
-    path: oracles/broadie-detemple-1996-american-option-valuation-new.pdf
+    path: oracles/md/broadie-detemple-1996-american-option-valuation-new.md
     title: 'American option valuation: new bounds, approximations, and a comparison of existing methods'
     authors:
     - M. Broadie
@@ -27,8 +28,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Shift H·exp(±0.5826·σ√Δt)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/broadie-et-al-1997-continuity-correction-discrete-barrier.pdf; tables read by MinerU VLM and pipeline, 824 values, 8 unconfirmed
   - doc_key: broadie-et-al-1997-continuity-correction-discrete-barrier
-    path: oracles/broadie-et-al-1997-continuity-correction-discrete-barrier.pdf
+    path: oracles/md/broadie-et-al-1997-continuity-correction-discrete-barrier.md
     title: A continuity correction for discrete barrier options
     authors:
     - M. Broadie
@@ -42,8 +44,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Lookback shift; lookback tables (pp. 70-74)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/broadie-et-al-1999-connecting-discrete-continuous-path.pdf; tables read by MinerU VLM and pipeline, 319 values, 1 unconfirmed
   - doc_key: broadie-et-al-1999-connecting-discrete-continuous-path
-    path: oracles/broadie-et-al-1999-connecting-discrete-continuous-path.pdf
+    path: oracles/md/broadie-et-al-1999-connecting-discrete-continuous-path.md
     title: Connecting discrete and continuous path-dependent options
     authors:
     - M. Broadie
@@ -57,8 +60,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Put-call symmetry; barriers replicated by vanillas when r = q
   # Access: Free; other links: https://engineering.nyu.edu/sites/default/files/2019-03/Carr-static-hedging-of-exotic-options.pdf
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/carr-et-al-1998-static-hedging-exotic-options.pdf; tables read by MinerU VLM and pipeline, 26 values, 4 unconfirmed
   - doc_key: carr-et-al-1998-static-hedging-exotic-options
-    path: oracles/carr-et-al-1998-static-hedging-exotic-options.pdf
+    path: oracles/md/carr-et-al-1998-static-hedging-exotic-options.md
     title: Static hedging of exotic options
     authors:
     - P. Carr
@@ -72,8 +76,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Put-call symmetry under SV (ρ = 0), local vol and Lévy models; semi-static barrier replication
   # Access: Free; other links: https://engineering.nyu.edu/sites/default/files/2019-01/CarrMathematicalFinanceOct2009-a.pdf
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/carr-lee-2009-put-call-symmetry-extensions.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: carr-lee-2009-put-call-symmetry-extensions
-    path: oracles/carr-lee-2009-put-call-symmetry-extensions.pdf
+    path: oracles/md/carr-lee-2009-put-call-symmetry-extensions.md
     title: 'Put-call symmetry: extensions and applications'
     authors:
     - P. Carr
@@ -86,8 +91,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: ρ = 0 mixing formula C = E[BS(V̄)]
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/hull-white-1987-pricing-options-assets-stochastic.pdf; tables read by MinerU VLM and pipeline, 643 values, 0 unconfirmed
   - doc_key: hull-white-1987-pricing-options-assets-stochastic
-    path: oracles/hull-white-1987-pricing-options-assets-stochastic.pdf
+    path: oracles/md/hull-white-1987-pricing-options-assets-stochastic.md
     title: The pricing of options on assets with stochastic volatilities
     authors:
     - J. Hull
@@ -100,6 +106,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: C_A(S,K,r,q) = P_A(K,S,q,r): an exact oracle for the American engines, including the new `lcp.hpp` PDE path
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: mcdonald-schroder-1998-parity-result-american-options
     path: oracles/mcdonald-schroder-1998-parity-result-american-options.pdf
     title: A parity result for American options
@@ -114,8 +121,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Model-free bounds, strike convexity, American call = European when q = 0, degree-1 homogeneity, perpetual American put, down-and-out call, options under Gaussian rates, time-dependent parameters
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/merton-1973-theory-rational-option-pricing.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: merton-1973-theory-rational-option-pricing
-    path: oracles/merton-1973-theory-rational-option-pricing.pdf
+    path: oracles/md/merton-1973-theory-rational-option-pricing.md
     title: Theory of rational option pricing
     authors:
     - R.C. Merton
@@ -127,8 +135,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Conditional BS representation for ρ ≠ 0, and a conditional-MC oracle
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/romano-touzi-1997-contingent-claims-market-completeness.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: romano-touzi-1997-contingent-claims-market-completeness
-    path: oracles/romano-touzi-1997-contingent-claims-market-completeness.pdf
+    path: oracles/md/romano-touzi-1997-contingent-claims-market-completeness.md
     title: Contingent claims and market completeness in a stochastic volatility model
     authors:
     - M. Romano
@@ -141,8 +150,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Heston critical moment, which predicts the Lee slope
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.559481
+  # Status: fetched 2026-12-09 from OpenAlex; PDF at oracles/andersen-piterbarg-2007-moment-explosions-stochastic-volatility.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: andersen-piterbarg-2007-moment-explosions-stochastic-volatility
-    path: oracles/andersen-piterbarg-2007-moment-explosions-stochastic-volatility.pdf
+    path: oracles/md/andersen-piterbarg-2007-moment-explosions-stochastic-volatility.md
     title: Moment explosions in stochastic volatility models
     authors:
     - L. Andersen
@@ -155,8 +165,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Brownian-bridge barrier MC; one reference value
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/beaglehole-et-al-1997-going-extremes-correcting-simulation.pdf; tables read by MinerU VLM and pipeline, 649 values, 0 unconfirmed
   - doc_key: beaglehole-et-al-1997-going-extremes-correcting-simulation
-    path: oracles/beaglehole-et-al-1997-going-extremes-correcting-simulation.pdf
+    path: oracles/md/beaglehole-et-al-1997-going-extremes-correcting-simulation.md
     title: 'Going to extremes: correcting simulation bias in exotic option valuation'
     authors:
     - D.R. Beaglehole
@@ -170,8 +181,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Density = e^{rT}∂²C/∂K²; digital = −∂C/∂K
   # Access: Paid
+  # Status: fetched 2026-12-09 from maintainer (manual download, JSTOR copy, 2026-12-08); PDF at oracles/breeden-litzenberger-1978-prices-state-contingent-claims.pdf; tables read by MinerU VLM and pipeline, 205 values, 0 unconfirmed
   - doc_key: breeden-litzenberger-1978-prices-state-contingent-claims
-    path: oracles/breeden-litzenberger-1978-prices-state-contingent-claims.pdf
+    path: oracles/md/breeden-litzenberger-1978-prices-state-contingent-claims.md
     title: Prices of state-contingent claims implicit in option prices
     authors:
     - D.T. Breeden
@@ -184,8 +196,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Pathwise and likelihood-ratio Greeks, an independent check of AAD
   # Access: Paid
+  # Status: fetched 2026-12-09 from OpenAIRE; PDF at oracles/broadie-glasserman-1996-estimating-security-price-derivatives.pdf; tables read by MinerU VLM and pipeline, 641 values, 0 unconfirmed
   - doc_key: broadie-glasserman-1996-estimating-security-price-derivatives
-    path: oracles/broadie-glasserman-1996-estimating-security-price-derivatives.pdf
+    path: oracles/md/broadie-glasserman-1996-estimating-security-price-derivatives.md
     title: Estimating security price derivatives using simulation
     authors:
     - M. Broadie
@@ -198,8 +211,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Calendar, butterfly and vertical spread checks on a price grid
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/carr-madan-2005-note-sufficient-conditions-no.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: carr-madan-2005-note-sufficient-conditions-no
-    path: oracles/carr-madan-2005-note-sufficient-conditions-no.pdf
+    path: oracles/md/carr-madan-2005-note-sufficient-conditions-no.md
     title: A note on sufficient conditions for no arbitrage
     authors:
     - P. Carr
@@ -212,8 +226,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Tree → BS at O(1/n)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/cox-et-al-1979-option-pricing-simplified-approach.pdf; tables read by MinerU VLM and pipeline, 116 values, 4 unconfirmed
   - doc_key: cox-et-al-1979-option-pricing-simplified-approach
-    path: oracles/cox-et-al-1979-option-pricing-simplified-approach.pdf
+    path: oracles/md/cox-et-al-1979-option-pricing-simplified-approach.md
     title: 'Option pricing: a simplified approach'
     authors:
     - J.C. Cox
@@ -227,8 +242,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Necessary and sufficient static no-arbitrage conditions
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/davis-hobson-2007-range-traded-option-prices.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: davis-hobson-2007-range-traded-option-prices
-    path: oracles/davis-hobson-2007-range-traded-option-prices.pdf
+    path: oracles/md/davis-hobson-2007-range-traded-option-prices.md
     title: The range of traded option prices
     authors:
     - M.H.A. Davis
@@ -241,8 +257,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Malliavin weights for the Greeks of digitals and barriers
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/fournie-et-al-1999-applications-malliavin-calculus-monte.pdf; tables read by MinerU VLM and pipeline, 23 values, 0 unconfirmed
   - doc_key: fournie-et-al-1999-applications-malliavin-calculus-monte
-    path: oracles/fournie-et-al-1999-applications-malliavin-calculus-monte.pdf
+    path: oracles/md/fournie-et-al-1999-applications-malliavin-calculus-monte.md
     title: Applications of Malliavin calculus to Monte Carlo methods in finance
     authors:
     - E. Fournié
@@ -258,8 +275,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Comonotonic upper bound on basket and spread prices
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/hobson-et-al-2005-static-arbitrage-upper-bounds.pdf; tables read by MinerU VLM and pipeline, 1144 values, 2 unconfirmed
   - doc_key: hobson-et-al-2005-static-arbitrage-upper-bounds
-    path: oracles/hobson-et-al-2005-static-arbitrage-upper-bounds.pdf
+    path: oracles/md/hobson-et-al-2005-static-arbitrage-upper-bounds.md
     title: Static-arbitrage upper bounds for the prices of basket options
     authors:
     - D. Hobson
@@ -273,8 +291,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Second-order Leisen-Reimer tree at odd n
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/leisen-reimer-1996-binomial-models-option-valuation.pdf; tables read by MinerU VLM and pipeline, 120 values, 0 unconfirmed
   - doc_key: leisen-reimer-1996-binomial-models-option-valuation
-    path: oracles/leisen-reimer-1996-binomial-models-option-valuation.pdf
+    path: oracles/md/leisen-reimer-1996-binomial-models-option-valuation.md
     title: Binomial models for option valuation – examining and improving convergence
     authors:
     - D.P.J. Leisen
@@ -287,8 +306,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Implicit start restores second order
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/rannacher-1984-finite-element-solution-diffusion.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: rannacher-1984-finite-element-solution-diffusion
-    path: oracles/rannacher-1984-finite-element-solution-diffusion.pdf
+    path: oracles/md/rannacher-1984-finite-element-solution-diffusion.md
     title: Finite element solution of diffusion problems with irregular data
     authors:
     - R. Rannacher
@@ -300,8 +320,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: S·Δ + K·∂_K V = V; S²Γ = K²∂²_K V
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/reiss-wystup-2001-computing-option-price-sensitivities.pdf; tables read by MinerU VLM and pipeline, 0 values, 1 unconfirmed
   - doc_key: reiss-wystup-2001-computing-option-price-sensitivities
-    path: oracles/reiss-wystup-2001-computing-option-price-sensitivities.pdf
+    path: oracles/md/reiss-wystup-2001-computing-option-price-sensitivities.md
     title: Computing option price sensitivities using homogeneity and other tricks
     authors:
     - O. Reiss
@@ -314,8 +335,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Smile symmetric in ln(K/F) when ρ = 0
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/renault-touzi-1996-option-hedging-implied-volatilities.pdf; tables read by MinerU VLM and pipeline, 0 values, 1 unconfirmed
   - doc_key: renault-touzi-1996-option-hedging-implied-volatilities
-    path: oracles/renault-touzi-1996-option-hedging-implied-volatilities.pdf
+    path: oracles/md/renault-touzi-1996-option-hedging-implied-volatilities.md
     title: Option hedging and implied volatilities in a stochastic volatility model
     authors:
     - E. Renault
@@ -328,8 +350,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Arithmetic Asian lower bound with an error bound
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/rogers-shi-1995-value-asian-option.pdf; tables read by MinerU VLM and pipeline, 644 values, 0 unconfirmed
   - doc_key: rogers-shi-1995-value-asian-option
-    path: oracles/rogers-shi-1995-value-asian-option.pdf
+    path: oracles/md/rogers-shi-1995-value-asian-option.md
     title: The value of an Asian option
     authors:
     - L.C.G. Rogers
@@ -342,6 +365,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Conditions on w(k,T) for the Dupire/SVI pipeline
   # Access: Free (partly verified)
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: roper-2010-arbitrage-free-implied-volatility
     path: oracles/roper-2010-arbitrage-free-implied-volatility.pdf
     title: Arbitrage free implied volatility surfaces
@@ -355,8 +379,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Weak-error expansion, which justifies Richardson-Romberg
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/talay-tubaro-1990-expansion-global-error-numerical.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: talay-tubaro-1990-expansion-global-error-numerical
-    path: oracles/talay-tubaro-1990-expansion-global-error-numerical.pdf
+    path: oracles/md/talay-tubaro-1990-expansion-global-error-numerical.md
     title: Expansion of the global error for numerical schemes solving stochastic differential equations
     authors:
     - D. Talay
@@ -369,8 +394,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Conditional-MC (mixing) estimator with correlation
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/willard-1997-calculating-prices-sensitivities-path.pdf; tables read by MinerU VLM and pipeline, 244 values, 1 unconfirmed
   - doc_key: willard-1997-calculating-prices-sensitivities-path
-    path: oracles/willard-1997-calculating-prices-sensitivities-path.pdf
+    path: oracles/md/willard-1997-calculating-prices-sensitivities-path.md
     title: Calculating prices and sensitivities for path-independent derivatives securities in multifactor models
     authors:
     - G.A. Willard
@@ -382,6 +408,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Same content as Carr-Ellis-Gupta
   # Access: Paid, **still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: bowie-carr-1994-static-simplicity
     path: oracles/bowie-carr-1994-static-simplicity.pdf
     title: Static simplicity
@@ -395,8 +422,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Barrier static replication that converges in the number of matching dates
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/derman-et-al-1995-static-options-replication.pdf; tables read by MinerU VLM and pipeline, 105 values, 2 unconfirmed
   - doc_key: derman-et-al-1995-static-options-replication
-    path: oracles/derman-et-al-1995-static-options-replication.pdf
+    path: oracles/md/derman-et-al-1995-static-options-replication.md
     title: Static options replication
     authors:
     - E. Derman
@@ -410,8 +438,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Envelope of the CRR error
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/diener-diener-2004-asymptotics-price-oscillations-european.pdf; tables read by MinerU VLM and pipeline, 8 values, 0 unconfirmed
   - doc_key: diener-diener-2004-asymptotics-price-oscillations-european
-    path: oracles/diener-diener-2004-asymptotics-price-oscillations-european.pdf
+    path: oracles/md/diener-diener-2004-asymptotics-price-oscillations-european.md
     title: Asymptotics of the price oscillations of a European call option in a tree model
     authors:
     - F. Diener
@@ -424,8 +453,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Adjoint = forward pathwise, exactly
   # Access: Paid, **still unverified**
+  # Status: fetched 2026-12-09 from maintainer (manual download, Oxford Computing Laboratory report 05/15, 2026-12-08); PDF at oracles/giles-glasserman-2006-smoking-adjoints-fast-monte.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: giles-glasserman-2006-smoking-adjoints-fast-monte
-    path: oracles/giles-glasserman-2006-smoking-adjoints-fast-monte.pdf
+    path: oracles/md/giles-glasserman-2006-smoking-adjoints-fast-monte.md
     title: 'Smoking adjoints: fast Monte Carlo Greeks'
     authors:
     - M. Giles
@@ -437,8 +467,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Model-free upper bound on a lookback, given the vanilla strip
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/hobson-1998-robust-hedging-lookback-option.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: hobson-1998-robust-hedging-lookback-option
-    path: oracles/hobson-1998-robust-hedging-lookback-option.pdf
+    path: oracles/md/hobson-1998-robust-hedging-lookback-option.md
     title: Robust hedging of the lookback option
     authors:
     - D.G. Hobson
@@ -450,8 +481,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Trees amenable to Richardson extrapolation
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.928186
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/joshi-2009-achieving-smooth-asymptotics-prices.pdf; tables read by MinerU VLM and pipeline, 0 values, 1 unconfirmed
   - doc_key: joshi-2009-achieving-smooth-asymptotics-prices
-    path: oracles/joshi-2009-achieving-smooth-asymptotics-prices.pdf
+    path: oracles/md/joshi-2009-achieving-smooth-asymptotics-prices.md
     title: Achieving smooth asymptotics for the prices of European options in binomial trees
     authors:
     - M.S. Joshi
@@ -463,8 +495,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Higher-order trees
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.976561
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/joshi-2010-achieving-higher-order-convergence.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: joshi-2010-achieving-higher-order-convergence
-    path: oracles/joshi-2010-achieving-higher-order-convergence.pdf
+    path: oracles/md/joshi-2010-achieving-higher-order-convergence.md
     title: Achieving higher order convergence for the prices of European options in binomial trees
     authors:
     - M.S. Joshi
@@ -476,8 +509,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Euler weak order 1 / strong order ½; Milstein strong order 1
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/kloeden-platen-1992-numerical-solution-stochastic-differential.pdf; tables read by MinerU VLM and pipeline, 13 values, 0 unconfirmed
   - doc_key: kloeden-platen-1992-numerical-solution-stochastic-differential
-    path: oracles/kloeden-platen-1992-numerical-solution-stochastic-differential.pdf
+    path: oracles/md/kloeden-platen-1992-numerical-solution-stochastic-differential.md
     title: Numerical Solution of Stochastic Differential Equations
     authors:
     - P.E. Kloeden
@@ -492,8 +526,9 @@ documents:
   # --- Benchmark collections and reference books ---
   # High priority: Equation-level source for Vasicek, CIR, HW, G2++, Jamshidian and cross-currency
   # Access: Paid; other links: https://doi.org/10.1007/978-3-540-34604-3_14
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/brigo-mercurio-2006-interest-rate-models-theory.pdf; tables read by MinerU VLM and pipeline, 0 values, 226 unconfirmed
   - doc_key: brigo-mercurio-2006-interest-rate-models-theory
-    path: oracles/brigo-mercurio-2006-interest-rate-models-theory.pdf
+    path: oracles/md/brigo-mercurio-2006-interest-rate-models-theory.md
     title: Interest Rate Models — Theory and Practice
     authors:
     - D. Brigo
@@ -506,8 +541,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Exposure closed forms and CVA formulas (WP 23 follows it). Appendix numbering not verified
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/gregory-2020-xva-challenge.pdf; tables read by MinerU VLM and pipeline, 0 values, 116 unconfirmed
   - doc_key: gregory-2020-xva-challenge
-    path: oracles/gregory-2020-xva-challenge.pdf
+    path: oracles/md/gregory-2020-xva-challenge.md
     title: 'The xVA Challenge: Counterparty Risk, Funding, Collateral, Capital and Initial Margin'
     authors:
     - J. Gregory
@@ -519,6 +555,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: The 1998 page references QuantLib uses (pp. 2-8, 24, 27, 37-40, 56-64, 72, 88-106)
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: haug-1997-complete-guide-option-pricing
     path: oracles/haug-1997-complete-guide-option-pricing.pdf
     title: The Complete Guide to Option Pricing Formulas
@@ -532,6 +569,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Source of most page-referenced exotic values
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: haug-2007-complete-guide-option-pricing
     path: oracles/haug-2007-complete-guide-option-pricing.pdf
     title: The Complete Guide to Option Pricing Formulas
@@ -545,6 +583,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Gaussian/affine short-rate formulas; Heston control-variate integrand
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: andersen-piterbarg-2010-interest-rate-modeling
     path: oracles/andersen-piterbarg-2010-interest-rate-modeling.pdf
     title: Interest Rate Modeling
@@ -559,6 +598,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Asian MC tables, pp. 118-123
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: clewlow-strickland-1998-implementing-derivatives-models
     path: oracles/clewlow-strickland-1998-implementing-derivatives-models.pdf
     title: Implementing Derivatives Models
@@ -573,6 +613,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Dupire in implied-variance form; local variance from SVI
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: gatheral-2006-volatility-surface
     path: oracles/gatheral-2006-volatility-surface.pdf
     title: The Volatility Surface
@@ -586,6 +627,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Merton, Black-Cox, Leland and intensity models
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8). Tried 2 candidate URLs: https://hdl.handle
   - doc_key: lando-2004-credit-risk-modeling
     path: oracles/lando-2004-credit-risk-modeling.pdf
     title: Credit Risk Modeling
@@ -599,6 +641,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Fundamental-transform Heston
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: lewis-2000-option-valuation-stochastic-volatility
     path: oracles/lewis-2000-option-valuation-stochastic-volatility.pdf
     title: Option Valuation under Stochastic Volatility
@@ -612,8 +655,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: CDS legs, credit triangle, bootstrap
   # Access: Paid; other links: https://doi.org/10.1002/9781119201960.ch3
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/o-kane-2008-modelling-single-name-multi.pdf; tables read by MinerU VLM and pipeline, 3875 values, 182 unconfirmed
   - doc_key: o-kane-2008-modelling-single-name-multi
-    path: oracles/o-kane-2008-modelling-single-name-multi.pdf
+    path: oracles/md/o-kane-2008-modelling-single-name-multi.md
     title: Modelling Single-name and Multi-name Credit Derivatives
     authors:
     - D. O'Kane
@@ -625,6 +669,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: FX touches, barriers and quantos in FX quoting
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: wystup-2017-fx-options-structured-products
     path: oracles/wystup-2017-fx-options-structured-products.pdf
     title: FX Options and Structured Products (2nd ed.)
@@ -638,8 +683,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Volatility, correlation and dispersion at book level
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/bossu-2014-advanced-equity-derivatives-volatility.pdf; tables read by MinerU VLM and pipeline, 74 values, 1 unconfirmed
   - doc_key: bossu-2014-advanced-equity-derivatives-volatility
-    path: oracles/bossu-2014-advanced-equity-derivatives-volatility.pdf
+    path: oracles/md/bossu-2014-advanced-equity-derivatives-volatility.md
     title: 'Advanced Equity Derivatives: Volatility and Correlation'
     authors:
     - S. Bossu
@@ -651,8 +697,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: xVA background
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/brigo-et-al-2013-counterparty-credit-risk-collateral.pdf; tables read by MinerU VLM and pipeline, 0 values, 166 unconfirmed
   - doc_key: brigo-et-al-2013-counterparty-credit-risk-collateral
-    path: oracles/brigo-et-al-2013-counterparty-credit-risk-collateral.pdf
+    path: oracles/md/brigo-et-al-2013-counterparty-credit-risk-collateral.md
     title: 'Counterparty Credit Risk, Collateral and Funding: With Pricing Cases for All Asset Classes'
     authors:
     - D. Brigo
@@ -666,8 +713,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: FX conventions; local and stochastic vol in FX
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/clark-2011-foreign-exchange-option-pricing.pdf; tables read by MinerU VLM and pipeline, 2092 values, 52 unconfirmed
   - doc_key: clark-2011-foreign-exchange-option-pricing
-    path: oracles/clark-2011-foreign-exchange-option-pricing.pdf
+    path: oracles/md/clark-2011-foreign-exchange-option-pricing.md
     title: 'Foreign Exchange Option Pricing: A Practitioner''s Guide'
     authors:
     - I.J. Clark
@@ -679,6 +727,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Levy's "Asian options" chapter
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: clewlow-strickland-1997-exotic-options-state-art
     path: oracles/clewlow-strickland-1997-exotic-options-state-art.pdf
     title: 'Exotic Options: The State of the Art'
@@ -693,8 +742,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Worked discrete-barrier and Asian tables
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/fusai-roncoroni-2008-implementing-models-quantitative-finance.pdf; tables read by MinerU VLM and pipeline, 0 values, 151 unconfirmed
   - doc_key: fusai-roncoroni-2008-implementing-models-quantitative-finance
-    path: oracles/fusai-roncoroni-2008-implementing-models-quantitative-finance.pdf
+    path: oracles/md/fusai-roncoroni-2008-implementing-models-quantitative-finance.md
     title: Implementing Models in Quantitative Finance
     authors:
     - G. Fusai
@@ -707,6 +757,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: PDE derivations of exotic closed forms
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: kwok-2008-mathematical-models-financial-derivatives
     path: oracles/kwok-2008-mathematical-models-financial-derivatives.pdf
     title: Mathematical Models of Financial Derivatives
@@ -720,8 +771,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Mountain-range product descriptions (no verified numbers)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/overhaus-2007-equity-hybrid-derivatives.pdf; tables read by MinerU VLM and pipeline, 304 values, 2 unconfirmed
   - doc_key: overhaus-2007-equity-hybrid-derivatives
-    path: oracles/overhaus-2007-equity-hybrid-derivatives.pdf
+    path: oracles/md/overhaus-2007-equity-hybrid-derivatives.md
     title: Equity Hybrid Derivatives
     authors:
     - M. Overhaus
@@ -733,6 +785,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Heston implementations (tables not extracted)
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: rouah-2013-heston-model-extensions-matlab
     path: oracles/rouah-2013-heston-model-extensions-matlab.pdf
     title: The Heston Model and Its Extensions in Matlab and C#
@@ -746,6 +799,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: One three-asset American max-call value
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: tavella-2002-quantitative-methods-derivatives-pricing
     path: oracles/tavella-2002-quantitative-methods-derivatives-pricing.pdf
     title: Quantitative Methods in Derivatives Pricing
@@ -759,6 +813,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Exotic closed forms
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: zhang-1998-exotic-options
     path: oracles/zhang-1998-exotic-options.pdf
     title: 'Exotic Options: A Guide to Second Generation Options'
@@ -774,8 +829,9 @@ documents:
   # --- Equity single-asset: vanilla, American, discrete dividends ---
   # High priority: Black-76 for futures, caplets, swaptions and commodities
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/black-1976-pricing-commodity-contracts.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: black-1976-pricing-commodity-contracts
-    path: oracles/black-1976-pricing-commodity-contracts.pdf
+    path: oracles/md/black-1976-pricing-commodity-contracts.md
     title: The pricing of commodity contracts
     authors:
     - F. Black
@@ -787,8 +843,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: BS closed form
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/black-scholes-1973-pricing-options-corporate-liabilities.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: black-scholes-1973-pricing-options-corporate-liabilities
-    path: oracles/black-scholes-1973-pricing-options-corporate-liabilities.pdf
+    path: oracles/md/black-scholes-1973-pricing-options-corporate-liabilities.md
     title: The pricing of options and corporate liabilities
     authors:
     - F. Black
@@ -801,6 +858,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Exact single-dividend integral; biases of the escrowed and forward adjustments (PDE P1 lot)
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: haug-et-al-2003-back-basics-new-approach
     path: oracles/haug-et-al-2003-back-basics-new-approach.pdf
     title: 'Back to basics: a new approach to the discrete dividend problem'
@@ -816,6 +874,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Negative-rate American with two boundaries
   # Access: Paid
+  # Status: still missing (2026-12-09): Could not find PDF URL for 10.1002/wilm.10969 from any source
   - doc_key: andersen-lake-2021-fast-american-option-pricing
     path: oracles/andersen-lake-2021-fast-american-option-pricing.pdf
     title: 'Fast American option pricing: the double-boundary case'
@@ -830,8 +889,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Lower bound; Haug p. 27 values
   # Access: Free (2002); other links: http://hdl.handle.net/11250/163705; the open copy is behind a bot check or times out from the server: download it in a browser
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/bjerksund-stensland-1993-closed-form-approximation-american.pdf; tables read by MinerU VLM and pipeline, 1016 values, 5 unconfirmed
   - doc_key: bjerksund-stensland-1993-closed-form-approximation-american
-    path: oracles/bjerksund-stensland-1993-closed-form-approximation-american.pdf
+    path: oracles/md/bjerksund-stensland-1993-closed-form-approximation-american.md
     title: Closed-form approximation of American options
     authors:
     - P. Bjerksund
@@ -844,8 +904,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Same decomposition, used for the BENCHOP American references
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/carr-et-al-1992-alternative-characterizations-american-put.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: carr-et-al-1992-alternative-characterizations-american-put
-    path: oracles/carr-et-al-1992-alternative-characterizations-american-put.pdf
+    path: oracles/md/carr-et-al-1992-alternative-characterizations-american-put.md
     title: Alternative characterizations of American put options
     authors:
     - P. Carr
@@ -859,8 +920,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Benchmark tables on the Broadie-Detemple grid
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/ju-1998-pricing-american-option-approximating.pdf; tables read by MinerU VLM and pipeline, 1212 values, 45 unconfirmed
   - doc_key: ju-1998-pricing-american-option-approximating
-    path: oracles/ju-1998-pricing-american-option-approximating.pdf
+    path: oracles/md/ju-1998-pricing-american-option-approximating.md
     title: Pricing an American option by approximating its early exercise boundary as a multipiece exponential function
     authors:
     - N. Ju
@@ -872,8 +934,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Exhibits 3 and 6
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/ju-zhong-1999-approximate-formula-pricing-american.pdf; tables read by MinerU VLM and pipeline, 0 values, 4 unconfirmed
   - doc_key: ju-zhong-1999-approximate-formula-pricing-american
-    path: oracles/ju-zhong-1999-approximate-formula-pricing-american.pdf
+    path: oracles/md/ju-zhong-1999-approximate-formula-pricing-american.md
     title: An approximate formula for pricing American options
     authors:
     - N. Ju
@@ -886,8 +949,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Early-exercise premium integral equation
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/kim-1990-analytic-valuation-american-options.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: kim-1990-analytic-valuation-american-options
-    path: oracles/kim-1990-analytic-valuation-american-options.pdf
+    path: oracles/md/kim-1990-analytic-valuation-american-options.md
     title: The analytic valuation of American options
     authors:
     - I.J. Kim
@@ -899,6 +963,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Dividend vol/spot adjustments
   # Access: Paid, **still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: bos-vandermark-2002-finessing-fixed-dividends-risk
     path: oracles/bos-vandermark-2002-finessing-fixed-dividends-risk.pdf
     title: ', "Finessing fixed dividends", *Risk*; Bos, Gairat & Shepeleva (2003), "Dealing with discrete dividends", *Risk*; Frishling, V. (2002), "A discrete question", *Risk*'
@@ -913,8 +978,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Canadization tables
   # Access: Free (SSRN 1996); other links: https://doi.org/10.2139/ssrn.715
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/carr-1998-randomization-american-put.pdf; tables read by MinerU VLM and pipeline, 87 values, 2 unconfirmed
   - doc_key: carr-1998-randomization-american-put
-    path: oracles/carr-1998-randomization-american-put.pdf
+    path: oracles/md/carr-1998-randomization-american-put.md
     title: Randomization and the American put
     authors:
     - P. Carr
@@ -926,6 +992,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Perpetual American (historical)
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: mckean-1965-appendix-free-boundary-problem
     path: oracles/mckean-1965-appendix-free-boundary-problem.pdf
     title: 'Appendix: a free boundary problem for the heat equation…'
@@ -940,8 +1007,9 @@ documents:
   # --- Barriers, digitals and lookbacks ---
   # High priority: Fixed-strike lookback
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/conze-viswanathan-1991-path-dependent-options-case.pdf; tables read by MinerU VLM and pipeline, 134 values, 0 unconfirmed
   - doc_key: conze-viswanathan-1991-path-dependent-options-case
-    path: oracles/conze-viswanathan-1991-path-dependent-options-case.pdf
+    path: oracles/md/conze-viswanathan-1991-path-dependent-options-case.md
     title: 'Path dependent options: the case of lookback options'
     authors:
     - A. Conze
@@ -954,8 +1022,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: High-precision discrete single- and double-barrier tables
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/fusai-recchioni-2007-analysis-quadrature-methods-pricing.pdf; tables read by MinerU VLM and pipeline, 461 values, 0 unconfirmed
   - doc_key: fusai-recchioni-2007-analysis-quadrature-methods-pricing
-    path: oracles/fusai-recchioni-2007-analysis-quadrature-methods-pricing.pdf
+    path: oracles/md/fusai-recchioni-2007-analysis-quadrature-methods-pricing.md
     title: Analysis of quadrature methods for pricing discrete barrier options
     authors:
     - G. Fusai
@@ -968,8 +1037,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Floating-strike lookback
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/goldman-et-al-1979-path-dependent-options-buy.pdf; tables read by MinerU VLM and pipeline, 54 values, 0 unconfirmed
   - doc_key: goldman-et-al-1979-path-dependent-options-buy
-    path: oracles/goldman-et-al-1979-path-dependent-options-buy.pdf
+    path: oracles/md/goldman-et-al-1979-path-dependent-options-buy.md
     title: 'Path dependent options: ''buy at the low, sell at the high'''
     authors:
     - M.B. Goldman
@@ -983,8 +1053,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Double-barrier series (Haug 2007 p. 156 values)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/kunitomo-ikeda-1992-pricing-options-curved-boundaries.pdf; tables read by MinerU VLM and pipeline, 0 values, 2 unconfirmed
   - doc_key: kunitomo-ikeda-1992-pricing-options-curved-boundaries
-    path: oracles/kunitomo-ikeda-1992-pricing-options-curved-boundaries.pdf
+    path: oracles/md/kunitomo-ikeda-1992-pricing-options-curved-boundaries.md
     title: Pricing options with curved boundaries
     authors:
     - N. Kunitomo
@@ -997,8 +1068,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Partial and discrete lookbacks
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/heynen-kat-1995-lookback-options-discrete-partial.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: heynen-kat-1995-lookback-options-discrete-partial
-    path: oracles/heynen-kat-1995-lookback-options-discrete-partial.pdf
+    path: oracles/md/heynen-kat-1995-lookback-options-discrete-partial.md
     title: Lookback options with discrete and partial monitoring of the underlying price
     authors:
     - R. Heynen
@@ -1011,8 +1083,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Double-barrier binaries
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/pelsser-2000-pricing-double-barrier-options.pdf; tables read by MinerU VLM and pipeline, 101 values, 89 unconfirmed
   - doc_key: pelsser-2000-pricing-double-barrier-options
-    path: oracles/pelsser-2000-pricing-double-barrier-options.pdf
+    path: oracles/md/pelsser-2000-pricing-double-barrier-options.md
     title: Pricing double barrier options using Laplace transforms
     authors:
     - A. Pelsser
@@ -1024,6 +1097,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Discrete barrier and lookback benchmarks
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: petrella-kou-2004-numerical-pricing-discrete-barrier
     path: oracles/petrella-kou-2004-numerical-pricing-discrete-barrier.pdf
     title: Numerical pricing of discrete barrier and lookback options via Laplace transforms
@@ -1038,6 +1112,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: The 8 barrier and 28 binary-barrier formulas (values via Haug)
   # Access: Paid, **still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: rubinstein-reiner-1991-breaking-down-barriers
     path: oracles/rubinstein-reiner-1991-breaking-down-barriers.pdf
     title: Breaking down the barriers
@@ -1051,8 +1126,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: American down-and-in calls
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/dai-kwok-2004-knock-american-options.pdf; tables read by MinerU VLM and pipeline, 57 values, 0 unconfirmed
   - doc_key: dai-kwok-2004-knock-american-options
-    path: oracles/dai-kwok-2004-knock-american-options.pdf
+    path: oracles/md/dai-kwok-2004-knock-american-options.md
     title: Knock-in American options
     authors:
     - M. Dai
@@ -1065,8 +1141,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Laplace transform in maturity
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/geman-yor-1996-pricing-hedging-double-barrier.pdf; tables read by MinerU VLM and pipeline, 33 values, 0 unconfirmed
   - doc_key: geman-yor-1996-pricing-hedging-double-barrier
-    path: oracles/geman-yor-1996-pricing-hedging-double-barrier.pdf
+    path: oracles/md/geman-yor-1996-pricing-hedging-double-barrier.md
     title: 'Pricing and hedging double-barrier options: a probabilistic approach'
     authors:
     - H. Geman
@@ -1079,6 +1156,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Window barriers
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: heynen-kat-1994-partial-barrier-options
     path: oracles/heynen-kat-1994-partial-barrier-options.pdf
     title: Partial barrier options
@@ -1094,6 +1172,7 @@ documents:
   # --- Asians, forward-starts, choosers, compounds, power options and autocallables ---
   # High priority: The 7 standard continuous-Asian test cases
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: fu-et-al-1998-pricing-continuous-asian-options
     path: oracles/fu-et-al-1998-pricing-continuous-asian-options.pdf
     title: 'Pricing continuous Asian options: a comparison of Monte Carlo and Laplace transform inversion methods'
@@ -1109,8 +1188,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Exact geometric Asian; control variate
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/kemna-vorst-1990-pricing-method-options-based.pdf; tables read by MinerU VLM and pipeline, 175 values, 0 unconfirmed
   - doc_key: kemna-vorst-1990-pricing-method-options-based
-    path: oracles/kemna-vorst-1990-pricing-method-options-based.pdf
+    path: oracles/md/kemna-vorst-1990-pricing-method-options-based.md
     title: A pricing method for options based on average asset values
     authors:
     - A.G.Z. Kemna
@@ -1123,8 +1203,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: High-precision values for those 7 cases (10-digit values unverified)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/linetsky-2004-spectral-expansions-asian-average.pdf; tables read by MinerU VLM and pipeline, 172 values, 1 unconfirmed
   - doc_key: linetsky-2004-spectral-expansions-asian-average
-    path: oracles/linetsky-2004-spectral-expansions-asian-average.pdf
+    path: oracles/md/linetsky-2004-spectral-expansions-asian-average.md
     title: Spectral expansions for Asian (average price) options
     authors:
     - V. Linetsky
@@ -1136,6 +1217,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: 1D PDE for fixed and floating strikes, a natural fit for the WP 33 1D solver
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: vecer-2001-new-pde-approach-pricing
     path: oracles/vecer-2001-new-pde-approach-pricing.pdf
     title: A new PDE approach for pricing arithmetic average Asian options
@@ -1149,8 +1231,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: High-precision discrete arithmetic values
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.1323252
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/cerny-kyriakou-2011-improved-convolution-algorithm-discretely.pdf; tables read by MinerU VLM and pipeline, 342 values, 6 unconfirmed
   - doc_key: cerny-kyriakou-2011-improved-convolution-algorithm-discretely
-    path: oracles/cerny-kyriakou-2011-improved-convolution-algorithm-discretely.pdf
+    path: oracles/md/cerny-kyriakou-2011-improved-convolution-algorithm-discretely.md
     title: An improved convolution algorithm for discretely sampled Asian options
     authors:
     - A. Černý
@@ -1163,8 +1246,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Conditioning lower bound for Asians and baskets
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/curran-1994-valuing-asian-portfolio-options.pdf; tables read by MinerU VLM and pipeline, 205 values, 6 unconfirmed
   - doc_key: curran-1994-valuing-asian-portfolio-options
-    path: oracles/curran-1994-valuing-asian-portfolio-options.pdf
+    path: oracles/md/curran-1994-valuing-asian-portfolio-options.md
     title: Valuing Asian and portfolio options by conditioning on the geometric mean price
     authors:
     - M. Curran
@@ -1176,8 +1260,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Decomposition of autocallables; the only citable autocall reference found (no tables)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/deng-et-al-2011-modeling-autocallable-structured-products.pdf; tables read by MinerU VLM and pipeline, 24 values, 0 unconfirmed
   - doc_key: deng-et-al-2011-modeling-autocallable-structured-products
-    path: oracles/deng-et-al-2011-modeling-autocallable-structured-products.pdf
+    path: oracles/md/deng-et-al-2011-modeling-autocallable-structured-products.md
     title: Modeling autocallable structured products
     authors:
     - G. Deng
@@ -1191,8 +1276,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Compound options
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/geske-1979-valuation-compound-options.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: geske-1979-valuation-compound-options
-    path: oracles/geske-1979-valuation-compound-options.pdf
+    path: oracles/md/geske-1979-valuation-compound-options.md
     title: The valuation of compound options
     authors:
     - R. Geske
@@ -1204,8 +1290,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Fixed/floating Asian symmetry
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.293967
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/henderson-wojakowski-2002-equivalence-floating-fixed-strike.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: henderson-wojakowski-2002-equivalence-floating-fixed-strike
-    path: oracles/henderson-wojakowski-2002-equivalence-floating-fixed-strike.pdf
+    path: oracles/md/henderson-wojakowski-2002-equivalence-floating-fixed-strike.md
     title: On the equivalence of floating- and fixed-strike Asian options
     authors:
     - V. Henderson
@@ -1218,8 +1305,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Power options: S^n lognormal with vol nσ
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/heynen-kat-1996-pricing-hedging-power-options.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: heynen-kat-1996-pricing-hedging-power-options
-    path: oracles/heynen-kat-1996-pricing-hedging-power-options.pdf
+    path: oracles/md/heynen-kat-1996-pricing-hedging-power-options.md
     title: Pricing and hedging power options
     authors:
     - R. Heynen
@@ -1232,6 +1320,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Asian and basket approximation tables
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: ju-2002-pricing-asian-basket-options
     path: oracles/ju-2002-pricing-asian-basket-options.pdf
     title: Pricing Asian and basket options via Taylor expansion
@@ -1245,8 +1334,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Two-moment lognormal (Asian and basket); Haug pp. 99-100
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/levy-1992-pricing-european-average-rate.pdf; tables read by MinerU VLM and pipeline, 710 values, 90 unconfirmed
   - doc_key: levy-1992-pricing-european-average-rate
-    path: oracles/levy-1992-pricing-european-average-rate.pdf
+    path: oracles/md/levy-1992-pricing-european-average-rate.md
     title: Pricing European average rate currency options
     authors:
     - E. Levy
@@ -1258,6 +1348,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Discrete arithmetic bounds
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.678041
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8). Tried 2 candidate URLs: http://citeseerx.i
   - doc_key: lord-2006-partially-exact-bounded-approximations
     path: oracles/lord-2006-partially-exact-bounded-approximations.pdf
     title: Partially exact and bounded approximations for arithmetic Asian options
@@ -1271,8 +1362,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Haug Table 4-28 values; commodity APOs
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/turnbull-wakeman-1991-quick-algorithm-pricing-european.pdf; tables read by MinerU VLM and pipeline, 0 values, 6 unconfirmed
   - doc_key: turnbull-wakeman-1991-quick-algorithm-pricing-european
-    path: oracles/turnbull-wakeman-1991-quick-algorithm-pricing-european.pdf
+    path: oracles/md/turnbull-wakeman-1991-quick-algorithm-pricing-european.md
     title: A quick algorithm for pricing European average options
     authors:
     - S.M. Turnbull
@@ -1285,6 +1377,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Low-vol Asian tables
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: zhang-2001-semi-analytical-method-pricing
     path: oracles/zhang-2001-semi-analytical-method-pricing.pdf
     title: A semi-analytical method for pricing and hedging continuously sampled arithmetic average rate options
@@ -1298,8 +1391,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Asymptotics
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/dewynne-shaw-2008-differential-equations-asymptotic-solutions.pdf; tables read by MinerU VLM and pipeline, 491 values, 8 unconfirmed
   - doc_key: dewynne-shaw-2008-differential-equations-asymptotic-solutions
-    path: oracles/dewynne-shaw-2008-differential-equations-asymptotic-solutions.pdf
+    path: oracles/md/dewynne-shaw-2008-differential-equations-asymptotic-solutions.md
     title: 'Differential equations and asymptotic solutions for arithmetic Asian options: ''Black-Scholes formulae'' for Asian rate calls'
     authors:
     - J. Dewynne
@@ -1312,8 +1406,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Laplace transform
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/geman-yor-1993-bessel-processes-asian-options.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: geman-yor-1993-bessel-processes-asian-options
-    path: oracles/geman-yor-1993-bessel-processes-asian-options.pdf
+    path: oracles/md/geman-yor-1993-bessel-processes-asian-options.md
     title: Bessel processes, Asian options, and perpetuities
     authors:
     - H. Geman
@@ -1326,6 +1421,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Forward start and chooser (values via Haug)
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: rubinstein-1991-pay-now-choose-later
     path: oracles/rubinstein-1991-pay-now-choose-later.pdf
     title: Pay now, choose later
@@ -1338,6 +1434,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Tighter Asian bounds
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: thompson-2002-fast-narrow-bounds-value
     path: oracles/thompson-2002-fast-narrow-bounds-value.pdf
     title: Fast narrow bounds on the value of Asian options
@@ -1350,6 +1447,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Same
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: vecer-2002-unified-pricing-asian-options
     path: oracles/vecer-2002-unified-pricing-asian-options.pdf
     title: Unified pricing of Asian options
@@ -1364,8 +1462,9 @@ documents:
   # --- Multi-asset: exchange, spread, rainbow, basket, mountain range ---
   # High priority: Lower bound; exact at K = 0
   # Access: Free (NHH WP 2006); other links: https://swoba.hhs.se/nhhfms/abs/nhhfms2006_020.htm; the open copy is behind a bot check or times out from the server: download it in a browser
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/bjerksund-stensland-2014-closed-form-spread-option.pdf; tables read by MinerU VLM and pipeline, 472 values, 0 unconfirmed
   - doc_key: bjerksund-stensland-2014-closed-form-spread-option
-    path: oracles/bjerksund-stensland-2014-closed-form-spread-option.pdf
+    path: oracles/md/bjerksund-stensland-2014-closed-form-spread-option.md
     title: Closed form spread option valuation
     authors:
     - P. Bjerksund
@@ -1378,8 +1477,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Lower and comonotonic upper bounds, which collapse at ρ = 1
   # Access: Free; other links: https://griselda.deelstra.web.ulb.be/publications/DLV.pdf; the open copy is behind a bot check or times out from the server: download it in a browser
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/deelstra-et-al-2004-pricing-arithmetic-basket-options.pdf; tables read by MinerU VLM and pipeline, 1069 values, 5 unconfirmed
   - doc_key: deelstra-et-al-2004-pricing-arithmetic-basket-options
-    path: oracles/deelstra-et-al-2004-pricing-arithmetic-basket-options.pdf
+    path: oracles/md/deelstra-et-al-2004-pricing-arithmetic-basket-options.md
     title: Pricing of arithmetic basket options by conditioning
     authors:
     - G. Deelstra
@@ -1393,6 +1493,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Standard 4-asset test case
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: krekel-et-al-2004-analysis-pricing-methods-basket
     path: oracles/krekel-et-al-2004-analysis-pricing-methods-basket.pdf
     title: An analysis of pricing methods for basket options
@@ -1408,8 +1509,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Exact exchange option; K = 0 limit of every spread engine
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/margrabe-1978-value-option-exchange-one.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: margrabe-1978-value-option-exchange-one
-    path: oracles/margrabe-1978-value-option-exchange-one.pdf
+    path: oracles/md/margrabe-1978-value-option-exchange-one.md
     title: The value of an option to exchange one asset for another
     authors:
     - W. Margrabe
@@ -1421,8 +1523,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: 7-asset benchmark
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/milevsky-posner-1998-closed-form-approximation-valuing.pdf; tables read by MinerU VLM and pipeline, 115 values, 0 unconfirmed
   - doc_key: milevsky-posner-1998-closed-form-approximation-valuing
-    path: oracles/milevsky-posner-1998-closed-form-approximation-valuing.pdf
+    path: oracles/md/milevsky-posner-1998-closed-form-approximation-valuing.md
     title: A closed-form approximation for valuing basket options
     authors:
     - M. Milevsky
@@ -1435,8 +1538,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Exact two-asset rainbow
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/stulz-1982-options-minimum-or-maximum.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: stulz-1982-options-minimum-or-maximum
-    path: oracles/stulz-1982-options-minimum-or-maximum.pdf
+    path: oracles/md/stulz-1982-options-minimum-or-maximum.md
     title: Options on the minimum or the maximum of two risky assets
     authors:
     - R. Stulz
@@ -1448,8 +1552,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Three-asset max-call, Tables 2-3
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/barraquand-martineau-1995-numerical-valuation-high-dimensional.pdf; tables read by MinerU VLM and pipeline, 1091 values, 30 unconfirmed
   - doc_key: barraquand-martineau-1995-numerical-valuation-high-dimensional
-    path: oracles/barraquand-martineau-1995-numerical-valuation-high-dimensional.pdf
+    path: oracles/md/barraquand-martineau-1995-numerical-valuation-high-dimensional.md
     title: Numerical valuation of high dimensional multivariate American securities
     authors:
     - J. Barraquand
@@ -1462,6 +1567,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: FFT benchmark set
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: dempster-hong-2002-spread-option-valuation-fast
     path: oracles/dempster-hong-2002-spread-option-valuation-fast.pdf
     title: Spread option valuation and the fast Fourier transform
@@ -1476,8 +1582,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Reuses the Dempster-Hong set
   # Access: Paid (arXiv id unchecked)
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/hurd-zhou-2010-fourier-transform-method-spread.pdf; tables read by MinerU VLM and pipeline, 431 values, 0 unconfirmed
   - doc_key: hurd-zhou-2010-fourier-transform-method-spread
-    path: oracles/hurd-zhou-2010-fourier-transform-method-spread.pdf
+    path: oracles/md/hurd-zhou-2010-fourier-transform-method-spread.md
     title: A Fourier transform method for spread option pricing
     authors:
     - T.R. Hurd
@@ -1490,8 +1597,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: n-asset rainbow via multivariate normal
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/johnson-1987-options-maximum-or-minimum.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: johnson-1987-options-maximum-or-minimum
-    path: oracles/johnson-1987-options-maximum-or-minimum.pdf
+    path: oracles/md/johnson-1987-options-maximum-or-minimum.md
     title: Options on the maximum or the minimum of several assets
     authors:
     - H. Johnson
@@ -1503,6 +1611,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Kirk approximation; Haug pp. 59-60 values
   # Access: Paid, partly verified
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: kirk-1995-correlation-energy-markets
     path: oracles/kirk-1995-correlation-energy-markets.pdf
     title: Correlation in the energy markets
@@ -1515,8 +1624,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: (110, 90) benchmark sets
   # Access: Free (SSRN); other links: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2429696
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/lo-2015-pricing-spread-options-operator.pdf; tables read by MinerU VLM and pipeline, 248 values, 0 unconfirmed
   - doc_key: lo-2015-pricing-spread-options-operator
-    path: oracles/lo-2015-pricing-spread-options-operator.pdf
+    path: oracles/md/lo-2015-pricing-spread-options-operator.md
     title: Pricing spread options by the operator splitting method
     authors:
     - C.-F. Lo
@@ -1528,6 +1638,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Best-of-3 and worst-of-3 by change of numéraire
   # Access: Paid, **still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: ouwehand-west-2006-pricing-rainbow-options
     path: oracles/ouwehand-west-2006-pricing-rainbow-options.pdf
     title: Pricing rainbow options
@@ -1542,8 +1653,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Basket under Merton/Kou
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/bae-et-al-2011-pricing-basket-asian-options.pdf; tables read by MinerU VLM and pipeline, 1841 values, 3 unconfirmed
   - doc_key: bae-et-al-2011-pricing-basket-asian-options
-    path: oracles/bae-et-al-2011-pricing-basket-asian-options.pdf
+    path: oracles/md/bae-et-al-2011-pricing-basket-asian-options.md
     title: Pricing basket and Asian options under the jump-diffusion process
     authors:
     - K. Bae
@@ -1557,8 +1669,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: n-asset algorithm
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/boyle-tse-1990-algorithm-computing-values-options.pdf; tables read by MinerU VLM and pipeline, 382 values, 1 unconfirmed
   - doc_key: boyle-tse-1990-algorithm-computing-values-options
-    path: oracles/boyle-tse-1990-algorithm-computing-values-options.pdf
+    path: oracles/md/boyle-tse-1990-algorithm-computing-values-options.md
     title: An algorithm for computing values of options on the maximum or minimum of several assets
     authors:
     - P. Boyle
@@ -1571,6 +1684,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Geometric proxy
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: gentle-1993-basket-weaving
     path: oracles/gentle-1993-basket-weaving.pdf
     title: Basket weaving
@@ -1583,6 +1697,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Mountain-range description; no numbers
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: quessette-2002-new-products-new-risks
     path: oracles/quessette-2002-new-products-new-risks.pdf
     title: New products, new risks
@@ -1598,8 +1713,9 @@ documents:
   # --- Quanto and FX ---
   # High priority: Closed-form FX option under two-currency Gaussian rates (the `xva_fx` model)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/amin-jarrow-1991-pricing-foreign-currency-options.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: amin-jarrow-1991-pricing-foreign-currency-options
-    path: oracles/amin-jarrow-1991-pricing-foreign-currency-options.pdf
+    path: oracles/md/amin-jarrow-1991-pricing-foreign-currency-options.md
     title: Pricing foreign currency options under stochastic interest rates
     authors:
     - K.I. Amin
@@ -1612,8 +1728,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: GK = BS(q = r_f)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/garman-kohlhagen-1983-foreign-currency-option-values.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: garman-kohlhagen-1983-foreign-currency-option-values
-    path: oracles/garman-kohlhagen-1983-foreign-currency-option-values.pdf
+    path: oracles/md/garman-kohlhagen-1983-foreign-currency-option-values.md
     title: Foreign currency option values
     authors:
     - M.B. Garman
@@ -1626,8 +1743,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Delta and ATM conventions; RR/BF; Malz formula
   # Access: Free; other links: https://www.econstor.eu/bitstream/10419/40186/1/613825101.pdf; the open copy is behind a bot check or times out from the server: download it in a browser
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/reiswich-wystup-2012-fx-volatility-smile-construction.pdf; tables read by MinerU VLM and pipeline, 93 values, 6 unconfirmed
   - doc_key: reiswich-wystup-2012-fx-volatility-smile-construction
-    path: oracles/reiswich-wystup-2012-fx-volatility-smile-construction.pdf
+    path: oracles/md/reiswich-wystup-2012-fx-volatility-smile-construction.md
     title: FX volatility smile construction
     authors:
     - D. Reiswich
@@ -1640,6 +1758,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: VV reproduces the three pillars exactly
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: castagna-mercurio-2007-vanna-volga-method-implied
     path: oracles/castagna-mercurio-2007-vanna-volga-method-implied.pdf
     title: The vanna-volga method for implied volatilities
@@ -1654,8 +1773,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: FX option with stochastic bonds; reduces to GK
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/grabbe-1983-pricing-call-put-options.pdf; tables read by MinerU VLM and pipeline, 306 values, 3 unconfirmed
   - doc_key: grabbe-1983-pricing-call-put-options
-    path: oracles/grabbe-1983-pricing-call-put-options.pdf
+    path: oracles/md/grabbe-1983-pricing-call-put-options.md
     title: The pricing of call and put options on foreign exchange
     authors:
     - J.O. Grabbe
@@ -1667,8 +1787,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: FX-HHW semi-closed form; reduces to the Amin-Jarrow and GK limits
   # Access: Free; other links: https://ir.cwi.nl/pub/18789/18789D.pdf; the open copy is behind a bot check or times out from the server: download it in a browser
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/grzelak-oosterlee-2012-cross-currency-models-stochastic.pdf; tables read by MinerU VLM and pipeline, 998 values, 9 unconfirmed
   - doc_key: grzelak-oosterlee-2012-cross-currency-models-stochastic
-    path: oracles/grzelak-oosterlee-2012-cross-currency-models-stochastic.pdf
+    path: oracles/md/grzelak-oosterlee-2012-cross-currency-models-stochastic.md
     title: On cross-currency models with stochastic volatility and correlated interest rates
     authors:
     - L.A. Grzelak
@@ -1681,6 +1802,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Quanto drift −ρσ_Sσ_X
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: reiner-1992-quanto-mechanics
     path: oracles/reiner-1992-quanto-mechanics.pdf
     title: Quanto mechanics
@@ -1694,8 +1816,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Closed forms for every delta type and the strike-from-delta inversions
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/reiswich-wystup-2010-guide-fx-options-quoting.pdf; tables read by MinerU VLM and pipeline, 96 values, 0 unconfirmed
   - doc_key: reiswich-wystup-2010-guide-fx-options-quoting
-    path: oracles/reiswich-wystup-2010-guide-fx-options-quoting.pdf
+    path: oracles/md/reiswich-wystup-2010-guide-fx-options-quoting.md
     title: A guide to FX options quoting conventions
     authors:
     - D. Reiswich
@@ -1708,6 +1831,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Credited by Carr-Ellis-Gupta
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: bates-1988-put-call-symmetry-origin
     path: oracles/bates-1988-put-call-symmetry-origin.pdf
     title: Put-call symmetry origin
@@ -1720,6 +1844,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Quanto origin
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: derman-et-al-1990-gs-qs-note-guaranteed
     path: oracles/derman-et-al-1990-gs-qs-note-guaranteed.pdf
     title: GS QS note on guaranteed exchange-rate contracts
@@ -1737,8 +1862,9 @@ documents:
   # --- Volatility derivatives ---
   # High priority: Discrete variance and vol strikes in BS, Heston, Merton and Bates
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/broadie-jain-2008-effect-jumps-discrete-sampling.pdf; tables read by MinerU VLM and pipeline, 222 values, 0 unconfirmed
   - doc_key: broadie-jain-2008-effect-jumps-discrete-sampling
-    path: oracles/broadie-jain-2008-effect-jumps-discrete-sampling.pdf
+    path: oracles/md/broadie-jain-2008-effect-jumps-discrete-sampling.md
     title: The effect of jumps and discrete sampling on volatility and variance swaps
     authors:
     - M. Broadie
@@ -1751,6 +1877,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Prop. 6.1 bound chain ATM IV ≤ VOL₀ ≤ √K_var
   # Access: Free; other links: https://www.ma.imperial.ac.uk/~ajacquie/IC_AMDP/IC_AMDP_Docs/Literature/Projects/CarrLee.pdf
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8). Tried 2 candidate URLs: http://citeseerx.i
   - doc_key: carr-lee-2008-robust-replication-volatility-derivatives
     path: oracles/carr-lee-2008-robust-replication-volatility-derivatives.pdf
     title: Robust replication of volatility derivatives
@@ -1765,6 +1892,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Convexity adjustment for the volatility swap
   # Access: Paid, partly verified
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: brockhaus-long-2000-volatility-swaps-made-simple
     path: oracles/brockhaus-long-2000-volatility-swaps-made-simple.pdf
     title: Volatility swaps made simple
@@ -1779,8 +1907,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Survey and proofs
   # Access: Free (SSRN); other links: https://papers.ssrn.com/abstract=1599422
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/carr-lee-2009-volatility-derivatives.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: carr-lee-2009-volatility-derivatives
-    path: oracles/carr-lee-2009-volatility-derivatives.pdf
+    path: oracles/md/carr-lee-2009-volatility-derivatives.md
     title: Volatility derivatives
     authors:
     - P. Carr
@@ -1793,8 +1922,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Jump term in log-contract replication, with its error bound
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.577222
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/carr-wu-2009-variance-risk-premiums.pdf; tables read by MinerU VLM and pipeline, 3316 values, 91 unconfirmed
   - doc_key: carr-wu-2009-variance-risk-premiums
-    path: oracles/carr-wu-2009-variance-risk-premiums.pdf
+    path: oracles/md/carr-wu-2009-variance-risk-premiums.md
     title: Variance risk premiums
     authors:
     - P. Carr
@@ -1807,6 +1937,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Heston variance swap closed form
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: swishchuk-2004-modeling-variance-volatility-swaps
     path: oracles/swishchuk-2004-modeling-variance-volatility-swaps.pdf
     title: Modeling of variance and volatility swaps for financial markets with stochastic volatilities
@@ -1819,6 +1950,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Toy-model correlation swap
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: bossu-2005-arbitrage-pricing-equity-correlation
     path: oracles/bossu-2005-arbitrage-pricing-equity-correlation.pdf
     title: Arbitrage pricing of equity correlation swaps
@@ -1831,6 +1963,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: PDE for the correlation swap
   # Access: Free
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: draijer-correlation-swaps-thesis
     path: oracles/draijer-correlation-swaps-thesis.pdf
     title: Valuation and hedging of correlation swaps (TU Delft MSc thesis)
@@ -1845,6 +1978,7 @@ documents:
   # --- Heston and stochastic-volatility mixing ---
   # High priority: Continuous characteristic-function form
   # Access: Free; other links: https://www.ma.imperial.ac.uk/~ajacquie/IC_Num_Methods/IC_Num_Methods_Docs/Literature/HestonTrap.pdf
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: albrecher-et-al-2007-little-heston-trap
     path: oracles/albrecher-et-al-2007-little-heston-trap.pdf
     title: The little Heston trap
@@ -1861,8 +1995,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Heston closed form; P2 = the digital
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/heston-1993-closed-form-solution-options.pdf; tables read by MinerU VLM and pipeline, 8 values, 1 unconfirmed
   - doc_key: heston-1993-closed-form-solution-options
-    path: oracles/heston-1993-closed-form-solution-options.pdf
+    path: oracles/md/heston-1993-closed-form-solution-options.md
     title: A closed-form solution for options with stochastic volatility with applications to bond and currency options
     authors:
     - S.L. Heston
@@ -1874,8 +2009,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: The formula behind the 18-digit reference prices
   # Access: Free
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/lewis-2001-simple-option-formula-general.pdf; tables read by MinerU VLM and pipeline, 0 values, 2 unconfirmed
   - doc_key: lewis-2001-simple-option-formula-general
-    path: oracles/lewis-2001-simple-option-formula-general.pdf
+    path: oracles/md/lewis-2001-simple-option-formula-general.md
     title: A simple option formula for general jump-diffusion and other exponential Lévy processes
     authors:
     - A.L. Lewis
@@ -1887,6 +2023,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: FFT cross-check
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: carr-madan-1999-option-valuation-using-fast
     path: oracles/carr-madan-1999-option-valuation-using-fast.pdf
     title: Option valuation using the fast Fourier transform
@@ -1901,8 +2038,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Branch-continuity proof; companion TI 2006-065/2 free at https://core.ac.uk/download/19187526.pdf
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.1105998
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/lord-kahl-2010-complex-logarithms-heston-like.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: lord-kahl-2010-complex-logarithms-heston-like
-    path: oracles/lord-kahl-2010-complex-logarithms-heston-like.pdf
+    path: oracles/md/lord-kahl-2010-complex-logarithms-heston-like.md
     title: Complex logarithms in Heston-like models
     authors:
     - R. Lord
@@ -1915,8 +2053,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Piecewise-constant Heston, equal pieces = constant
   # Access: Third-party
+  # Status: fetched 2026-12-09 from Direct PDF; PDF at oracles/mikhailov-nogel-2003-heston-s-stochastic-volatility.pdf; tables read by MinerU VLM and pipeline, 36 values, 0 unconfirmed
   - doc_key: mikhailov-nogel-2003-heston-s-stochastic-volatility
-    path: oracles/mikhailov-nogel-2003-heston-s-stochastic-volatility.pdf
+    path: oracles/md/mikhailov-nogel-2003-heston-s-stochastic-volatility.md
     title: 'Heston''s stochastic volatility model: implementation, calibration and some extensions'
     authors:
     - S. Mikhailov
@@ -1929,6 +2068,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Exotic dispersion across calibrated models (model-risk check)
   # Access: Paid
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: schoutens-et-al-2004-perfect-calibration-now-what
     path: oracles/schoutens-et-al-2004-perfect-calibration-now-what.pdf
     title: A perfect calibration! Now what?
@@ -1946,8 +2086,9 @@ documents:
   # --- Jumps ---
   # High priority: Heston × jump characteristic function
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/bates-1996-jumps-stochastic-volatility-exchange.pdf; tables read by MinerU VLM and pipeline, 357 values, 6 unconfirmed
   - doc_key: bates-1996-jumps-stochastic-volatility-exchange
-    path: oracles/bates-1996-jumps-stochastic-volatility-exchange.pdf
+    path: oracles/md/bates-1996-jumps-stochastic-volatility-exchange.md
     title: 'Jumps and stochastic volatility: exchange rate processes implicit in Deutsche Mark options'
     authors:
     - D.S. Bates
@@ -1959,8 +2100,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Closed-form European (Hh functions)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/kou-2002-jump-diffusion-model-option.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: kou-2002-jump-diffusion-model-option
-    path: oracles/kou-2002-jump-diffusion-model-option.pdf
+    path: oracles/md/kou-2002-jump-diffusion-model-option.md
     title: A jump-diffusion model for option pricing
     authors:
     - S.G. Kou
@@ -1972,8 +2114,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Poisson-weighted BS series
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/merton-1976-option-pricing-when-underlying.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: merton-1976-option-pricing-when-underlying
-    path: oracles/merton-1976-option-pricing-when-underlying.pdf
+    path: oracles/md/merton-1976-option-pricing-when-underlying.md
     title: Option pricing when underlying stock returns are discontinuous
     authors:
     - R.C. Merton
@@ -1985,8 +2128,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Barrier and lookback Laplace transforms
   # Access: Paid (related paper free); other links: https://www.dam.brown.edu/people/huiwang/research/kou_wang_jump.pdf
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/kou-wang-2004-option-pricing-double-exponential.pdf; tables read by MinerU VLM and pipeline, 1147 values, 227 unconfirmed
   - doc_key: kou-wang-2004-option-pricing-double-exponential
-    path: oracles/kou-wang-2004-option-pricing-double-exponential.pdf
+    path: oracles/md/kou-wang-2004-option-pricing-double-exponential.md
     title: Option pricing under a double exponential jump diffusion model
     authors:
     - S.G. Kou
@@ -1999,6 +2143,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Same
   # Access: Free
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=UTF-8)
   - doc_key: kou-petrella-wang-path-dependent-laplace
     path: oracles/kou-petrella-wang-path-dependent-laplace.pdf
     title: Pricing path-dependent options with jump risk via Laplace transforms
@@ -2015,8 +2160,9 @@ documents:
   # --- SABR, CEV, Bachelier and rough Bergomi ---
   # High priority: Exact ρ = 0 and β = 0 SABR prices
   # Access: Free
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/antonov-spector-2012-advanced-analytics-sabr-model.pdf; tables read by MinerU VLM and pipeline, 3633 values, 0 unconfirmed
   - doc_key: antonov-spector-2012-advanced-analytics-sabr-model
-    path: oracles/antonov-spector-2012-advanced-analytics-sabr-model.pdf
+    path: oracles/md/antonov-spector-2012-advanced-analytics-sabr-model.md
     title: Advanced analytics for the SABR model
     authors:
     - A. Antonov
@@ -2029,8 +2175,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: CEV via non-central χ²: the ν → 0 SABR oracle
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/schroder-1989-computing-constant-elasticity-variance.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: schroder-1989-computing-constant-elasticity-variance
-    path: oracles/schroder-1989-computing-constant-elasticity-variance.pdf
+    path: oracles/md/schroder-1989-computing-constant-elasticity-variance.md
     title: Computing the constant elasticity of variance option pricing formula
     authors:
     - M. Schroder
@@ -2042,8 +2189,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: The k → 0 and H = ½ limit of rough Bergomi
   # Access: Free (SSRN); other links: https://www.risk.net/derivatives/equity-derivatives/1500225/smile-dynamics-ii
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/bergomi-2005-smile-dynamics-ii.pdf; tables read by MinerU VLM and pipeline, 18 values, 0 unconfirmed
   - doc_key: bergomi-2005-smile-dynamics-ii
-    path: oracles/bergomi-2005-smile-dynamics-ii.pdf
+    path: oracles/md/bergomi-2005-smile-dynamics-ii.md
     title: Smile dynamics II
     authors:
     - L. Bergomi
@@ -2055,8 +2203,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: CEV
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/cox-1996-constant-elasticity-variance-option.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: cox-1996-constant-elasticity-variance-option
-    path: oracles/cox-1996-constant-elasticity-variance-option.pdf
+    path: oracles/md/cox-1996-constant-elasticity-variance-option.md
     title: The constant elasticity of variance option pricing model
     authors:
     - J.C. Cox
@@ -2070,6 +2219,7 @@ documents:
   # --- Local volatility and SLV ---
   # High priority: Dupire formula: flat in → flat out; round trip
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: dupire-1994-pricing-smile
     path: oracles/dupire-1994-pricing-smile.pdf
     title: Pricing with a smile
@@ -2083,6 +2233,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: SLV origin
   # Access: Paid, partly verified
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: lipton-2002-vol-smile-problem
     path: oracles/lipton-2002-vol-smile-problem.pdf
     title: The vol smile problem
@@ -2096,8 +2247,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Binning conditional expectation; L ≈ 1 when Heston fits
   # Access: Free; other links: https://ir.cwi.nl/pub/22747; the open copy is behind a bot check or times out from the server: download it in a browser
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/van-der-stoep-et-al-2014-heston-stochastic-local-volatility.pdf; tables read by MinerU VLM and pipeline, 331 values, 1 unconfirmed
   - doc_key: van-der-stoep-et-al-2014-heston-stochastic-local-volatility
-    path: oracles/van-der-stoep-et-al-2014-heston-stochastic-local-volatility.pdf
+    path: oracles/md/van-der-stoep-et-al-2014-heston-stochastic-local-volatility.md
     title: 'The Heston stochastic-local volatility model: efficient Monte Carlo simulation'
     authors:
     - A.W. van der Stoep
@@ -2111,6 +2263,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Implied tree
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: derman-kani-1994-riding-smile
     path: oracles/derman-kani-1994-riding-smile.pdf
     title: Riding on a smile
@@ -2126,8 +2279,9 @@ documents:
   # --- Rates, short-rate models and hybrids ---
   # High priority: CIR ZCB and bond option; CIR survival probability
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/cox-et-al-1985-theory-term-structure-interest.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: cox-et-al-1985-theory-term-structure-interest
-    path: oracles/cox-et-al-1985-theory-term-structure-interest.pdf
+    path: oracles/md/cox-et-al-1985-theory-term-structure-interest.md
     title: A theory of the term structure of interest rates
     authors:
     - J.C. Cox
@@ -2141,8 +2295,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Curve-fitted θ(t) reprices P(0,T)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/hull-white-1990-pricing-interest-rate-derivative.pdf; tables read by MinerU VLM and pipeline, 383 values, 0 unconfirmed
   - doc_key: hull-white-1990-pricing-interest-rate-derivative
-    path: oracles/hull-white-1990-pricing-interest-rate-derivative.pdf
+    path: oracles/md/hull-white-1990-pricing-interest-rate-derivative.md
     title: Pricing interest-rate-derivative securities
     authors:
     - J. Hull
@@ -2155,8 +2310,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Trinomial tree construction (worked example to transcribe)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/hull-white-1994-numerical-procedures-implementing-term.pdf; tables read by MinerU VLM and pipeline, 0 values, 3 unconfirmed
   - doc_key: hull-white-1994-numerical-procedures-implementing-term
-    path: oracles/hull-white-1994-numerical-procedures-implementing-term.pdf
+    path: oracles/md/hull-white-1994-numerical-procedures-implementing-term.md
     title: 'Numerical procedures for implementing term structure models I: single-factor models'
     authors:
     - J. Hull
@@ -2169,8 +2325,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: ZCB option; coupon-bond decomposition at r*
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/jamshidian-1989-exact-bond-option-formula.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: jamshidian-1989-exact-bond-option-formula
-    path: oracles/jamshidian-1989-exact-bond-option-formula.pdf
+    path: oracles/md/jamshidian-1989-exact-bond-option-formula.md
     title: An exact bond option formula
     authors:
     - F. Jamshidian
@@ -2182,8 +2339,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: ZCB closed form
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/vasicek-1977-equilibrium-characterization-term-structure.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: vasicek-1977-equilibrium-characterization-term-structure
-    path: oracles/vasicek-1977-equilibrium-characterization-term-structure.pdf
+    path: oracles/md/vasicek-1977-equilibrium-characterization-term-structure.md
     title: An equilibrium characterization of the term structure
     authors:
     - O. Vasicek
@@ -2195,8 +2353,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Gaussian futures convexity
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/flesaker-1993-arbitrage-free-pricing-interest.pdf; tables read by MinerU VLM and pipeline, 115 values, 0 unconfirmed
   - doc_key: flesaker-1993-arbitrage-free-pricing-interest
-    path: oracles/flesaker-1993-arbitrage-free-pricing-interest.pdf
+    path: oracles/md/flesaker-1993-arbitrage-free-pricing-interest.md
     title: Arbitrage free pricing of interest rate futures and forward contracts
     authors:
     - B. Flesaker
@@ -2208,8 +2367,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Forward-measure and quanto derivations
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/geman-et-al-1995-changes-numeraire-changes-probability.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: geman-et-al-1995-changes-numeraire-changes-probability
-    path: oracles/geman-et-al-1995-changes-numeraire-changes-probability.pdf
+    path: oracles/md/geman-et-al-1995-changes-numeraire-changes-probability.md
     title: Changes of numéraire, changes of probability measure and option pricing
     authors:
     - H. Geman
@@ -2223,8 +2383,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: HW calibration reference
   # Access: Free (SSRN); other links: https://people.kth.se/~aaurell/Teaching/SF2975_HT17/calibration-hull-white.pdf
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/gurrieri-et-al-2009-calibration-methods-hull-white.pdf; tables read by MinerU VLM and pipeline, 420 values, 0 unconfirmed
   - doc_key: gurrieri-et-al-2009-calibration-methods-hull-white
-    path: oracles/gurrieri-et-al-2009-calibration-methods-hull-white.pdf
+    path: oracles/md/gurrieri-et-al-2009-calibration-methods-hull-white.md
     title: Calibration methods of Hull-White model
     authors:
     - S. Gurrieri
@@ -2238,8 +2399,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: HJM framework
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/heath-et-al-1992-bond-pricing-term-structure.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: heath-et-al-1992-bond-pricing-term-structure
-    path: oracles/heath-et-al-1992-bond-pricing-term-structure.pdf
+    path: oracles/md/heath-et-al-1992-bond-pricing-term-structure.md
     title: 'Bond pricing and the term structure of interest rates: a new methodology for contingent claims valuation'
     authors:
     - D. Heath
@@ -2253,8 +2415,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Jamshidian for separable HJM, with explicit delta
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.434860
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/henrard-2003-explicit-bond-option-formula.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: henrard-2003-explicit-bond-option-formula
-    path: oracles/henrard-2003-explicit-bond-option-formula.pdf
+    path: oracles/md/henrard-2003-explicit-bond-option-formula.md
     title: Explicit bond option formula in Heath-Jarrow-Morton one factor model
     authors:
     - M. Henrard
@@ -2266,8 +2429,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: HW a → 0 limit
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/ho-lee-1986-term-structure-movements-pricing.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: ho-lee-1986-term-structure-movements-pricing
-    path: oracles/ho-lee-1986-term-structure-movements-pricing.pdf
+    path: oracles/md/ho-lee-1986-term-structure-movements-pricing.md
     title: Term structure movements and pricing interest rate contingent claims
     authors:
     - T.S.Y. Ho
@@ -2280,8 +2444,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Tree implementation details
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/hull-white-1996-using-hull-white-interest.pdf; tables read by MinerU VLM and pipeline, 277 values, 1 unconfirmed
   - doc_key: hull-white-1996-using-hull-white-interest
-    path: oracles/hull-white-1996-using-hull-white-interest.pdf
+    path: oracles/md/hull-white-1996-using-hull-white-interest.md
     title: Using Hull-White interest rate trees
     authors:
     - J. Hull
@@ -2294,8 +2459,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Equity option under Vasicek (BS + HW hybrid oracle)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/rabinovitch-1989-pricing-stock-bond-options.pdf; tables read by MinerU VLM and pipeline, 303 values, 2 unconfirmed
   - doc_key: rabinovitch-1989-pricing-stock-bond-options
-    path: oracles/rabinovitch-1989-pricing-stock-bond-options.pdf
+    path: oracles/md/rabinovitch-1989-pricing-stock-bond-options.md
     title: Pricing stock and bond options when the default-free rate is stochastic
     authors:
     - R. Rabinovitch
@@ -2307,8 +2473,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Lognormal trees, no closed form
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/black-derman-toy-1990-one-factor-model.pdf; tables read by MinerU VLM and pipeline, 15 values, 1 unconfirmed
   - doc_key: black-derman-toy-1990-one-factor-model
-    path: oracles/black-derman-toy-1990-one-factor-model.pdf
+    path: oracles/md/black-derman-toy-1990-one-factor-model.md
     title: A one-factor model of interest rates and its application to treasury bond options
     authors:
     - Fischer Black
@@ -2322,8 +2489,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Lognormal trees, no closed form
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/black-karasinski-1991-bond-option-pricing.pdf; tables read by MinerU VLM and pipeline, 16 values, 1 unconfirmed
   - doc_key: black-karasinski-1991-bond-option-pricing
-    path: oracles/black-karasinski-1991-bond-option-pricing.pdf
+    path: oracles/md/black-karasinski-1991-bond-option-pricing.md
     title: Bond and option pricing when short rates are lognormal
     authors:
     - Fischer Black
@@ -2336,8 +2504,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Background
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/hull-white-1993-one-factor-interest-rate.pdf; tables read by MinerU VLM and pipeline, 314 values, 15 unconfirmed
   - doc_key: hull-white-1993-one-factor-interest-rate
-    path: oracles/hull-white-1993-one-factor-interest-rate.pdf
+    path: oracles/md/hull-white-1993-one-factor-interest-rate.md
     title: One-factor interest-rate models and the valuation of interest-rate derivative securities
     authors:
     - J. Hull
@@ -2350,8 +2519,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Two-factor trees
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/hull-white-1994-numerical-procedures-two-factor.pdf; tables read by MinerU VLM and pipeline, 196 values, 9 unconfirmed
   - doc_key: hull-white-1994-numerical-procedures-two-factor
-    path: oracles/hull-white-1994-numerical-procedures-two-factor.pdf
+    path: oracles/md/hull-white-1994-numerical-procedures-two-factor.md
     title: 'Numerical procedures for implementing term structure models II: two-factor models'
     authors:
     - J. Hull
@@ -2364,6 +2534,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Source of QuantLib's convexity values
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: kirikos-novak-1997-convexity-conundrums
     path: oracles/kirikos-novak-1997-convexity-conundrums.pdf
     title: Convexity conundrums
@@ -2377,6 +2548,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: SV convexity
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.610223
+  # Status: still missing (2026-12-09): Server returned HTML instead of PDF (Content-Type: text/html; charset=utf-8)
   - doc_key: piterbarg-renedo-2006-eurodollar-futures-convexity-adjustments
     path: oracles/piterbarg-renedo-2006-eurodollar-futures-convexity-adjustments.pdf
     title: Eurodollar futures convexity adjustments in stochastic volatility models. *J. Comput. Finance* 9(3), 71-94
@@ -2393,8 +2565,9 @@ documents:
   # --- Commodity ---
   # High priority: One-, two- and three-factor futures closed forms
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/schwartz-1997-stochastic-behavior-commodity-prices.pdf; tables read by MinerU VLM and pipeline, 1789 values, 32 unconfirmed
   - doc_key: schwartz-1997-stochastic-behavior-commodity-prices
-    path: oracles/schwartz-1997-stochastic-behavior-commodity-prices.pdf
+    path: oracles/md/schwartz-1997-stochastic-behavior-commodity-prices.md
     title: 'The stochastic behavior of commodity prices: implications for valuation and hedging'
     authors:
     - E.S. Schwartz
@@ -2406,8 +2579,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Same, as a paper
   # Access: Free
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/clewlow-strickland-1999-valuing-energy-options-one.pdf; tables read by MinerU VLM and pipeline, 137 values, 20 unconfirmed
   - doc_key: clewlow-strickland-1999-valuing-energy-options-one
-    path: oracles/clewlow-strickland-1999-valuing-energy-options-one.pdf
+    path: oracles/md/clewlow-strickland-1999-valuing-energy-options-one.md
     title: Valuing energy options in a one factor model fitted to forward prices
     authors:
     - L. Clewlow
@@ -2420,6 +2594,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: One-factor forward-curve model
   # Access: Paid
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: clewlow-strickland-2000-energy-derivatives-pricing-risk
     path: oracles/clewlow-strickland-2000-energy-derivatives-pricing-risk.pdf
     title: 'Energy Derivatives: Pricing and Risk Management'
@@ -2434,8 +2609,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Equivalent to Schwartz-Smith
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/gibson-schwartz-1990-stochastic-convenience-yield-pricing.pdf; tables read by MinerU VLM and pipeline, 360 values, 9 unconfirmed
   - doc_key: gibson-schwartz-1990-stochastic-convenience-yield-pricing
-    path: oracles/gibson-schwartz-1990-stochastic-convenience-yield-pricing.pdf
+    path: oracles/md/gibson-schwartz-1990-stochastic-convenience-yield-pricing.md
     title: Stochastic convenience yield and the pricing of oil contingent claims
     authors:
     - R. Gibson
@@ -2448,8 +2624,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Reduces to Black-76
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/miltersen-schwartz-1998-pricing-options-commodity-futures.pdf; tables read by MinerU VLM and pipeline, 0 values, 3 unconfirmed
   - doc_key: miltersen-schwartz-1998-pricing-options-commodity-futures
-    path: oracles/miltersen-schwartz-1998-pricing-options-commodity-futures.pdf
+    path: oracles/md/miltersen-schwartz-1998-pricing-options-commodity-futures.md
     title: Pricing of options on commodity futures with stochastic term structures of convenience yields and interest rates
     authors:
     - K.R. Miltersen
@@ -2464,8 +2641,9 @@ documents:
   # --- Credit ---
   # High priority: First-passage default; no-touch closed form
   # Access: Paid; other links: https://doi.org/10.1007/s11156-007-0028-9
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/black-cox-1976-valuing-corporate-securities-effects.pdf; tables read by MinerU VLM and pipeline, 3 values, 0 unconfirmed
   - doc_key: black-cox-1976-valuing-corporate-securities-effects
-    path: oracles/black-cox-1976-valuing-corporate-securities-effects.pdf
+    path: oracles/md/black-cox-1976-valuing-corporate-securities-effects.md
     title: 'Valuing corporate securities: some effects of bond indenture provisions'
     authors:
     - F. Black
@@ -2478,8 +2656,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Recovery of market value: discount at r + λL
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/duffie-singleton-1999-modeling-term-structures-defaultable.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: duffie-singleton-1999-modeling-term-structures-defaultable
-    path: oracles/duffie-singleton-1999-modeling-term-structures-defaultable.pdf
+    path: oracles/md/duffie-singleton-1999-modeling-term-structures-defaultable.md
     title: Modeling term structures of defaultable bonds
     authors:
     - D. Duffie
@@ -2492,8 +2671,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Constant-intensity risky zero
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/jarrow-turnbull-1995-pricing-derivatives-financial-securities.pdf; tables read by MinerU VLM and pipeline, 8 values, 0 unconfirmed
   - doc_key: jarrow-turnbull-1995-pricing-derivatives-financial-securities
-    path: oracles/jarrow-turnbull-1995-pricing-derivatives-financial-securities.pdf
+    path: oracles/md/jarrow-turnbull-1995-pricing-derivatives-financial-securities.md
     title: Pricing derivatives on financial securities subject to credit risk
     authors:
     - R.A. Jarrow
@@ -2506,8 +2686,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # High priority: Structural debt and spread (`testMertonStructural`)
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/merton-1974-pricing-corporate-debt-risk.pdf; tables read by MinerU VLM and pipeline, 0 values, 3 unconfirmed
   - doc_key: merton-1974-pricing-corporate-debt-risk
-    path: oracles/merton-1974-pricing-corporate-debt-risk.pdf
+    path: oracles/md/merton-1974-pricing-corporate-debt-risk.md
     title: 'On the pricing of corporate debt: the risk structure of interest rates'
     authors:
     - R.C. Merton
@@ -2519,8 +2700,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Doubly stochastic framework
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/lando-1998-cox-processes-credit-risky.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: lando-1998-cox-processes-credit-risky
-    path: oracles/lando-1998-cox-processes-credit-risky.pdf
+    path: oracles/md/lando-1998-cox-processes-credit-risky.md
     title: On Cox processes and credit risky securities
     authors:
     - D. Lando
@@ -2532,8 +2714,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Perpetual debt closed forms
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/leland-1994-corporate-debt-value-bond.pdf; tables read by MinerU VLM and pipeline, 154 values, 5 unconfirmed
   - doc_key: leland-1994-corporate-debt-value-bond
-    path: oracles/leland-1994-corporate-debt-value-bond.pdf
+    path: oracles/md/leland-1994-corporate-debt-value-bond.md
     title: Corporate debt value, bond covenants, and optimal capital structure
     authors:
     - H.E. Leland
@@ -2545,8 +2728,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: First passage with Vasicek rates
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/longstaff-schwartz-1995-simple-approach-valuing-risky.pdf; tables read by MinerU VLM and pipeline, 233 values, 0 unconfirmed
   - doc_key: longstaff-schwartz-1995-simple-approach-valuing-risky
-    path: oracles/longstaff-schwartz-1995-simple-approach-valuing-risky.pdf
+    path: oracles/md/longstaff-schwartz-1995-simple-approach-valuing-risky.md
     title: A simple approach to valuing risky fixed and floating rate debt
     authors:
     - F.A. Longstaff
@@ -2559,6 +2743,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Credit triangle, spread measures
   # Access: Third-party
+  # Status: still missing (2026-12-09): HTTP 401
   - doc_key: o-kane-2004-credit-spreads-explained
     path: oracles/o-kane-2004-credit-spreads-explained.pdf
     title: Credit spreads explained
@@ -2572,8 +2757,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: CDS swaptions
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/jamshidian-2004-valuation-credit-default-swaps.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: jamshidian-2004-valuation-credit-default-swaps
-    path: oracles/jamshidian-2004-valuation-credit-default-swaps.pdf
+    path: oracles/md/jamshidian-2004-valuation-credit-default-swaps.md
     title: Valuation of credit default swaps and swaptions
     authors:
     - F. Jamshidian
@@ -2585,6 +2771,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: ISDA engine background
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: jpmorgan-2001-par-spread-approximation-note
     path: oracles/jpmorgan-2001-par-spread-approximation-note.pdf
     title: par-spread approximation note; White, R. (OpenGamma) ISDA model note
@@ -2597,6 +2784,7 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: Market-standard CDS model
   # Access: **Still unverified**
+  # Status: still missing (2026-12-09): no DOI or direct PDF link
   - doc_key: o-kane-turnbull-2003-valuation-credit-default-swaps
     path: oracles/o-kane-turnbull-2003-valuation-credit-default-swaps.pdf
     title: Valuation of credit default swaps
@@ -2612,8 +2800,9 @@ documents:
   # --- xVA ---
   # High priority: Original swaption-strip result
   # Access: Paid
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/sorensen-bollier-1994-pricing-swap-default-risk.pdf; tables read by MinerU VLM and pipeline, 0 values, 0 unconfirmed
   - doc_key: sorensen-bollier-1994-pricing-swap-default-risk
-    path: oracles/sorensen-bollier-1994-pricing-swap-default-risk.pdf
+    path: oracles/md/sorensen-bollier-1994-pricing-swap-default-risk.md
     title: Pricing swap default risk
     authors:
     - E.H. Sorensen
@@ -2626,8 +2815,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Medium priority: Collateralised bilateral CVA
   # Access: Paid (arXiv unchecked)
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/brigo-et-al-2014-arbitrage-free-bilateral-counterparty.pdf; tables read by MinerU VLM and pipeline, 52 values, 0 unconfirmed
   - doc_key: brigo-et-al-2014-arbitrage-free-bilateral-counterparty
-    path: oracles/brigo-et-al-2014-arbitrage-free-bilateral-counterparty.pdf
+    path: oracles/md/brigo-et-al-2014-arbitrage-free-bilateral-counterparty.md
     title: Arbitrage-free bilateral counterparty risk valuation under collateralization and application to credit default swaps
     authors:
     - D. Brigo
@@ -2641,8 +2831,9 @@ documents:
     license: to obtain by the maintainer; local copy, not redistributed
   # Low priority: CDS CVA
   # Access: Free (SSRN); other links: https://doi.org/10.2139/ssrn.1133559
+  # Status: fetched 2026-12-09 from Sci-Hub; PDF at oracles/brigo-chourdakis-2009-counterparty-risk-credit-default.pdf; tables read by MinerU VLM and pipeline, 788 values, 18 unconfirmed
   - doc_key: brigo-chourdakis-2009-counterparty-risk-credit-default
-    path: oracles/brigo-chourdakis-2009-counterparty-risk-credit-default.pdf
+    path: oracles/md/brigo-chourdakis-2009-counterparty-risk-credit-default.md
     title: 'Counterparty risk for credit default swaps: impact of spread volatility and default correlation'
     authors:
     - D. Brigo
