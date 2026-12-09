@@ -33,6 +33,7 @@ from pydantic import BaseModel
 from qmharness.config import QmharnessConfig
 from qmharness.driver import newest_source_mtime
 from qmharness.errors import ModuleFingerprintError
+from qmharness.loader import discover_case_files
 from qmharness.schemas import RunReport
 from qmharness.session import locate_build, stale_warning
 
@@ -125,9 +126,9 @@ def _save_state(path: Path, state: HookState) -> None:
     path.write_text(state.model_dump_json(), encoding="utf-8")
 
 
-def _cases_digest(golden_dir: Path) -> str:
+def _cases_digest(golden_dir: Path, literature_dir: Path | None = None) -> str:
     digest = hashlib.sha256()
-    for path in sorted(golden_dir.glob("*.yaml")):
+    for path in discover_case_files(golden_dir, literature_dir):
         digest.update(path.name.encode())
         digest.update(path.read_bytes())
     return digest.hexdigest()
@@ -192,9 +193,10 @@ def run_stop_hook(
             )
         )
 
+    literature_dir = root / config.literature_dir if config.literature_dir else None
     # The Python of the pricing path changes prices without changing the module.
     run_key = (
-        f"{sha256_file(target.module_path)}:{_cases_digest(golden_dir)}:"
+        f"{sha256_file(target.module_path)}:{_cases_digest(golden_dir, literature_dir)}:"
         f"{_newest_mtime(root, config.trigger_dirs)}"
     )
     if state.run_key != run_key:
