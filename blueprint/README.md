@@ -1,5 +1,9 @@
 # Blueprint d'implémentation — index
 
+> **2026-12-07:** the work packages of the autonomous agent (WP08, WP08b to WP08f, WP11, WP12,
+> WP17) moved to [`agenticenv-agent`](https://github.com/HadrienT/agenticenv-agent), under
+> `blueprint/wp/`, with the code they describe. Links to them from this folder now point there.
+
 Ce dossier contient la **spécification d'implémentation détaillée** du projet.
 Il est écrit pour être lu par des agents de code **sans contexte préalable**.
 

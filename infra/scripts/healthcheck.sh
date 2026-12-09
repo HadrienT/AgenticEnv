@@ -97,7 +97,7 @@ check_mcp() {
   if systemctl --user is-active --quiet "agenticenv-mcp@${instance}.service" 2>/dev/null; then
     add_check "$name" "ok" "running on :${port}"
   elif [[ "$instance" == "kbase" || "$instance" == "agentmem" ]]; then
-    add_check "$name" "warning" "agenticenv-mcp@${instance} not running: just install-stack"
+    add_check "$name" "warning" "agenticenv-mcp@${instance} not running: just install-services"
   else
     add_check "$name" "skipped" "runs inside the sandbox image"
   fi
@@ -106,7 +106,7 @@ check_tool() {
   if PATH="$HOME/.local/bin:$PATH" command -v "$1" >/dev/null 2>&1; then
     add_check "tool_$1" "ok" "$1 on PATH"
   else
-    add_check "tool_$1" "warning" "$1 missing: just install-stack"
+    add_check "tool_$1" "warning" "$1 missing: just install-services"
   fi
 }
 for tool in clangd clang-format clang-tidy gcovr ctest; do check_tool "$tool"; done

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Switch / inspect the served LLM profile (issue #16). Unprivileged wrapper
-# around /usr/local/sbin/agx-llm-use (run via sudo, NOPASSWD once
-# `just install-stack` has installed the rule).
+# around /usr/local/sbin/agx-llm-use (run via sudo; NOPASSWD once
+# agenticenv-agent's `just install-stack` has installed its sudoers rule).
 #
 # Usage: llm-profile.sh use <profile>   switch, then wait for /v1/models to
 #                                       report the profile's served_name

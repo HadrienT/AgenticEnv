@@ -4,9 +4,9 @@
 # llama-server. Only one model is loaded at a time.
 #
 # Installed root-owned to /usr/local/sbin/agx-llm-use by
-# infra/scripts/install-desktop-stack.sh and run through the narrow sudoers
-# rule (infra/sudoers.d/agenticenv-stack), which names each allowed profile
-# explicitly. Paths are hardcoded on purpose: nothing here is taken from the
+# infra/scripts/install-host-services.sh. The chat client runs it through a
+# narrow sudoers rule naming each allowed profile explicitly, installed by
+# agenticenv-agent (infra/sudoers.d/agenticenv-stack there). Paths are hardcoded on purpose: nothing here is taken from the
 # caller's environment. Validation (sha256, VRAM budget, ctx_size) already
 # happened when render-llama-env.sh produced the profile files.
 set -euo pipefail
