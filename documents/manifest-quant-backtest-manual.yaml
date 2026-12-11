@@ -1,0 +1,326 @@
+# quant-backtest references (issue #117): the P1 documents the server could not
+# download, for the maintainer to fetch by hand into
+# /srv/knowledge/documents/_staging/backtest/pdf/<doc_key>.pdf. Then run
+# documents/oracles_pipeline/run_all.sh on that staging directory with this manifest,
+# copy md/ to /srv/knowledge/documents/backtest/md/ and ingest (missing files are
+# skipped). The open copies the server could fetch are in manifest-quant-backtest.yaml.
+#
+# Not listed: Mertens (2002), never put online (Bailey & Lopez de Prado 2012 reproduces
+# the formula), and the five P1 books (Lopez de Prado 2018, Bacon 2008, Christoffersen
+# 2012, Grinold & Kahn 1999, Nocedal & Wright 2006), which go under documents/Books/.
+#
+#   uv run kbase ingest --target documents/manifest-quant-backtest-manual.yaml
+
+collection: quant
+
+documents:
+
+  # --- Free copies the server could not fetch (bot walls, SSRN, timeouts) ---
+  - doc_key: bailey-borwein-lopezdeprado-zhu-2014-pseudo-mathematics
+    path: backtest/md/bailey-borwein-lopezdeprado-zhu-2014-pseudo-mathematics.md
+    title: 'Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance'
+    authors: [David H. Bailey, Jonathan M. Borwein, Marcos López de Prado, Qiji Jim Zhu]
+    year: 2014
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.ams.org/notices/201405/rnoti-p458.pdf
+    license: published version, free on ams.org (Notices of the AMS 61(5)); the site blocks scripts; local copy, not redistributed
+  - doc_key: memmel-2003-sharpe-ratio-hypothesis-testing
+    path: backtest/md/memmel-2003-sharpe-ratio-hypothesis-testing.md
+    title: Performance Hypothesis Testing with the Sharpe Ratio
+    authors: [Christoph Memmel]
+    year: 2003
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://papers.ssrn.com/abstract=412588
+    license: SSRN copy (Finance Letters 1, 2003, journal defunct); local copy, not redistributed
+  - doc_key: sharpe-1994-the-sharpe-ratio
+    path: backtest/md/sharpe-1994-the-sharpe-ratio.md
+    title: The Sharpe Ratio
+    authors: [William F. Sharpe]
+    year: 1994
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://web.stanford.edu/~wfsharpe/art/sr/sr.htm
+    license: 'J. Portfolio Management 21(1), reprinted with permission on the author''s site as HTML: save the page as PDF; local copy, not redistributed'
+  - doc_key: shumway-1997-delisting-bias-crsp
+    path: backtest/md/shumway-1997-delisting-bias-crsp.md
+    title: The Delisting Bias in CRSP Data
+    authors: [Tyler Shumway]
+    year: 1997
+    doc_type: research_paper
+    topic: backtest-data
+    source_url: https://scholarsarchive.byu.edu/context/facpub/article/10185/viewcontent/18_DelistingBias.pdf
+    license: submitted version in BYU ScholarsArchive (J. Finance 52(1)); the site blocks scripts; local copy, not redistributed
+  - doc_key: corwin-schultz-2012-bid-ask-spreads-high-low
+    path: backtest/md/corwin-schultz-2012-bid-ask-spreads-high-low.md
+    title: A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices
+    authors: [Shane A. Corwin, Paul Schultz]
+    year: 2012
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://conference.nber.org/confer/2009/mms09/Corwin_Schultz.pdf
+    license: NBER 2009 conference draft (J. Finance 67(2)); also SSRN 1885766; the NBER host timed out from the server; local copy, not redistributed
+  - doc_key: abdi-ranaldo-2017-bid-ask-spreads
+    path: backtest/md/abdi-ranaldo-2017-bid-ask-spreads.md
+    title: A Simple Estimation of Bid-Ask Spreads from Daily Close, High, and Low Prices
+    authors: [Farshid Abdi, Angelo Ranaldo]
+    year: 2017
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://academic.oup.com/rfs/article-pdf/30/12/4437/28665740/hhx084.pdf
+    license: published version, open access at OUP (Review of Financial Studies 30(12)); the site blocks scripts; local copy, not redistributed
+  - doc_key: michaud-1989-markowitz-optimization-enigma
+    path: backtest/md/michaud-1989-markowitz-optimization-enigma.md
+    title: 'The Markowitz Optimization Enigma: Is ''Optimized'' Optimal?'
+    authors: [Richard O. Michaud]
+    year: 1989
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://doi.org/10.2139/ssrn.2387669
+    license: SSRN copy (Financial Analysts Journal 45(1)); local copy, not redistributed
+  - doc_key: demiguel-garlappi-uppal-2009-optimal-vs-naive-diversification
+    path: backtest/md/demiguel-garlappi-uppal-2009-optimal-vs-naive-diversification.md
+    title: 'Optimal Versus Naive Diversification: How Inefficient Is the 1/N Portfolio Strategy?'
+    authors: [Victor DeMiguel, Lorenzo Garlappi, Raman Uppal]
+    year: 2009
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://conference.nber.org/confer/2006/si2006/ap/uppal.pdf
+    license: NBER Summer Institute 2006 draft (Review of Financial Studies 22(5)); the NBER host timed out from the server; local copy, not redistributed
+  - doc_key: ledoit-wolf-2004-well-conditioned-covariance
+    path: backtest/md/ledoit-wolf-2004-well-conditioned-covariance.md
+    title: A Well-Conditioned Estimator for Large-Dimensional Covariance Matrices
+    authors: [Olivier Ledoit, Michael Wolf]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://www.sciencedirect.com/science/article/pii/S0047259X03000964/pdf
+    license: published version, open archive at Elsevier (J. Multivariate Analysis 88(2)); also UC3M e-Archivo hdl 10016/10087; the site blocks scripts; local copy, not redistributed
+  - doc_key: spinu-2013-risk-parity-algorithm
+    path: backtest/md/spinu-2013-risk-parity-algorithm.md
+    title: An Algorithm for Computing Risk Parity Weights
+    authors: [Florin Spinu]
+    year: 2013
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://papers.ssrn.com/abstract=2297383
+    license: SSRN working note; local copy, not redistributed
+  - doc_key: moreira-muir-2017-volatility-managed-portfolios
+    path: backtest/md/moreira-muir-2017-volatility-managed-portfolios.md
+    title: Volatility-Managed Portfolios
+    authors: [Alan Moreira, Tyler Muir]
+    year: 2017
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jofi.12513
+    license: published version, free at Wiley (J. Finance 72(4)); the site blocks scripts; local copy, not redistributed
+  - doc_key: fama-french-2015-five-factor-model
+    path: backtest/md/fama-french-2015-five-factor-model.md
+    title: A Five-Factor Asset Pricing Model
+    authors: [Eugene F. Fama, Kenneth R. French]
+    year: 2015
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://papers.ssrn.com/abstract=2287202
+    license: SSRN working paper (J. Financial Economics 116(1)); local copy, not redistributed
+  - doc_key: carhart-1997-persistence-mutual-fund
+    path: backtest/md/carhart-1997-persistence-mutual-fund.md
+    title: On Persistence in Mutual Fund Performance
+    authors: [Mark M. Carhart]
+    year: 1997
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1540-6261.1997.tb03808.x
+    license: J. Finance 52(1) at Wiley, listed as free by Semantic Scholar, unchecked; the site blocks scripts; local copy, not redistributed
+  - doc_key: ahmad-wilmott-2005-which-free-lunch
+    path: backtest/md/ahmad-wilmott-2005-which-free-lunch.md
+    title: 'Which Free Lunch Would You Like Today, Sir?: Delta Hedging, Volatility Arbitrage and Optimal Portfolios'
+    authors: [Riaz Ahmad, Paul Wilmott]
+    year: 2005
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://wilmott.com
+    license: Wilmott magazine, November 2005, on wilmott.com behind a (free) members' login; local copy, not redistributed
+  - doc_key: hull-white-2017-optimal-delta-hedging
+    path: backtest/md/hull-white-2017-optimal-delta-hedging.md
+    title: Optimal Delta Hedging for Options
+    authors: [John Hull, Alan White]
+    year: 2017
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://www.sciencedirect.com/science/article/pii/S0378426617301085/pdf
+    license: J. Banking & Finance 82, listed as free by Semantic Scholar, unchecked; also SSRN 2658343; the site blocks scripts; local copy, not redistributed
+  - doc_key: bakshi-kapadia-2003-delta-hedged-gains
+    path: backtest/md/bakshi-kapadia-2003-delta-hedged-gains.md
+    title: Delta-Hedged Gains and the Negative Market Volatility Risk Premium
+    authors: [Gurdip Bakshi, Nikunj Kapadia]
+    year: 2003
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://papers.ssrn.com/abstract=267106
+    license: SSRN working paper (Review of Financial Studies 16(2)); local copy, not redistributed
+  - doc_key: kupiec-1995-verifying-risk-measurement-models
+    path: backtest/md/kupiec-1995-verifying-risk-measurement-models.md
+    title: Techniques for Verifying the Accuracy of Risk Measurement Models
+    authors: [Paul H. Kupiec]
+    year: 1995
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://fraser.stlouisfed.org/docs/publications/bog_feds/feds_1995-024.pdf
+    license: Federal Reserve FEDS 1995-24 on FRASER (J. Derivatives 3(2)); FRASER timed out from the server; local copy, not redistributed
+  - doc_key: anfuso-karyampas-nawroth-2014-backtesting-credit-exposure
+    path: backtest/md/anfuso-karyampas-nawroth-2014-backtesting-credit-exposure.md
+    title: A Sound Basel III Compliant Framework for Backtesting Credit Exposure Models
+    authors: [Fabrizio Anfuso, Dimitrios Karyampas, Andreas Nawroth]
+    year: 2014
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://papers.ssrn.com/abstract=2264620
+    license: SSRN working paper (published as 'Credit exposure models backtesting for Basel III', Risk, 2014); local copy, not redistributed
+
+  # --- Paywalled, no legitimate free copy found on 2026-12-11 ---
+  - doc_key: white-2000-reality-check-data-snooping
+    path: backtest/md/white-2000-reality-check-data-snooping.md
+    title: A Reality Check for Data Snooping
+    authors: [Halbert White]
+    year: 2000
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://doi.org/10.1111/1468-0262.00152
+    license: Econometrica 68(5); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: lo-2002-statistics-sharpe-ratios
+    path: backtest/md/lo-2002-statistics-sharpe-ratios.md
+    title: The Statistics of Sharpe Ratios
+    authors: [Andrew W. Lo]
+    year: 2002
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://doi.org/10.2469/faj.v58.n4.2453
+    license: Financial Analysts Journal 58(4); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: jobson-korkie-1981-sharpe-treynor-testing
+    path: backtest/md/jobson-korkie-1981-sharpe-treynor-testing.md
+    title: Performance Hypothesis Testing with the Sharpe and Treynor Measures
+    authors: [J. D. Jobson, Bob M. Korkie]
+    year: 1981
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://doi.org/10.1111/j.1540-6261.1981.tb04891.x
+    license: J. Finance 36(4); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: politis-romano-1994-stationary-bootstrap
+    path: backtest/md/politis-romano-1994-stationary-bootstrap.md
+    title: The Stationary Bootstrap
+    authors: [Dimitris N. Politis, Joseph P. Romano]
+    year: 1994
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://doi.org/10.1080/01621459.1994.10476870
+    license: JASA 89(428); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: politis-white-2004-automatic-block-length
+    path: backtest/md/politis-white-2004-automatic-block-length.md
+    title: Automatic Block-Length Selection for the Dependent Bootstrap
+    authors: [Dimitris N. Politis, Halbert White]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://doi.org/10.1081/ETC-120028836
+    license: Econometric Reviews 23(1); its 2009 correction is in manifest-quant-backtest.yaml; paywalled, no free copy found; local copy, not redistributed
+  - doc_key: sortino-price-1994-downside-risk
+    path: backtest/md/sortino-price-1994-downside-risk.md
+    title: Performance Measurement in a Downside Risk Framework
+    authors: [Frank A. Sortino, Lee N. Price]
+    year: 1994
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://doi.org/10.3905/joi.3.3.59
+    license: J. Investing 3(3); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: brown-goetzmann-ibbotson-ross-1992-survivorship-bias
+    path: backtest/md/brown-goetzmann-ibbotson-ross-1992-survivorship-bias.md
+    title: Survivorship Bias in Performance Studies
+    authors: [Stephen J. Brown, William Goetzmann, Roger G. Ibbotson, Stephen A. Ross]
+    year: 1992
+    doc_type: research_paper
+    topic: backtest-data
+    source_url: https://doi.org/10.1093/rfs/5.4.553
+    license: Review of Financial Studies 5(4); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: almgren-chriss-2001-optimal-execution
+    path: backtest/md/almgren-chriss-2001-optimal-execution.md
+    title: Optimal Execution of Portfolio Transactions
+    authors: [Robert Almgren, Neil Chriss]
+    year: 2001
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://doi.org/10.21314/JOR.2001.041
+    license: J. Risk 3(2), Winter 2000/01; the author copies are gone; paywalled, no free copy found; local copy, not redistributed
+  - doc_key: almgren-thum-hauptmann-li-2005-equity-market-impact
+    path: backtest/md/almgren-thum-hauptmann-li-2005-equity-market-impact.md
+    title: Direct Estimation of Equity Market Impact
+    authors: [Robert Almgren, Chee Thum, Emmanuel Hauptmann, Hong Li]
+    year: 2005
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: ''
+    license: Risk 18(7), July 2005; paywalled, no free copy found; local copy, not redistributed
+  - doc_key: markowitz-1952-portfolio-selection
+    path: backtest/md/markowitz-1952-portfolio-selection.md
+    title: Portfolio Selection
+    authors: [Harry Markowitz]
+    year: 1952
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://doi.org/10.1111/j.1540-6261.1952.tb01525.x
+    license: J. Finance 7(1); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: fama-french-1993-common-risk-factors
+    path: backtest/md/fama-french-1993-common-risk-factors.md
+    title: Common Risk Factors in the Returns on Stocks and Bonds
+    authors: [Eugene F. Fama, Kenneth R. French]
+    year: 1993
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://doi.org/10.1016/0304-405X(93)90023-5
+    license: J. Financial Economics 33(1); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: brinson-hood-beebower-1986-determinants-portfolio-performance
+    path: backtest/md/brinson-hood-beebower-1986-determinants-portfolio-performance.md
+    title: Determinants of Portfolio Performance
+    authors: [Gary P. Brinson, L. Randolph Hood, Gilbert L. Beebower]
+    year: 1986
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://doi.org/10.2469/faj.v42.n4.39
+    license: Financial Analysts Journal 42(4); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: brinson-fachler-1985-non-us-equity-performance
+    path: backtest/md/brinson-fachler-1985-non-us-equity-performance.md
+    title: Measuring Non-US Equity Portfolio Performance
+    authors: [Gary P. Brinson, Nimrod Fachler]
+    year: 1985
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://doi.org/10.3905/jpm.1985.409005
+    license: J. Portfolio Management 11(3); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: el-karoui-jeanblanc-shreve-1998-robustness-black-scholes
+    path: backtest/md/el-karoui-jeanblanc-shreve-1998-robustness-black-scholes.md
+    title: Robustness of the Black and Scholes Formula
+    authors: [Nicole El Karoui, Monique Jeanblanc-Picqué, Steven E. Shreve]
+    year: 1998
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://doi.org/10.1111/1467-9965.00047
+    license: Mathematical Finance 8(2); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: leland-1985-option-replication-transaction-costs
+    path: backtest/md/leland-1985-option-replication-transaction-costs.md
+    title: Option Pricing and Replication with Transactions Costs
+    authors: [Hayne E. Leland]
+    year: 1985
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://doi.org/10.1111/j.1540-6261.1985.tb02383.x
+    license: J. Finance 40(5); paywalled, no free copy found; local copy, not redistributed
+  - doc_key: christoffersen-1998-evaluating-interval-forecasts
+    path: backtest/md/christoffersen-1998-evaluating-interval-forecasts.md
+    title: Evaluating Interval Forecasts
+    authors: [Peter F. Christoffersen]
+    year: 1998
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://doi.org/10.2307/2527341
+    license: International Economic Review 39(4); paywalled, no free copy found; local copy, not redistributed
