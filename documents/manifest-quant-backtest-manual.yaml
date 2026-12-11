@@ -7,7 +7,9 @@
 #
 # Not listed: Mertens (2002), never put online (Bailey & Lopez de Prado 2012 reproduces
 # the formula), and the five P1 books (Lopez de Prado 2018, Bacon 2008, Christoffersen
-# 2012, Grinold & Kahn 1999, Nocedal & Wright 2006), which go under documents/Books/.
+# 2012, Grinold & Kahn 1999, Nocedal & Wright 2006), listed with the other books in
+# manifest-quant-backtest-p2-manual.yaml, as are Almgren et al. (2005) and Ahmad & Wilmott
+# (2005), whose addresses were found later.
 #
 #   uv run kbase ingest --target documents/manifest-quant-backtest-manual.yaml
 
@@ -133,15 +135,6 @@ documents:
     topic: backtest-attribution
     source_url: https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/j.1540-6261.1997.tb03808.x
     license: J. Finance 52(1) at Wiley, listed as free by Semantic Scholar, unchecked; the site blocks scripts; local copy, not redistributed
-  - doc_key: ahmad-wilmott-2005-which-free-lunch
-    path: backtest/md/ahmad-wilmott-2005-which-free-lunch.md
-    title: 'Which Free Lunch Would You Like Today, Sir?: Delta Hedging, Volatility Arbitrage and Optimal Portfolios'
-    authors: [Riaz Ahmad, Paul Wilmott]
-    year: 2005
-    doc_type: research_paper
-    topic: backtest-hedging
-    source_url: https://wilmott.com
-    license: Wilmott magazine, November 2005, on wilmott.com behind a (free) members' login; local copy, not redistributed
   - doc_key: hull-white-2017-optimal-delta-hedging
     path: backtest/md/hull-white-2017-optimal-delta-hedging.md
     title: Optimal Delta Hedging for Options
@@ -252,15 +245,6 @@ documents:
     topic: backtest-costs
     source_url: https://doi.org/10.21314/JOR.2001.041
     license: J. Risk 3(2), Winter 2000/01; the author copies are gone; paywalled, no free copy found; local copy, not redistributed
-  - doc_key: almgren-thum-hauptmann-li-2005-equity-market-impact
-    path: backtest/md/almgren-thum-hauptmann-li-2005-equity-market-impact.md
-    title: Direct Estimation of Equity Market Impact
-    authors: [Robert Almgren, Chee Thum, Emmanuel Hauptmann, Hong Li]
-    year: 2005
-    doc_type: research_paper
-    topic: backtest-costs
-    source_url: ''
-    license: Risk 18(7), July 2005; paywalled, no free copy found; local copy, not redistributed
   - doc_key: markowitz-1952-portfolio-selection
     path: backtest/md/markowitz-1952-portfolio-selection.md
     title: Portfolio Selection
