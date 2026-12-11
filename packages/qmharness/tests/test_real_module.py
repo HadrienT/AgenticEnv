@@ -29,9 +29,10 @@ def test_full_run_passes_on_the_real_module() -> None:
 
     failures = [f"{r.case_id}: {r.message}" for r in report.results if r.verdict == "fail"]
     assert failures == []
-    # Only the cases marked `known_issue` may warn.
-    warned = {r.case_id for r in report.results if r.verdict == "warn"}
-    assert all("trinomial" in case_id or "pde" in case_id for case_id in warned)
+    # Only a case marked `known_issue` can warn, and none is marked today: a warning
+    # means a flag went stale or a new one was added without updating this test.
+    warned = [f"{r.case_id}: {r.message}" for r in report.results if r.verdict == "warn"]
+    assert warned == []
 
 
 def test_a_wrong_reference_value_is_detected(tmp_path: Path) -> None:

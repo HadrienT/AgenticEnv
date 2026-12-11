@@ -10,7 +10,7 @@
 # - LSM itself (100,000 paths, 50 exercise dates a year, as in the paper): within the FD
 #   cent plus 3 standard errors and LSM's small low bias -> 2e-2.
 #
-# The trinomial and PDE cases fail today: they carry `known_issue` and report a warning.
+# The trinomial and PDE cases used to carry `known_issue` (quant-modeling #410, #411); both are fixed.
 
 
 - id: lsm2001_euro_put_S36_v20_T1_analytic
@@ -914,7 +914,6 @@
   tolerance:
     abs: 0.01
   source: "Longstaff & Schwartz (2001), RFS 14(1), Table 1 (kbase: longstaff-schwartz-2001-lsm), finite-difference American column"
-  known_issue: https://github.com/HadrienT/quant-modeling/issues/410
   tags: [black_scholes, american, put, tree, literature]
 
 - id: lsm2001_amer_put_S40_v40_T2_trinomial
@@ -938,7 +937,6 @@
   tolerance:
     abs: 0.01
   source: "Longstaff & Schwartz (2001), RFS 14(1), Table 1 (kbase: longstaff-schwartz-2001-lsm), finite-difference American column"
-  known_issue: https://github.com/HadrienT/quant-modeling/issues/410
   tags: [black_scholes, american, put, tree, literature]
 
 - id: lsm2001_amer_put_S44_v20_T1_trinomial
@@ -962,7 +960,6 @@
   tolerance:
     abs: 0.01
   source: "Longstaff & Schwartz (2001), RFS 14(1), Table 1 (kbase: longstaff-schwartz-2001-lsm), finite-difference American column"
-  known_issue: https://github.com/HadrienT/quant-modeling/issues/410
   tags: [black_scholes, american, put, tree, literature]
 
 - id: lsm2001_amer_put_S36_v20_T1_lsm
@@ -1059,5 +1056,4 @@
   tolerance:
     abs: 0.0006
   source: "Longstaff & Schwartz (2001), RFS 14(1), Table 1 (kbase: longstaff-schwartz-2001-lsm), closed-form European column"
-  known_issue: https://github.com/HadrienT/quant-modeling/issues/411
   tags: [black_scholes, european, put, pde, literature]

@@ -54,7 +54,6 @@
   tolerance:
     abs: 0.002
   source: "Hull, Options, Futures, and Other Derivatives, 11th ed. (kbase: hull-options-futures-other-derivatives-11e), §11.5 and eq. 15.20"
-  known_issue: https://github.com/HadrienT/quant-modeling/issues/410
   tags: [black_scholes, american, call, tree, literature]
 
 
