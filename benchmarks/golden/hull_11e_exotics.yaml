@@ -375,6 +375,9 @@
 #   put:  exp(-c) 7.79 - (1 - exp(-c)) S e^{-qT}
 #   call: exp(+c) 8.04 - (exp(+c) - 1) S e^{-qT}
 # Hull's rounding (half a cent) and the correction's O(dt) error -> tolerance 2e-2.
+# 65536 RQMC points (16 batches of 4096): 4.4 s each, standard error ~0.003, off by
+# 1.5 and 0.7 standard errors on 2026-12-11; the default 200000 (19 s) bought nothing
+# against 2e-2 (#116).
 
 - id: hull_ex26_2_lookback_floating_put
   family: golden
@@ -393,6 +396,7 @@
     maturity_years: 0.25
     n_steps: 1000
     seed: 1
+    n_paths: 65536
   expected:
     price: 7.5774538235563025
   tolerance:
@@ -417,6 +421,7 @@
     maturity_years: 0.25
     n_steps: 1000
     seed: 1
+    n_paths: 65536
   expected:
     price: 7.885105384637056
   tolerance:

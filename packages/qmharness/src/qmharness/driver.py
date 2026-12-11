@@ -135,7 +135,9 @@ class SubprocessQuantModelingClient:
             )
         return response["result"]
 
-    def _price_raw(self, case: CaseSpec, *, timeout_s: float) -> dict[str, Any]:
+    def _price_raw(
+        self, case: CaseSpec, *, timeout_s: float, greeks: bool = False
+    ) -> dict[str, Any]:
         if case.method == PRODUCTION_METHOD:
             production: dict[str, Any] = self._call(
                 {
@@ -159,6 +161,7 @@ class SubprocessQuantModelingClient:
             "function": entry.function,
             "input_class": entry.input_class,
             "inputs": case.inputs,
+            "greeks": greeks,
         }
         result: dict[str, Any] = self._call(request, timeout_s=timeout_s)
         return result
@@ -180,7 +183,7 @@ class SubprocessQuantModelingClient:
         )
 
     def greeks(self, case: CaseSpec, which: Sequence[str], *, timeout_s: float) -> GreeksOutcome:
-        greeks = self._price_raw(case, timeout_s=timeout_s)["greeks"]
+        greeks = self._price_raw(case, timeout_s=timeout_s, greeks=True)["greeks"]
         values = {name: float(greeks[name]) for name in which if greeks.get(name) is not None}
         errors = {
             name: float(greeks[f"{name}_std_error"])
