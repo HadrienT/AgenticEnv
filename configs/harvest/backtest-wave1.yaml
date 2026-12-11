@@ -1,0 +1,43 @@
+# First arXiv wave for quant-backtest (2026-12-11), issue #117: the papers of
+# its reference list that are on arXiv (5 papers). Each id was checked
+# against the arXiv API (title and authors) and is absent from the base. Most
+# of the list is not on arXiv; the rest goes through a manual manifest. Title
+# matches
+# rejected while checking: 2209.00991 (E-backtesting, not Harvey & Liu's
+# Backtesting), 1404.5609 (knockoffs, not Benjamini & Hochberg),
+# 2602.21173 and 2409.00416 (later papers, not Brandt et al. nor Frazzini &
+# Pedersen). Anfuso et al. (2013) is on SSRN only.
+#
+#   uv run kbase harvest --profile configs/harvest/backtest-wave1.yaml --dry-run
+#   uv run kbase harvest --profile configs/harvest/backtest-wave1.yaml
+#   uv run kbase ingest --target documents/manifest-arxiv.yaml
+name: backtest-wave1
+sort_by: relevance
+queries:
+  # P1, costs/: Toth et al., Anomalous price impact and the critical nature of
+  # liquidity in financial markets, Phys. Rev. X 1 (2011): square-root impact
+  - topic: backtest-costs
+    query: 'id:1105.1694'
+    max_results: 1
+  # P1, risk_models/: Gneiting, Making and evaluating point forecasts,
+  # JASA 106(494), 2011: consistent scoring functions, elicitability
+  - topic: backtest-risk-models
+    query: 'id:0912.0902'
+    max_results: 1
+  # P1, risk_models/: Fissler & Ziegel, Higher order elicitability and
+  # Osband's principle, Ann. Statist. 44(4), 2016: (VaR, ES) jointly elicitable
+  - topic: backtest-risk-models
+    query: 'id:1503.08123'
+    max_results: 1
+  # The supplement to its erratum (arXiv 1901.08826) has no usable HTML
+  # (harvest: low_quality, 0 chars): left out; take it as a PDF if needed.
+  # P2: Nolde & Ziegel, Elicitability and backtesting: perspectives for
+  # banking regulation, Ann. Appl. Stat. 11(4), 2017
+  - topic: backtest-risk-models
+    query: 'id:1608.05498'
+    max_results: 1
+  # P2: Kratz, Lok & McNeil, Multinomial VaR backtests: a simple implicit
+  # approach to backtesting expected shortfall, J. Bank. Finance 88, 2018
+  - topic: backtest-risk-models
+    query: 'id:1611.04851'
+    max_results: 1

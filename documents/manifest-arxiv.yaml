@@ -6691,3 +6691,62 @@ documents:
   topic: volatility-local
   source_url: https://arxiv.org/abs/1611.02961v1
   license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1105.1694
+  path: arxiv/md/1105.1694.md
+  title: Anomalous price impact and the critical nature of liquidity in financial markets
+  authors:
+  - Bence Toth
+  - Yves Lemperiere
+  - Cyril Deremble
+  - Joachim de Lataillade
+  - Julien Kockelkoren
+  - Jean-Philippe Bouchaud
+  year: 2011
+  doc_type: research_paper
+  topic: backtest-costs
+  source_url: https://arxiv.org/abs/1105.1694v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-0912.0902
+  path: arxiv/md/0912.0902.md
+  title: Making and Evaluating Point Forecasts
+  authors:
+  - Tilmann Gneiting
+  year: 2009
+  doc_type: research_paper
+  topic: backtest-risk-models
+  source_url: https://arxiv.org/abs/0912.0902v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1503.08123
+  path: arxiv/md/1503.08123.md
+  title: Higher order elicitability and Osband's principle
+  authors:
+  - Tobias Fissler
+  - Johanna F. Ziegel
+  year: 2015
+  doc_type: research_paper
+  topic: backtest-risk-models
+  source_url: https://arxiv.org/abs/1503.08123v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1608.05498
+  path: arxiv/md/1608.05498.md
+  title: 'Elicitability and backtesting: Perspectives for banking regulation'
+  authors:
+  - Natalia Nolde
+  - Johanna F. Ziegel
+  year: 2016
+  doc_type: research_paper
+  topic: backtest-risk-models
+  source_url: https://arxiv.org/abs/1608.05498v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1611.04851
+  path: arxiv/md/1611.04851.md
+  title: 'Multinomial VaR Backtests: A simple implicit approach to backtesting expected shortfall'
+  authors:
+  - Marie Kratz
+  - Yen H. Lok
+  - Alexander J McNeil
+  year: 2016
+  doc_type: research_paper
+  topic: backtest-risk-models
+  source_url: https://arxiv.org/abs/1611.04851v1
+  license: arXiv preprint; terms on the abs page
