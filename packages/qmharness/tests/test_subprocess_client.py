@@ -32,12 +32,16 @@ class Input:
         self.is_call = False
         self.n_paths = 0
         self.kind = Kind.Plain
+        self.compute_greeks = True
 
 def price_ok(i):
     bonus = 100.0 if i.kind is Kind.Fancy else 0.0
     return {"npv": (i.spot + i.n_paths + bonus) if i.is_call else -1.0, "mc_std_error": 1e-315,
             "diagnostics": str(i.maturity),
             "greeks": {"delta": 0.5, "delta_std_error": 0.01, "gamma": None}}
+
+def price_flag(i):
+    return {"npv": float(i.compute_greeks), "greeks": {"delta": float(i.compute_greeks)}}
 
 def price_hang(i):
     time.sleep(60)
@@ -57,7 +61,7 @@ def client(tmp_path: Path) -> Iterator[SubprocessQuantModelingClient]:
         ApiEntry(
             instrument="I", model="m", method=name, function=f"price_{name}", input_class="Input"
         )
-        for name in ("ok", "hang", "crash", "raise")
+        for name in ("ok", "flag", "hang", "crash", "raise")
     ]
     instance = SubprocessQuantModelingClient(tmp_path / "quantmodeling.py", api)
     yield instance
@@ -102,6 +106,15 @@ def test_greeks_skips_what_the_engine_does_not_give(client: SubprocessQuantModel
 
     assert outcome.values == {"delta": 0.5}
     assert outcome.std_errors == {"delta": 0.01}
+
+
+def test_a_price_check_does_not_pay_for_the_greeks(client: SubprocessQuantModelingClient) -> None:
+    assert client.price(_case("flag"), timeout_s=10).price == 0.0
+    assert client.greeks(_case("flag"), ["delta"], timeout_s=10).values == {"delta": 1.0}
+
+
+def test_a_case_may_still_ask_for_the_greeks(client: SubprocessQuantModelingClient) -> None:
+    assert client.price(_case("flag", compute_greeks=True), timeout_s=10).price == 1.0
 
 
 def test_unknown_input_field_is_an_error_not_a_silent_default(

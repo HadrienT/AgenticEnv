@@ -24,8 +24,9 @@ A case's market is one of two kinds:
   the stochastic-vol calibration (`stochastic_vol.calibrate`: those Heston
   parameters, SLV leverage 1). Black-Scholes is then priced on typed inputs.
 - an option chain (`chain`: rows of `options.chain_iv`, its accepted expiries, the
-  spot): only the database reads are replaced (`db.options_chain_iv*`,
-  `db.price_on_or_before`), and the site calibrates as it does on SPY -- cleaning,
+  spot, optionally its `dividends`): only the database reads are replaced
+  (`db.options_chain_iv*`, `db.price_on_or_before`), and the site calibrates as it
+  does on SPY -- cleaning,
   eSSVI surface, Dupire grid, the Heston fit to that surface, SLV's leverage by
   particles; Black-Scholes reads its vol off the smile, as the page's request does
   with a ticker.
@@ -105,6 +106,24 @@ def _setup(root: Path) -> dict[str, Any]:
         for e in chain()["expiries"]
     ]
     db.options_chain_iv = lambda ticker, as_of: rows()
+    # The chain's discrete cash dividends, `[ttm, amount]` pairs; none by default,
+    # as for an index priced by parity.
+    db.options_chain_iv_dividends = lambda ticker, as_of: (
+        [(float(t), float(a)) for t, a in chain().get("dividends", [])]
+        if "chain" in current["market"]
+        else []
+    )
+
+    def unreplaced(*args: Any, **kwargs: Any) -> Any:
+        # A read added to the site after this adapter: name it, rather than let it
+        # surface as "PGHOST is not set", which reads like a missing environment.
+        caller = sys._getframe(1).f_code.co_name
+        raise RuntimeError(
+            f"db.{caller} reads the market database, and the harness does not "
+            "replace it: production_adapter.py must stand in for it"
+        )
+
+    db._cursor = unreplaced
 
     def local_vol_market(ticker: str, rate: Any, valuation_date: date, horizon: Any) -> Any:
         if "chain" in current["market"]:

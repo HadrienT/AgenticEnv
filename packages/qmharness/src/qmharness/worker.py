@@ -18,8 +18,14 @@ from typing import Any
 _INPUT_ALIASES = {"maturity_years": "maturity"}
 
 
-def _build_input(module: Any, input_class: str, inputs: dict[str, Any]) -> Any:
+def _build_input(
+    module: Any, input_class: str, inputs: dict[str, Any], *, greeks: bool = True
+) -> Any:
     instance = getattr(module, input_class)()
+    # A price check reads the price only; the greeks, by bump-and-reprice, can cost
+    # ten times the price itself. A case's own `compute_greeks` still wins.
+    if hasattr(instance, "compute_greeks"):
+        instance.compute_greeks = greeks
     for name, value in inputs.items():
         if name == "option_type":
             instance.is_call = value == "call"
@@ -75,7 +81,10 @@ def _handle(module: Any, root: Path | None, request: dict[str, Any]) -> Any:
         return adapter.price(root, request["product"], request["model"], request["inputs"])
     function = getattr(module, request["function"])
     if request["kind"] == "price":
-        return function(_build_input(module, request["input_class"], request["inputs"]))
+        instance = _build_input(
+            module, request["input_class"], request["inputs"], greeks=request.get("greeks", True)
+        )
+        return function(instance)
     return function(**request["params"])
 
 
