@@ -10,7 +10,8 @@
 # - LSM itself (100,000 paths, 50 exercise dates a year, as in the paper): within the FD
 #   cent plus 3 standard errors and LSM's small low bias -> 2e-2.
 #
-# The trinomial and PDE cases used to carry `known_issue` (quant-modeling #410, #411); both are fixed.
+# The trinomial and PDE cases failed until quant-modeling #410 (Boyle trinomial) and #411
+# (PDE grid) were fixed; they pass now and carry no `known_issue` (#119).
 
 
 - id: lsm2001_euro_put_S36_v20_T1_analytic
