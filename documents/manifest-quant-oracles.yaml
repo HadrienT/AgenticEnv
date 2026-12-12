@@ -81,7 +81,7 @@ documents:
   # High priority: SABR-SLV and QLSV calls and double-no-touch: the only public SLV exotic benchmark
   - doc_key: von-sydow-et-al-2019-benchopslv
     path: oracles/von-sydow-et-al-2019-benchopslv.pdf
-    title: 'BENCHOP-SLV: stochastic and local volatility benchmark problems (problem sheet with reference values)'
+    title: 'BENCHOP-SLV: stochastic and local volatility benchmark problems (problem sheet: models, parameters and products; the reference values are in the article below)'
     authors:
     - L. von Sydow
     - S. Milovanović
@@ -93,6 +93,30 @@ documents:
     asset_class: multi-asset
     source_url: https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/SLV/benchop_slv_0622.pdf
     license: open copy from it.uu.se; local copy, not redistributed
+  # Added 2026-12-10 (quant-modeling WP 34 lot 7): the journal article, whose tables A1-A8 hold the
+  # reference values (Heston, QLSV, SABR, Heston-Hull-White) that the problem sheet above lacks
+  - doc_key: von-sydow-et-al-2019-benchopslv-article
+    path: oracles/von-sydow-et-al-2019-benchopslv-article.pdf
+    title: 'BENCHOP-SLV: the BENCHmarking project in Option Pricing - Stochastic and Local Volatility problems'
+    authors:
+    - L. von Sydow
+    - S. Milovanović
+    - E. Larsson
+    - K. in 't Hout
+    - M. Wiktorsson
+    - C.W. Oosterlee
+    - V. Shcherbakov
+    - M. Wyns
+    - A. Leitao
+    - S. Jain
+    - T. Haentjens
+    - J. Waldén
+    year: 2019
+    doc_type: research_paper
+    topic: pricing-benchmarks
+    asset_class: multi-asset
+    source_url: https://ir.cwi.nl/pub/28249/28249.pdf
+    license: CC BY-NC-ND 4.0 (open access, doi:10.1080/00207160.2018.1544368); local copy
 
   # --- Equity single-asset: vanilla, American, discrete dividends ---
   # High priority: The spot-drop European is exactly a BS basket, so basket engines become dividend oracles
