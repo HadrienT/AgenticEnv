@@ -3,9 +3,14 @@
 # compare, checks) never reads YAML itself (06-CONFIG.md: config loading only happens
 # outside the pure business-logic layer).
 
-# Where versioned CaseSpec YAML files live, relative to this repo: quant-modeling is
-# the product and stays free of the harness.
+# Where versioned CaseSpec YAML files live, relative to this repo: the production
+# cases, which price a stored market through quant-modeling's api/app.
 golden_dir: benchmarks/golden
+
+# The literature corpus, relative to the target repo (quant-modeling WP 34, decided
+# 2026-12-09): published values with their provenance, run by quant-modeling's CI
+# through testLiteratureCorpus. qmharness runs the cases its `api` table can price.
+literature_dir: tests/literature
 
 # Where the quant-modeling C++ build directory lives, relative to the target repo root.
 build_dir: build

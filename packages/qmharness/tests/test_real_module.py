@@ -31,7 +31,7 @@ def test_full_run_passes_on_the_real_module() -> None:
     assert failures == []
     # Only the cases marked `known_issue` may warn.
     warned = {r.case_id for r in report.results if r.verdict == "warn"}
-    assert all("trinomial" in case_id or "pde" in case_id for case_id in warned)
+    assert warned == set()
 
 
 def test_a_wrong_reference_value_is_detected(tmp_path: Path) -> None:
@@ -50,12 +50,8 @@ def test_a_wrong_reference_value_is_detected(tmp_path: Path) -> None:
 """
     )
 
-    report = run_build(
-        _ROOT,
-        config=load_qmharness_config(),
-        mode="quick",
-        timeout_s=60,
-        golden_dir=str(tmp_path),
-    )
+    # Only the wrong case: without the target repo's literature corpus.
+    config = load_qmharness_config().model_copy(update={"literature_dir": None})
+    report = run_build(_ROOT, config=config, mode="quick", timeout_s=60, golden_dir=str(tmp_path))
 
     assert report.summary == {"pass": 0, "fail": 1, "warn": 0}

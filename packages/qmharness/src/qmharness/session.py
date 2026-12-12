@@ -9,6 +9,7 @@ from corelib.config import repo_root
 
 from qmharness.config import QmharnessConfig
 from qmharness.driver import (
+    PRODUCTION_METHOD,
     SubprocessQuantModelingClient,
     build_fingerprint,
     extension_suffix,
@@ -16,9 +17,9 @@ from qmharness.driver import (
     newest_source_mtime,
 )
 from qmharness.errors import ModuleFingerprintError
-from qmharness.loader import discover_golden_files, load_cases
+from qmharness.loader import discover_case_files, load_cases
 from qmharness.runner import run
-from qmharness.schemas import RunMode, RunReport
+from qmharness.schemas import CaseSpec, RunMode, RunReport
 
 
 @dataclass(frozen=True)
@@ -60,13 +61,18 @@ def run_build(
     preset: str | None = None,
     golden_dir: str | None = None,
 ) -> RunReport:
-    """Goldens live in this repo, next to the harness: `quant-modeling` stays free of it."""
+    """The golden cases of this repo (production ones), plus the target repo's
+    literature corpus (quant-modeling WP 34) for the cases its Python API prices."""
     resolved_build_dir = root / (build_dir or config.build_dir)
     target = locate_build(root, config, build_dir)
     fingerprint = build_fingerprint(
         root, resolved_build_dir, preset or config.build_preset, module_path=target.module_path
     )
-    cases = load_cases(discover_golden_files(repo_root() / (golden_dir or config.golden_dir)))
+    literature_dir = root / config.literature_dir if config.literature_dir else None
+    cases = load_cases(
+        discover_case_files(repo_root() / (golden_dir or config.golden_dir), literature_dir)
+    )
+    cases = [case for case in cases if runnable_from_python(case, config)]
     client = SubprocessQuantModelingClient(
         target.module_path, config.api, python=target.python, target_root=root
     )
@@ -77,3 +83,15 @@ def run_build(
     if target.stale:
         report.warnings.append(stale_warning(config))
     return report
+
+
+def runnable_from_python(case: CaseSpec, config: QmharnessConfig) -> bool:
+    """Whether the module's Python API prices the case. The literature corpus also
+    holds cases only its C++ runner reaches (Heston COS, SABR, rates...): those run in
+    quant-modeling's ctest, not here."""
+    if case.method == PRODUCTION_METHOD:
+        return True
+    return any(
+        (e.instrument, e.model, e.method) == (case.instrument, case.model, case.method)
+        for e in config.api
+    )
