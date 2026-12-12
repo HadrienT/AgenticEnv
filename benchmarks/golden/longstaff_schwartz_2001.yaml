@@ -7,8 +7,9 @@
 # - "Finite difference American": implicit FD, 40,000 time steps a year and 1,000 price
 #   steps; the paper says implicit and explicit FD agree "within one cent", so 1e-2 is
 #   the tightest honest tolerance. A converged CRR tree sits 0.2 to 0.9 cent above it.
-# - LSM itself (100,000 paths, 50 exercise dates a year, as in the paper): within the FD
-#   cent plus 3 standard errors and LSM's small low bias -> 2e-2.
+# - LSM itself: no case here since quant-modeling's WP 36 lot 6 removed the hand-written
+#   LSM route; its american-put template is held to this table by quant-modeling's own
+#   tests (testAmericanOracle.cpp, LongstaffSchwartzLsm).
 #
 # The trinomial and PDE cases fail today: they carry `known_issue` and report a warning.
 
@@ -964,56 +965,6 @@
   source: "Longstaff & Schwartz (2001), RFS 14(1), Table 1 (kbase: longstaff-schwartz-2001-lsm), finite-difference American column"
   known_issue: https://github.com/HadrienT/quant-modeling/issues/410
   tags: [black_scholes, american, put, tree, literature]
-
-- id: lsm2001_amer_put_S36_v20_T1_lsm
-  family: golden
-  instrument: EquityAmericanOption
-  model: black_scholes
-  method: monte_carlo
-  engine: monte_carlo
-  inputs:
-    option_type: put
-    spot: 36.0
-    strike: 40.0
-    rate: 0.06
-    dividend: 0.0
-    vol: 0.2
-    maturity_years: 1.0
-    n_paths: 100000
-    exercise_per_year: 50
-    seed: 1
-    compute_greeks: false
-  expected:
-    price: 4.478
-  tolerance:
-    abs: 0.02
-  source: "Longstaff & Schwartz (2001), RFS 14(1), Table 1 (kbase: longstaff-schwartz-2001-lsm), finite-difference American column"
-  tags: [black_scholes, american, put, lsm, monte_carlo, literature]
-
-- id: lsm2001_amer_put_S44_v40_T2_lsm
-  family: golden
-  instrument: EquityAmericanOption
-  model: black_scholes
-  method: monte_carlo
-  engine: monte_carlo
-  inputs:
-    option_type: put
-    spot: 44.0
-    strike: 40.0
-    rate: 0.06
-    dividend: 0.0
-    vol: 0.4
-    maturity_years: 2.0
-    n_paths: 100000
-    exercise_per_year: 50
-    seed: 1
-    compute_greeks: false
-  expected:
-    price: 5.647
-  tolerance:
-    abs: 0.02
-  source: "Longstaff & Schwartz (2001), RFS 14(1), Table 1 (kbase: longstaff-schwartz-2001-lsm), finite-difference American column"
-  tags: [black_scholes, american, put, lsm, monte_carlo, literature]
 
 - id: lsm2001_euro_put_S40_v20_T1_pde
   family: golden
