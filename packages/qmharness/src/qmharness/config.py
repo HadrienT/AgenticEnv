@@ -36,6 +36,9 @@ class QmharnessConfig(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     golden_dir: str
+    # Relative to the target repo: its literature corpus (quant-modeling WP 34), read
+    # with the golden cases. Its cases the Python API cannot price run in its ctest only.
+    literature_dir: str | None = None
     build_dir: str
     build_preset: str
     # Relative to the target repo: the interpreter the module is built for and loaded by.

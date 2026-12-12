@@ -53,8 +53,21 @@ def load_cases_from_file(path: Path) -> list[CaseSpec]:
     return cases
 
 
+# The literature corpus lists its documents in `sources.yaml`: not a list of cases.
+_NOT_CASE_FILES = {"sources.yaml"}
+
+
 def discover_golden_files(golden_dir: Path) -> list[Path]:
-    return sorted(golden_dir.glob("*.yaml"))
+    return sorted(p for p in golden_dir.glob("*.yaml") if p.name not in _NOT_CASE_FILES)
+
+
+def discover_case_files(golden_dir: Path, literature_dir: Path | None) -> list[Path]:
+    """This repo's golden cases, plus the target repo's literature corpus
+    (quant-modeling `tests/literature/`, blueprint WP 34) when it exists."""
+    files = discover_golden_files(golden_dir)
+    if literature_dir is not None and literature_dir.is_dir():
+        files += discover_golden_files(literature_dir)
+    return files
 
 
 def load_cases(paths: list[Path]) -> list[CaseSpec]:

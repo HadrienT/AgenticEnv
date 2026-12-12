@@ -4,7 +4,12 @@ from pathlib import Path
 
 import pytest
 from qmharness.errors import CaseValidationError
-from qmharness.loader import discover_golden_files, load_cases, load_cases_from_file
+from qmharness.loader import (
+    discover_case_files,
+    discover_golden_files,
+    load_cases,
+    load_cases_from_file,
+)
 
 
 def test_load_cases_from_file_parses_valid_yaml(tmp_path: Path) -> None:
@@ -109,3 +114,31 @@ def test_a_missing_chain_file_is_a_case_error(tmp_path: Path) -> None:
 
     with pytest.raises(CaseValidationError, match="cannot read markets/none.json"):
         load_cases_from_file(tmp_path / "cases.yaml")
+
+
+def test_sources_yaml_is_not_a_case_file(tmp_path: Path) -> None:
+    (tmp_path / "a.yaml").write_text("- {}\n", encoding="utf-8")
+    (tmp_path / "sources.yaml").write_text("sources: []\n", encoding="utf-8")
+    assert [p.name for p in discover_golden_files(tmp_path)] == ["a.yaml"]
+
+
+def test_case_files_add_the_literature_corpus_when_it_exists(tmp_path: Path) -> None:
+    golden = tmp_path / "golden"
+    literature = tmp_path / "literature"
+    golden.mkdir()
+    literature.mkdir()
+    (golden / "prod.yaml").write_text("- {}\n", encoding="utf-8")
+    (literature / "hull.yaml").write_text("- {}\n", encoding="utf-8")
+    (literature / "sources.yaml").write_text("sources: []\n", encoding="utf-8")
+    assert [p.name for p in discover_case_files(golden, literature)] == ["prod.yaml", "hull.yaml"]
+    assert [p.name for p in discover_case_files(golden, tmp_path / "absent")] == ["prod.yaml"]
+    assert [p.name for p in discover_case_files(golden, None)] == ["prod.yaml"]
+
+
+def test_a_provenance_block_is_accepted(tmp_path: Path) -> None:
+    (tmp_path / "a.yaml").write_text(
+        "- {id: a, family: golden, instrument: X, model: m, method: me, engine: e,\n"
+        "   provenance: {doc_key: k, locator: 'Table 1', status: IND, checked: pdf}}\n",
+        encoding="utf-8",
+    )
+    assert [c.id for c in load_cases(discover_golden_files(tmp_path))] == ["a"]
