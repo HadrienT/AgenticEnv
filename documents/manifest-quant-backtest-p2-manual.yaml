@@ -54,6 +54,10 @@ documents:
     license: 'free preprint copy (author), not fetched by the server: Almgren''s NYU homepage copy (redirects to courant.nyu.edu); it returns 403 to curl and WebFetch, so it is unverified. A May 2005 version
       of the same file exists [Risk 18(7), July 2005; the pages are given as 57-62 or 58-62 in different sources. Risk.net lists it as ''Equity market impact'' (the ''Direct Estimation...'' title is the preprint''s).];
       local copy, not redistributed'
+  # The md was written by hand from the HTML page (#123): its formulas are GIF images,
+  # transcribed to LaTeX; the charts are described in text, values read off the images
+  # (approximate). Equation (4) prints R_i where the text means R_p; the md notes it.
+  # Reconvert from the page and this work is lost.
   - doc_key: sharpe-1992-asset-allocation-management-style
     path: backtest/md/sharpe-1992-asset-allocation-management-style.md
     title: 'Asset Allocation: Management Style and Performance Measurement'

@@ -36,6 +36,9 @@ documents:
     topic: backtest-inference
     source_url: https://papers.ssrn.com/abstract=412588
     license: SSRN copy (Finance Letters 1, 2003, journal defunct); local copy, not redistributed
+  # The md was written by hand from the HTML page (#123): its formulas are GIF images,
+  # transcribed to LaTeX; the charts are described in text, values read off the images
+  # (approximate). Reconvert from the page and this work is lost.
   - doc_key: sharpe-1994-the-sharpe-ratio
     path: backtest/md/sharpe-1994-the-sharpe-ratio.md
     title: The Sharpe Ratio

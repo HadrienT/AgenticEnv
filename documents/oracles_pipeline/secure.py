@@ -85,7 +85,11 @@ def main() -> None:
     quarantine.mkdir(parents=True, exist_ok=True)
     seen = set()
     if report.exists():
-        seen = {json.loads(line)["file"] for line in report.read_text().splitlines()}
+        # Only files that passed are skipped. A failed file was moved to quarantine, so
+        # one back in the PDF directory is a new copy (from scrub.py) and is checked again.
+        seen = {
+            row["file"] for row in map(json.loads, report.read_text().splitlines()) if row["ok"]
+        }
     with report.open("a") as out:
         for path in sorted(pdf_dir.glob("*.pdf")):
             if path.name in seen:
