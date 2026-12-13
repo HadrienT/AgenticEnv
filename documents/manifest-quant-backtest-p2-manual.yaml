@@ -32,17 +32,26 @@ documents:
     source_url: https://projecteuclid.org/journals/annals-of-statistics/volume-17/issue-3/The-Jackknife-and-the-Bootstrap-for-General-Stationary-Observations/10.1214/aos/1176347265.pdf
     license: 'free published copy (publisher), not fetched by the server: Project Euclid marks the article Open Access; curl gets an Incapsula bot-check HTML page instead of the PDF, so not verified. Download
       via a browser from the ar; local copy, not redistributed'
-  - doc_key: treynor-mazuy-1981-can-mutual-funds-outguess
-    path: backtest/md/treynor-mazuy-1981-can-mutual-funds-outguess.md
-    title: Can Mutual Funds Outguess the Market?
-    authors: [Treynor, Mazuy]
+  # #117 lists Treynor & Mazuy (1966) and Henriksson & Merton (1981) on one line. The free
+  # MIT copy is Henriksson & Merton only; it was first filed under a Treynor-Mazuy key.
+  - doc_key: henriksson-merton-1981-market-timing-statistical-procedures
+    path: backtest/md/henriksson-merton-1981-market-timing-statistical-procedures.md
+    title: 'On Market Timing and Investment Performance. II. Statistical Procedures for Evaluating Forecasting Skills'
+    authors: [Roy D. Henriksson, Robert C. Merton]
     year: 1981
     doc_type: research_paper
     topic: backtest-metrics
     source_url: https://dspace.mit.edu/bitstream/handle/1721.1/48688/onmarkettimingin00henr.pdf?sequence=1
-    license: 'free working paper copy (institution), not fetched by the server: Free PDF covers Henriksson & Merton only: MIT Sloan WP 1202-81 (April 1981) on MIT DSpace (handle https://dspace.mit.edu/handle/1721.1/48688);
-      DSpace returns HT [Treynor & Mazuy: HBR 44(4), July-August 1966, pp. 131-136. Henriksson & Merton: Journal of Business 54(4), pp. 513-533 confirmed; DOI resolves to JSTOR 2352722.]; local copy, not
-      redistributed'
+    license: 'working paper copy (institution): MIT Sloan WP 1202-81, April 1981, on MIT DSpace (handle https://dspace.mit.edu/handle/1721.1/48688); published in Journal of Business 54(4), pp. 513-533 (JSTOR 2352722); local copy, not redistributed'
+  - doc_key: treynor-mazuy-1966-can-mutual-funds-outguess
+    path: backtest/md/treynor-mazuy-1966-can-mutual-funds-outguess.md
+    title: Can Mutual Funds Outguess the Market?
+    authors: [Jack L. Treynor, Kay K. Mazuy]
+    year: 1966
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://hbr.org/1966/07/can-mutual-funds-outguess-the-market
+    license: 'paywalled: Harvard Business Review 44(4), July-August 1966, pp. 131-136; no free copy found; local copy, not redistributed'
   - doc_key: almgren-thum-hauptmann-li-2005-direct-estimation-equity-market
     path: backtest/md/almgren-thum-hauptmann-li-2005-direct-estimation-equity-market.md
     title: Direct Estimation of Equity Market Impact
