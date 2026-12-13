@@ -1,0 +1,608 @@
+# quant-backtest references (issue #117), P2, P3, books and two P1 updates: everything
+# the server did not download, with the address where it can be found. The maintainer
+# fetches each PDF into /srv/knowledge/documents/_staging/backtest/pdf/<doc_key>.pdf
+# (books: PDF into documents/Books/, converted to raw/<doc_key>.md like the other books), reruns
+# documents/oracles_pipeline/run_all.sh with GPU 0, copies md/ to
+# /srv/knowledge/documents/backtest/md/ and ingests (missing files are skipped).
+#
+#   uv run kbase ingest --target documents/manifest-quant-backtest-p2-manual.yaml
+
+collection: quant
+
+documents:
+
+  # --- Free copies the server could not fetch (bot walls, timeouts, HTML only) (5) ---
+  - doc_key: andrews-1991-heteroskedasticity-autocorrelation-consistent-covariance
+    path: backtest/md/andrews-1991-heteroskedasticity-autocorrelation-consistent-covariance.md
+    title: Heteroskedasticity and Autocorrelation Consistent Covariance Matrix Estimation
+    authors: [Andrews]
+    year: 1991
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://elischolar.library.yale.edu/cgi/viewcontent.cgi?article=2120&context=cowles-discussion-paper-series
+    license: 'free working paper copy (institution), not fetched by the server: Cowles Foundation Discussion Paper 877R (revised July 1989) on Yale EliScholar. The download link comes from the record page
+      (cowles-discussion-paper-series/112 [Confirmed: Econometrica 59(3):817-858, 1991.]; local copy, not redistributed'
+  - doc_key: knsch-1989-jackknife-bootstrap-general-stationary
+    path: backtest/md/knsch-1989-jackknife-bootstrap-general-stationary.md
+    title: The Jackknife and the Bootstrap for General Stationary Observations
+    authors: [Künsch]
+    year: 1989
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://projecteuclid.org/journals/annals-of-statistics/volume-17/issue-3/The-Jackknife-and-the-Bootstrap-for-General-Stationary-Observations/10.1214/aos/1176347265.pdf
+    license: 'free published copy (publisher), not fetched by the server: Project Euclid marks the article Open Access; curl gets an Incapsula bot-check HTML page instead of the PDF, so not verified. Download
+      via a browser from the ar; local copy, not redistributed'
+  # #117 lists Treynor & Mazuy (1966) and Henriksson & Merton (1981) on one line. The free
+  # MIT copy is Henriksson & Merton only; it was first filed under a Treynor-Mazuy key.
+  - doc_key: henriksson-merton-1981-market-timing-statistical-procedures
+    path: backtest/md/henriksson-merton-1981-market-timing-statistical-procedures.md
+    title: 'On Market Timing and Investment Performance. II. Statistical Procedures for Evaluating Forecasting Skills'
+    authors: [Roy D. Henriksson, Robert C. Merton]
+    year: 1981
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://dspace.mit.edu/bitstream/handle/1721.1/48688/onmarkettimingin00henr.pdf?sequence=1
+    license: 'working paper copy (institution): MIT Sloan WP 1202-81, April 1981, on MIT DSpace (handle https://dspace.mit.edu/handle/1721.1/48688); published in Journal of Business 54(4), pp. 513-533 (JSTOR 2352722); local copy, not redistributed'
+  - doc_key: treynor-mazuy-1966-can-mutual-funds-outguess
+    path: backtest/md/treynor-mazuy-1966-can-mutual-funds-outguess.md
+    title: Can Mutual Funds Outguess the Market?
+    authors: [Jack L. Treynor, Kay K. Mazuy]
+    year: 1966
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://hbr.org/1966/07/can-mutual-funds-outguess-the-market
+    license: 'paywalled: Harvard Business Review 44(4), July-August 1966, pp. 131-136; no free copy found; local copy, not redistributed'
+  - doc_key: almgren-thum-hauptmann-li-2005-direct-estimation-equity-market
+    path: backtest/md/almgren-thum-hauptmann-li-2005-direct-estimation-equity-market.md
+    title: Direct Estimation of Equity Market Impact
+    authors: [Almgren, Thum, Hauptmann, Li]
+    year: 2005
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://cims.nyu.edu/~almgren/papers/costestim.pdf
+    license: 'free preprint copy (author), not fetched by the server: Almgren''s NYU homepage copy (redirects to courant.nyu.edu); it returns 403 to curl and WebFetch, so it is unverified. A May 2005 version
+      of the same file exists [Risk 18(7), July 2005; the pages are given as 57-62 or 58-62 in different sources. Risk.net lists it as ''Equity market impact'' (the ''Direct Estimation...'' title is the preprint''s).];
+      local copy, not redistributed'
+  # The md was written by hand from the HTML page (#123): its formulas are GIF images,
+  # transcribed to LaTeX; the charts are described in text, values read off the images
+  # (approximate). Equation (4) prints R_i where the text means R_p; the md notes it.
+  # Reconvert from the page and this work is lost.
+  - doc_key: sharpe-1992-asset-allocation-management-style
+    path: backtest/md/sharpe-1992-asset-allocation-management-style.md
+    title: 'Asset Allocation: Management Style and Performance Measurement'
+    authors: [Sharpe]
+    year: 1992
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://web.stanford.edu/~wfsharpe/art/sa/sa.htm
+    license: 'free published copy (author), not fetched by the server: The author''s full text is on Sharpe''s Stanford site as an HTML page (with a reprint notice), not a PDF. No PDF from the author or publisher
+      was found. The DOI w [JPM 18(2):7-19, Winter 1992 - consistent.]; local copy, not redistributed'
+
+  # --- SSRN only (SSRN refuses scripts) (8) ---
+  - doc_key: lopezdeprado-lewis-2019-detection-false-investment-strategies
+    path: backtest/md/lopezdeprado-lewis-2019-detection-false-investment-strategies.md
+    title: Detection of False Investment Strategies Using Unsupervised Learning Methods
+    authors: [López de Prado, Lewis]
+    year: 2019
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://papers.ssrn.com/abstract=3167017
+    license: 'SSRN copy only [Confirmed: Quantitative Finance 19(9):1555-1565, 2019, Lopez de Prado & Lewis.]; local copy, not redistributed'
+  - doc_key: jensen-1968-performance-mutual-funds-period
+    path: backtest/md/jensen-1968-performance-mutual-funds-period.md
+    title: The Performance of Mutual Funds in the Period 1945–1964
+    authors: [Jensen]
+    year: 1968
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://papers.ssrn.com/abstract=244153
+    license: 'SSRN copy only [Confirmed: Journal of Finance 23(2):389-416, 1968 (SSRN mislabels the year as 1967).]; local copy, not redistributed'
+  - doc_key: frazzini-israel-moskowitz-2018-trading-costs
+    path: backtest/md/frazzini-israel-moskowitz-2018-trading-costs.md
+    title: Trading Costs
+    authors: [Frazzini, Israel, Moskowitz]
+    year: 2018
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://papers.ssrn.com/abstract=3229719
+    license: 'SSRN copy only [† Confirmed: ''Trading Costs'', Frazzini, Israel & Moskowitz, SSRN working paper dated April 7, 2018 (posted Aug 2018, 88 pp.); unpublished as far as found.]; local copy, not
+      redistributed'
+  - doc_key: lesmond-schill-zhou-2004-illusory-nature-momentum-profits
+    path: backtest/md/lesmond-schill-zhou-2004-illusory-nature-momentum-profits.md
+    title: The Illusory Nature of Momentum Profits
+    authors: [Lesmond, Schill, Zhou]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://papers.ssrn.com/abstract=256926
+    license: SSRN copy only [Confirmed JFE 71(2):349-380, 2004.]; local copy, not redistributed
+  - doc_key: lopezdeprado-2016-building-diversified-portfolios-that
+    path: backtest/md/lopezdeprado-2016-building-diversified-portfolios-that.md
+    title: Building Diversified Portfolios that Outperform Out of Sample
+    authors: [López de Prado]
+    year: 2016
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://papers.ssrn.com/abstract=2708678
+    license: 'SSRN copy only [Published title is hyphenated: ''Building Diversified Portfolios that Outperform Out-of-Sample''. JPM 42(4), pp. 59-69.]; local copy, not redistributed'
+  - doc_key: moskowitz-ooi-pedersen-2012-time-series-momentum
+    path: backtest/md/moskowitz-ooi-pedersen-2012-time-series-momentum.md
+    title: Time Series Momentum
+    authors: [Moskowitz, Ooi, Pedersen]
+    year: 2012
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://papers.ssrn.com/abstract=2089463
+    license: SSRN copy only [Confirmed JFE 104(2):228-250, 2012.]; local copy, not redistributed
+  - doc_key: barroso-santaclara-2015-momentum-has-moments
+    path: backtest/md/barroso-santaclara-2015-momentum-has-moments.md
+    title: Momentum Has Its Moments
+    authors: [Barroso, Santa-Clara]
+    year: 2015
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://papers.ssrn.com/abstract=2041429
+    license: SSRN copy only; local copy, not redistributed
+  - doc_key: fama-french-2018-choosing-factors
+    path: backtest/md/fama-french-2018-choosing-factors.md
+    title: Choosing Factors
+    authors: [Fama, French]
+    year: 2018
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2668236
+    license: SSRN copy only; local copy, not redistributed
+
+  # --- Paywalled, no legitimate free copy found on 2026-12-11 (29) ---
+  - doc_key: pesaran-timmermann-1995-predictability-stock-returns-robustness
+    path: backtest/md/pesaran-timmermann-1995-predictability-stock-returns-robustness.md
+    title: 'Predictability of Stock Returns: Robustness and Economic Significance'
+    authors: [Pesaran, Timmermann]
+    year: 1995
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://doi.org/10.1111/j.1540-6261.1995.tb04055.x
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: opdyke-2007-comparing-sharpe-ratios-so
+    path: backtest/md/opdyke-2007-comparing-sharpe-ratios-so.md
+    title: 'Comparing Sharpe Ratios: So Where Are the p-Values?'
+    authors: [Opdyke]
+    year: 2007
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://doi.org/10.1057/palgrave.jam.2250084
+    license: 'paywalled, no legitimate free copy found [Confirmed: Journal of Asset Management 8(5), pp. 308-336, 2007 (RePEc).]; local copy, not redistributed'
+  - doc_key: modigliani-modigliani-1997-risk-adjusted-performance
+    path: backtest/md/modigliani-modigliani-1997-risk-adjusted-performance.md
+    title: Risk-Adjusted Performance
+    authors: [Modigliani, Modigliani]
+    year: 1997
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://doi.org/10.3905/jpm.23.2.45
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: keating-shadwick-2002-universal-performance-measure
+    path: backtest/md/keating-shadwick-2002-universal-performance-measure.md
+    title: A Universal Performance Measure
+    authors: [Keating, Shadwick]
+    year: 2002
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://spauldinggrp.com/product/universal-performance-measure
+    license: paywalled, no legitimate free copy found [Journal of Performance Measurement 6(3), Spring 2002 is the usual citation; could not check on the publisher page (Cloudflare blocks scripts). The paper
+      also circulated as a 2002 working paper of The ]; local copy, not redistributed
+  - doc_key: chekhlov-uryasev-zabarankin-2005-drawdown-measure-portfolio-optimization
+    path: backtest/md/chekhlov-uryasev-zabarankin-2005-drawdown-measure-portfolio-optimization.md
+    title: Drawdown Measure in Portfolio Optimization
+    authors: [Chekhlov, Uryasev, Zabarankin]
+    year: 2005
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://doi.org/10.1142/S0219024905002767
+    license: 'paywalled, no legitimate free copy found [Confirmed: IJTAF 8(1):13-58, 2005.]; local copy, not redistributed'
+  - doc_key: grossman-zhou-1993-optimal-investment-strategies-controlling
+    path: backtest/md/grossman-zhou-1993-optimal-investment-strategies-controlling.md
+    title: Optimal Investment Strategies for Controlling Drawdowns
+    authors: [Grossman, Zhou]
+    year: 1993
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://doi.org/10.1111/j.1467-9965.1993.tb00044.x
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: shumway-warther-1999-delisting-bias-crsp-s
+    path: backtest/md/shumway-warther-1999-delisting-bias-crsp-s.md
+    title: The Delisting Bias in CRSP's Nasdaq Data and Its Implications for the Size Effect
+    authors: [Shumway, Warther]
+    year: 1999
+    doc_type: research_paper
+    topic: backtest-data
+    source_url: https://doi.org/10.1111/0022-1082.00192
+    license: paywalled, no legitimate free copy found [Confirmed JF 54(6):2361-2379, 1999.]; local copy, not redistributed
+  - doc_key: beaver-mcnichols-price-2007-delisting-returns-their-effect
+    path: backtest/md/beaver-mcnichols-price-2007-delisting-returns-their-effect.md
+    title: Delisting Returns and Their Effect on Accounting-Based Market Anomalies
+    authors: [Beaver, McNichols, Price]
+    year: 2007
+    doc_type: research_paper
+    topic: backtest-data
+    source_url: https://doi.org/10.1016/j.jacceco.2006.12.002
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: kothari-shanken-sloan-1995-another-look-at-cross
+    path: backtest/md/kothari-shanken-sloan-1995-another-look-at-cross.md
+    title: Another Look at the Cross-Section of Expected Stock Returns
+    authors: [Kothari, Shanken, Sloan]
+    year: 1995
+    doc_type: research_paper
+    topic: backtest-data
+    source_url: https://doi.org/10.1111/j.1540-6261.1995.tb05171.x
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: blume-stambaugh-1983-biases-computed-returns-application
+    path: backtest/md/blume-stambaugh-1983-biases-computed-returns-application.md
+    title: 'Biases in Computed Returns: An Application to the Size Effect'
+    authors: [Blume, Stambaugh]
+    year: 1983
+    doc_type: research_paper
+    topic: backtest-data
+    source_url: https://doi.org/10.1016/0304-405X(83)90056-9
+    license: paywalled, no legitimate free copy found [Confirmed JFE 12(3):387-404, 1983.]; local copy, not redistributed
+  - doc_key: asparouhova-bessembinder-kalcheva-2010-liquidity-biases-asset-pricing
+    path: backtest/md/asparouhova-bessembinder-kalcheva-2010-liquidity-biases-asset-pricing.md
+    title: Liquidity Biases in Asset Pricing Tests
+    authors: [Asparouhova, Bessembinder, Kalcheva]
+    year: 2010
+    doc_type: research_paper
+    topic: backtest-data
+    source_url: https://doi.org/10.1016/j.jfineco.2009.12.011
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: perold-1988-implementation-shortfall-paper-versus
+    path: backtest/md/perold-1988-implementation-shortfall-paper-versus.md
+    title: 'The Implementation Shortfall: Paper versus Reality'
+    authors: [Perold]
+    year: 1988
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://doi.org/10.3905/jpm.1988.409150
+    license: paywalled, no legitimate free copy found [Crossref lists title as just 'The implementation shortfall' (subtitle 'Paper versus reality' appears in the article); JPM 14(3):4-9, Spring 1988 confirmed.];
+      local copy, not redistributed
+  - doc_key: kyle-1985-continuous-auctions-insider-trading
+    path: backtest/md/kyle-1985-continuous-auctions-insider-trading.md
+    title: Continuous Auctions and Insider Trading
+    authors: [Kyle]
+    year: 1985
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://doi.org/10.2307/1913210
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: roll-1984-simple-implicit-measure-effective
+    path: backtest/md/roll-1984-simple-implicit-measure-effective.md
+    title: A Simple Implicit Measure of the Effective Bid-Ask Spread
+    authors: [Roll]
+    year: 1984
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://doi.org/10.1111/j.1540-6261.1984.tb03897.x
+    license: paywalled, no legitimate free copy found [Full title ends '... Bid-Ask Spread in an Efficient Market'; JF 39(4):1127-1139, 1984.]; local copy, not redistributed
+  - doc_key: davolio-2002-market-borrowing-stock
+    path: backtest/md/davolio-2002-market-borrowing-stock.md
+    title: The Market for Borrowing Stock
+    authors: [D'Avolio]
+    year: 2002
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://doi.org/10.1016/S0304-405X(02)00206-4
+    license: 'paywalled, no legitimate free copy found [Confirmed: JFE 66(2-3):271-306, 2002.]; local copy, not redistributed'
+  - doc_key: clarke-silva-thorley-2006-minimum-variance-portfolios-u
+    path: backtest/md/clarke-silva-thorley-2006-minimum-variance-portfolios-u.md
+    title: Minimum-Variance Portfolios in the U.S. Equity Market
+    authors: [Clarke, de Silva, Thorley]
+    year: 2006
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://doi.org/10.3905/jpm.2006.661366
+    license: 'paywalled, no legitimate free copy found [Confirmed: JPM 33(1):10-24, 2006.]; local copy, not redistributed'
+  - doc_key: black-litterman-1992-global-portfolio-optimization
+    path: backtest/md/black-litterman-1992-global-portfolio-optimization.md
+    title: Global Portfolio Optimization
+    authors: [Black, Litterman]
+    year: 1992
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://doi.org/10.2469/faj.v48.n5.28
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: kelly-1956-new-interpretation-information-rate
+    path: backtest/md/kelly-1956-new-interpretation-information-rate.md
+    title: A New Interpretation of Information Rate
+    authors: [Kelly]
+    year: 1956
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://doi.org/10.1002/j.1538-7305.1956.tb03809.x
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: jegadeesh-titman-1993-returns-buying-winners-selling
+    path: backtest/md/jegadeesh-titman-1993-returns-buying-winners-selling.md
+    title: Returns to Buying Winners and Selling Losers
+    authors: [Jegadeesh, Titman]
+    year: 1993
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://doi.org/10.1111/j.1540-6261.1993.tb04702.x
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: brock-lakonishok-lebaron-1992-simple-technical-trading-rules
+    path: backtest/md/brock-lakonishok-lebaron-1992-simple-technical-trading-rules.md
+    title: Simple Technical Trading Rules and the Stochastic Properties of Stock Returns
+    authors: [Brock, Lakonishok, LeBaron]
+    year: 1992
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://doi.org/10.1111/j.1540-6261.1992.tb04681.x
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: fama-macbeth-1973-risk-return-equilibrium-empirical
+    path: backtest/md/fama-macbeth-1973-risk-return-equilibrium-empirical.md
+    title: 'Risk, Return, and Equilibrium: Empirical Tests'
+    authors: [Fama, MacBeth]
+    year: 1973
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://doi.org/10.1086/260061
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: gibbons-ross-shanken-1989-test-efficiency-given-portfolio
+    path: backtest/md/gibbons-ross-shanken-1989-test-efficiency-given-portfolio.md
+    title: A Test of the Efficiency of a Given Portfolio
+    authors: [Gibbons, Ross, Shanken]
+    year: 1989
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://doi.org/10.2307/1913625
+    license: 'paywalled, no legitimate free copy found [Confirmed: Econometrica 57(5):1121-1152, September 1989.]; local copy, not redistributed'
+  - doc_key: daniel-grinblatt-titman-wermers-1997-measuring-mutual-fund-performance
+    path: backtest/md/daniel-grinblatt-titman-wermers-1997-measuring-mutual-fund-performance.md
+    title: Measuring Mutual Fund Performance with Characteristic-Based Benchmarks
+    authors: [Daniel, Grinblatt, Titman, Wermers]
+    year: 1997
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://doi.org/10.1111/j.1540-6261.1997.tb02724.x
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: fung-hsieh-2004-hedge-fund-benchmarks-risk
+    path: backtest/md/fung-hsieh-2004-hedge-fund-benchmarks-risk.md
+    title: 'Hedge Fund Benchmarks: A Risk-Based Approach'
+    authors: [Fung, Hsieh]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://doi.org/10.2469/faj.v60.n5.2657
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: cario-1999-combining-attribution-effects-over
+    path: backtest/md/cario-1999-combining-attribution-effects-over.md
+    title: Combining Attribution Effects over Time
+    authors: [Cariño]
+    year: 1999
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://spauldinggrp.com/product/combining-attribution-effects-time/
+    license: paywalled, no legitimate free copy found [Author David R. Carino (Frank Russell Company); Journal of Performance Measurement, Summer 1999, pp. 5-14 (per patent citations). Summer 1999 is consistent
+      with vol. 3 no. 4 but the volume/issue was n]; local copy, not redistributed
+  - doc_key: menchero-orr-wang-2011-barra-us-equity-model
+    path: backtest/md/menchero-orr-wang-2011-barra-us-equity-model.md
+    title: 'The Barra US Equity Model (USE4): Methodology Notes'
+    authors: [Menchero, Orr, Wang]
+    year: 2011
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://www.msci.com/www/research-paper/the-barra-us-equity-model-use4/014291992
+    license: 'paywalled, no legitimate free copy found [Menchero, Orr & Wang, ''USE4 Methodology Notes'', MSCI, August 2011: matches.]; local copy, not redistributed'
+  - doc_key: ahmad-wilmott-2005-which-free-lunch-would
+    path: backtest/md/ahmad-wilmott-2005-which-free-lunch-would.md
+    title: Which Free Lunch Would You Like Today, Sir?
+    authors: [Ahmad, Wilmott]
+    year: 2005
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://wilmott.com/?p=1358
+    license: 'paywalled, no legitimate free copy found [Full title: ''Which Free Lunch Would You Like Today, Sir?: Delta Hedging, Volatility Arbitrage and Optimal Portfolios'', Wilmott Magazine, Nov 2005.];
+      local copy, not redistributed'
+  - doc_key: whalley-wilmott-1997-asymptotic-analysis-optimal-hedging
+    path: backtest/md/whalley-wilmott-1997-asymptotic-analysis-optimal-hedging.md
+    title: An Asymptotic Analysis of an Optimal Hedging Model for Option Pricing with Transaction Costs
+    authors: [Whalley, Wilmott]
+    year: 1997
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://doi.org/10.1111/1467-9965.00034
+    license: paywalled, no legitimate free copy found; local copy, not redistributed
+  - doc_key: ruiz-2014-backtesting-counterparty-risk-good
+    path: backtest/md/ruiz-2014-backtesting-counterparty-risk-good.md
+    title: 'Backtesting Counterparty Risk: How Good Is Your Model?'
+    authors: [Ruiz]
+    year: 2014
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://doi.org/10.21314/JCR.2014.173
+    license: 'paywalled, no legitimate free copy found [† Confirmed: Journal of Credit Risk 10(1), March 2014, pp. 87-120.]; local copy, not redistributed'
+
+  # --- Books (P1, P2, P3): publisher page of the edition cited (19) ---
+  - doc_key: lopezdeprado-2018-advances-financial-machine-learning
+    path: raw/lopezdeprado-2018-advances-financial-machine-learning.md
+    title: Advances in Financial Machine Learning
+    authors: [López de Prado]
+    year: 2018
+    doc_type: book
+    topic: backtest-overfitting
+    source_url: https://www.wiley.com/en-us/Advances+in+Financial+Machine+Learning-p-9781119482086
+    license: 'book: the maintainer''s own copy; local copy, not redistributed'
+  - doc_key: bacon-2008-practical-portfolio-performance-measurement
+    path: raw/bacon-2008-practical-portfolio-performance-measurement.md
+    title: Practical Portfolio Performance Measurement and Attribution
+    authors: [Bacon]
+    year: 2008
+    doc_type: book
+    topic: backtest-attribution
+    source_url: https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0470059281.html
+    license: 'book: the maintainer''s own copy [2nd ed., Wiley Finance, 2008, ISBN 978-0-470-05928-9. A 3rd edition appeared in 2023.]; local copy, not redistributed'
+  - doc_key: christoffersen-2012-elements-financial-risk-management
+    path: raw/christoffersen-2012-elements-financial-risk-management.md
+    title: Elements of Financial Risk Management
+    authors: [Christoffersen]
+    year: 2012
+    doc_type: book
+    topic: backtest-risk-models
+    source_url: https://shop.elsevier.com/books/elements-of-financial-risk-management/christoffersen/978-0-12-374448-7
+    license: 'book: the maintainer''s own copy; local copy, not redistributed'
+  - doc_key: grinold-kahn-1999-active-portfolio-management
+    path: raw/grinold-kahn-1999-active-portfolio-management.md
+    title: Active Portfolio Management
+    authors: [Grinold, Kahn]
+    year: 1999
+    doc_type: book
+    topic: backtest-construction
+    source_url: https://www.mheducation.com/highered/mhp/product/active-portfolio-management-quantitative-approach-producing-superior-returns-selecting-superior-returns-controlling-risk.html
+    license: 'book: the maintainer''s own copy [2nd ed. ISBN 978-0-07-024882-3, McGraw-Hill; released late 1999, many catalogs date it 2000.]; local copy, not redistributed'
+  - doc_key: nocedal-wright-2006-numerical-optimization
+    path: raw/nocedal-wright-2006-numerical-optimization.md
+    title: Numerical Optimization
+    authors: [Nocedal, Wright]
+    year: 2006
+    doc_type: book
+    topic: backtest-construction
+    source_url: https://link.springer.com/book/10.1007/978-0-387-40065-5
+    license: 'book: the maintainer''s own copy; local copy, not redistributed'
+  - doc_key: lopezdeprado-2020-machine-learning-asset-managers
+    path: raw/lopezdeprado-2020-machine-learning-asset-managers.md
+    title: Machine Learning for Asset Managers
+    authors: [López de Prado]
+    year: 2020
+    doc_type: book
+    topic: backtest-overfitting
+    source_url: https://doi.org/10.1017/9781108883658
+    license: 'book: the maintainer''s own copy [Cambridge Elements in Quantitative Finance (an Element, ISBN 9781108792899), published online 4 April 2020.]; local copy, not redistributed'
+  - doc_key: mcneil-frey-embrechts-2015-quantitative-risk-management
+    path: raw/mcneil-frey-embrechts-2015-quantitative-risk-management.md
+    title: Quantitative Risk Management
+    authors: [McNeil, Frey, Embrechts]
+    year: 2015
+    doc_type: book
+    topic: backtest-risk-models
+    source_url: https://press.princeton.edu/isbn/9780691166278
+    license: 'book: the maintainer''s own copy [Revised ed. 2015, subtitle ''Concepts, Techniques and Tools'', ISBN 978-0-691-16627-8.]; local copy, not redistributed'
+  - doc_key: isichenko-2021-quantitative-portfolio-management
+    path: raw/isichenko-2021-quantitative-portfolio-management.md
+    title: Quantitative Portfolio Management
+    authors: [Isichenko]
+    year: 2021
+    doc_type: book
+    topic: backtest-construction
+    source_url: https://www.wiley.com/en-us/shop/general-finance-investments/quantitative-portfolio-management-the-art-and-science-of-statistical-arbitrage-p-9781119821328
+    license: 'book: the maintainer''s own copy [Full title: ''Quantitative Portfolio Management: The Art and Science of Statistical Arbitrage''.]; local copy, not redistributed'
+  - doc_key: paleologo-2025-elements-quantitative-investing
+    path: raw/paleologo-2025-elements-quantitative-investing.md
+    title: The Elements of Quantitative Investing
+    authors: [Paleologo]
+    year: 2025
+    doc_type: book
+    topic: backtest-construction
+    source_url: https://www.wiley.com/en-us/shop/general-finance-investments/the-elements-of-quantitative-investing-p-9781394265459
+    license: 'book: the maintainer''s own copy [Confirmed: Giuseppe A. Paleologo, The Elements of Quantitative Investing, Wiley Finance, April 2025, ISBN 978-1-394-26545-9.]; local copy, not redistributed'
+  - doc_key: ilmanen-2011-expected-returns
+    path: raw/ilmanen-2011-expected-returns.md
+    title: Expected Returns
+    authors: [Ilmanen]
+    year: 2011
+    doc_type: book
+    topic: backtest-strategies
+    source_url: https://onlinelibrary.wiley.com/doi/book/10.1002/9781118467190
+    license: 'book: the maintainer''s own copy; local copy, not redistributed'
+  - doc_key: pedersen-2015-efficiently-inefficient
+    path: raw/pedersen-2015-efficiently-inefficient.md
+    title: Efficiently Inefficient
+    authors: [Pedersen]
+    year: 2015
+    doc_type: book
+    topic: backtest-strategies
+    source_url: https://press.princeton.edu/books/paperback/9780691196091/efficiently-inefficient
+    license: 'book: the maintainer''s own copy [Full title: ''Efficiently Inefficient: How Smart Money Invests and Market Prices Are Determined'' (hardcover 2015; paperback 2019). E-book DOI 10.1515/9781400865734.];
+      local copy, not redistributed'
+  - doc_key: kissell-2013-science-algorithmic-trading-portfolio
+    path: raw/kissell-2013-science-algorithmic-trading-portfolio.md
+    title: The Science of Algorithmic Trading and Portfolio Management
+    authors: [Kissell]
+    year: 2013
+    doc_type: book
+    topic: backtest-costs
+    source_url: https://shop.elsevier.com/books/the-science-of-algorithmic-trading-and-portfolio-management/kissell/978-0-12-401689-7
+    license: 'book: the maintainer''s own copy [Academic Press, 2013 (ISBN 978-0-12-401689-7); e-book dated 2014 in some catalogs. A 2nd edition retitled ''Algorithmic Trading Methods'' appeared in 2020.];
+      local copy, not redistributed'
+  - doc_key: bouchaud-bonart-donier-gould-2018-trades-quotes-prices
+    path: raw/bouchaud-bonart-donier-gould-2018-trades-quotes-prices.md
+    title: Trades, Quotes and Prices
+    authors: [Bouchaud, Bonart, Donier, Gould]
+    year: 2018
+    doc_type: book
+    topic: backtest-costs
+    source_url: https://www.cambridge.org/core/books/trades-quotes-and-prices/029A71078EE4C41C0D5D4574211AB1B5
+    license: 'book: the maintainer''s own copy [Full title: ''Trades, Quotes and Prices: Financial Markets Under the Microscope''.]; local copy, not redistributed'
+  - doc_key: pav-2021-sharpe-ratio-statistics-applications
+    path: raw/pav-2021-sharpe-ratio-statistics-applications.md
+    title: 'The Sharpe Ratio: Statistics and Applications'
+    authors: [Pav]
+    year: 2021
+    doc_type: book
+    topic: backtest-inference
+    source_url: https://www.routledge.com/The-Sharpe-Ratio-Statistics-and-Applications/Pav/p/book/9781032019307
+    license: 'book: the maintainer''s own copy [Confirmed: Steven E. Pav, Chapman & Hall/CRC (Taylor & Francis), 2021, ISBN 978-1-032-01930-7 (eBook 978-1-003-18105-7).]; local copy, not redistributed'
+  - doc_key: lahiri-2003-resampling-methods-dependent-data
+    path: raw/lahiri-2003-resampling-methods-dependent-data.md
+    title: Resampling Methods for Dependent Data
+    authors: [Lahiri]
+    year: 2003
+    doc_type: book
+    topic: backtest-inference
+    source_url: https://link.springer.com/book/10.1007/978-1-4757-3803-2
+    license: 'book: the maintainer''s own copy; local copy, not redistributed'
+  - doc_key: efron-tibshirani-1993-introduction-bootstrap
+    path: raw/efron-tibshirani-1993-introduction-bootstrap.md
+    title: An Introduction to the Bootstrap
+    authors: [Efron, Tibshirani]
+    year: 1993
+    doc_type: book
+    topic: backtest-inference
+    source_url: https://doi.org/10.1201/9780429246593
+    license: 'book: the maintainer''s own copy [Monographs on Statistics and Applied Probability 57; Chapman & Hall, New York, 1993; ISBN 0412042312.]; local copy, not redistributed'
+  - doc_key: carver-2015-systematic-trading
+    path: raw/carver-2015-systematic-trading.md
+    title: Systematic Trading
+    authors: [Carver]
+    year: 2015
+    doc_type: book
+    topic: backtest-strategies
+    source_url: https://www.harriman-house.com/systematic-trading
+    license: 'book: the maintainer''s own copy [Harriman House, Sept 2015, ISBN 978-0-85719-445-9.]; local copy, not redistributed'
+  - doc_key: hamilton-1994-time-series-analysis
+    path: raw/hamilton-1994-time-series-analysis.md
+    title: Time Series Analysis
+    authors: [Hamilton]
+    year: 1994
+    doc_type: book
+    topic: backtest-inference
+    source_url: https://press.princeton.edu/books/hardcover/9780691042893/time-series-analysis
+    license: 'book: the maintainer''s own copy; local copy, not redistributed'
+  - doc_key: meucci-2005-risk-asset-allocation
+    path: raw/meucci-2005-risk-asset-allocation.md
+    title: Risk and Asset Allocation
+    authors: [Meucci]
+    year: 2005
+    doc_type: book
+    topic: backtest-construction
+    source_url: https://doi.org/10.1007/978-3-540-27904-4
+    license: 'book: the maintainer''s own copy [Confirmed: Springer Finance, 2005 (hardcover ISBN 978-3-540-22213-2; 2009 softcover reprint 978-3-642-00964-8).]; local copy, not redistributed'
+
+  # --- No address at all (1) ---
+  - doc_key: hodges-neuberger-1989-optimal-replication-contingent-claims
+    path: backtest/md/hodges-neuberger-1989-optimal-replication-contingent-claims.md
+    title: Optimal Replication of Contingent Claims under Transaction Costs
+    authors: [Hodges, Neuberger]
+    year: 1989
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: ''
+    license: 'no copy found: Nothing found online: the Review of Futures Markets (CBOT) 1989 volume is not digitized, has no DOI and no working-paper copy. Library/ILL only.'
+

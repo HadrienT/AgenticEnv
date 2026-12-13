@@ -1,0 +1,251 @@
+# quant-backtest references (issue #117): the P1 copies that could be downloaded on
+# 2026-12-11 from the publisher, a regulator, the authors or their institution (25
+# documents). arXiv papers go through configs/harvest/backtest-wave1.yaml instead; the
+# copies to fetch by hand are in manifest-quant-backtest-manual.yaml. Paths are
+# relative to AGX_PATHS_DOCUMENTS_DIR (host: /srv/knowledge/documents). Converted with
+# documents/oracles_pipeline (secure.py, then convert.py; no Sci-Hub fetch).
+#
+#   uv run kbase ingest --target documents/manifest-quant-backtest.yaml
+
+collection: quant
+
+documents:
+
+  # --- Overfitting, multiple testing, research protocol (companion §9) ---
+  - doc_key: bailey-borwein-lopezdeprado-zhu-2017-probability-backtest-overfitting
+    path: backtest/md/bailey-borwein-lopezdeprado-zhu-2017-probability-backtest-overfitting.md
+    title: The Probability of Backtest Overfitting
+    authors: [David H. Bailey, Jonathan M. Borwein, Marcos López de Prado, Qiji Jim Zhu]
+    year: 2017
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf
+    license: author copy (revised working paper, 2015) of J. Computational Finance 20(4); local copy, not redistributed
+  - doc_key: bailey-lopezdeprado-2014-deflated-sharpe-ratio
+    path: backtest/md/bailey-lopezdeprado-2014-deflated-sharpe-ratio.md
+    title: 'The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality'
+    authors: [David H. Bailey, Marcos López de Prado]
+    year: 2014
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf
+    license: author copy (working paper) of J. Portfolio Management 40(5); local copy, not redistributed
+  - doc_key: harvey-liu-zhu-2016-cross-section-expected-returns
+    path: backtest/md/harvey-liu-zhu-2016-cross-section-expected-returns.md
+    title: … and the Cross-Section of Expected Returns
+    authors: [Campbell R. Harvey, Yan Liu, Heqing Zhu]
+    year: 2016
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://people.duke.edu/~charvey/Research/Published_Papers/P118_and_the_cross.PDF
+    license: published version (Review of Financial Studies 29(1)) on the author's page; local copy, not redistributed
+  - doc_key: harvey-liu-2015-backtesting
+    path: backtest/md/harvey-liu-2015-backtesting.md
+    title: Backtesting
+    authors: [Campbell R. Harvey, Yan Liu]
+    year: 2015
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://people.duke.edu/~charvey/Research/Published_Papers/P120_Backtesting.PDF
+    license: published version (J. Portfolio Management 42(1)) on the author's page; local copy, not redistributed
+  - doc_key: hansen-2005-superior-predictive-ability
+    path: backtest/md/hansen-2005-superior-predictive-ability.md
+    title: A Test for Superior Predictive Ability
+    authors: [Peter Reinhard Hansen]
+    year: 2005
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://cdr.lib.unc.edu/downloads/zp38wf793
+    license: published version (J. Business & Economic Statistics 23(4)) in the author's institutional repository (UNC); local copy, not redistributed
+  - doc_key: arnott-harvey-markowitz-2019-backtesting-protocol
+    path: backtest/md/arnott-harvey-markowitz-2019-backtesting-protocol.md
+    title: A Backtesting Protocol in the Era of Machine Learning
+    authors: [Rob Arnott, Campbell R. Harvey, Harry Markowitz]
+    year: 2019
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf
+    license: published version (J. Financial Data Science 1(1)) on the author's page; local copy, not redistributed
+  - doc_key: mclean-pontiff-2016-academic-research-predictability
+    path: backtest/md/mclean-pontiff-2016-academic-research-predictability.md
+    title: Does Academic Research Destroy Stock Return Predictability?
+    authors: [R. David McLean, Jeffrey Pontiff]
+    year: 2016
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://finance.unibocconi.eu/sites/default/files/files/media/attachments/The%2520Observation%2520Effect%2520%282%2920130502142550.pdf
+    license: 2013 working paper (82 predictors; the J. Finance 71(1) version has 97) from a Bocconi seminar page; local copy, not redistributed
+
+  # --- Inference on performance (companion §8) ---
+  - doc_key: bailey-lopezdeprado-2012-sharpe-ratio-efficient-frontier
+    path: backtest/md/bailey-lopezdeprado-2012-sharpe-ratio-efficient-frontier.md
+    title: The Sharpe Ratio Efficient Frontier
+    authors: [David H. Bailey, Marcos López de Prado]
+    year: 2012
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://www.davidhbailey.com/dhbpapers/sharpe-frontier.pdf
+    license: author copy (working paper) of J. Risk 15(2); local copy, not redistributed
+  - doc_key: ledoit-wolf-2008-robust-sharpe-ratio-test
+    path: backtest/md/ledoit-wolf-2008-robust-sharpe-ratio-test.md
+    title: Robust Performance Hypothesis Testing with the Sharpe Ratio
+    authors: [Oliver Ledoit, Michael Wolf]
+    year: 2008
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://uzh.ch/cmsssl/econ/dam/jcr:ffffffff-935a-b0d6-0000-00007214c2bc/jef_2008pdf.pdf
+    license: published version (J. Empirical Finance 15(5)) on the author's institution site (UZH); local copy, not redistributed
+  - doc_key: patton-politis-white-2009-block-length-correction
+    path: backtest/md/patton-politis-white-2009-block-length-correction.md
+    title: 'Correction to "Automatic Block-Length Selection for the Dependent Bootstrap" by D. Politis and H. White'
+    authors: [Andrew Patton, Dimitris N. Politis, Halbert White]
+    year: 2009
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://public.econ.duke.edu/~ap172/Patton_Politis_White_2009.pdf
+    license: published version (Econometric Reviews 28(4)) on a co-author's page; local copy, not redistributed
+  - doc_key: newey-west-1987-hac-covariance
+    path: backtest/md/newey-west-1987-hac-covariance.md
+    title: A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix
+    authors: [Whitney K. Newey, Kenneth D. West]
+    year: 1987
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://www.nber.org/papers/t0055
+    license: NBER technical working paper t0055 (1986, scan) of Econometrica 55(3); local copy, not redistributed
+  - doc_key: newey-west-1994-automatic-lag-selection
+    path: backtest/md/newey-west-1994-automatic-lag-selection.md
+    title: Automatic Lag Selection in Covariance Matrix Estimation
+    authors: [Whitney K. Newey, Kenneth D. West]
+    year: 1994
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://www.nber.org/papers/t0144
+    license: NBER technical working paper t0144 (scan) of Review of Economic Studies 61(4); local copy, not redistributed
+
+  # --- Performance metrics (companion §7) ---
+  - doc_key: sharpe-1966-mutual-fund-performance
+    path: backtest/md/sharpe-1966-mutual-fund-performance.md
+    title: Mutual Fund Performance
+    authors: [William F. Sharpe]
+    year: 1966
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://web.stanford.edu/~wfsharpe/art/mfp.pdf
+    license: J. Business 39(1), part 2, reprinted with permission on the author's site (scan); local copy, not redistributed
+
+  # --- Transaction costs (companion §5) ---
+  - doc_key: novy-marx-velikov-2016-taxonomy-anomalies-trading-costs
+    path: backtest/md/novy-marx-velikov-2016-taxonomy-anomalies-trading-costs.md
+    title: A Taxonomy of Anomalies and Their Trading Costs
+    authors: [Robert Novy-Marx, Mihail Velikov]
+    year: 2016
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf
+    license: author copy (August 2015) of Review of Financial Studies 29(1); local copy, not redistributed
+
+  # --- Portfolio construction (companion §6) ---
+  - doc_key: merton-1980-expected-return-market
+    path: backtest/md/merton-1980-expected-return-market.md
+    title: 'On Estimating the Expected Return on the Market: An Exploratory Investigation'
+    authors: [Robert C. Merton]
+    year: 1980
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://www.nber.org/papers/w0444
+    license: NBER working paper w0444 of J. Financial Economics 8(4); local copy, not redistributed
+  - doc_key: maillard-roncalli-teiletche-2010-equally-weighted-risk-contribution
+    path: backtest/md/maillard-roncalli-teiletche-2010-equally-weighted-risk-contribution.md
+    title: The Properties of Equally Weighted Risk Contribution Portfolios
+    authors: [Sébastien Maillard, Thierry Roncalli, Jérôme Teïletche]
+    year: 2010
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: http://www.thierry-roncalli.com/download/erc.pdf
+    license: author copy (working paper, 2009) of J. Portfolio Management 36(4); local copy, not redistributed
+
+  # --- Derivatives hedging backtest (companion §11) ---
+  - doc_key: derman-kamal-1999-hedge-continuously
+    path: backtest/md/derman-kamal-1999-hedge-continuously.md
+    title: 'When You Cannot Hedge Continuously: The Corrections of Black-Scholes'
+    authors: [Emanuel Derman, Michael Kamal]
+    year: 1999
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://emanuelderman.com/wp-content/uploads/1998/12/risk-non_continuous_hedge.pdf
+    license: Goldman Sachs QS research note on the author's site (also Risk 12(1), 1999); local copy, not redistributed
+  - doc_key: derman-1999-regimes-of-volatility
+    path: backtest/md/derman-1999-regimes-of-volatility.md
+    title: Regimes of Volatility
+    authors: [Emanuel Derman]
+    year: 1999
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://emanuelderman.com/wp-content/uploads/1999/03/risk-regimes_of_volatility.pdf
+    license: Goldman Sachs QS research note (January 1999) on the author's site, longer than the Risk (April 1999) article; local copy, not redistributed
+  - doc_key: hull-suo-2002-model-risk-implied-volatility-function
+    path: backtest/md/hull-suo-2002-model-risk-implied-volatility-function.md
+    title: A Methodology for Assessing Model Risk and Its Application to the Implied Volatility Function Model
+    authors: [John Hull, Wulin Suo]
+    year: 2002
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: http://web.archive.org/web/20240716215904/http://www-2.rotman.utoronto.ca/~hull/DownloadablePublications/HullSuoPaper.pdf
+    license: author copy (2001 working paper) of JFQA 37(2), from the author's former Rotman page via the Wayback Machine; local copy, not redistributed
+  - doc_key: broadie-chernov-johannes-2009-index-option-returns
+    path: backtest/md/broadie-chernov-johannes-2009-index-option-returns.md
+    title: Understanding Index Option Returns
+    authors: [Mark Broadie, Mikhail Chernov, Michael Johannes]
+    year: 2009
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://business.columbia.edu/sites/default/files-efs/pubfiles/3964/broadie_chernov_johannes.pdf
+    license: author copy (January 2008 revision) of Review of Financial Studies 22(11), Columbia Business School; local copy, not redistributed
+
+  # --- Risk model and exposure backtesting (companion §12) ---
+  - doc_key: bcbs-1996-backtesting-framework
+    path: backtest/md/bcbs-1996-backtesting-framework.md
+    title: Supervisory Framework for the Use of "Backtesting" in Conjunction with the Internal Models Approach to Market Risk Capital Requirements
+    authors: [Basel Committee on Banking Supervision]
+    year: 1996
+    doc_type: standard
+    topic: backtest-risk-models
+    source_url: https://www.bis.org/publications/199601-standards-supervisory-framework-use-backtesting-conjunction-internal-models-approach-market-risk-capital.pdf
+    license: BIS publication (January 1996), free on bis.org; local copy, not redistributed
+  - doc_key: bcbs-185-2010-backtesting-ccr-models
+    path: backtest/md/bcbs-185-2010-backtesting-ccr-models.md
+    title: Sound Practices for Backtesting Counterparty Credit Risk Models
+    authors: [Basel Committee on Banking Supervision]
+    year: 2010
+    doc_type: standard
+    topic: backtest-risk-models
+    source_url: https://www.bis.org/publications/201012-guidelines-sound-practices-backtesting-counterparty-credit-risk-models.pdf
+    license: BIS publication BCBS 185 (December 2010), free on bis.org; local copy, not redistributed
+  - doc_key: acerbi-szekely-2014-backtesting-expected-shortfall
+    path: backtest/md/acerbi-szekely-2014-backtesting-expected-shortfall.md
+    title: Backtesting Expected Shortfall
+    authors: [Carlo Acerbi, Balazs Szekely]
+    year: 2014
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://www.msci.com/documents/10199/22aa9922-f874-4060-b77a-0f0e267a489b
+    license: MSCI research paper (the authors' employer), full version of the Risk (December 2014) article; local copy, not redistributed
+  - doc_key: diebold-gunther-tay-1998-evaluating-density-forecasts
+    path: backtest/md/diebold-gunther-tay-1998-evaluating-density-forecasts.md
+    title: Evaluating Density Forecasts with Applications to Financial Risk Management
+    authors: [Francis X. Diebold, Todd A. Gunther, Anthony S. Tay]
+    year: 1998
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://archive.nyu.edu/bitstream/2451/14779/1/SOR-98-6.pdf
+    license: International Economic Review 39(4), copy in NYU's institutional archive (Stern working paper SOR-98-6); local copy, not redistributed
+  - doc_key: berkowitz-2001-testing-density-forecasts
+    path: backtest/md/berkowitz-2001-testing-density-forecasts.md
+    title: Testing Density Forecasts, with Applications to Risk Management
+    authors: [Jeremy Berkowitz]
+    year: 2001
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://www.federalreserve.gov/pubs/feds/1999/199911/199911pap.pdf
+    license: Federal Reserve FEDS working paper 1999-11 ("Evaluating the Forecasts of Risk Models") of J. Business & Economic Statistics 19(4); local copy, not redistributed

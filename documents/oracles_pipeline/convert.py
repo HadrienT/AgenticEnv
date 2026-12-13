@@ -58,8 +58,9 @@ def adapter() -> ModuleType:
 
 def secured_pdfs(staging: Path) -> list[Path]:
     report = staging / "secure-report.jsonl"
-    ok = {row["file"] for row in map(json.loads, report.read_text().splitlines()) if row["ok"]}
-    return sorted(p for p in (staging / "pdf").glob("*.pdf") if p.name in ok)
+    # The last row per file wins: a scrubbed copy is checked again after its first FAIL.
+    verdict = {row["file"]: row["ok"] for row in map(json.loads, report.read_text().splitlines())}
+    return sorted(p for p in (staging / "pdf").glob("*.pdf") if verdict.get(p.name))
 
 
 def content_list(root: Path, key: str) -> Path | None:
@@ -111,7 +112,16 @@ def run_mineru(
 def cmd_pipeline(staging: Path, gpus: list[str]) -> None:
     work = staging / "work"
     todo = [p for p in secured_pdfs(staging) if not content_list(work / "pipeline", p.stem)]
-    run_mineru(todo, work, "pipeline", ["-b", "pipeline", "-m", "ocr"], gpus)
+    # One request at a time: in parallel, each batch takes about 4 GB on top of the
+    # server's 10 GB, enough for CUDA OOM on a 16 GB card shared with another service.
+    run_mineru(
+        todo,
+        work,
+        "pipeline",
+        ["-b", "pipeline", "-m", "ocr"],
+        gpus,
+        extra_env={"MINERU_API_MAX_CONCURRENT_REQUESTS": "1"},
+    )
 
 
 def cmd_tables(staging: Path) -> None:

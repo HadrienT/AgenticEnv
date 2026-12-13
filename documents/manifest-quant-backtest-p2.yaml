@@ -1,0 +1,484 @@
+# quant-backtest references (issue #117), P2, P3 and the remaining P1 addresses: the
+# copies downloaded on 2026-12-11 from the publisher, the authors, their institution,
+# NBER, the Fed or a regulator (52 documents). Converted with documents/oracles_pipeline
+# (secure.py, then convert.py on GPU 0; no Sci-Hub fetch). Paths are relative to
+# AGX_PATHS_DOCUMENTS_DIR (host: /srv/knowledge/documents).
+#
+#   uv run kbase ingest --target documents/manifest-quant-backtest-p2.yaml
+
+collection: quant
+
+documents:
+
+  - doc_key: romano-wolf-2005-stepwise-multiple-testing-as
+    path: backtest/md/romano-wolf-2005-stepwise-multiple-testing-as.md
+    title: Stepwise Multiple Testing as Formalized Data Snooping
+    authors: [Romano, Wolf]
+    year: 2005
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://uzh.ch/cmsssl/econ/dam/jcr:ffffffff-935a-b0d6-ffff-ffffa286d4d1/etca.pdf
+    license: 'published copy, host: author; local copy, not redistributed'
+  - doc_key: benjamini-hochberg-1995-controlling-false-discovery-rate
+    path: backtest/md/benjamini-hochberg-1995-controlling-false-discovery-rate.md
+    title: Controlling the False Discovery Rate
+    authors: [Benjamini, Hochberg]
+    year: 1995
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_hochberg1995.pdf
+    license: 'published copy, host: author [Full title: ''Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing'', JRSS B 57(1):289-300.]; local copy, not redistributed'
+  - doc_key: benjamini-yekutieli-2001-control-false-discovery-rate
+    path: backtest/md/benjamini-yekutieli-2001-control-false-discovery-rate.md
+    title: The Control of the False Discovery Rate in Multiple Testing under Dependency
+    authors: [Benjamini, Yekutieli]
+    year: 2001
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_yekutieli_ANNSTAT2001.pdf
+    license: 'published copy, host: author; local copy, not redistributed'
+  - doc_key: hansen-lunde-nason-2011-model-confidence-set
+    path: backtest/md/hansen-lunde-nason-2011-model-confidence-set.md
+    title: The Model Confidence Set
+    authors: [Hansen, Lunde, Nason]
+    year: 2011
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://reinhardhansen.github.io/papers/2011HansenLundeNason-MCS-Econometrica.pdf
+    license: 'published copy, host: author; local copy, not redistributed'
+  - doc_key: sullivan-timmermann-white-1999-data-snooping-technical-trading
+    path: backtest/md/sullivan-timmermann-white-1999-data-snooping-technical-trading.md
+    title: Data-Snooping, Technical Trading Rule Performance, and the Bootstrap
+    authors: [Sullivan, Timmermann, White]
+    year: 1999
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.fmg.ac.uk/sites/default/files/2020-11/dp303.pdf
+    license: 'working paper copy, host: institution; local copy, not redistributed'
+  - doc_key: lo-mackinlay-1990-data-snooping-biases-tests
+    path: backtest/md/lo-mackinlay-1990-data-snooping-biases-tests.md
+    title: Data-Snooping Biases in Tests of Financial Asset Pricing Models
+    authors: [Lo, MacKinlay]
+    year: 1990
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.nber.org/papers/w3001.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: harvey-2017-presidential-address-scientific-outlook
+    path: backtest/md/harvey-2017-presidential-address-scientific-outlook.md
+    title: 'Presidential Address: The Scientific Outlook in Financial Economics'
+    authors: [Harvey]
+    year: 2017
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://people.duke.edu/~charvey/Research/Published_Papers/P131_The_scientific_outlook.pdf
+    license: 'published copy, host: author; local copy, not redistributed'
+  - doc_key: harvey-liu-2021-lucky-factors
+    path: backtest/md/harvey-liu-2021-lucky-factors.md
+    title: Lucky Factors
+    authors: [Harvey, Liu]
+    year: 2021
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://people.duke.edu/~charvey/Research/Published_Papers/P146_Lucky_factors.pdf
+    license: 'published copy, host: author; local copy, not redistributed'
+  - doc_key: hou-xue-zhang-2020-replicating-anomalies
+    path: backtest/md/hou-xue-zhang-2020-replicating-anomalies.md
+    title: Replicating Anomalies
+    authors: [Hou, Xue, Zhang]
+    year: 2020
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.nber.org/system/files/working_papers/w23394/w23394.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: jensen-kelly-pedersen-2023-there-replication-crisis-finance
+    path: backtest/md/jensen-kelly-pedersen-2023-there-replication-crisis-finance.md
+    title: Is There a Replication Crisis in Finance?
+    authors: [Jensen, Kelly, Pedersen]
+    year: 2023
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://research-api.cbs.dk/ws/portalfiles/portal/95651880/theis_ingerslev_jensen_et_al_is_there_a_replication_crisis_in_finance_publishersversion.pdf
+    license: 'published copy, host: institution; local copy, not redistributed'
+  - doc_key: chen-zimmermann-2022-open-source-cross-sectional
+    path: backtest/md/chen-zimmermann-2022-open-source-cross-sectional.md
+    title: Open Source Cross-Sectional Asset Pricing
+    authors: [Chen, Zimmermann]
+    year: 2022
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.federalreserve.gov/econres/feds/files/2021-037pap.pdf
+    license: 'working paper copy, host: institution [Confirmed: Critical Finance Review 11(2):207-264, 2022, DOI 10.1561/104.00000112.]; local copy, not redistributed'
+  - doc_key: diebold-mariano-1995-comparing-predictive-accuracy
+    path: backtest/md/diebold-mariano-1995-comparing-predictive-accuracy.md
+    title: Comparing Predictive Accuracy
+    authors: [Diebold, Mariano]
+    year: 1995
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.nber.org/system/files/working_papers/t0169/t0169.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: giacomini-white-2006-tests-conditional-predictive-ability
+    path: backtest/md/giacomini-white-2006-tests-conditional-predictive-ability.md
+    title: Tests of Conditional Predictive Ability
+    authors: [Giacomini, White]
+    year: 2006
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: http://fmwww.bc.edu/EC-P/wp572.pdf
+    license: 'working paper copy, host: institution; local copy, not redistributed'
+  - doc_key: clark-west-2007-approximately-normal-tests-equal
+    path: backtest/md/clark-west-2007-approximately-normal-tests-equal.md
+    title: Approximately Normal Tests for Equal Predictive Accuracy in Nested Models
+    authors: [Clark, West]
+    year: 2007
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.nber.org/system/files/working_papers/t0326/t0326.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: goyal-welch-2008-comprehensive-look-at-empirical
+    path: backtest/md/goyal-welch-2008-comprehensive-look-at-empirical.md
+    title: A Comprehensive Look at the Empirical Performance of Equity Premium Prediction
+    authors: [Goyal, Welch]
+    year: 2008
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://www.nber.org/papers/w10483.pdf
+    license: 'working paper copy, host: nber [The RFS article lists the authors as Ivo Welch and Amit Goyal (Welch first), i.e. Welch & Goyal (2008), not Goyal & Welch. RFS 21(4), pp. 1455-1508 confirmed.];
+      local copy, not redistributed'
+  - doc_key: campbell-thompson-2008-predicting-excess-stock-returns
+    path: backtest/md/campbell-thompson-2008-predicting-excess-stock-returns.md
+    title: 'Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?'
+    authors: [Campbell, Thompson]
+    year: 2008
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://dash.harvard.edu/bitstreams/7312037c-4c39-6bd4-e053-0100007fdf3b/download
+    license: 'published copy, host: institution; local copy, not redistributed'
+  - doc_key: getmansky-lo-makarov-2004-econometric-model-serial-correlation
+    path: backtest/md/getmansky-lo-makarov-2004-econometric-model-serial-correlation.md
+    title: An Econometric Model of Serial Correlation and Illiquidity in Hedge Fund Returns
+    authors: [Getmansky, Lo, Makarov]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://www.nber.org/papers/w9571.pdf
+    license: 'working paper copy, host: nber [Confirmed JFE 74(3):529-609, 2004.]; local copy, not redistributed'
+  - doc_key: magdonismail-atiya-pratap-abumostafa-2004-maximum-drawdown-brownian-motion
+    path: backtest/md/magdonismail-atiya-pratap-abumostafa-2004-maximum-drawdown-brownian-motion.md
+    title: On the Maximum Drawdown of a Brownian Motion
+    authors: [Magdon-Ismail, Atiya, Pratap, Abu-Mostafa]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-inference
+    source_url: https://www.cs.rpi.edu/~magdon/ps/journal/drawdown_journal.pdf
+    license: 'preprint copy, host: author; local copy, not redistributed'
+  - doc_key: goetzmann-ingersoll-spiegel-welch-2007-portfolio-performance-manipulation-manipulation
+    path: backtest/md/goetzmann-ingersoll-spiegel-welch-2007-portfolio-performance-manipulation-manipulation.md
+    title: Portfolio Performance Manipulation and Manipulation-Proof Performance Measures
+    authors: [Goetzmann, Ingersoll, Spiegel, Welch]
+    year: 2007
+    doc_type: research_paper
+    topic: backtest-metrics
+    source_url: https://repec.som.yale.edu/icfpub/publications/2471.pdf
+    license: 'working paper copy, host: institution [Confirmed RFS 20(5):1503-1546, 2007.]; local copy, not redistributed'
+  - doc_key: cfa-institute-2020-gips-standards-firms
+    path: backtest/md/cfa-institute-2020-gips-standards-firms.md
+    title: 'CFA Institute, '
+    authors: [CFA Institute]
+    year: 2020
+    doc_type: standard
+    topic: backtest-metrics
+    source_url: https://www.gipsstandards.org/wp-content/uploads/2021/03/2020_gips_standards_firms.pdf
+    license: 'published copy, host: publisher [Official title: ''Global Investment Performance Standards (GIPS) for Firms, 2020''.]; local copy, not redistributed'
+  - doc_key: elton-gruber-blake-1996-survivorship-bias-mutual-fund
+    path: backtest/md/elton-gruber-blake-1996-survivorship-bias-mutual-fund.md
+    title: Survivorship Bias and Mutual Fund Performance
+    authors: [Elton, Gruber, Blake]
+    year: 1996
+    doc_type: research_paper
+    topic: backtest-data
+    source_url: https://archive.nyu.edu/bitstream/2451/27234/2/wpa94027.pdf
+    license: 'working paper copy, host: institution [Published title is ''Survivor Bias and Mutual Fund Performance'' (not ''Survivorship''); RFS 9(4):1097-1120, 1996 otherwise correct (Crossref).]; local
+      copy, not redistributed'
+  - doc_key: ljungqvist-malloy-marston-2009-rewriting-history
+    path: backtest/md/ljungqvist-malloy-marston-2009-rewriting-history.md
+    title: Rewriting History
+    authors: [Ljungqvist, Malloy, Marston]
+    year: 2009
+    doc_type: research_paper
+    topic: backtest-data
+    source_url: https://archive.nyu.edu/bitstream/2451/27384/2/FIN-06-004.pdf
+    license: 'working paper copy, host: institution; local copy, not redistributed'
+  - doc_key: amihud-2002-illiquidity-stock-returns-cross
+    path: backtest/md/amihud-2002-illiquidity-stock-returns-cross.md
+    title: 'Illiquidity and Stock Returns: Cross-Section and Time-Series Effects'
+    authors: [Amihud]
+    year: 2002
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://archive.nyu.edu/jspui/bitstream/2451/26706/2/FIN-00-041.pdf
+    license: 'working paper copy, host: institution; local copy, not redistributed'
+  - doc_key: hasbrouck-2009-trading-costs-returns-u
+    path: backtest/md/hasbrouck-2009-trading-costs-returns-u.md
+    title: 'Trading Costs and Returns for U.S. Equities: Estimating Effective Costs from Daily Data'
+    authors: [Hasbrouck]
+    year: 2009
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://pages.stern.nyu.edu/~jh4/Research/GibbsCurrent/HasbrouckJF.pdf
+    license: 'published copy, host: author [Confirmed: JF 64(3):1445-1477, June 2009.]; local copy, not redistributed'
+  - doc_key: korajczyk-sadka-2004-momentum-profits-robust-trading
+    path: backtest/md/korajczyk-sadka-2004-momentum-profits-robust-trading.md
+    title: Are Momentum Profits Robust to Trading Costs?
+    authors: [Korajczyk, Sadka]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://www.kellogg.northwestern.edu/faculty/korajczy/htm/korajczyk%20sadka.jf2004.pdf
+    license: 'published copy, host: author; local copy, not redistributed'
+  - doc_key: chen-velikov-2023-zeroing-expected-returns-anomalies
+    path: backtest/md/chen-velikov-2023-zeroing-expected-returns-anomalies.md
+    title: Zeroing in on the Expected Returns of Anomalies
+    authors: [Chen, Velikov]
+    year: 2023
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/945133D5A3ECEEAF466AEE91551FD225/S0022109022000874a.pdf/zeroing-in-on-the-expected-returns-of-anomalies.pdf
+    license: 'published copy, host: publisher [Published title capitalises ''Zeroing In''; JFQA 58(3):968-1004, May 2023 (citation otherwise confirmed).]; local copy, not redistributed'
+  - doc_key: garleanu-pedersen-2013-dynamic-trading-predictable-returns
+    path: backtest/md/garleanu-pedersen-2013-dynamic-trading-predictable-returns.md
+    title: Dynamic Trading with Predictable Returns and Transaction Costs
+    authors: [Gârleanu, Pedersen]
+    year: 2013
+    doc_type: research_paper
+    topic: backtest-costs
+    source_url: https://research-api.cbs.dk/ws/portalfiles/portal/60191441/lasse_heje_pedersen_et_al_dynamic_trading_acceptedmanuscript.pdf
+    license: 'preprint copy, host: institution; local copy, not redistributed'
+  - doc_key: ledoit-wolf-2004-honey-i-shrunk-sample
+    path: backtest/md/ledoit-wolf-2004-honey-i-shrunk-sample.md
+    title: Honey, I Shrunk the Sample Covariance Matrix
+    authors: [Ledoit, Wolf]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: http://www.ledoit.net/honey.pdf
+    license: 'working paper copy, host: author; local copy, not redistributed'
+  - doc_key: ledoit-wolf-2017-nonlinear-shrinkage-covariance-matrix
+    path: backtest/md/ledoit-wolf-2017-nonlinear-shrinkage-covariance-matrix.md
+    title: 'Nonlinear Shrinkage of the Covariance Matrix for Portfolio Selection: Markowitz Meets Goldilocks'
+    authors: [Ledoit, Wolf]
+    year: 2017
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://www.uzh.ch/cmsssl/econ/dam/jcr:ee86799b-f478-4495-b6c5-9e3ee0b07a51/rfs_2017.pdf
+    license: 'published copy, host: institution [Confirmed RFS 30(12):4349-4388, 2017.]; local copy, not redistributed'
+  - doc_key: jagannathan-ma-2003-risk-reduction-large-portfolios
+    path: backtest/md/jagannathan-ma-2003-risk-reduction-large-portfolios.md
+    title: 'Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps'
+    authors: [Jagannathan, Ma]
+    year: 2003
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://www.nber.org/system/files/working_papers/w8922/w8922.pdf
+    license: 'working paper copy, host: nber [Crossref gives pages 1651-1683.]; local copy, not redistributed'
+  - doc_key: brandt-santaclara-valkanov-2009-parametric-portfolio-policies
+    path: backtest/md/brandt-santaclara-valkanov-2009-parametric-portfolio-policies.md
+    title: Parametric Portfolio Policies
+    authors: [Brandt, Santa-Clara, Valkanov]
+    year: 2009
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://www.nber.org/papers/w10996.pdf
+    license: 'working paper copy, host: nber [Published title has a subtitle: ''Parametric Portfolio Policies: Exploiting Characteristics in the Cross-Section of Equity Returns'', RFS 22(9):3411-3447, 2009.];
+      local copy, not redistributed'
+  - doc_key: harvey-hoyle-korgaonkar-rattray-2018-impact-volatility-targeting
+    path: backtest/md/harvey-hoyle-korgaonkar-rattray-2018-impact-volatility-targeting.md
+    title: The Impact of Volatility Targeting
+    authors: [Harvey, Hoyle, Korgaonkar, Rattray, Sargaison, Van Hemert]
+    year: 2018
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://people.duke.edu/~charvey/Research/Published_Papers/P135_The_impact_of.pdf
+    license: 'published copy, host: author [Confirmed: JPM 45(1):14-33, 2018.]; local copy, not redistributed'
+  - doc_key: asness-frazzini-pedersen-2012-leverage-aversion-risk-parity
+    path: backtest/md/asness-frazzini-pedersen-2012-leverage-aversion-risk-parity.md
+    title: Leverage Aversion and Risk Parity
+    authors: [Asness, Frazzini, Pedersen]
+    year: 2012
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/Leverage-Aversion-and-Risk-Parity.pdf
+    license: 'published copy, host: author; local copy, not redistributed'
+  - doc_key: hurst-ooi-pedersen-2017-century-evidence-trend-following
+    path: backtest/md/hurst-ooi-pedersen-2017-century-evidence-trend-following.md
+    title: A Century of Evidence on Trend-Following Investing
+    authors: [Hurst, Ooi, Pedersen]
+    year: 2017
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/AQR-JPM-Fall-2017.pdf
+    license: 'published copy, host: institution; local copy, not redistributed'
+  - doc_key: daniel-moskowitz-2016-momentum-crashes
+    path: backtest/md/daniel-moskowitz-2016-momentum-crashes.md
+    title: Momentum Crashes
+    authors: [Daniel, Moskowitz]
+    year: 2016
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://www.nber.org/system/files/working_papers/w20439/w20439.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: asness-moskowitz-pedersen-2013-value-momentum-everywhere
+    path: backtest/md/asness-moskowitz-pedersen-2013-value-momentum-everywhere.md
+    title: Value and Momentum Everywhere
+    authors: [Asness, Moskowitz, Pedersen]
+    year: 2013
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://pages.stern.nyu.edu/~lpederse/papers/ValMomEverywhere.pdf
+    license: 'published copy, host: author; local copy, not redistributed'
+  - doc_key: koijen-moskowitz-pedersen-vrugt-2018-carry
+    path: backtest/md/koijen-moskowitz-pedersen-vrugt-2018-carry.md
+    title: Carry
+    authors: [Koijen, Moskowitz, Pedersen, Vrugt]
+    year: 2018
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://research-api.cbs.dk/ws/files/57294842/lasse_heje_pedersen_et_al_carry_acceptedmanuscript.pdf
+    license: 'preprint copy, host: institution [Confirmed JFE 127(2):197-225, 2018.]; local copy, not redistributed'
+  - doc_key: frazzini-pedersen-2014-betting-against-beta
+    path: backtest/md/frazzini-pedersen-2014-betting-against-beta.md
+    title: Betting Against Beta
+    authors: [Frazzini, Pedersen]
+    year: 2014
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://research-api.cbs.dk/ws/portalfiles/portal/60082899/lasse_heje_pedersen_et_al_betting_against_beta_publishersversion.pdf
+    license: 'published copy, host: institution; local copy, not redistributed'
+  - doc_key: asness-frazzini-pedersen-2019-quality-minus-junk
+    path: backtest/md/asness-frazzini-pedersen-2019-quality-minus-junk.md
+    title: Quality Minus Junk
+    authors: [Asness, Frazzini, Pedersen]
+    year: 2019
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://research-api.cbs.dk/ws/portalfiles/portal/60211462/lasse_heje_pedersen_et_al_quality_minus_junk_publishersversion.pdf
+    license: 'published copy, host: institution [Confirmed: Review of Accounting Studies 24(1):34-112, 2019.]; local copy, not redistributed'
+  - doc_key: novymarx-2013-other-side-value-gross
+    path: backtest/md/novymarx-2013-other-side-value-gross.md
+    title: 'The Other Side of Value: The Gross Profitability Premium'
+    authors: [Novy-Marx]
+    year: 2013
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://www.nber.org/system/files/working_papers/w15940/w15940.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: ang-hodrick-xing-zhang-2006-cross-section-volatility-expected
+    path: backtest/md/ang-hodrick-xing-zhang-2006-cross-section-volatility-expected.md
+    title: The Cross-Section of Volatility and Expected Returns
+    authors: [Ang, Hodrick, Xing, Zhang]
+    year: 2006
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://www.nber.org/system/files/working_papers/w10852/w10852.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: lehmann-1990-fads-martingales-market-efficiency
+    path: backtest/md/lehmann-1990-fads-martingales-market-efficiency.md
+    title: Fads, Martingales, and Market Efficiency
+    authors: [Lehmann]
+    year: 1990
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://www.nber.org/papers/w2533.pdf
+    license: 'working paper copy, host: nber [Confirmed QJE 105(1):1-28, 1990.]; local copy, not redistributed'
+  - doc_key: lo-mackinlay-1990-when-contrarian-profits-due
+    path: backtest/md/lo-mackinlay-1990-when-contrarian-profits-due.md
+    title: When Are Contrarian Profits Due to Stock Market Overreaction?
+    authors: [Lo, MacKinlay]
+    year: 1990
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://www.nber.org/system/files/working_papers/w2977/w2977.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: gatev-goetzmann-rouwenhorst-2006-pairs-trading-performance-relative
+    path: backtest/md/gatev-goetzmann-rouwenhorst-2006-pairs-trading-performance-relative.md
+    title: 'Pairs Trading: Performance of a Relative-Value Arbitrage Rule'
+    authors: [Gatev, Goetzmann, Rouwenhorst]
+    year: 2006
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://www.nber.org/system/files/working_papers/w7032/w7032.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: avellaneda-lee-2010-statistical-arbitrage-u-s
+    path: backtest/md/avellaneda-lee-2010-statistical-arbitrage-u-s.md
+    title: Statistical Arbitrage in the U.S. Equities Market
+    authors: [Avellaneda, Lee]
+    year: 2010
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://www.math.nyu.edu/faculty/avellane/AvellanedaLeeStatArb20090616.pdf
+    license: 'working paper copy, host: author; local copy, not redistributed'
+  - doc_key: lo-mamaysky-wang-2000-foundations-technical-analysis
+    path: backtest/md/lo-mamaysky-wang-2000-foundations-technical-analysis.md
+    title: Foundations of Technical Analysis
+    authors: [Lo, Mamaysky, Wang]
+    year: 2000
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://www.nber.org/system/files/working_papers/w7613/w7613.pdf
+    license: 'working paper copy, host: nber [Full title: ''Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation'', JF 55(4):1705-1765, 2000.];
+      local copy, not redistributed'
+  - doc_key: hou-xue-zhang-2015-digesting-anomalies-investment-approach
+    path: backtest/md/hou-xue-zhang-2015-digesting-anomalies-investment-approach.md
+    title: 'Digesting Anomalies: An Investment Approach'
+    authors: [Hou, Xue, Zhang]
+    year: 2015
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://www.nber.org/papers/w18435.pdf
+    license: 'working paper copy, host: nber; local copy, not redistributed'
+  - doc_key: pastor-stambaugh-2003-liquidity-risk-expected-stock
+    path: backtest/md/pastor-stambaugh-2003-liquidity-risk-expected-stock.md
+    title: Liquidity Risk and Expected Stock Returns
+    authors: [Pástor, Stambaugh]
+    year: 2003
+    doc_type: research_paper
+    topic: backtest-attribution
+    source_url: https://www.nber.org/papers/w8462.pdf
+    license: 'working paper copy, host: nber [Confirmed JPE 111(3):642-685, 2003.]; local copy, not redistributed'
+  - doc_key: christoffersen-pelletier-2004-backtesting-value-at-risk
+    path: backtest/md/christoffersen-pelletier-2004-backtesting-value-at-risk.md
+    title: 'Backtesting Value-at-Risk: A Duration-Based Approach'
+    authors: [Christoffersen, Pelletier]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: http://www.cirano.qc.ca/pdf/publication/2003s-05.pdf
+    license: 'working paper copy, host: institution; local copy, not redistributed'
+  - doc_key: engle-manganelli-2004-caviar-conditional-autoregressive-value
+    path: backtest/md/engle-manganelli-2004-caviar-conditional-autoregressive-value.md
+    title: 'CAViaR: Conditional Autoregressive Value at Risk by Regression Quantiles'
+    authors: [Engle, Manganelli]
+    year: 2004
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://www.nber.org/papers/w7341.pdf
+    license: 'working paper copy, host: nber [Confirmed JBES 22(4):367-381, 2004. NBER WP title differs: ''CAViaR: Conditional Value at Risk by Quantile Regression''.]; local copy, not redistributed'
+  - doc_key: mcneil-frey-2000-estimation-tail-related-risk
+    path: backtest/md/mcneil-frey-2000-estimation-tail-related-risk.md
+    title: Estimation of Tail-Related Risk Measures for Heteroscedastic Financial Time Series
+    authors: [McNeil, Frey]
+    year: 2000
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://www.wu.ac.at/fileadmin/wu/d/i/statmath/Publications/Publications_Frey/Journal_Papers/evt-garch.pdf
+    license: 'preprint copy, host: author; local copy, not redistributed'
+  - doc_key: du-escanciano-2017-backtesting-expected-shortfall-accounting
+    path: backtest/md/du-escanciano-2017-backtesting-expected-shortfall-accounting.md
+    title: 'Backtesting Expected Shortfall: Accounting for Tail Risk'
+    authors: [Du, Escanciano]
+    year: 2017
+    doc_type: research_paper
+    topic: backtest-risk-models
+    source_url: https://caepr.indiana.edu/RePEc/inu/caeprp/caepr2015-001.pdf
+    license: 'working paper copy, host: institution [Confirmed: Management Science 63(4):940-958, 2017.]; local copy, not redistributed'
