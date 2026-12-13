@@ -1,0 +1,32 @@
+{
+  "label": "2026-12-13-agents-no-rerank",
+  "overall": {
+    "queries": 91,
+    "recall_at_5": 0.9230769230769231,
+    "recall_at_10": 0.989010989010989,
+    "mrr": 0.7760120831549403,
+    "ndcg_at_10": 0.7835484457559081,
+    "latency_p50_ms": 943.0,
+    "latency_p95_ms": 1573.0,
+    "section_queries": 91,
+    "section_recall_at_5": 0.8901098901098901,
+    "section_recall_at_10": 0.978021978021978,
+    "section_mrr": 0.6881811107085832
+  },
+  "by_category": {
+    "agent": {
+      "queries": 91,
+      "recall_at_5": 0.9230769230769231,
+      "recall_at_10": 0.989010989010989,
+      "mrr": 0.7760120831549403,
+      "ndcg_at_10": 0.7835484457559081,
+      "latency_p50_ms": 943.0,
+      "latency_p95_ms": 1573.0,
+      "section_queries": 91,
+      "section_recall_at_5": 0.8901098901098901,
+      "section_recall_at_10": 0.978021978021978,
+      "section_mrr": 0.6881811107085832
+    }
+  },
+  "details": []
+}
