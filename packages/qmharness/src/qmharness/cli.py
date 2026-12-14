@@ -17,7 +17,7 @@ from corelib.config import repo_root
 from corelib.errors import AppError
 
 from qmharness.compare import compare_builds
-from qmharness.config import load_qmharness_config
+from qmharness.config import load_qmharness_config, quick_timeout
 from qmharness.loader import discover_case_files, load_cases
 from qmharness.report import comparison_report_to_markdown, run_report_to_markdown
 from qmharness.schemas import RunReport
@@ -31,7 +31,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             Path(args.root),
             config=config,
             mode=args.mode,
-            timeout_s=config.modes.quick_max_seconds,
+            timeout_s=quick_timeout(config.modes),
             build_dir=args.build_dir,
             preset=args.preset,
             golden_dir=args.golden_dir,
@@ -120,7 +120,7 @@ def _cmd_hook_stop(args: argparse.Namespace) -> int:
             config=config,
             golden_dir=repo_root() / config.golden_dir,
             run_quick=lambda root: run_build(
-                root, config=config, mode="quick", timeout_s=config.modes.quick_max_seconds
+                root, config=config, mode="quick", timeout_s=quick_timeout(config.modes)
             ),
             harness_command=f"uv run --directory {repo_root()} qm run --root .",
         )
