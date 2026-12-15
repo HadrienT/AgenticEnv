@@ -23,10 +23,11 @@ def _has_build() -> bool:
 
 pytestmark = pytest.mark.skipif(not _has_build(), reason="no quantmodeling build on this machine")
 
-# The full run's per-call timeout on an idle machine. Under parallel builds the slow cases
-# (the SLV Andersen case at load ~33) need more: it scales with the load like the quick
-# run's (quant-modeling #630), up to the standard mode's ceiling.
-_FULL_TIMEOUT_S = 120
+# The full run's per-call timeout on an idle machine: above the slowest case run alone
+# (prod_european-call_slv_andersen_case_ii, 137 s; AgenticEnv#114). Under parallel builds
+# the slow cases need more (case_i timed out at 120 s at load ~33): it scales with the load
+# like the quick run's (quant-modeling #630), up to the standard mode's ceiling.
+_FULL_TIMEOUT_S = 180
 
 
 def test_full_run_passes_on_the_real_module() -> None:
