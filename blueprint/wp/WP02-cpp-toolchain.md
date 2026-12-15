@@ -92,7 +92,7 @@ python3 + pybind11 (pour les bindings du repo cible)
 | `cpp.bench` | Exécution de benchmarks + comparaison à une référence | 1800 s |
 | `cpp.targets` | Liste des cibles, presets, état du build | 30 s |
 
-| `cpp.affected` | quant-modeling's `scripts/test_affected.py`: the tests a change affects, as data (§14) | 5400 s |
+| `cpp.affected` | quant-modeling's `scripts/test_affected.py`: the tests a change affects, as data (§14) | 7200 s |
 
 The `cuda.*` tools (quant-modeling's GPU backend, issue #99) are described in §13.
 
@@ -393,6 +393,16 @@ Bounds: the script's `--jobs` is `test.jobs_default` capped at `build.parallelis
 whole run is under `build.nice`, and it holds the GPU lock (`cuda.lock_file`) since it may
 run the GPU suite. A timeout kills the whole run (the script closes its log on SIGTERM)
 and its message names `test-runs/latest.log`.
+
+A `--pr` run takes about an hour (the GPU suite alone ~54 min with a cold kernel cache,
+quant-modeling#620), and Claude Code aborts an MCP call that sends "no response or
+progress" for 30 minutes (`CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`), whatever the server's own
+timeout (quant-modeling#670). The tool is therefore async: the run goes to a worker thread
+and, every `affected.heartbeat_s` (60 s), a progress notification (seconds elapsed, and a
+message naming `test-runs/latest.log`) resets the client's idle limit; Claude Code sends a
+progress token with every call. The server's timeout, 7200 s, stays above a full run.
+A per-server `"timeout"` in the client's `.mcp.json` would be a cap on the whole call,
+which progress does not reset: leave it unset.
 
 The MCP server replaces a result over `max_result_bytes` with `{"truncated": true}`. The
 failures are therefore fitted to `affected.max_failure_output_bytes` (192 KiB): within it
