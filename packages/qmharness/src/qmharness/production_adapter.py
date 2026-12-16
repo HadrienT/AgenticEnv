@@ -26,10 +26,9 @@ A case's market is one of two kinds:
 - an option chain (`chain`: rows of `options.chain_iv`, its accepted expiries, the
   spot, optionally its `dividends`): only the database reads are replaced
   (`db.options_chain_iv*`, `db.price_on_or_before`), and the site calibrates as it
-  does on SPY -- cleaning,
-  eSSVI surface, Dupire grid, the Heston fit to that surface, SLV's leverage by
-  particles; Black-Scholes reads its vol off the smile, as the page's request does
-  with a ticker.
+  does on SPY -- cleaning, eSSVI surface, Dupire grid, the Heston fit to that
+  surface, SLV's leverage by the forward Fokker-Planck PDE; Black-Scholes reads its
+  vol off the smile, as the page's request does with a ticker.
 """
 
 from __future__ import annotations
@@ -162,22 +161,7 @@ def _setup(root: Path) -> dict[str, Any]:
         if not heston:
             raise stochastic_vol.CalibrationUnavailable("the case gives no Heston parameters")
         return stochastic_vol.StochasticVol(
-            ticker=market.ticker,
-            snapshot=market.valuation_date,
-            heston={k: float(heston[k]) for k in stochastic_vol.HESTON_KEYS},
-            iv_rmse=0.0,
-            iv_worst=0.0,
-            n_quotes=0,
-            n_maturities=0,
-            feller=2 * heston["kappa"] * heston["theta"] >= heston["xi"] ** 2,
-            leverage_flat=(1.0,) * 4,
-            leverage_T_grid=(1e-3, _CURVE_TIMES[-1]),
-            leverage_min=1.0,
-            leverage_max=1.0,
-            leverage_clamped_share=0.0,
-            leverage_clamped_mass=0.0,
-            n_particles=0,
-            seconds=0.0,
+            **_checked(stochastic_vol, flat_calibration(market, heston, stochastic_vol))
         )
 
     market_snapshot.local_vol_market = local_vol_market
@@ -190,6 +174,51 @@ def _setup(root: Path) -> dict[str, Any]:
         pages={(p["product"], p["model"]): p["body"] for p in pages},
     )
     return _state
+
+
+def flat_calibration(market: Any, heston: dict[str, Any], stochastic_vol: Any) -> dict[str, Any]:
+    """The fields of the target's `stochastic_vol.StochasticVol` for a flat market:
+    the case's Heston parameters, SLV leverage 1 on the flat local-vol market's own
+    two-node grids (`local_vol_market` above), so that SLV prices as Heston.
+
+    The leverage is not calibrated: `leverage_method` and `leverage_steps_per_year`
+    say what the site's calibration would have used, and only label the response."""
+    return {
+        "ticker": market.ticker,
+        "snapshot": market.valuation_date,
+        "heston": {k: float(heston[k]) for k in stochastic_vol.HESTON_KEYS},
+        "iv_rmse": 0.0,
+        "iv_worst": 0.0,
+        "n_quotes": 0,
+        "n_maturities": 0,
+        "feller": 2 * heston["kappa"] * heston["theta"] >= heston["xi"] ** 2,
+        "leverage_flat": (1.0,) * 4,
+        "leverage_K_grid": tuple(float(k) for k in market.K_grid),
+        "leverage_T_grid": tuple(float(t) for t in market.T_grid),
+        "leverage_min": 1.0,
+        "leverage_max": 1.0,
+        "leverage_clamped_share": 0.0,
+        "leverage_clamped_mass": 0.0,
+        "leverage_method": "fokker_planck_pde",
+        "leverage_steps_per_year": int(stochastic_vol.SLV_PDE_STEPS_PER_YEAR),
+        "seconds": 0.0,
+    }
+
+
+def _checked(stochastic_vol: Any, fields: dict[str, Any]) -> dict[str, Any]:
+    """`fields`, or an error naming every field the target's `StochasticVol` gained or
+    lost since `flat_calibration` was written: a change of that dataclass must stop
+    the flat Heston and SLV cases loudly, not as a bare TypeError (#134)."""
+    import dataclasses
+
+    expected = {f.name for f in dataclasses.fields(stochastic_vol.StochasticVol)}
+    missing, unknown = sorted(expected - set(fields)), sorted(set(fields) - expected)
+    if missing or unknown:
+        raise RuntimeError(
+            "stochastic_vol.StochasticVol changed: production_adapter.flat_calibration "
+            f"lacks {missing} and passes {unknown} it no longer has"
+        )
+    return fields
 
 
 def price(root: Path, product: str, model: str, inputs: dict[str, Any]) -> dict[str, Any]:
