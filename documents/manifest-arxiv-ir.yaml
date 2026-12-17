@@ -1140,3 +1140,324 @@ documents:
   topic: mcp-security
   source_url: https://arxiv.org/abs/2603.22489v1
   license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2406.06519
+  path: arxiv/md/2406.06519.md
+  title: 'UMBRELA: UMbrela is the (Open-Source Reproduction of the) Bing RELevance Assessor'
+  authors:
+  - Shivani Upadhyay
+  - Ronak Pradeep
+  - Nandan Thakur
+  - Nick Craswell
+  - Jimmy Lin
+  year: 2024
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2406.06519v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2504.12558
+  path: arxiv/md/2504.12558.md
+  title: Benchmarking LLM-based Relevance Judgment Methods
+  authors:
+  - Negar Arabzadeh
+  - Charles L. A. Clarke
+  year: 2025
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2504.12558v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2507.09483
+  path: arxiv/md/2507.09483.md
+  title: Does UMBRELA Work on Other LLMs?
+  authors:
+  - Naghmeh Farzi
+  - Laura Dietz
+  year: 2025
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2507.09483v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2309.10621
+  path: arxiv/md/2309.10621.md
+  title: Large language models can accurately predict searcher preferences
+  authors:
+  - Paul Thomas
+  - Seth Spielman
+  - Nick Craswell
+  - Bhaskar Mitra
+  year: 2023
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2309.10621v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2304.09161
+  path: arxiv/md/2304.09161.md
+  title: Perspectives on Large Language Models for Relevance Judgment
+  authors:
+  - Guglielmo Faggioli
+  - Laura Dietz
+  - Charles Clarke
+  - Gianluca Demartini
+  - Matthias Hagen
+  - Claudia Hauff
+  - Noriko Kando
+  - Evangelos Kanoulas
+  - Martin Potthast
+  - Benno Stein
+  - Henning Wachsmuth
+  year: 2023
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2304.09161v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2412.17156
+  path: arxiv/md/2412.17156.md
+  title: LLM-based relevance assessment still can't replace human relevance assessment
+  authors:
+  - Charles L. A. Clarke
+  - Laura Dietz
+  year: 2024
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2412.17156v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2411.13212
+  path: arxiv/md/2411.13212.md
+  title: Limitations of Automatic Relevance Assessments with Large Language Models for Fair and Reliable
+    Retrieval Evaluation
+  authors:
+  - David Otero
+  - Javier Parapar
+  - Álvaro Barreiro
+  year: 2024
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2411.13212v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2409.15133
+  path: arxiv/md/2409.15133.md
+  title: Don't Use LLMs to Make Relevance Judgments
+  authors:
+  - Ian Soboroff
+  year: 2024
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2409.15133v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2602.17170
+  path: arxiv/md/2602.17170.md
+  title: 'When LLM Judges Inflate Scores: Exploring Overrating in Relevance Assessment'
+  authors:
+  - Chuting Yu
+  - Hang Li
+  - Guido Zuccon
+  - Joel Mackenzie
+  - Teerapong Leelanupab
+  year: 2026
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2602.17170v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2601.04455
+  path: arxiv/md/2601.04455.md
+  title: Re-Rankers as Relevance Judges
+  authors:
+  - Chuan Meng
+  - Jiqun Liu
+  - Mohammad Aliannejadi
+  - Fengran Mo
+  - Jeff Dalton
+  - Maarten de Rijke
+  year: 2026
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2601.04455v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2510.04633
+  path: arxiv/md/2510.04633.md
+  title: Topic-Specific Classifiers are Better Relevance Judges than Prompted LLMs
+  authors:
+  - Lukas Gienapp
+  - Martin Potthast
+  - Andrew Yates
+  - Harrisen Scells
+  - Eugene Yang
+  year: 2025
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2510.04633v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2602.08457
+  path: arxiv/md/2602.08457.md
+  title: Hybrid Pooling with LLMs via Relevance Context Learning
+  authors:
+  - David Otero
+  - Javier Parapar
+  year: 2026
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2602.08457v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2408.08896
+  path: arxiv/md/2408.08896.md
+  title: 'LLMJudge: LLMs for Relevance Judgments'
+  authors:
+  - Hossein A. Rahmani
+  - Emine Yilmaz
+  - Nick Craswell
+  - Bhaskar Mitra
+  - Paul Thomas
+  - Charles L. A. Clarke
+  - Mohammad Aliannejadi
+  - Clemencia Siro
+  - Guglielmo Faggioli
+  year: 2024
+  doc_type: research_paper
+  topic: ir-evaluation-judges
+  source_url: https://arxiv.org/abs/2408.08896v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2405.07767
+  path: arxiv/md/2405.07767.md
+  title: Synthetic Test Collections for Retrieval Evaluation
+  authors:
+  - Hossein A. Rahmani
+  - Nick Craswell
+  - Emine Yilmaz
+  - Bhaskar Mitra
+  - Daniel Campos
+  year: 2024
+  doc_type: research_paper
+  topic: ir-evaluation-collections
+  source_url: https://arxiv.org/abs/2405.07767v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2506.10301
+  path: arxiv/md/2506.10301.md
+  title: Towards Understanding Bias in Synthetic Data for Evaluation
+  authors:
+  - Hossein A. Rahmani
+  - Varsha Ramineni
+  - Emine Yilmaz
+  - Nick Craswell
+  - Bhaskar Mitra
+  year: 2025
+  doc_type: research_paper
+  topic: ir-evaluation-collections
+  source_url: https://arxiv.org/abs/2506.10301v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2504.13128
+  path: arxiv/md/2504.13128.md
+  title: 'FreshStack: Building Realistic Benchmarks for Evaluating Retrieval on Technical Documents'
+  authors:
+  - Nandan Thakur
+  - Jimmy Lin
+  - Sam Havens
+  - Michael Carbin
+  - Omar Khattab
+  - Andrew Drozdov
+  year: 2025
+  doc_type: research_paper
+  topic: ir-evaluation-collections
+  source_url: https://arxiv.org/abs/2504.13128v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2104.08663
+  path: arxiv/md/2104.08663.md
+  title: 'BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models'
+  authors:
+  - Nandan Thakur
+  - Nils Reimers
+  - Andreas Rücklé
+  - Abhishek Srivastava
+  - Iryna Gurevych
+  year: 2021
+  doc_type: research_paper
+  topic: ir-evaluation-collections
+  source_url: https://arxiv.org/abs/2104.08663v4
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2501.03930
+  path: arxiv/md/2501.03930.md
+  title: Towards Reliable Testing for Multiple Information Retrieval System Comparisons
+  authors:
+  - David Otero
+  - Javier Parapar
+  - Álvaro Barreiro
+  year: 2025
+  doc_type: research_paper
+  topic: ir-evaluation-statistics
+  source_url: https://arxiv.org/abs/2501.03930v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2411.09607
+  path: arxiv/md/2411.09607.md
+  title: Initial Nugget Evaluation Results for the TREC 2024 RAG Track with the AutoNuggetizer Framework
+  authors:
+  - Ronak Pradeep
+  - Nandan Thakur
+  - Shivani Upadhyay
+  - Daniel Campos
+  - Nick Craswell
+  - Jimmy Lin
+  year: 2024
+  doc_type: research_paper
+  topic: ir-evaluation-rag
+  source_url: https://arxiv.org/abs/2411.09607v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2404.13781
+  path: arxiv/md/2404.13781.md
+  title: Evaluating Retrieval Quality in Retrieval-Augmented Generation
+  authors:
+  - Alireza Salemi
+  - Hamed Zamani
+  year: 2024
+  doc_type: research_paper
+  topic: ir-evaluation-rag
+  source_url: https://arxiv.org/abs/2404.13781v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2405.07437
+  path: arxiv/md/2405.07437.md
+  title: 'Evaluation of Retrieval-Augmented Generation: A Survey'
+  authors:
+  - Hao Yu
+  - Aoran Gan
+  - Kai Zhang
+  - Shiwei Tong
+  - Qi Liu
+  - Zhaofeng Liu
+  year: 2024
+  doc_type: research_paper
+  topic: ir-evaluation-rag
+  source_url: https://arxiv.org/abs/2405.07437v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2605.00063
+  path: arxiv/md/2605.00063.md
+  title: 'A Survey of Reasoning-Intensive Retrieval: Progress and Challenges'
+  authors:
+  - Yiyang Wei
+  - Tingyu Song
+  - Siyue Zhang
+  - Yilun Zhao
+  year: 2026
+  doc_type: research_paper
+  topic: ir-reasoning
+  source_url: https://arxiv.org/abs/2605.00063v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2609.15578
+  path: arxiv/md/2609.15578.md
+  title: 'The Magnitude Mirage: Rethinking Confidence for Reasoning-Intensive Retrieval'
+  authors:
+  - Jamie Holdcroft
+  - Abdelrahman Abdallah
+  - Adam Jatowt
+  year: 2026
+  doc_type: research_paper
+  topic: ir-reasoning
+  source_url: https://arxiv.org/abs/2609.15578v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2509.07163
+  path: arxiv/md/2509.07163.md
+  title: 'Beyond Sequential Reranking: Reranker-Guided Search Improves Reasoning Intensive Retrieval'
+  authors:
+  - Haike Xu
+  - Tong Chen
+  year: 2025
+  doc_type: research_paper
+  topic: ir-reasoning
+  source_url: https://arxiv.org/abs/2509.07163v1
+  license: arXiv preprint; terms on the abs page
