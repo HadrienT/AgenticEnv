@@ -141,7 +141,7 @@ def _interpreter(root: Path, python: str) -> str:
     return found
 
 
-def _guess_build_dir(root: Path, build_dir: str | None) -> Path:
+def guess_build_dir(root: Path, build_dir: str | None) -> Path:
     """The tree the script picks: --build-dir, else build-cuda/ when it exists, else build/."""
     if build_dir is not None:
         return root / build_dir
@@ -201,7 +201,7 @@ def run_affected(
         with gpu_lock(lock, wait_s=lock_wait_s, holder="cpp.affected"):
             run = run_command(argv, cwd=root, timeout_s=timeout_s, niceness=niceness)
     except TimeoutError_ as exc:
-        latest = _guess_build_dir(root, build_dir) / "test-runs" / "latest.log"
+        latest = guess_build_dir(root, build_dir) / "test-runs" / "latest.log"
         raise TimeoutError_(
             f"{exc.message}; what ran until then is in {latest}",
             details={**exc.details, "log": str(latest)},
@@ -227,7 +227,7 @@ def run_affected(
     if parsed.result is None:
         # No summary: a script from before quant-modeling#434, or one that died.
         output = run.stdout + (f"\n{run.stderr}" if run.stderr.strip() else "")
-        log = state_path(_guess_build_dir(root, build_dir), state_dir, "logs", "affected", ".log")
+        log = state_path(guess_build_dir(root, build_dir), state_dir, "logs", "affected", ".log")
         log.write_text(output, encoding="utf-8")
         tail = [line for line in output.splitlines() if line.strip()][-_UNPARSED_TAIL_LINES:]
         report.selection = []

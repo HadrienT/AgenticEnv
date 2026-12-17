@@ -5,6 +5,8 @@ decision)."""
 
 from __future__ import annotations
 
+import os
+
 from corelib.config import load_yaml_config
 from pydantic import BaseModel, ConfigDict
 
@@ -20,6 +22,46 @@ class TolerancesConfig(BaseModel):
 class ModesConfig(BaseModel):
     quick_max_seconds: int
     standard_max_seconds: int
+    # Ceiling of the quick run's per-call timeout once it is scaled by the machine's load
+    # (`quick_timeout`). Kept under the Stop hook's own 180 s budget.
+    quick_loaded_max_seconds: int = 150
+
+
+def load_scaled_timeout(
+    base_s: float,
+    max_s: float,
+    *,
+    load_average: float | None = None,
+    cpu_count: int | None = None,
+) -> float:
+    """`base_s` on an idle machine, times the load average per quarter of the hardware
+    threads under load, capped at `max_s` (never below `base_s`; quant-modeling #630)."""
+    if load_average is None:
+        try:
+            load_average = os.getloadavg()[0]
+        except OSError:
+            load_average = 0.0
+    cpus = cpu_count or os.cpu_count() or 1
+    factor = max(1.0, load_average / max(1.0, cpus / 4))
+    return min(float(base_s) * factor, max(float(base_s), float(max_s)))
+
+
+def quick_timeout(
+    modes: ModesConfig, *, load_average: float | None = None, cpu_count: int | None = None
+) -> float:
+    """The quick run's per-call timeout, scaled by the load (quant-modeling #630).
+
+    On an idle machine it is `quick_max_seconds`. Parallel builds (load 30-45 on the 56
+    threads of the server) slowed the 10-year Heston case from about 20 s to 72-95 s, and
+    a fixed 60 s turned that into a false failure. The timeout grows with the load per
+    quarter of the hardware threads, up to `quick_loaded_max_seconds`.
+    """
+    return load_scaled_timeout(
+        modes.quick_max_seconds,
+        modes.quick_loaded_max_seconds,
+        load_average=load_average,
+        cpu_count=cpu_count,
+    )
 
 
 class ApiEntry(BaseModel):

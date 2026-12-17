@@ -1,0 +1,62 @@
+# Second wave of the `ir` collection (2026-12-13): how to *evaluate* a retrieval system,
+# which wave 1 barely covered (RAGAS and ARES only). Issue #85's first round showed the
+# bottleneck: the reference sets no longer tell variants apart (one expected document
+# per query while the arXiv papers ingested since answer the same question; generated
+# passage queries). Before testing the remaining leads of #85, these papers say how to
+# build a harder, fairer set: who judges relevance, how to pool candidates, what synthetic
+# queries bias, and when a difference between two configurations is real. Each id was
+# checked against the arXiv API on 2026-12-13.
+#
+#   uv run kbase harvest --profile configs/harvest/ir-wave2.yaml --dry-run
+#   uv run kbase harvest --profile configs/harvest/ir-wave2.yaml
+#   uv run kbase ingest --target documents/manifest-arxiv-ir.yaml
+name: ir-wave2
+manifest: documents/manifest-arxiv-ir.yaml
+collection: ir
+sort_by: relevance
+queries:
+  # --- LLMs as relevance judges: the method, and how far it can be trusted ---
+  # 2309.10621 LLMs can predict searcher preferences (Bing's prompt); 2406.06519 UMBRELA,
+  # its open reproduction; 2507.09483 does UMBRELA work on other (smaller) LLMs;
+  # 2304.09161 perspectives on LLMs for relevance judgment; 2504.12558 benchmarking
+  # LLM-based judgment methods (graded, pairwise, nuggets)
+  - topic: ir-evaluation-judges
+    query: 'id:2309.10621 OR id:2406.06519 OR id:2507.09483 OR id:2304.09161 OR id:2504.12558'
+    max_results: 5
+  # The counter-evidence: 2409.15133 don't use LLMs to make relevance judgments;
+  # 2412.17156 LLM assessment still can't replace humans; 2411.13212 limitations for fair
+  # evaluation; 2602.17170 LLM judges overrate (inflated scores)
+  - topic: ir-evaluation-judges
+    query: 'id:2409.15133 OR id:2412.17156 OR id:2411.13212 OR id:2602.17170'
+    max_results: 4
+  # Circularity (our reranker would judge its own output): 2601.04455 re-rankers as
+  # relevance judges; 2510.04633 topic-specific classifiers beat prompted LLMs on
+  # unjudged documents; 2602.08457 hybrid pooling with LLMs; 2408.08896 LLMJudge challenge
+  - topic: ir-evaluation-judges
+    query: 'id:2601.04455 OR id:2510.04633 OR id:2602.08457 OR id:2408.08896'
+    max_results: 4
+  # --- Building the test collection ---
+  # 2405.07767 synthetic test collections; 2506.10301 bias in synthetic evaluation data
+  # (our queries-sections.yaml is generated); 2504.13128 FreshStack, realistic benchmarks
+  # on niche technical documents; 2104.08663 BEIR (benchmark design, nDCG@10 practice)
+  - topic: ir-evaluation-collections
+    query: 'id:2405.07767 OR id:2506.10301 OR id:2504.13128 OR id:2104.08663'
+    max_results: 4
+  # --- Comparing configurations: is a 1-point gain real on ~100 queries? ---
+  # 2501.03930 reliable significance testing for multiple system comparisons
+  - topic: ir-evaluation-statistics
+    query: 'id:2501.03930'
+    max_results: 1
+  # --- Evaluating the RAG end to end, not only the ranking ---
+  # 2404.13781 eRAG, retrieval quality judged by the downstream answer; 2405.07437 RAG
+  # evaluation survey; 2411.09607 nugget evaluation of the TREC 2024 RAG track
+  - topic: ir-evaluation-rag
+    query: 'id:2404.13781 OR id:2405.07437 OR id:2411.09607'
+    max_results: 3
+  # --- Reasoning-intensive retrieval, which our agents' queries look like ---
+  # 2605.00063 survey; 2609.15578 the magnitude mirage, thresholding raw scores as
+  # confidence (what `kbase usage` does with rerank logits); 2509.07163 reranker-guided
+  # search instead of a fixed candidate pool
+  - topic: ir-reasoning
+    query: 'id:2605.00063 OR id:2609.15578 OR id:2509.07163'
+    max_results: 3

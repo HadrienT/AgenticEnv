@@ -4,11 +4,15 @@ from collections.abc import Callable
 from time import perf_counter
 from typing import Any
 
+import anyio
+import anyio.abc
+import anyio.to_thread
 from corelib.errors import AppError
 from corelib.ids import new_id
 from corelib.obs import ToolInvocation, record_tool_invocation
 from corelib.time import utc_now
 from cppdev.config import CppdevConfig
+from mcp.server.mcpserver import Context
 from mcp.server.mcpserver.exceptions import ToolError
 
 from cppdev_mcp.policy import check_allowlisted, resolve_timeout_s, truncate_data
@@ -68,6 +72,55 @@ def dispatch(tool: str, run: Callable[[int], dict[str, Any]]) -> dict[str, Any]:
     payload, truncated = truncate_data(data, config.max_result_bytes)
     _record(config, tool, started, status="ok", error_code=None, error_message=None)
     return {"ok": True, "data": payload, "meta": {"truncated": truncated}}
+
+
+async def dispatch_with_heartbeat(
+    tool: str,
+    run: Callable[[int], dict[str, Any]],
+    ctx: Context | None,
+    *,
+    interval_s: float,
+    describe: Callable[[float], str],
+) -> dict[str, Any]:
+    """`dispatch` for runs longer than the client's idle limit (quant-modeling#670).
+
+    Claude Code aborts an MCP call that sends "no response or progress" for 30 minutes,
+    whatever the server's own timeout; a `--pr` run of `cpp.affected` takes about an hour.
+    The blocking run goes to a worker thread (as the SDK does for a sync tool) and, every
+    `interval_s`, a progress notification (`progress` = seconds elapsed, `describe(elapsed)`
+    as its message) tells the client the call is alive. Without a context, or when the
+    client sent no progress token, the SDK drops the notifications and this is `dispatch`.
+    """
+    started = perf_counter()
+
+    async def _heartbeat() -> None:
+        if ctx is None:
+            return
+        while True:
+            await anyio.sleep(interval_s)
+            elapsed = perf_counter() - started
+            try:
+                await ctx.report_progress(elapsed, None, describe(elapsed))
+            except Exception:  # noqa: BLE001 -- a lost notification must not end the run
+                continue
+
+    outcome: dict[str, Any] = {}
+
+    async def _work(tg: anyio.abc.TaskGroup) -> None:
+        try:
+            outcome["data"] = await anyio.to_thread.run_sync(lambda: dispatch(tool, run))
+        except Exception as exc:  # re-raised below, outside the task group: unwrapped
+            outcome["error"] = exc
+        finally:
+            tg.cancel_scope.cancel()
+
+    async with anyio.create_task_group() as tg:
+        tg.start_soon(_heartbeat)
+        tg.start_soon(_work, tg)
+    if "error" in outcome:
+        raise outcome["error"]
+    data: dict[str, Any] = outcome["data"]
+    return data
 
 
 def _record(

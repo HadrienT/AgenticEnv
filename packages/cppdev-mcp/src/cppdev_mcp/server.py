@@ -85,7 +85,8 @@ _DESCRIPTIONS: dict[str, str] = {
     ),
 }
 
-_HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {
+# Sync handlers, and async ones that report progress (cpp.affected, quant-modeling#670).
+_HANDLERS: dict[str, Callable[..., Any]] = {
     "cpp.configure": build.configure,
     "cpp.build": build.build,
     "cpp.test": test.test,
