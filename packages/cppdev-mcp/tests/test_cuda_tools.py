@@ -4,6 +4,7 @@ nice and cap, the GPU lock and the per-tool settings reach the cppdev functions.
 from __future__ import annotations
 
 import asyncio
+import time
 from pathlib import Path
 from typing import Any
 
@@ -120,7 +121,7 @@ def test_cuda_build_uses_the_cuda_preset_and_the_build_bounds(
 ) -> None:
     seen = _capture(monkeypatch, "cuda_build")
 
-    result = cuda_tool.build(root=str(project), target="quantModeling_gpu_tests")
+    result = asyncio.run(cuda_tool.build(root=str(project), target="quantModeling_gpu_tests"))
 
     assert result["ok"] is True
     (request,) = seen["args"]
@@ -135,7 +136,7 @@ def test_cuda_test_runs_the_gpu_label_on_build_cuda_with_the_gpu_checks(
 ) -> None:
     seen = _capture(monkeypatch, "run_gpu_tests")
 
-    cuda_tool.test(root=str(project), filter="^GpuVanillaTest\\.")
+    asyncio.run(cuda_tool.test(root=str(project), filter="^GpuVanillaTest\\."))
 
     assert seen["build_dir"] == project / "build-cuda"
     assert seen["preset"] == "cuda"
@@ -146,12 +147,55 @@ def test_cuda_test_runs_the_gpu_label_on_build_cuda_with_the_gpu_checks(
     assert seen["max_failure_output_bytes"] == 131072
 
 
+def test_cuda_test_outlasts_a_cold_cache_suite_and_reports_progress(
+    project: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Issue #135: a cold-cache GPU suite took up to 1 h 03, the client gives up after 30
+    silent minutes."""
+    seen: dict[str, Any] = {}
+
+    def slow_run(**kwargs: Any) -> _Report:
+        seen.update(kwargs)
+        time.sleep(0.25)
+        return _Report()
+
+    class _Ctx:
+        messages: list[str | None] = []
+
+        async def report_progress(
+            self, progress: float, total: float | None = None, message: str | None = None
+        ) -> None:
+            self.messages.append(message)
+
+    monkeypatch.setattr(cuda_tool, "run_gpu_tests", slow_run)
+    monkeypatch.setattr(
+        dispatch_mod, "_tuning", _shipped_tuning().model_copy(update={"heartbeat_s": 0.05})
+    )
+
+    result = asyncio.run(cuda_tool.test(root=str(project), ctx=_Ctx()))  # type: ignore[arg-type]
+
+    assert result["ok"] is True
+    assert seen["timeout_s"] > 63 * 60
+    assert len(_Ctx.messages) >= 2
+    assert _Ctx.messages[0] == "GPU tests running for 0 min 00 s"
+
+
+def test_the_context_is_not_an_argument_the_model_sees() -> None:
+    tools = asyncio.run(build_server(_shipped_server(), _shipped_tuning()).list_tools())
+
+    assert [t.name for t in tools if "ctx" in t.input_schema["properties"]] == []
+
+
 def test_cuda_sanitize_defaults_to_the_gpu_test_binary(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     seen = _capture(monkeypatch, "run_sanitizer")
 
-    cuda_tool.sanitize(root=str(project), filter="GpuVanillaTest.MatchesCpuTwin", tool="racecheck")
+    asyncio.run(
+        cuda_tool.sanitize(
+            root=str(project), filter="GpuVanillaTest.MatchesCpuTwin", tool="racecheck"
+        )
+    )
 
     assert seen["binary"] == "quantModeling_gpu_tests"
     assert (seen["tool"], seen["gtest_filter"]) == ("racecheck", "GpuVanillaTest.MatchesCpuTwin")
@@ -186,7 +230,7 @@ def test_cuda_bench_reuses_the_cpp_bench_thresholds(
     seen = _capture(monkeypatch, "run_benches")
     tuning = _shipped_tuning()
 
-    cuda_tool.bench(root=str(project), benches=["qm_script_jit_bench"], repeat=2)
+    asyncio.run(cuda_tool.bench(root=str(project), benches=["qm_script_jit_bench"], repeat=2))
 
     assert seen["busy_threshold_pct"] == tuning.bench.gpu_busy_threshold_pct
     assert seen["threshold_pct"] == tuning.bench.default_threshold_pct
@@ -206,7 +250,7 @@ def test_cuda_bench_reuses_the_cpp_bench_thresholds(
 
 def test_a_preset_without_cuda_is_a_readable_tool_error(project: Path) -> None:
     with pytest.raises(ToolError, match="no CUDA compiler configured"):
-        cuda_tool.test(root=str(project), preset="default")
+        asyncio.run(cuda_tool.test(root=str(project), preset="default"))
 
 
 def test_an_unconfigured_cuda_tree_says_which_preset_to_configure(tmp_path: Path) -> None:
@@ -217,4 +261,4 @@ def test_an_unconfigured_cuda_tree_says_which_preset_to_configure(tmp_path: Path
     )
 
     with pytest.raises(ToolError, match="run cpp.configure with preset 'cuda'"):
-        cuda_tool.bench(root=str(tmp_path))
+        asyncio.run(cuda_tool.bench(root=str(tmp_path)))

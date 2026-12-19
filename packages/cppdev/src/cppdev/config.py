@@ -175,9 +175,6 @@ class AffectedConfig(_Strict):
     # `max_result_bytes` (256 KiB) entirely: beyond this budget each failure keeps its
     # head and tail, and the script's own log has everything.
     max_failure_output_bytes: int = Field(default=196_608, ge=4096)
-    # Seconds between two progress notifications while the run goes on: Claude Code aborts
-    # a call silent for 30 min (quant-modeling#670), and a --pr run takes about an hour.
-    heartbeat_s: int = Field(default=60, ge=1)
 
 
 class CppdevConfig(_Strict):
@@ -187,6 +184,9 @@ class CppdevConfig(_Strict):
     bench: BenchConfig = Field(default_factory=BenchConfig)
     cuda: CudaConfig = Field(default_factory=CudaConfig)
     affected: AffectedConfig = Field(default_factory=AffectedConfig)
+    # Seconds between two progress notifications of a tool that may run for long: Claude Code
+    # aborts a call silent for 30 min (quant-modeling#670, issue #135).
+    heartbeat_s: int = Field(default=60, ge=1)
 
 
 def load_cppdev_config() -> CppdevConfig:

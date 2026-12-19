@@ -5,17 +5,19 @@ from typing import Any
 
 from cppdev.bench import run_bench as run_benchmark
 from cppdev.schemas import BenchRequest
+from mcp.server.mcpserver import Context
 
-from cppdev_mcp.tools.dispatch import dispatch, tuning
+from cppdev_mcp.tools.dispatch import dispatch_with_heartbeat, running, tuning
 
 
-def bench(
+async def bench(
     root: str,
     binary: str,
     preset: str,
     filter: str | None = None,
     reference_path: str | None = None,
     threshold_pct: float | None = None,
+    ctx: Context | None = None,
 ) -> dict[str, Any]:
     """Google Benchmark run vs. a reference. `threshold_pct` is a percentage, e.g. `10.0` = 10%;
     omitted, the server's default applies.
@@ -42,4 +44,4 @@ def bench(
         )
         return report.model_dump(mode="json")
 
-    return dispatch("cpp.bench", _run)
+    return await dispatch_with_heartbeat("cpp.bench", _run, ctx, describe=running(binary))

@@ -74,30 +74,42 @@ def dispatch(tool: str, run: Callable[[int], dict[str, Any]]) -> dict[str, Any]:
     return {"ok": True, "data": payload, "meta": {"truncated": truncated}}
 
 
+def running(what: str, note: str = "") -> Callable[[float], str]:
+    """The message of a heartbeat: `<what> running for 3 min 20 s<note>`."""
+
+    def _describe(elapsed_s: float) -> str:
+        minutes, seconds = divmod(int(elapsed_s), 60)
+        return f"{what} running for {minutes} min {seconds:02d} s{note}"
+
+    return _describe
+
+
 async def dispatch_with_heartbeat(
     tool: str,
     run: Callable[[int], dict[str, Any]],
     ctx: Context | None,
     *,
-    interval_s: float,
     describe: Callable[[float], str],
+    interval_s: float | None = None,
 ) -> dict[str, Any]:
-    """`dispatch` for runs longer than the client's idle limit (quant-modeling#670).
+    """`dispatch` for runs that can reach the client's idle limit (quant-modeling#670, #135).
 
     Claude Code aborts an MCP call that sends "no response or progress" for 30 minutes,
     whatever the server's own timeout; a `--pr` run of `cpp.affected` takes about an hour.
     The blocking run goes to a worker thread (as the SDK does for a sync tool) and, every
-    `interval_s`, a progress notification (`progress` = seconds elapsed, `describe(elapsed)`
-    as its message) tells the client the call is alive. Without a context, or when the
-    client sent no progress token, the SDK drops the notifications and this is `dispatch`.
+    `interval_s` (default: `heartbeat_s` of configs/cppdev.yaml), a progress notification
+    (`progress` = seconds elapsed, `describe(elapsed)` as its message) tells the client the
+    call is alive. Without a context, or when the client sent no progress token, the SDK
+    drops the notifications and this is `dispatch`.
     """
     started = perf_counter()
+    every_s = interval_s if interval_s is not None else tuning().heartbeat_s
 
     async def _heartbeat() -> None:
         if ctx is None:
             return
         while True:
-            await anyio.sleep(interval_s)
+            await anyio.sleep(every_s)
             elapsed = perf_counter() - started
             try:
                 await ctx.report_progress(elapsed, None, describe(elapsed))

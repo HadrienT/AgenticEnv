@@ -85,7 +85,8 @@ _DESCRIPTIONS: dict[str, str] = {
     ),
 }
 
-# Sync handlers, and async ones that report progress (cpp.affected, quant-modeling#670).
+# Sync handlers, and async ones that report progress: every tool that can run for the
+# client's 30-min idle limit (quant-modeling#670, issue #135).
 _HANDLERS: dict[str, Callable[..., Any]] = {
     "cpp.configure": build.configure,
     "cpp.build": build.build,

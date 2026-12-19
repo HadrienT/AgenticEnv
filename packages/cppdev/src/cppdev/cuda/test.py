@@ -11,7 +11,7 @@ from cppdev.outputs import fit_outputs, state_path
 from cppdev.schemas import TestRequest
 from cppdev.test import run_tests, write_failure_log
 
-_DEFAULT_TIMEOUT_S = 1800
+_DEFAULT_TIMEOUT_S = 7200
 
 # How the CUDA runtime, the driver API and the project's own checks say "no memory left".
 _OUT_OF_MEMORY_RE = re.compile(
