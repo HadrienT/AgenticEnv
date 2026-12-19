@@ -3,6 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from corelib.config import repo_root
+from qmharness.config import load_qmharness_config
 from qmharness.errors import CaseValidationError
 from qmharness.loader import (
     discover_case_files,
@@ -142,3 +144,26 @@ def test_a_provenance_block_is_accepted(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert [c.id for c in load_cases(discover_golden_files(tmp_path))] == ["a"]
+
+
+def test_the_shipped_slow_cases_have_a_budget_above_their_measured_time() -> None:
+    """137 s alone for case II, the slower one (AgenticEnv#114)."""
+    golden = repo_root() / load_qmharness_config().golden_dir
+    cases = {c.id: c for c in load_cases([golden / "production_heston.yaml"])}
+
+    asked = {name: c.timeout_s for name, c in cases.items() if c.timeout_s is not None}
+
+    assert asked == {
+        "prod_european-call_slv_andersen_case_i": 300.0,
+        "prod_european-call_slv_andersen_case_ii": 300.0,
+    }
+
+
+def test_a_timeout_must_be_positive(tmp_path: Path) -> None:
+    path = tmp_path / "bad.yaml"
+    path.write_text(
+        "- {id: a, family: golden, instrument: i, model: m, method: x, engine: e, timeout_s: 0}\n"
+    )
+
+    with pytest.raises(CaseValidationError):
+        load_cases([path])

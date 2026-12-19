@@ -222,3 +222,22 @@ def test_an_edit_of_the_pricing_python_reruns_the_harness(
 
     assert runs.calls == 2  # same module, but the pricing Python moved
     assert second.message == "qmharness quick: 1 pass, 0 fail, 0 warn"
+
+
+def test_a_timeout_is_not_called_a_wrong_price(
+    repo: Path, golden_dir: Path, tmp_path: Path
+) -> None:
+    """Issue #114: a case killed at its time budget returned no price at all."""
+    transcript = _transcript(tmp_path, repo / "src" / "engine.cpp")
+    only_slow = _report("pass", "fail")
+    only_slow.summary["timeout"] = 1
+    both = _report("fail", "fail")
+    both.summary["timeout"] = 1
+
+    slow = _hook(repo, golden_dir, transcript, _Runs(only_slow)).block_reason
+    (golden_dir / "cases.yaml").write_text("[] # another case set\n")
+    mixed = _hook(repo, golden_dir, transcript, _Runs(both)).block_reason
+
+    assert slow is not None and "1 fail (1 timed out: no price)" in slow
+    assert "no longer match" not in slow and "not a wrong price" in slow
+    assert mixed is not None and "no longer match" in mixed and "not a wrong price" in mixed

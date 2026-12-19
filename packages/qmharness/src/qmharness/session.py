@@ -7,7 +7,7 @@ from pathlib import Path
 
 from corelib.config import repo_root
 
-from qmharness.config import QmharnessConfig
+from qmharness.config import QmharnessConfig, load_scaled_timeout
 from qmharness.driver import (
     PRODUCTION_METHOD,
     SubprocessQuantModelingClient,
@@ -62,7 +62,8 @@ def run_build(
     golden_dir: str | None = None,
 ) -> RunReport:
     """The golden cases of this repo (production ones), plus the target repo's
-    literature corpus (quant-modeling WP 34) for the cases its Python API prices."""
+    literature corpus (quant-modeling WP 34) for the cases its Python API prices.
+    `timeout_s` bounds each call; a case's own `timeout_s` can raise it (issue #114)."""
     resolved_build_dir = root / (build_dir or config.build_dir)
     target = locate_build(root, config, build_dir)
     fingerprint = build_fingerprint(
@@ -77,7 +78,14 @@ def run_build(
         target.module_path, config.api, python=target.python, target_root=root
     )
     try:
-        report = run(cases, mode=mode, client=client, fingerprint=fingerprint, timeout_s=timeout_s)
+        report = run(
+            cases,
+            mode=mode,
+            client=client,
+            fingerprint=fingerprint,
+            timeout_s=timeout_s,
+            scale_timeout=lambda s: load_scaled_timeout(s, config.modes.standard_max_seconds),
+        )
     finally:
         client.close()
     if target.stale:

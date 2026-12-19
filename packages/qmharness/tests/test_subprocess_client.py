@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from qmharness.config import ApiEntry
 from qmharness.driver import SubprocessQuantModelingClient
-from qmharness.errors import CaseValidationError, EngineFailureError
+from qmharness.errors import CaseValidationError, EngineFailureError, EngineTimeoutError
 from qmharness.runner import run
 from qmharness.schemas import BuildFingerprint, CaseSpec
 
@@ -132,7 +132,7 @@ def test_unmapped_method_is_a_case_error(client: SubprocessQuantModelingClient) 
 def test_hang_is_killed_at_the_timeout_and_the_next_call_works(
     client: SubprocessQuantModelingClient,
 ) -> None:
-    with pytest.raises(EngineFailureError, match="timed out"):
+    with pytest.raises(EngineTimeoutError, match="timed out"):
         client.price(_case("hang"), timeout_s=0.5)
 
     assert client.price(_case("ok"), timeout_s=10).price == 1.0

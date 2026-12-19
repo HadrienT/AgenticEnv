@@ -26,6 +26,7 @@ class FakeQuantModelingClient:
 
     def __init__(self) -> None:
         self.price_calls: list[CaseSpec] = []
+        self.price_timeouts: list[float] = []
         self.greeks_calls: list[tuple[CaseSpec, tuple[str, ...]]] = []
         self.price_fn: Callable[[CaseSpec], EngineOutcome] = lambda case: EngineOutcome(price=0.0)
         self.greeks_fn: Callable[[CaseSpec, Sequence[str]], GreeksOutcome] = lambda case, which: (
@@ -35,6 +36,7 @@ class FakeQuantModelingClient:
 
     def price(self, case: CaseSpec, *, timeout_s: float) -> EngineOutcome:
         self.price_calls.append(case)
+        self.price_timeouts.append(timeout_s)
         return self.price_fn(case)
 
     def greeks(self, case: CaseSpec, which: Sequence[str], *, timeout_s: float) -> GreeksOutcome:

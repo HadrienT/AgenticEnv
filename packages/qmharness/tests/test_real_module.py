@@ -23,11 +23,10 @@ def _has_build() -> bool:
 
 pytestmark = pytest.mark.skipif(not _has_build(), reason="no quantmodeling build on this machine")
 
-# The full run's per-call timeout on an idle machine: above the slowest case run alone
-# (prod_european-call_slv_andersen_case_ii, 137 s; AgenticEnv#114). Under parallel builds
-# the slow cases need more (case_i timed out at 120 s at load ~33): it scales with the load
-# like the quick run's (quant-modeling #630), up to the standard mode's ceiling.
-_FULL_TIMEOUT_S = 180
+# The full run's per-call timeout on an idle machine. The two cases known to need more say so
+# themselves (`timeout_s` in production_heston.yaml; AgenticEnv#114). Both scale with the
+# load like the quick run's (quant-modeling #630), up to the standard mode's ceiling.
+_FULL_TIMEOUT_S = 120
 
 
 def test_full_run_passes_on_the_real_module() -> None:
@@ -35,8 +34,12 @@ def test_full_run_passes_on_the_real_module() -> None:
     timeout_s = load_scaled_timeout(_FULL_TIMEOUT_S, config.modes.standard_max_seconds)
     report = run_build(_ROOT, config=config, mode="full", timeout_s=timeout_s)
 
-    failures = [f"{r.case_id}: {r.message}" for r in report.results if r.verdict == "fail"]
-    assert failures == []
+    # Apart: a timeout says the machine or the case is slow, not that a price is wrong.
+    failed = [r for r in report.results if r.verdict == "fail"]
+    assert {
+        "wrong or refused": [f"{r.case_id}: {r.message}" for r in failed if r.cause != "timeout"],
+        "timed out": [f"{r.case_id}: {r.message}" for r in failed if r.cause == "timeout"],
+    } == {"wrong or refused": [], "timed out": []}
     # Only a case marked `known_issue` can warn, and none is marked today: a warning
     # means a flag went stale or a new one was added without updating this test.
     warned = [f"{r.case_id}: {r.message}" for r in report.results if r.verdict == "warn"]
@@ -69,4 +72,4 @@ def test_a_wrong_reference_value_is_detected(tmp_path: Path) -> None:
         golden_dir=str(tmp_path),
     )
 
-    assert report.summary == {"pass": 0, "fail": 1, "warn": 0}
+    assert report.summary == {"pass": 0, "fail": 1, "warn": 0, "timeout": 0}

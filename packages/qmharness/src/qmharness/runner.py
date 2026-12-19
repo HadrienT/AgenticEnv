@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import UTC, datetime
 from time import perf_counter
 
@@ -10,7 +11,7 @@ from corelib.ids import new_id
 
 from qmharness.checks import convergence, cross_engine, golden, greeks, invariants, statistics
 from qmharness.driver import QuantModelingClient
-from qmharness.errors import CaseValidationError, EngineFailureError
+from qmharness.errors import CaseValidationError, EngineFailureError, EngineTimeoutError
 from qmharness.schemas import (
     FAMILIES_BY_MODE,
     BuildFingerprint,
@@ -66,19 +67,32 @@ def run(
     client: QuantModelingClient,
     fingerprint: BuildFingerprint,
     timeout_s: float = 60.0,
+    scale_timeout: Callable[[float], float] = lambda seconds: seconds,
 ) -> RunReport:
+    """Runs the cases `mode` selects. `timeout_s` bounds each call to the module; a case
+    with a `timeout_s` of its own gets that one, put through `scale_timeout` (the machine's
+    load, read when the case starts), if it is longer."""
     started_at = datetime.now(UTC)
     families = FAMILIES_BY_MODE[mode]
     results: list[CaseResult] = []
     for case in cases:
         if case.family not in families or not runs_in(case.mode, mode):
             continue
+        budget_s = timeout_s
+        if case.timeout_s is not None:
+            budget_s = max(timeout_s, scale_timeout(case.timeout_s))
         t0 = perf_counter()
         try:
-            result = _run_case(case, client, timeout_s=timeout_s)
+            result = _run_case(case, client, timeout_s=budget_s)
+            if result.verdict == "fail":
+                result.cause = "check"
         except EngineFailureError as exc:
             result = CaseResult(
-                case_id=case.id, family=case.family, verdict="fail", message=exc.message
+                case_id=case.id,
+                family=case.family,
+                verdict="fail",
+                message=exc.message,
+                cause="timeout" if isinstance(exc, EngineTimeoutError) else "engine",
             )
         result.duration_ms = int((perf_counter() - t0) * 1000)
         results.append(_apply_known_issue(case, result))
@@ -87,6 +101,7 @@ def run(
         "pass": sum(1 for r in results if r.verdict == "pass"),
         "fail": sum(1 for r in results if r.verdict == "fail"),
         "warn": sum(1 for r in results if r.verdict == "warn"),
+        "timeout": sum(1 for r in results if r.verdict == "fail" and r.cause == "timeout"),
     }
     return RunReport(
         run_id=new_id(),

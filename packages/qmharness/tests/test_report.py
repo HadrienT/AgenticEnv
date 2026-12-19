@@ -44,6 +44,32 @@ def test_run_report_to_markdown_contains_summary_and_cases() -> None:
     assert "1 pass" in markdown or "pass" in markdown
 
 
+def test_a_timeout_is_not_shown_as_a_wrong_price() -> None:
+    now = datetime.now(UTC)
+    report = RunReport(
+        run_id="run-1",
+        mode="full",
+        started_at=now,
+        ended_at=now,
+        fingerprint=_fingerprint(),
+        results=[
+            CaseResult(
+                case_id="wrong", family="golden", verdict="fail", message="off", cause="check"
+            ),
+            CaseResult(
+                case_id="slow", family="golden", verdict="fail", message="t", cause="timeout"
+            ),
+        ],
+        summary={"pass": 0, "fail": 2, "warn": 0, "timeout": 1},
+    )
+
+    markdown = run_report_to_markdown(report)
+
+    assert "0 pass, 2 fail (1 timed out: no price), 0 warn" in markdown
+    assert "| slow | golden | fail (timeout) | t |" in markdown
+    assert "| wrong | golden | fail | off |" in markdown
+
+
 def test_comparison_report_to_markdown_shows_refusal() -> None:
     report = ComparisonReport(comparable=False, refusal_reason="builds differ on: compiler")
     markdown = comparison_report_to_markdown(report)

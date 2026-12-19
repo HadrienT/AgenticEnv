@@ -34,6 +34,7 @@ from qmharness.config import QmharnessConfig
 from qmharness.driver import newest_source_mtime
 from qmharness.errors import ModuleFingerprintError
 from qmharness.loader import discover_case_files
+from qmharness.report import summary_line
 from qmharness.schemas import RunReport
 from qmharness.session import locate_build, stale_warning
 
@@ -143,11 +144,21 @@ def _newest_mtime(root: Path, dirs: Iterable[str]) -> float:
     return newest
 
 
-def _summary_line(summary: dict[str, int]) -> str:
-    return (
-        f"{summary.get('pass', 0)} pass, {summary.get('fail', 0)} fail, "
-        f"{summary.get('warn', 0)} warn"
-    )
+def _failure_text(state: HookState) -> str:
+    """What the failures mean: a case that timed out has no price to be wrong."""
+    wrong = len(state.failures) - state.summary.get("timeout", 0)
+    parts = []
+    if wrong > 0:
+        parts.append(
+            "These prices no longer match their reference (a published value or a formula "
+            "from the literature, see each case's `source`)"
+        )
+    if wrong < len(state.failures):
+        parts.append(
+            "A case that timed out returned no price: it is not a wrong price, but a slower "
+            "one or a loaded machine (compare its time alone, before and after the change)"
+        )
+    return ". ".join(parts)
 
 
 def run_stop_hook(
@@ -207,7 +218,7 @@ def run_stop_hook(
             f"{r.case_id}: {r.message}" for r in report.results if r.verdict == "fail"
         ]
         _save_state(path, state)
-    summary = _summary_line(state.summary)
+    summary = summary_line(state.summary)
     if not state.failures:
         return HookOutcome(message=f"qmharness quick: {summary}")
     listed = "\n".join(f"- {f}" for f in state.failures[:_MAX_LISTED_FAILURES])
@@ -218,9 +229,8 @@ def run_stop_hook(
         return HookOutcome(message=f"qmharness quick: {summary}; still failing:\n{listed}")
     return HookOutcome(
         block_reason=(
-            f"qmharness quick mode on the rebuilt module: {summary}. These prices no longer "
-            "match their reference (a published value or a formula from the literature, "
-            f"see each case's `source`):\n{listed}\n"
+            f"qmharness quick mode on the rebuilt module: {summary}. "
+            f"{_failure_text(state)}:\n{listed}\n"
             "Find the cause before ending the turn. If the change of price is intended, "
             "explain why to the user; never edit a reference value or a tolerance without "
             "the maintainer's approval (WP09 §3.1)."
