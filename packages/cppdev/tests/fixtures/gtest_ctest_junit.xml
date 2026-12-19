@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="12"
+	failures="12"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-12-19T01:25:08"
+	>
+	<testcase name="Shapes.EqOneLiteral" classname="Shapes.EqOneLiteral" time="0.0208422" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.EqOneLiteral
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.EqOneLiteral
+shapes_test.cpp:6: Failure
+Expected equality of these values:
+  capped
+    Which is: 8
+  0
+a library script's adjoint passes 128 registers again
+
+[  FAILED  ] Shapes.EqOneLiteral (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.EqOneLiteral
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.EqTwoVariables" classname="Shapes.EqTwoVariables" time="0.0163615" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.EqTwoVariables
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.EqTwoVariables
+shapes_test.cpp:7: Failure
+Expected equality of these values:
+  a
+    Which is: 1
+  b
+    Which is: 2
+
+[  FAILED  ] Shapes.EqTwoVariables (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.EqTwoVariables
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.EqStrings" classname="Shapes.EqStrings" time="0.0115151" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.EqStrings
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.EqStrings
+shapes_test.cpp:8: Failure
+Expected equality of these values:
+  s
+    Which is: "one\ntwo\n"
+  "one\nthree\n"
+With diff:
+@@ -1,2 +1,2 @@
+ one
+-two\n
++three\n
+
+the texts differ
+
+[  FAILED  ] Shapes.EqStrings (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.EqStrings
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.Near" classname="Shapes.Near" time="0.022666" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.Near
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.Near
+shapes_test.cpp:9: Failure
+The difference between p and r is 1.5, which exceeds 0.1, where
+p evaluates to 5.5,
+r evaluates to 4, and
+0.1 evaluates to 0.10000000000000001.
+seed 42
+
+[  FAILED  ] Shapes.Near (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.Near
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.DoubleEq" classname="Shapes.DoubleEq" time="0.0165234" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.DoubleEq
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.DoubleEq
+shapes_test.cpp:10: Failure
+Expected equality of these values:
+  p
+    Which is: 0.30000000000000004
+  0.31
+
+[  FAILED  ] Shapes.DoubleEq (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.DoubleEq
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.Less" classname="Shapes.Less" time="0.0112988" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.Less
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.Less
+shapes_test.cpp:11: Failure
+Expected: (gap) &lt; (3.0), actual: 5 vs 3
+gap too wide
+
+[  FAILED  ] Shapes.Less (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.Less
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.True" classname="Shapes.True" time="0.0242831" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.True
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.True
+shapes_test.cpp:12: Failure
+Value of: ok
+  Actual: false
+Expected: true
+not ok
+
+[  FAILED  ] Shapes.True (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.True
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.Throws" classname="Shapes.Throws" time="0.0176624" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.Throws
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.Throws
+shapes_test.cpp:13: Failure
+Expected: (void)0 throws an exception of type std::runtime_error.
+  Actual: it throws nothing.
+
+[  FAILED  ] Shapes.Throws (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.Throws
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.AddFailure" classname="Shapes.AddFailure" time="0.0124194" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.AddFailure
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.AddFailure
+shapes_test.cpp:14: Failure
+Failed
+explicit message
+
+[  FAILED  ] Shapes.AddFailure (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.AddFailure
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.Uncaught" classname="Shapes.Uncaught" time="0.0190479" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.Uncaught
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.Uncaught
+unknown file: Failure
+C++ exception with description "bad grid" thrown in the test body.
+
+[  FAILED  ] Shapes.Uncaught (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.Uncaught
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.Several" classname="Shapes.Several" time="0.0116887" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.Several
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.Several
+shapes_test.cpp:16: Failure
+Expected equality of these values:
+  v
+    Which is: { 1, 2 }
+  w
+    Which is: { 1, 3 }
+
+shapes_test.cpp:16: Failure
+Expected: (1) &gt;= (2), actual: 1 vs 2
+
+shapes_test.cpp:16: Failure
+Expected: (3) != (3), actual: 3 vs 3
+Google Test trace:
+shapes_test.cpp:16: case 7
+
+[  FAILED  ] Shapes.Several (0 ms)
+[----------] 1 test from Shapes (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Shapes.Several
+
+ 1 FAILED TEST
+</system-out>
+	</testcase>
+	<testcase name="Shapes.Aborts" classname="Shapes.Aborts" time="0.0101983" status="fail">
+		<failure message="Subprocess aborted"/>
+		<properties/>
+		<system-out>Running main() from /vcpkg/buildtrees/gtest/src/v1.18.0-e6987f02b9.clean/googletest/src/gtest_main.cc
+Note: Google Test filter = Shapes.Aborts
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Shapes
+[ RUN      ] Shapes.Aborts
+</system-out>
+	</testcase>
+</testsuite>

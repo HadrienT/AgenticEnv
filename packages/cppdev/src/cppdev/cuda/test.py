@@ -8,8 +8,8 @@ from pathlib import Path
 from cppdev.cuda.gpu import gpu_lock, require_gpus
 from cppdev.cuda.schemas import CudaTestFailure, CudaTestReport
 from cppdev.outputs import fit_outputs, state_path
-from cppdev.schemas import TestReport, TestRequest
-from cppdev.test import run_tests
+from cppdev.schemas import TestRequest
+from cppdev.test import run_tests, write_failure_log
 
 _DEFAULT_TIMEOUT_S = 1800
 
@@ -17,16 +17,6 @@ _DEFAULT_TIMEOUT_S = 1800
 _OUT_OF_MEMORY_RE = re.compile(
     r"out of memory|cudaErrorMemoryAllocation|CUDA_ERROR_OUT_OF_MEMORY", re.IGNORECASE
 )
-
-
-def _write_log(path: Path, report: TestReport) -> None:
-    sections = [
-        f"===== {name} ({status})\n{report.failure_outputs.get(name, '')}"
-        for name, status in (
-            (c.name, c.status) for c in report.cases if c.status in ("failed", "crashed")
-        )
-    ]
-    path.write_text("\n".join(sections), encoding="utf-8")
 
 
 def run_gpu_tests(
@@ -65,7 +55,7 @@ def run_gpu_tests(
     log_path: Path | None = None
     if failed_cases:
         log_path = state_path(build_dir, state_dir, "logs", "cuda-test", ".log")
-        _write_log(log_path, report)
+        write_failure_log(log_path, report)
     outputs = [report.failure_outputs.get(c.name, "") for c in failed_cases]
     failures = [
         CudaTestFailure(

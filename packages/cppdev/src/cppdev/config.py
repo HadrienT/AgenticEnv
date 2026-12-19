@@ -50,6 +50,11 @@ class TestConfig(_Strict):
     # Tests carrying one of these labels always run with `-j1`, whatever the caller asks:
     # quant-modeling's `gpu` tests share two cards with `llama-server`.
     serial_labels: list[LabelName] = Field(default_factory=list)
+    # Inline output of the failed tests, all together, and tests listed by name: the MCP
+    # server drops a result over its `max_result_bytes` (256 KiB) entirely. The log file the
+    # report names has every failure whole.
+    max_failure_output_bytes: int = Field(default=131_072, ge=1024)
+    max_listed_cases: int = Field(default=200, ge=1)
 
 
 class BenchConfig(_Strict):

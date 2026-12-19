@@ -96,17 +96,29 @@ class BuildReport(BaseModel):
 
 
 class AssertionFailure(BaseModel):
-    """A parsed gtest assertion failure, e.g. `ASSERT_NEAR(expected, actual, tolerance)`."""
+    """A test's first failed gtest assertion. `expected` and `actual` are the macro's two
+    arguments in order, `ASSERT_NEAR(expected, actual, tolerance)`: gtest does not say which
+    is the reference, and `message` names their expressions."""
 
+    # ASSERT_EQ, ASSERT_NEAR, ASSERT_LT..., also for the EXPECT_ twin (gtest prints the same
+    # text); FAIL, EXCEPTION, crash, timeout, or unknown.
     kind: str
     message: str
     expected: str | None = None
     actual: str | None = None
     tolerance: float | None = None
     delta: float | None = None
+    # `file:line` as gtest prints it.
+    location: str | None = None
+    # The text streamed into the assertion (`<< "..."`).
+    user_message: str | None = None
+    # Assertions of the same test that failed after this one.
+    more_failures: int = 0
 
 
 class TestCaseResult(BaseModel):
+    __test__ = False  # not a pytest test class
+
     name: str
     status: TestStatus
     duration_ms: int
@@ -154,6 +166,8 @@ class TestReport(BaseModel):
     cases: list[TestCaseResult] = Field(default_factory=list)
     # Whole output of each failed or crashed test, when the caller asked for it.
     failure_outputs: dict[str, str] = Field(default_factory=dict)
+    # The same outputs, never cut, in a file under the build tree (`fit_report`).
+    log_path: str | None = None
     # Why `ok` is false when no test failed: the selection matched no test.
     note: str | None = None
 

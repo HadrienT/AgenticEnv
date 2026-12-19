@@ -25,6 +25,10 @@ test:
   # GPU tests share the two V100s with llama-server.
   serial_labels:
     - gpu
+  # Both keep cpp.test's result under the MCP server's 256 KiB cap (quant-modeling's suite
+  # has ~1,900 tests); every failure is whole in <build dir>/cppdev/logs/.
+  max_failure_output_bytes: 131072
+  max_listed_cases: 200        # the failed tests first
 
 bench:
   gpu_busy_threshold_pct: 5.0  # above this, bench results are flagged llama_server_busy

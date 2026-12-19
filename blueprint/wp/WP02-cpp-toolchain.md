@@ -139,6 +139,14 @@ The `cuda.*` tools (quant-modeling's GPU backend, issue #99) are described in §
 **Même traitement pour les tests** : un `ASSERT_NEAR` qui échoue doit remonter
 `{test, expected, actual, tolerance, delta}` structuré, pas 40 lignes de sortie gtest.
 
+As implemented (issue #105): ctest's JUnit only says "Failed", so `cppdev/gtest_output.py` reads
+the assertion in the test's own output: equality, comparison, near, boolean, exception and
+`FAIL()` shapes, with `location` (`file:line`), `user_message` (the text streamed into the
+assertion) and `more_failures`. A test killed by a signal counts as `crashed`. `cpp.test` also
+returns each failed test's output (`failure_outputs`) within `test.max_failure_output_bytes`,
+whole in `log_path`; past `test.max_listed_cases` tests, `cases` keeps the failed ones first.
+Both bounds keep the result under the server's `max_result_bytes`, beyond which it is dropped.
+
 ---
 
 ## 5. Build : règles
