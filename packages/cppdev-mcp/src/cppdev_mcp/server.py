@@ -30,9 +30,9 @@ _DESCRIPTIONS: dict[str, str] = {
     ),
     "cpp.test": (
         "Run ctest on a configured build at low priority with bounded parallelism; tests with "
-        "a serial label (e.g. gpu) always run one at a time. Returns counts and parsed failures "
-        "from JUnit; ok is false when the selection matches no test. Omit preset and "
-        "build_dir to use the project's main tree."
+        "a serial label (e.g. gpu) always run one at a time. Returns counts, each failed "
+        "test's assertion (values, location, message) and output; ok is false when the "
+        "selection matches no test. Omit preset and build_dir to use the project's main tree."
     ),
     "cpp.targets": (
         "List CMake presets, the project's build targets (executables, libraries, custom "
@@ -85,7 +85,8 @@ _DESCRIPTIONS: dict[str, str] = {
     ),
 }
 
-# Sync handlers, and async ones that report progress (cpp.affected, quant-modeling#670).
+# Sync handlers, and async ones that report progress: every tool that can run for the
+# client's 30-min idle limit (quant-modeling#670, issue #135).
 _HANDLERS: dict[str, Callable[..., Any]] = {
     "cpp.configure": build.configure,
     "cpp.build": build.build,

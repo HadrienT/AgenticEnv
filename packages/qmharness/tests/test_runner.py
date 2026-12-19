@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+from qmharness.errors import EngineFailureError, EngineTimeoutError
 from qmharness.runner import run
 from qmharness.schemas import BuildFingerprint, CaseSpec, EngineOutcome
 
@@ -70,7 +72,7 @@ def test_run_aggregates_pass_fail_counts(fake_client) -> None:
         ),
     ]
     report = run(cases, mode="quick", client=fake_client, fingerprint=_fingerprint())
-    assert report.summary == {"pass": 1, "fail": 1, "warn": 0}
+    assert report.summary == {"pass": 1, "fail": 1, "warn": 0, "timeout": 0}
 
 
 def test_run_sets_duration_and_fingerprint(fake_client) -> None:
@@ -115,7 +117,7 @@ def test_a_known_issue_turns_its_failure_into_a_warning_that_names_it(fake_clien
 
     assert [r.verdict for r in report.results] == ["warn", "fail"]
     assert report.results[0].message.startswith("known issue https://example.test/410: price 2")
-    assert report.summary == {"pass": 0, "fail": 1, "warn": 1}
+    assert report.summary == {"pass": 0, "fail": 1, "warn": 1, "timeout": 0}
 
 
 def test_a_known_issue_that_passes_asks_for_its_marker_to_go(fake_client) -> None:
@@ -142,3 +144,57 @@ def test_a_standard_case_waits_for_standard_mode(fake_client) -> None:
 
     assert [r.case_id for r in quick.results] == ["fast"]
     assert [r.case_id for r in standard.results] == ["fast", "slow"]
+
+
+def test_a_timeout_a_crash_and_a_wrong_price_are_told_apart(fake_client) -> None:
+    """Issue #114: both counted as one kind of failure."""
+
+    def price(case: CaseSpec) -> EngineOutcome:
+        if case.id == "slow":
+            raise EngineTimeoutError("quantmodeling call timed out after 120s", details={})
+        if case.id == "crash":
+            raise EngineFailureError("quantmodeling crashed (exit code -11)", details={})
+        return EngineOutcome(price=2.0 if case.id == "wrong" else 1.0)
+
+    fake_client.price_fn = price
+    cases = [_golden(name, None) for name in ("ok", "wrong", "slow", "crash")]
+
+    report = run(cases, mode="quick", client=fake_client, fingerprint=_fingerprint())
+
+    assert [(r.verdict, r.cause) for r in report.results] == [
+        ("pass", None),
+        ("fail", "check"),
+        ("fail", "timeout"),
+        ("fail", "engine"),
+    ]
+    assert report.summary == {"pass": 1, "fail": 3, "warn": 0, "timeout": 1}
+
+
+@pytest.mark.parametrize(
+    ("case_timeout_s", "run_timeout_s", "load_factor", "budget_s"),
+    [
+        (None, 120.0, 2.0, 120.0),  # the run's own, which its caller already scaled
+        (300.0, 120.0, 1.0, 300.0),
+        (300.0, 120.0, 2.0, 600.0),  # the case's grows with the load
+        (300.0, 1800.0, 1.0, 1800.0),  # never lowers a run's (the MCP tool's)
+    ],
+)
+def test_a_case_can_ask_for_more_time_than_the_run_gives(
+    fake_client,
+    case_timeout_s: float | None,
+    run_timeout_s: float,
+    load_factor: float,
+    budget_s: float,
+) -> None:
+    case = _golden("slow", None).model_copy(update={"timeout_s": case_timeout_s})
+
+    run(
+        [case],
+        mode="quick",
+        client=fake_client,
+        fingerprint=_fingerprint(),
+        timeout_s=run_timeout_s,
+        scale_timeout=lambda seconds: seconds * load_factor,
+    )
+
+    assert fake_client.price_timeouts == [budget_s]

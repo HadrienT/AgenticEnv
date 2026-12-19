@@ -23,5 +23,10 @@ class EngineFailureError(DependencyError):
     """The module crashed, hung or refused a call. Fails the case, not the whole run."""
 
 
+class EngineTimeoutError(EngineFailureError):
+    """The call was killed at its time budget: no price came back, so nothing says the
+    price is wrong."""
+
+
 class ExternalOracleUnavailableError(ConfigError):
     """The optional external oracle (e.g. QuantLib) is not installed; test-only dependency."""

@@ -9,7 +9,13 @@ from typing import Any
 
 import pytest
 from cppdev.config import CppdevConfig
-from cppdev.schemas import BuildReport, DiagnosticsReport, DiagnosticsSummary, TestReport
+from cppdev.schemas import (
+    BuildReport,
+    DiagnosticsReport,
+    DiagnosticsSummary,
+    TestCaseResult,
+    TestReport,
+)
 from cppdev_mcp.schemas import McpServerConfig
 from cppdev_mcp.server import build_server
 from cppdev_mcp.tools import build as build_tool
@@ -85,6 +91,27 @@ def test_cpp_test_resolves_build_cuda_and_passes_the_ctest_settings(
     assert seen["max_jobs"] == 24
     assert seen["serial_labels"] == ["gpu"]
     assert seen["niceness"] == 15
+    assert seen["failure_output"] is True
+
+
+def test_cpp_test_returns_the_failed_tests_output(
+    project: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Issue #105: `failure_outputs` was empty."""
+    case = TestCaseResult(name="GpuRisksTest.Slv", status="failed", duration_ms=1)
+
+    def fake_run(request: Any, **kwargs: Any) -> TestReport:
+        return TestReport(
+            ok=False, total=1, passed=0, failed=1, skipped=0, crashed=0, duration_ms=0,
+            cases=[case], failure_outputs={case.name: "Which is: 8"},
+        )  # fmt: skip
+
+    monkeypatch.setattr(test_tool, "run_ctest", fake_run)
+
+    data = test_tool.test(root=str(project))["data"]
+
+    assert data["failure_outputs"] == {"GpuRisksTest.Slv": "Which is: 8"}
+    assert Path(data["log_path"]).is_relative_to(project / "build-cuda" / "cppdev" / "logs")
 
 
 def test_preset_and_build_dir_are_optional_in_the_tool_schemas() -> None:

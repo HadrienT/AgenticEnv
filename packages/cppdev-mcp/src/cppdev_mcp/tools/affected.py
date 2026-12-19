@@ -10,7 +10,7 @@ from cppdev.affected import guess_build_dir, run_affected
 from cppdev.build import bounded_jobs
 from mcp.server.mcpserver import Context
 
-from cppdev_mcp.tools.dispatch import dispatch_with_heartbeat, tuning
+from cppdev_mcp.tools.dispatch import dispatch_with_heartbeat, running, tuning
 
 
 async def affected(
@@ -61,15 +61,9 @@ async def affected(
         return report.model_dump(mode="json", exclude_defaults=True)
 
     log = guess_build_dir(Path(root), build_dir) / "test-runs" / "latest.log"
-
-    def _describe(elapsed_s: float) -> str:
-        minutes, seconds = divmod(int(elapsed_s), 60)
-        return f"test_affected.py running for {minutes} min {seconds:02d} s; full log: {log}"
-
     return await dispatch_with_heartbeat(
         "cpp.affected",
         _run,
         ctx,
-        interval_s=tuning().affected.heartbeat_s,
-        describe=_describe,
+        describe=running("test_affected.py", f"; full log: {log}"),
     )

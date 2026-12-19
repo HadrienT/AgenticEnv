@@ -335,7 +335,7 @@ host hors `/workspace`.
 | `llama-server` indisponible | OpenHands échoue explicitement. Aucun fallback vers une API distante. |
 | PostgreSQL indisponible | Les serveurs MCP renvoient `DEPENDENCY_ERROR` `retryable=true`. `quantlab` continue de fonctionner (il ne dépend pas de la base pour calculer ; seule la persistance du `run` échoue → WARNING). |
 | Reranker indisponible | Retrieval dégradé documenté : résultat fusionné + `warnings`. |
-| Embedder indisponible | `kb.search` échoue en `DEPENDENCY_ERROR`. Pas de recherche lexicale seule en remplacement silencieux. |
+| Embedder unavailable | A `hybrid` `kb.search` answers by lexical search alone and says so: `warnings`, `meta.strategy_used = lexical`, `meta.degraded` (#131). A `vector` search fails with `DEPENDENCY_ERROR`. Never a silent replacement. |
 | Timeout d'outil | `TIMEOUT` `retryable=true`, l'exécution sous-jacente est annulée. |
 | Non-convergence numérique | `NUMERICAL_ERROR` `retryable=false`, avec diagnostics. **Jamais** un prix renvoyé sans convergence. |
 | Dépassement de limite d'itérations | OpenHands arrête la tâche en `FAILED`, l'état est persisté. |

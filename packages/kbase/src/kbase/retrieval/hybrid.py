@@ -1,11 +1,17 @@
 """`HybridRetriever`: the sole public entry point for WP05 (blueprint 03-INTERFACES.md
 §3.5, 05-SEQUENCES.md §9). Orchestrates filters -> vector/lexical search -> RRF fusion
 -> provenance -> optional reranking -> `kb.retrieval_logs`.
+
+A model server that is down degrades a hybrid search, never silently: without the
+embedder it is lexical only, without the reranker the fused order stands, and the result
+carries a warning, `strategy_used` and `degraded` (issue #131).
 """
 
 from __future__ import annotations
 
 import time
+from collections.abc import Sequence
+from typing import Literal
 
 from corelib.db import session_scope
 from corelib.errors import DependencyError
@@ -87,18 +93,35 @@ class HybridRetriever:
         correlation_id = new_id()
         predicate_sql, predicate_params = to_sql_predicate(query.filters)
         warnings: list[str] = []
+        degraded: list[Literal["embedder", "reranker"]] = []
+        strategy: Literal["hybrid", "vector", "lexical"] = query.strategy
 
         with session_scope() as session:
             vector_hits: list[fusion.RankedHit] = []
             lexical_hits: list[fusion.RankedHit] = []
 
-            if query.strategy in ("hybrid", "vector"):
+            embedding: Sequence[float] | None = None
+            if strategy != "lexical":
                 try:
                     embedding = self._embedder.embed_query(query.text)
                 except Exception as exc:
-                    raise DependencyError(
-                        f"embedder unavailable: {exc}", details={"strategy": query.strategy}
-                    ) from exc
+                    if strategy == "vector":
+                        # The caller asked for meaning only: exact words are another
+                        # question, so it is told, not served something else.
+                        raise DependencyError(
+                            f"embedder unavailable: {exc}; strategy 'lexical' does not need it",
+                            details={"strategy": strategy},
+                        ) from exc
+                    # `hybrid` keeps its other half, and the result says so (issue #131).
+                    logger.warning("embedder %s unavailable: %s", self._embedder.model_name, exc)
+                    warnings.append(
+                        f"embedder unavailable ({exc}): LEXICAL SEARCH ONLY, not hybrid; "
+                        "passages that use other words than the query are missed"
+                    )
+                    degraded.append("embedder")
+                    strategy = "lexical"
+
+            if embedding is not None:
                 if self._hnsw_ef_search:
                     # SET cannot take a bind parameter; the value is a validated int.
                     session.execute(text(f"SET LOCAL hnsw.ef_search = {int(self._hnsw_ef_search)}"))
@@ -116,7 +139,7 @@ class HybridRetriever:
                     candidates_n=self._candidates_vector,
                 )
 
-            if query.strategy in ("hybrid", "lexical"):
+            if strategy != "vector":
                 # `paragraph 21.4 of MAR` -> `MAR21.4`, the token regulatory chunks carry.
                 lexical_text = normalize_paragraph_refs(query.text)
                 lexical_hits = lexical.search(
@@ -143,9 +166,9 @@ class HybridRetriever:
                         if hit.chunk_id not in seen
                     ][: self._candidates_lexical - len(lexical_hits)]
 
-            if query.strategy == "hybrid":
+            if strategy == "hybrid":
                 fused = fusion.reciprocal_rank_fusion(vector_hits, lexical_hits, rrf_k=self._rrf_k)
-            elif query.strategy == "vector":
+            elif strategy == "vector":
                 fused = fusion.rank_single_branch(vector_hits, "vector")
             else:
                 fused = fusion.rank_single_branch(lexical_hits, "lexical")
@@ -187,14 +210,16 @@ class HybridRetriever:
                 retrieved = self._reranker.rerank(query.text, retrieved, top_k=len(retrieved))
             except Exception as exc:
                 logger.warning("reranker %s unavailable: %s", self._reranker.model_name, exc)
-                warnings.append(f"reranker unavailable ({exc}); returning fused ranking")
+                warnings.append(f"reranker unavailable ({exc}); returning the {strategy} ranking")
+                degraded.append("reranker")
         retrieved = self._diversify(retrieved, query.k)
 
         result = RetrievalResult(
             query=query,
             chunks=retrieved,
             total_candidates=len(ranked_ids),
-            strategy_used=query.strategy,
+            strategy_used=strategy,
+            degraded=degraded,
             latency_ms=int((time.monotonic() - started) * 1000),
             correlation_id=correlation_id,
             warnings=warnings,

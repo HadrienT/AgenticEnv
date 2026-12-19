@@ -282,6 +282,13 @@ target's (they are terms, not prices); prices come from:
 | Europeans, digital, down-and-in put, up-and-out call, floating lookback, under BS, local vol, Heston (xi = 1e-3) and SLV | Black-Scholes closed forms (Hull); for what is observed at the contract's closes, a backward quadrature of the exact Black-Scholes density between those dates (`benchmarks/golden/tools/production_references.py`), checked against the continuous formulas and the Broadie-Glasserman-Kou correction |
 | American put (weekly exercise, LSM) | Longstaff & Schwartz (2001), Table 1, as the Bermudan on the contract's 52 dates by the same quadrature, with the paper's measured LSM gap as tolerance |
 
+A case slower than the run's per-call timeout carries its own `timeout_s` (seconds for one
+call on an idle machine), with its measured cost in a comment: Andersen's two SLV cases, 300 s
+each (issue #114). It only raises the run's timeout, and grows with the machine's load up to
+`modes.standard_max_seconds`. A result's `cause` says why it failed: `check` (a wrong price, a
+broken invariant), `timeout` (no price within the budget) or `engine` (a crash, a refused
+call); the summary counts the timeouts among the failures (`summary.timeout`).
+
 `tolerance.std_errors` adds that many of the engine's standard errors to `abs`;
 `family_params.maturity_years` fails a case whose rendered dates moved ("the
 contract changed") rather than reporting a price move. Slow cases carry

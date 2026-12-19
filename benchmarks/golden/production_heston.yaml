@@ -24,9 +24,11 @@
   source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 13.08467014 at T=10; the contract's maturity is 10.010959 (dates rolled to business days, leap days)"
   tags: [production, heston, european, call, heston-literature]
 
+# Cost: not timed alone; the whole file takes 252 s on two V100s (AgenticEnv#114).
 - id: prod_european-call_slv_andersen_case_i
   family: golden
   mode: standard
+  timeout_s: 300
   instrument: european-call
   model: slv
   method: production
@@ -60,9 +62,11 @@
   source: "Choi & Kwok (2023), arXiv 2301.02800, Table 1 (kbase): exact Heston calls of the cases of Andersen (2008), Broadie & Kaya (2006) and Lewis (2019); the closed form of Andersen (2008), Proposition 3, at the contract's own maturity; published 16.64922292 at T=15; the contract's maturity is 15.016438 (dates rolled to business days, leap days)"
   tags: [production, heston, european, call, heston-literature]
 
+# Cost: 137 s alone, on two V100s (AgenticEnv#114).
 - id: prod_european-call_slv_andersen_case_ii
   family: golden
   mode: standard
+  timeout_s: 300
   instrument: european-call
   model: slv
   method: production

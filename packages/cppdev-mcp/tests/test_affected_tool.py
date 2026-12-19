@@ -5,6 +5,7 @@ progress notifications that keep the client from giving up on it (quant-modeling
 from __future__ import annotations
 
 import asyncio
+import inspect
 import time
 from pathlib import Path
 from typing import Any
@@ -15,8 +16,9 @@ from corelib.config import repo_root
 from corelib.errors import TimeoutError_
 from cppdev.config import CppdevConfig
 from cppdev.schemas import AffectedReport
+from cppdev_mcp.policy import resolve_timeout_s
 from cppdev_mcp.schemas import McpServerConfig
-from cppdev_mcp.server import build_server
+from cppdev_mcp.server import _HANDLERS, build_server
 from cppdev_mcp.tools import affected as affected_tool
 from cppdev_mcp.tools import dispatch as dispatch_mod
 from mcp.server.mcpserver.exceptions import ToolError
@@ -81,9 +83,27 @@ def test_the_tool_is_served_with_root_as_its_only_required_argument() -> None:
     assert "ctx" not in schema["properties"]  # the SDK injects the context
 
 
+_CLIENT_IDLE_LIMIT_S = 1800  # Claude Code aborts a call silent for that long (quant-modeling#670)
+
+
 def test_the_heartbeat_comes_well_inside_the_clients_idle_limit() -> None:
-    # Claude Code aborts a call silent for 1800 s (quant-modeling#670).
-    assert dispatch_mod.tuning().affected.heartbeat_s <= 300
+    assert dispatch_mod.tuning().heartbeat_s <= _CLIENT_IDLE_LIMIT_S / 6
+
+
+def test_every_tool_that_can_reach_the_idle_limit_reports_progress() -> None:
+    """Issue #135: cuda.test had the limit itself as its timeout, and no progress."""
+    config = _load("configs/mcp/cppdev.yaml", McpServerConfig)
+    lock_wait_s = dispatch_mod.tuning().cuda.lock_wait_s  # waited before the run's own timeout
+
+    silent = [
+        tool
+        for tool in config.tools_allowlist
+        if resolve_timeout_s(config, tool) + (lock_wait_s if tool.startswith("cuda.") else 0)
+        >= _CLIENT_IDLE_LIMIT_S
+        and "ctx" not in inspect.signature(_HANDLERS[tool]).parameters
+    ]
+
+    assert silent == []
 
 
 class _Ctx:

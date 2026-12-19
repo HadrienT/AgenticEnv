@@ -17,6 +17,9 @@ from pydantic import BaseModel, Field
 CheckFamily = Literal["golden", "cross_engine", "invariants", "convergence", "statistics", "greeks"]
 RunMode = Literal["quick", "standard", "full"]
 Verdict = Literal["pass", "fail", "warn"]
+# Why a case did not pass: the check itself (a wrong price, a broken invariant), no price
+# within the time budget, or a module that crashed or refused the call.
+FailureCause = Literal["check", "timeout", "engine"]
 
 # WP09 §4: quick must stay cheap enough that an agent runs it without hesitating.
 FAMILIES_BY_MODE: dict[RunMode, tuple[CheckFamily, ...]] = {
@@ -52,6 +55,10 @@ class CaseSpec(BaseModel):
     # The cheapest mode that runs it: a slow case (a production price under every
     # model) is in `standard`, so that `quick` stays fast enough for every turn.
     mode: RunMode = "quick"
+    # Seconds one call of this case may take on an idle machine, when that is more than the
+    # run's own per-call timeout; the run scales it with the load. It only ever raises the
+    # run's timeout. Say next to it what was measured (issue #114).
+    timeout_s: float | None = Field(default=None, gt=0)
     tags: list[str] = Field(default_factory=list)
     family_params: dict[str, Any] = Field(default_factory=dict)
 
@@ -88,6 +95,9 @@ class CaseResult(BaseModel):
     family: CheckFamily
     verdict: Verdict
     message: str
+    # Set when the case failed, or would have without its `known_issue`. Not stored in
+    # `eval.*`: None on a run read back from there, whose message still says it.
+    cause: FailureCause | None = None
     observed: dict[str, float] = Field(default_factory=dict)
     expected: dict[str, float] | None = None
     diff_abs: float | None = None
@@ -102,6 +112,7 @@ class RunReport(BaseModel):
     ended_at: datetime
     fingerprint: BuildFingerprint
     results: list[CaseResult] = Field(default_factory=list)
+    # Counts by verdict, plus `timeout`: how many of the `fail` are timeouts, not prices.
     summary: dict[str, int] = Field(default_factory=dict)
     # What makes the run less meaningful than it looks, e.g. a module older than the
     # sources it was built from.

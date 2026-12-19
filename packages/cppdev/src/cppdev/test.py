@@ -13,6 +13,8 @@ from corelib.errors import TimeoutError_
 
 from cppdev.build import bounded_jobs
 from cppdev.errors import ToolMissingError
+from cppdev.gtest_output import parse_assertion, parse_output
+from cppdev.outputs import fit_outputs, state_path
 from cppdev.project import require_configured
 from cppdev.runner import run_command
 from cppdev.schemas import (
@@ -27,44 +29,26 @@ from cppdev.schemas import (
 _DEFAULT_TIMEOUT_S = 900
 _PRINT_LABELS_TIMEOUT_S = 30
 
-# googletest's ASSERT_NEAR/EXPECT_NEAR failure message shape (current googletest versions).
-_FLOAT = r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
-_NEAR_RE = re.compile(
-    rf"difference between .*? is (?P<delta>{_FLOAT}), which exceeds .*?, where"
-    rf".*?evaluates to (?P<val1>{_FLOAT}),"
-    rf".*?evaluates to (?P<val2>{_FLOAT}),"
-    rf".*?evaluates to (?P<tol>{_FLOAT})\.?",
-    re.DOTALL,
+# What ctest writes as the failure message of a test that died by a signal. It reports it as
+# a <failure>, like a failed assertion, never as an <error>.
+_CRASH_RE = re.compile(
+    r"^(?:SEGFAULT|ILLEGAL|INTERRUPT|NUMERICAL|OTHER_FAULT|(?:Child|Subprocess) \w+)$",
+    re.IGNORECASE,
 )
-
-# googletest's ASSERT_EQ/EXPECT_EQ failure message shape.
-_EQ_RE = re.compile(
-    r"Expected equality of these values:\s*\n\s*.+\n\s*Which is: (?P<expected>.+)\n"
-    r"\s*.+\n\s*Which is: (?P<actual>.+)"
-)
+# A failure shown inline keeps at least this many characters (`fit_report`).
+_MIN_INLINE_OUTPUT = 512
 
 
-def _parse_assertion(message: str) -> AssertionFailure:
-    near = _NEAR_RE.search(message)
-    if near is not None:
-        return AssertionFailure(
-            kind="ASSERT_NEAR",
-            message=message.strip().splitlines()[0],
-            expected=near.group("val1"),
-            actual=near.group("val2"),
-            tolerance=float(near.group("tol")),
-            delta=float(near.group("delta")),
-        )
-    eq = _EQ_RE.search(message)
-    if eq is not None:
-        return AssertionFailure(
-            kind="ASSERT_EQ",
-            message=message.strip().splitlines()[0],
-            expected=eq.group("expected").strip(),
-            actual=eq.group("actual").strip(),
-        )
-    first_line = next((line for line in message.strip().splitlines() if line.strip()), message)
-    return AssertionFailure(kind="unknown", message=first_line.strip())
+def _assertion(message: str, output: str, status: TestStatus) -> AssertionFailure:
+    """What failed: read in the test's own output, else in ctest's one-word reason."""
+    parsed = parse_output(output) or parse_assertion(message)
+    if parsed.kind != "unknown":
+        return parsed
+    if status == "crashed":
+        return parsed.model_copy(update={"kind": "crash"})
+    if message.strip() == "Timeout":  # the test's own ctest TIMEOUT
+        return parsed.model_copy(update={"kind": "timeout"})
+    return parsed
 
 
 def _parse_junit(report_path: Path, outputs: dict[str, str] | None = None) -> list[TestCaseResult]:
@@ -78,21 +62,23 @@ def _parse_junit(report_path: Path, outputs: dict[str, str] | None = None) -> li
         failure = testcase.find("failure")
         error = testcase.find("error")
         skipped = testcase.find("skipped")
+        system_out = testcase.find("system-out")
+        output = (system_out.text or "") if system_out is not None else ""
         status: TestStatus
         assertion: AssertionFailure | None = None
         if error is not None:
-            status = "crashed"  # ctest maps aborted/exception subprocesses to <error>
-            assertion = _parse_assertion(error.get("message") or error.text or "")
+            status = "crashed"
+            assertion = _assertion(error.get("message") or error.text or "", output, status)
         elif failure is not None:
-            status = "failed"
-            assertion = _parse_assertion(failure.get("message") or failure.text or "")
+            message = failure.get("message") or failure.text or ""
+            status = "crashed" if _CRASH_RE.match(message.strip()) else "failed"
+            assertion = _assertion(message, output, status)
         elif skipped is not None:
             status = "skipped"
         else:
             status = "passed"
         if outputs is not None and status in ("failed", "crashed"):
-            system_out = testcase.find("system-out")
-            outputs[name] = (system_out.text or "") if system_out is not None else ""
+            outputs[name] = output
         cases.append(
             TestCaseResult(name=name, status=status, duration_ms=duration_ms, assertion=assertion)
         )
@@ -263,6 +249,62 @@ def run_tests(
         cases=cases,
         failure_outputs=outputs or {},
         note=note,
+    )
+
+
+def write_failure_log(path: Path, report: TestReport) -> None:
+    """The whole output of every failed or crashed test of `report`."""
+    sections = [
+        f"===== {case.name} ({case.status})\n{report.failure_outputs.get(case.name, '')}"
+        for case in report.cases
+        if case.status in ("failed", "crashed")
+    ]
+    path.write_text("\n".join(sections), encoding="utf-8")
+
+
+def fit_report(
+    report: TestReport,
+    *,
+    build_dir: Path,
+    state_dir: str,
+    max_failure_output_bytes: int,
+    max_listed_cases: int,
+) -> TestReport:
+    """`report` within what an MCP result can carry: the server replaces a longer one by
+    `{"truncated": true}`, losing the failures with it. The failures' whole output goes to a
+    log file; inline, the first ones share `max_failure_output_bytes`, each keeping its head
+    and tail. Past `max_listed_cases`, `cases` keeps the failed tests first."""
+    notes = [report.note] if report.note else []
+    failed = [c for c in report.cases if c.status in ("failed", "crashed")]
+    log_path: Path | None = None
+    if failed:
+        log_path = state_path(build_dir, state_dir, "logs", "cpp-test", ".log")
+        write_failure_log(log_path, report)
+    inline = failed[: max(1, max_failure_output_bytes // _MIN_INLINE_OUTPUT)]
+    fitted = fit_outputs(
+        [report.failure_outputs.get(c.name, "") for c in inline], max_failure_output_bytes
+    )
+    if len(inline) < len(failed) or any(omitted for _, omitted in fitted):
+        notes.append(
+            f"failure output cut: {len(inline)} of {len(failed)} failure(s) inline, each "
+            "with its head and tail; log_path has every line"
+        )
+    cases = report.cases
+    if len(cases) > max_listed_cases:
+        rank = {"failed": 0, "crashed": 0, "skipped": 1, "passed": 2}
+        by_interest = sorted(range(len(cases)), key=lambda i: (rank[cases[i].status], i))
+        cases = [cases[i] for i in sorted(by_interest[:max_listed_cases])]
+        notes.append(
+            f"cases lists {len(cases)} of {report.total} tests, the failed ones first; the "
+            "counts cover all of them"
+        )
+    return report.model_copy(
+        update={
+            "cases": cases,
+            "failure_outputs": {c.name: text for c, (text, _) in zip(inline, fitted, strict=True)},
+            "log_path": str(log_path) if log_path is not None else None,
+            "note": "; ".join(notes) or None,
+        }
     )
 
 

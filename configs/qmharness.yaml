@@ -43,6 +43,8 @@ tolerances:
   # qm.compare: any drift above this is a regression, deterministic cases included.
   zero_tolerance_abs: 1.0e-10
 
+# Seconds. `standard_max_seconds` is also the ceiling of a per-call timeout once scaled by the
+# machine's load (quant-modeling#630), a case's own `timeout_s` included.
 modes:
   quick_max_seconds: 60
   standard_max_seconds: 600

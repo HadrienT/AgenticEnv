@@ -139,6 +139,14 @@ The `cuda.*` tools (quant-modeling's GPU backend, issue #99) are described in §
 **Même traitement pour les tests** : un `ASSERT_NEAR` qui échoue doit remonter
 `{test, expected, actual, tolerance, delta}` structuré, pas 40 lignes de sortie gtest.
 
+As implemented (issue #105): ctest's JUnit only says "Failed", so `cppdev/gtest_output.py` reads
+the assertion in the test's own output: equality, comparison, near, boolean, exception and
+`FAIL()` shapes, with `location` (`file:line`), `user_message` (the text streamed into the
+assertion) and `more_failures`. A test killed by a signal counts as `crashed`. `cpp.test` also
+returns each failed test's output (`failure_outputs`) within `test.max_failure_output_bytes`,
+whole in `log_path`; past `test.max_listed_cases` tests, `cases` keeps the failed ones first.
+Both bounds keep the result under the server's `max_result_bytes`, beyond which it is dropped.
+
 ---
 
 ## 5. Build : règles
@@ -277,7 +285,7 @@ structured result at each step, in place of raw nvcc, nsys or ncu output.
 |---|---|---|
 | `cuda.build` | `cpp.build` on the CUDA tree: nvcc, ptxas and nvlink diagnostics parsed, errors whole, warnings capped | 1800 s |
 | `cuda.resources` | Per-kernel registers, stack, shared/local memory, register cap and register-limited blocks per SM; diff against a saved run | 600 s |
-| `cuda.test` | `ctest -L gpu -j1` after checking that the GPUs are visible; counts, GPU load, full output of failed tests only | 1800 s |
+| `cuda.test` | `ctest -L gpu -j1` after checking that the GPUs are visible; counts, GPU load, full output of failed tests only | 7200 s |
 | `cuda.sanitize` | compute-sanitizer (memcheck, racecheck, initcheck, synccheck) on one test or a few; folded findings | 1800 s |
 | `cuda.profile` | nsys timeline of one run: top kernels, transfers, costliest CUDA API calls | 900 s |
 | `cuda.kernel_metrics` | ncu on one launch of one kernel: throughput, occupancy and its limiter, bound, ncu's rules | 900 s |
@@ -398,9 +406,13 @@ A `--pr` run takes about an hour (the GPU suite alone ~54 min with a cold kernel
 quant-modeling#620), and Claude Code aborts an MCP call that sends "no response or
 progress" for 30 minutes (`CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT`), whatever the server's own
 timeout (quant-modeling#670). The tool is therefore async: the run goes to a worker thread
-and, every `affected.heartbeat_s` (60 s), a progress notification (seconds elapsed, and a
+and, every `heartbeat_s` (60 s), a progress notification (seconds elapsed, and a
 message naming `test-runs/latest.log`) resets the client's idle limit; Claude Code sends a
 progress token with every call. The server's timeout, 7200 s, stays above a full run.
+Every tool whose timeout, plus the GPU lock wait (`cuda.lock_wait_s`), can reach those 30
+minutes does the same (issue #135): `cuda.build`, `cuda.test`, `cuda.sanitize`, `cuda.bench`,
+`cpp.sanitize`, `cpp.coverage` and `cpp.bench`. `cuda.test` gets 7200 s: a cold-cache suite takes
+40 to 60 min, once 1 h 03. A test checks the rule on the shipped configuration.
 A per-server `"timeout"` in the client's `.mcp.json` would be a cap on the whole call,
 which progress does not reset: leave it unset.
 

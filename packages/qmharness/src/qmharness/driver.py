@@ -21,7 +21,12 @@ from typing import Any, Protocol
 from corelib.hashing import sha256_file
 
 from qmharness.config import ApiEntry
-from qmharness.errors import CaseValidationError, EngineFailureError, ModuleFingerprintError
+from qmharness.errors import (
+    CaseValidationError,
+    EngineFailureError,
+    EngineTimeoutError,
+    ModuleFingerprintError,
+)
 from qmharness.schemas import BuildFingerprint, CaseSpec, EngineOutcome, GreeksOutcome
 
 CommandRunner = Callable[[list[str], Path], str]
@@ -58,7 +63,8 @@ _WORKER_SCRIPT = Path(__file__).with_name("worker.py")
 class SubprocessQuantModelingClient:
     """Calls the real `quantmodeling` module through `qmharness.worker`, one process per
     run. `timeout_s` really bounds each call: the worker is killed and restarted past
-    it. A crash or a timeout raises `EngineFailureError`, which fails that case only.
+    it. A crash raises `EngineFailureError`, a timeout its subclass `EngineTimeoutError`;
+    either fails that case only.
 
     `python` is the interpreter the module was built for, usually not this one: the
     worker only needs the standard library, so it runs as a plain script, isolated
@@ -114,7 +120,7 @@ class SubprocessQuantModelingClient:
         ready, _, _ = select.select([process.stdout], [], [], timeout_s)
         if not ready:
             self.close()
-            raise EngineFailureError(
+            raise EngineTimeoutError(
                 f"quantmodeling call timed out after {timeout_s:.0f}s",
                 details={"function": request["function"]},
             )

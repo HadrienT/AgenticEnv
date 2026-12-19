@@ -20,8 +20,9 @@ from cppdev.cuda.sanitize import run_sanitizer
 from cppdev.cuda.schemas import SanitizerTool
 from cppdev.cuda.test import run_gpu_tests
 from cppdev.schemas import BuildRequest
+from mcp.server.mcpserver import Context
 
-from cppdev_mcp.tools.dispatch import dispatch, tuning
+from cppdev_mcp.tools.dispatch import dispatch, dispatch_with_heartbeat, running, tuning
 
 
 def _tree(root: str, preset: str | None) -> tuple[Path, str | None]:
@@ -34,12 +35,13 @@ def _tree(root: str, preset: str | None) -> tuple[Path, str | None]:
     )
 
 
-def build(
+async def build(
     root: str,
     target: str | None = None,
     preset: str | None = None,
     clean: bool = False,
     jobs: int | None = None,
+    ctx: Context | None = None,
 ) -> dict[str, Any]:
     """Build a target of the CUDA tree (or all of it). `jobs` is capped by the server.
 
@@ -60,7 +62,9 @@ def build(
         )
         return report.model_dump(mode="json")
 
-    return dispatch("cuda.build", _run)
+    return await dispatch_with_heartbeat(
+        "cuda.build", _run, ctx, describe=running(f"build of {target or 'everything'}")
+    )
 
 
 def resources(
@@ -101,10 +105,13 @@ def resources(
     return dispatch("cuda.resources", _run)
 
 
-def test(root: str, filter: str | None = None, preset: str | None = None) -> dict[str, Any]:
+async def test(
+    root: str, filter: str | None = None, preset: str | None = None, ctx: Context | None = None
+) -> dict[str, Any]:
     """Run the GPU-labelled ctest tests one at a time (-j1), after checking the GPUs are
     visible; returns their load, counts, and the full output of failed tests only.
-    `filter` is a ctest -R regex.
+    `filter` is a ctest -R regex. The whole suite takes about 10 min, up to an hour when the
+    kernel cache is cold: the call sends progress until it returns.
 
     Example: `filter="^GpuVanillaTest\\."`.
     """
@@ -127,10 +134,10 @@ def test(root: str, filter: str | None = None, preset: str | None = None) -> dic
         )
         return report.model_dump(mode="json")
 
-    return dispatch("cuda.test", _run)
+    return await dispatch_with_heartbeat("cuda.test", _run, ctx, describe=running("GPU tests"))
 
 
-def sanitize(
+async def sanitize(
     root: str,
     filter: str | None = None,
     tool: SanitizerTool = "memcheck",
@@ -138,6 +145,7 @@ def sanitize(
     args: list[str] | None = None,
     leak_check: bool = False,
     preset: str | None = None,
+    ctx: Context | None = None,
 ) -> dict[str, Any]:
     """Run one GPU test (or a few) under compute-sanitizer: `tool` is memcheck, racecheck,
     initcheck or synccheck. On a test binary (default: the GPU tests), `filter` is a gtest
@@ -170,7 +178,9 @@ def sanitize(
         )
         return report.model_dump(mode="json", exclude_defaults=True)
 
-    return dispatch("cuda.sanitize", _run)
+    return await dispatch_with_heartbeat(
+        "cuda.sanitize", _run, ctx, describe=running(f"compute-sanitizer {tool}")
+    )
 
 
 def profile(
@@ -242,7 +252,7 @@ def kernel_metrics(
     return dispatch("cuda.kernel_metrics", _run)
 
 
-def bench(
+async def bench(
     root: str,
     benches: list[str] | None = None,
     args: list[str] | None = None,
@@ -252,6 +262,7 @@ def bench(
     save_as: str | None = None,
     allow_busy: bool = False,
     preset: str | None = None,
+    ctx: Context | None = None,
 ) -> dict[str, Any]:
     """Run the configured GPU benchmarks (all, or those named in `benches`), refusing while
     a GPU is busy. With `compare_to` (a label saved by `save_as`), flags timings slower by
@@ -286,4 +297,6 @@ def bench(
         )
         return report.model_dump(mode="json")
 
-    return dispatch("cuda.bench", _run)
+    return await dispatch_with_heartbeat(
+        "cuda.bench", _run, ctx, describe=running("GPU benchmarks")
+    )

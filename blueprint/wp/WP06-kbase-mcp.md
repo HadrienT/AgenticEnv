@@ -64,7 +64,7 @@
   "error": null,
   "meta": {
     "server": "kbase", "tool": "kb.search", "duration_ms": 0,
-    "strategy_used": "hybrid", "total_candidates": 0,
+    "strategy_used": "hybrid", "degraded": [], "total_candidates": 0,
     "provenance": ["<doc_key>"]
   }
 }
@@ -100,7 +100,8 @@
 |---|---|---|
 | Filtre invalide / clé hors allowlist | `VALIDATION_ERROR` | non |
 | `doc_key` inconnu | `NOT_FOUND` | non |
-| Embedder indisponible | `DEPENDENCY_ERROR` | oui |
+| Embedder unavailable, `hybrid` (default) | **not an error**: lexical results + `warning` (#131) | — |
+| Embedder unavailable, `vector` | `DEPENDENCY_ERROR` | yes |
 | PostgreSQL indisponible | `DEPENDENCY_ERROR` | oui |
 | Reranker indisponible | **pas une erreur** : résultat + `warning` | — |
 | Timeout | `TIMEOUT` | oui |
@@ -108,8 +109,12 @@
 | Outil hors allowlist du profil | `PERMISSION_DENIED` | non |
 | Exception inattendue | `INTERNAL_ERROR` | non |
 
-**Aucun repli silencieux du hybride vers le lexical seul.** Si l'embedder est en
-panne, l'outil échoue explicitement.
+**Never a silent fallback from hybrid to lexical.** Until #131 the tool failed when the
+embedder was down, and agents worked without the base for hours. It now answers by
+lexical search alone, and the caller sees it: a warning placed before the results,
+`meta.strategy_used: "lexical"` and `meta.degraded: ["embedder"]` (`"reranker"` when the
+cross-encoder is the one missing). A `vector` search has no other half and still fails.
+`kbase eval` refuses to score a degraded search.
 
 ---
 
@@ -145,7 +150,7 @@ Au démarrage : vérification que `configs/kbase.yaml → embeddings.dim` corres
 | Filtre invalide | `VALIDATION_ERROR`, aucune requête SQL exécutée |
 | Injection SQL via filtre | rejetée |
 | Chunk contenant une tentative d'injection de prompt | retourné comme donnée structurée, jamais fusionné dans une consigne |
-| Embedder KO | `DEPENDENCY_ERROR`, pas de repli lexical |
+| Embedder down | `hybrid`: lexical results, `warning`, `strategy_used: lexical`; `vector`: `DEPENDENCY_ERROR` |
 | Reranker KO | résultat + `warning` |
 | Base KO | `DEPENDENCY_ERROR` `retryable=true` |
 | Dimension incohérente | refus de démarrage |

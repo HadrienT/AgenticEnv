@@ -347,6 +347,7 @@ def _case(
     tags: list[str],
     overrides: dict | None = None,
     note: str = "",
+    timeout_s: int | None = None,
 ) -> str:
     import json
 
@@ -364,6 +365,7 @@ def _case(
         f"- id: {case_id}",
         "  family: golden",
         f"  mode: {mode}",
+        *([f"  timeout_s: {timeout_s}"] if timeout_s is not None else []),
         f"  instrument: {product}",
         f"  model: {model}",
         "  method: production",
@@ -537,6 +539,16 @@ def american_family(root: Path) -> str:
     return "\n".join(out)
 
 
+#: The long-dated SLV cases do not fit a run's default per-call timeout (AgenticEnv#114).
+#: Measured on the server (two V100s): case II takes 137 s alone, and a run of the whole
+#: Heston file, the two of them included, took 252 s. 300 s is above both.
+SLOW_SLV_TIMEOUT_S = 300
+SLOW_SLV_NOTES = {
+    "andersen_case_i": "Cost: not timed alone; the whole file takes 252 s on two V100s (AgenticEnv#114).",
+    "andersen_case_ii": "Cost: 137 s alone, on two V100s (AgenticEnv#114).",
+}
+
+
 def heston_family(root: Path) -> str:
     out = [
         "# The site's vanillas and digital under Heston and SLV (leverage 1, so Heston),\n"
@@ -566,6 +578,7 @@ def heston_family(root: Path) -> str:
             f"{t_contract:.6f} (dates rolled to business days, leap days)"
         )
         for model in ("heston", "slv"):
+            slow = model == "slv" and name in SLOW_SLV_NOTES
             out.append(
                 _case(
                     f"prod_european-call_{model}_{name}",
@@ -580,6 +593,8 @@ def heston_family(root: Path) -> str:
                     maturity_years=t_contract,
                     tags=["european", "call", "heston-literature"],
                     overrides=overrides,
+                    note=SLOW_SLV_NOTES[name] if slow else "",
+                    timeout_s=SLOW_SLV_TIMEOUT_S if slow else None,
                 )
             )
             if maturity == 1:

@@ -9,6 +9,7 @@ from datetime import date
 from pathlib import Path
 
 import yaml
+from corelib.errors import DependencyError
 from pydantic import BaseModel
 
 from kbase.retrieval.hybrid import HybridRetriever
@@ -187,6 +188,12 @@ def evaluate(
         result = retriever.retrieve(
             RetrievalQuery(text=query.text, k=20, filters=filters, strategy="hybrid")
         )
+        if result.degraded:
+            # A model server is down: these would be the numbers of another search.
+            raise DependencyError(
+                "evaluation stopped, the search is degraded: " + "; ".join(result.warnings),
+                details={"degraded": result.degraded},
+            )
         item = _score(query, result.chunks, float(result.latency_ms))
         scored.append(item)
         if details:
