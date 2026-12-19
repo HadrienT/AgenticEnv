@@ -86,6 +86,26 @@ def test_search_result_to_payload_shapes_results_and_meta() -> None:
     assert meta_extra["provenance"] == ["doc-a", "doc-b"]
 
 
+def test_a_degraded_search_says_so_before_its_results() -> None:
+    from kbase.retrieval.query import RetrievalQuery, RetrievalResult
+
+    result = RetrievalResult(
+        query=RetrievalQuery(text="x", k=1),
+        chunks=[_retrieved("a", "doc-a", 1)],
+        total_candidates=1,
+        strategy_used="lexical",
+        degraded=["embedder"],
+        latency_ms=1,
+        correlation_id="cid",
+        warnings=["embedder unavailable"],
+    )
+
+    data, meta_extra = search_result_to_payload(result)
+
+    assert list(data) == ["warnings", "results"]  # seen even when the reader stops early
+    assert (meta_extra["strategy_used"], meta_extra["degraded"]) == ("lexical", ["embedder"])
+
+
 def _flat(**overrides: object) -> dict[str, object]:
     args: dict[str, object] = {
         "text": "x", "collections": ["quant"], "k": 8, "strategy": "hybrid", "rerank": True,

@@ -76,12 +76,14 @@ def _chunk_to_result(chunk: RetrievedChunk, today: date) -> dict[str, Any]:
 def search_result_to_payload(result: RetrievalResult) -> tuple[dict[str, Any], dict[str, Any]]:
     """`(data, meta_extra)` for `kb.search`'s response envelope (WP06 §2)."""
     data = {
-        "results": [_chunk_to_result(c, utc_now().date()) for c in result.chunks],
+        # First: a degraded search (a model server down) must be seen before its results.
         "warnings": result.warnings,
+        "results": [_chunk_to_result(c, utc_now().date()) for c in result.chunks],
     }
     provenance = sorted({c.citation.doc_key for c in result.chunks})
     meta_extra = {
         "strategy_used": result.strategy_used,
+        "degraded": result.degraded,
         "total_candidates": result.total_candidates,
         "provenance": provenance,
     }

@@ -149,7 +149,7 @@ Corpus de test versionné (`tests/fixtures/corpus/`) + requêtes avec chunks att
 | Filtre temporel | chunk expiré exclu si `valid_at` fourni |
 | Injection SQL | rejetée par l'allowlist, aucune requête exécutée |
 | Reranker indisponible | résultat fusionné + `warning`, pas d'exception |
-| Embedder indisponible | `DEPENDENCY_ERROR` — **pas** de repli silencieux sur le lexical seul |
+| Embedder unavailable | `hybrid`: lexical result + `warning` + `strategy_used = lexical`, never silently (#131); `vector`: `DEPENDENCY_ERROR` |
 | Contradictions | deux chunks divergents ⇒ `warnings` non vide |
 | Provenance | 100 % des résultats ont une citation complète |
 | Zéro résultat | résultat vide valide, pas d'exception |

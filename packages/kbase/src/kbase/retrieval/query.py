@@ -41,7 +41,11 @@ class RetrievalResult(BaseModel):
     query: RetrievalQuery
     chunks: list[RetrievedChunk]
     total_candidates: int
+    # What really ran: `lexical` for a `hybrid` query whose embedder was unreachable
+    # (a warning says why), so it may differ from `query.strategy` (issue #131).
     strategy_used: Literal["hybrid", "vector", "lexical"]
+    # The model servers the query needed and could not reach; each has its warning.
+    degraded: list[Literal["embedder", "reranker"]] = Field(default_factory=list)
     latency_ms: int
     correlation_id: str
     warnings: list[str] = Field(default_factory=list)

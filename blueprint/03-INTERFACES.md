@@ -508,7 +508,8 @@ class RetrievalResult(BaseModel):
     query: RetrievalQuery
     chunks: list[RetrievedChunk]
     total_candidates: int          # taille du pool fusionné avant troncature à k
-    strategy_used: Literal["hybrid", "vector", "lexical"]
+    strategy_used: Literal["hybrid", "vector", "lexical"]   # what ran, not what was asked (#131)
+    degraded: list[Literal["embedder", "reranker"]]         # model servers that could not be reached
     latency_ms: int
     correlation_id: str            # = kb.retrieval_logs.id (une ligne par appel)
     warnings: list[str]           # ex. "sources contradictoires détectées"

@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from corelib.errors import DependencyError
 from kbase.evaluation import ReferenceQuery, _dedup, _ndcg, _score, evaluate
 
 
@@ -46,6 +47,7 @@ def test_ndcg_is_one_for_a_perfect_ranking_and_lower_when_late() -> None:
 def test_evaluate_aggregates_by_category() -> None:
     class Result:
         latency_ms = 10
+        degraded: list[str] = []
         chunks = [_chunk("hit")]
 
     class Retriever:
@@ -62,3 +64,23 @@ def test_evaluate_aggregates_by_category() -> None:
     assert report.overall.recall_at_5 == 0.5
     assert report.by_category["a"].mrr == 1.0
     assert report.by_category["b"].mrr == 0.0
+
+
+def test_evaluate_refuses_to_score_a_degraded_search() -> None:
+    """Without the embedder or the reranker, the numbers are another search's (#131)."""
+
+    class Retriever:
+        def retrieve(self, _query: Any) -> Any:
+            return SimpleNamespace(
+                latency_ms=10,
+                chunks=[_chunk("hit")],
+                degraded=["reranker"],
+                warnings=["reranker unavailable (refused)"],
+            )
+
+    with pytest.raises(DependencyError, match="degraded: reranker unavailable"):
+        evaluate(
+            Retriever(),  # type: ignore[arg-type]
+            [ReferenceQuery(category="a", text="1", expected=["hit"])],
+            "label",
+        )

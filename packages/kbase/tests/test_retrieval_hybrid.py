@@ -100,11 +100,30 @@ def test_retrieval_log_row_is_written(golden_corpus: None) -> None:
     assert row.k == 3
 
 
-def test_embedder_unavailable_raises_dependency_error(golden_corpus: None) -> None:
+def test_vector_search_without_the_embedder_raises_dependency_error(golden_corpus: None) -> None:
     retriever = _retriever(embedder=_BrokenEmbedder())
-    query = RetrievalQuery(text="volatility", k=3, strategy="hybrid")
+    query = RetrievalQuery(text="volatility", k=3, strategy="vector")
     with pytest.raises(DependencyError):
         retriever.retrieve(query)
+
+
+def test_hybrid_without_the_embedder_is_the_lexical_search_and_says_so(
+    golden_corpus: None,
+) -> None:
+    retriever = _retriever(embedder=_BrokenEmbedder())
+    hybrid = retriever.retrieve(RetrievalQuery(text="volatility", k=3, strategy="hybrid"))
+    lexical = retriever.retrieve(RetrievalQuery(text="volatility", k=3, strategy="lexical"))
+
+    assert hybrid.chunks
+    assert [c.chunk.chunk_id for c in hybrid.chunks] == [c.chunk.chunk_id for c in lexical.chunks]
+    assert hybrid.strategy_used == "lexical"
+    assert any("embedder unavailable" in w for w in hybrid.warnings)
+    with session_scope() as session:
+        logged = session.execute(
+            text("SELECT strategy FROM kb.retrieval_logs WHERE id = :id"),
+            {"id": hybrid.correlation_id},
+        ).scalar_one()
+    assert logged == "lexical"
 
 
 def test_lexical_only_strategy_does_not_need_the_embedder(golden_corpus: None) -> None:

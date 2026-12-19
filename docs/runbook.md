@@ -137,5 +137,12 @@ uv run agentmem reembed
 systemctl --user restart agenticenv-mcp@kbase agenticenv-mcp@agentmem
 ```
 
+When a search says `embedder unavailable` or `reranker unavailable`, look for what stopped
+the servers: `journalctl -t earlyoom --since today`. On 2026-12-15 and 2026-12-17 (issue #131) it was
+`earlyoom` every time: swap full and less than 5 % of memory available, it sends SIGTERM to
+the process with the highest `oom_score`, often a `llama-server`. llama-server may then exit
+cleanly, which `Restart=on-failure` does not undo: start the units again by hand once the
+memory is back (`systemctl --user start agenticenv-embed@embed agenticenv-embed@rerank`).
+
 Measure a change to search with `uv run kbase eval --label <name>`, on a copy of the
 database (`AGX_DB_NAME=agenticenv_eval`).
