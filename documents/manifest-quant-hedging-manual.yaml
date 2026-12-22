@@ -1,0 +1,20 @@
+# References of the hedging study (HadrienT/quant-research#1) supplied by the maintainer
+# as PDFs. Converted with documents/oracles_pipeline/run_all.sh on
+# /srv/knowledge/documents/_staging/hedging, md/ copied to
+# /srv/knowledge/documents/backtest/md/.
+#
+#   uv run kbase ingest --target documents/manifest-quant-hedging-manual.yaml
+
+collection: quant
+
+documents:
+
+  - doc_key: xia-yang-zhu-2023-volatility-price-elasticity
+    path: backtest/md/xia-yang-zhu-2023-volatility-price-elasticity.md
+    title: 'Delta Hedging and Volatility-Price Elasticity: A Two-Step Approach'
+    authors: [Kun Xia, Xuewei Yang, Peng Zhu]
+    year: 2023
+    doc_type: research_paper
+    topic: backtest-hedging
+    source_url: https://doi.org/10.1016/j.jbankfin.2023.106898
+    license: working paper of 19 April 2021 (SSRN 3707369), published in J. Banking & Finance in 2023; the text here is the working paper, not the published version; local copy, not redistributed
