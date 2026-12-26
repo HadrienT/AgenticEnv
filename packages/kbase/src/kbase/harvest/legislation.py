@@ -231,7 +231,7 @@ class _Converter:
                 continue
             if name == "tabular":
                 self.table(child)
-            elif name == "image":
+            elif name == "image" or _local(name) == "math":
                 self.out.text(self.inline(child))
             elif name == "text":
                 text = clean(self.inline(child))

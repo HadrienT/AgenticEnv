@@ -350,7 +350,8 @@ class _EuConverter:
             return f"_{{{_clean(inner)}}}" if _clean(inner) else ""
         if "superscript" in classes or node.name == "sup":
             return f"^{{{_clean(inner)}}}" if _clean(inner) else ""
-        return inner
+        # Two paragraphs of one table cell are two words apart, whitespace or not.
+        return f" {inner} " if node.name in {"p", "li", "div", "td"} else inner
 
     def image(self, img: Tag) -> str:
         src = str(img.get("src") or "")
@@ -461,23 +462,24 @@ class _EuConverter:
             if isinstance(div, Tag) and div.find_parent("div", id=_ANNEX_ID_RE) is None
         ]
         for div in blocks:
-            # The heading may sit in a wrapper of its own: go down to the block it opens.
-            head = next((p for p in div.find_all("p") if self.annex_label(p)), None)
-            if head is None:
+            head = next((p for p in div.find_all("p") if _clean(p.get_text())), None)
+            title = _clean(self.inline(head)) if head is not None else ""
+            if head is None or not _ANNEX_START_RE.match(title):
                 self.annex(f"ANNEX {str(div['id'])[4:]}", [div])
                 continue
-            label = self.annex_label(head)
-            holder = head.parent if head.parent is not div else None
-            siblings = [t for t in head.find_next_siblings() if isinstance(t, Tag)]
-            if holder is not None:
-                siblings += [t for t in holder.find_next_siblings() if isinstance(t, Tag)]
-            self.annex(label, siblings)
+            # The heading may sit in wrappers of its own: what follows it at every level.
+            nodes: list[Tag] = []
+            level: Tag | None = head
+            while level is not None and level is not div:
+                nodes += [t for t in level.find_next_siblings() if isinstance(t, Tag)]
+                level = level.parent
+            self.annex(title, nodes)
         for p in soup.find_all("p"):
             if not isinstance(p, Tag) or not self.annex_label(p):
                 continue
             if p.find_parent("div", id=_ANNEX_ID_RE) or p.find_parent(["td", "li"]):
                 continue
-            nodes: list[Tag] = []
+            nodes = []
             for sibling in p.find_next_siblings():
                 if not isinstance(sibling, Tag):
                     continue
@@ -493,6 +495,7 @@ class _EuConverter:
 
 
 _ANNEX_ID_RE = re.compile(r"^anx_")
+_ANNEX_START_RE = re.compile(r"^ANNEX(?=\s|$)", re.IGNORECASE)
 _ANNEX_HEADING_RE = re.compile(r"^ANNEX(?:\s+(?:[IVXLC]+|\d+)[A-Z]?)?$", re.IGNORECASE)
 _ANNEX_TITLE_CLASSES = frozenset({"oj-doc-ti", "doc-ti", "title-annex-2"})
 
@@ -861,6 +864,15 @@ _HEADERS: dict[str, dict[str, str]] = {
 }
 
 
+def _write_image(target: Path, data: bytes) -> None:
+    """EU images are numbered in page order: when a new version of the act shifts them, the
+    LaTeX read from the old image of that name would be put in place of another formula."""
+    if target.is_file() and target.read_bytes() != data:
+        for suffix in (".tex", ".txt"):
+            target.with_name(target.name + suffix).unlink(missing_ok=True)
+    target.write_bytes(data)
+
+
 def _harvest_pdf(
     client: _Getter, entry: CatalogEntry, base: Path, report: RegulationReport
 ) -> None:
@@ -992,7 +1004,7 @@ def harvest_regulation(
         if conversion.images or conversion.image_urls:
             (base / "img").mkdir(parents=True, exist_ok=True)
             for name, data in conversion.images.items():
-                (base / "img" / name).write_bytes(data)
+                _write_image(base / "img" / name, data)
             for name, url in conversion.image_urls.items():
                 target = base / "img" / name
                 if target.exists():

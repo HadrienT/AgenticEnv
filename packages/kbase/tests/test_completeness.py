@@ -145,6 +145,44 @@ def test_eu_annexes_without_a_container_run_to_the_next_heading(tmp_path: Path) 
     assert _found(check(emptied, source)) == {("missing_text", "ANNEX II", 1)}
 
 
+def test_an_annex_keeps_its_text_whatever_wraps_its_heading(tmp_path: Path) -> None:
+    page = """<div class="eli-subdivision" id="art_1"><p>Article 1</p><p>See the annexes.</p></div>
+    <div id="anx_I"><p>ANNEX I – Liquid</p><p>Body words</p><p>ANNEX II</p><p>more words</p></div>
+    <div id="anx_III"><div><div><p>ANNEX III</p></div></div><table><tr><td>Code</td><td>Area</td></tr><tr><td>EUR</td><td><p>Euro</p><p>area</p></td></tr></table></div>"""
+    md = convert_eu(page, title="RTS", doc_key="eu-x", articles=["1"]).markdown
+    assert "## ANNEX I – Liquid\n\nBody words\n\nANNEX II\n\nmore words" in md
+    assert "## ANNEX III" in md and "| EUR | Euro area |" in md
+    assert check(md, _source(tmp_path, page, "eu")) == []
+
+
+@pytest.mark.parametrize(
+    ("text", "formulas"),
+    [
+        ("Pay $100/day or $200/day.", 0),
+        ("The gain is $100 - $50 = $50 for the bank.", 0),
+        ("Between US$10 and US$20, in $.", 0),
+        ("The weight $1.5 K$ times $x$, or $12.5$ for $10 million.", 3),
+        ("$$\na = b\n$$ and $8\\%$", 2),
+    ],
+)
+def test_amounts_are_not_formulas(tmp_path: Path, text: str, formulas: int) -> None:
+    images = '<img src="/graphics/a.gif">' * (formulas + 1)
+    source = _source(tmp_path, f'<DIV8 N="1.1"><P>{images}</P></DIV8>', "ecfr")
+    assert _found(check(text, source)) == {("missing_formula", "", 1)}
+
+
+def test_latex_read_from_a_replaced_image_is_dropped(tmp_path: Path) -> None:
+    from kbase.harvest.regulation import _write_image
+
+    image, sidecar = tmp_path / "eu-x-001.jpg", tmp_path / "eu-x-001.jpg.tex"
+    _write_image(image, b"old")
+    sidecar.write_text("x")
+    _write_image(image, b"old")
+    assert sidecar.is_file()
+    _write_image(image, b"new")
+    assert not sidecar.exists() and image.read_bytes() == b"new"
+
+
 def test_other_sources_compare_their_formula_counts(tmp_path: Path) -> None:
     ecfr = """<DIV8 N="217.1"><HEAD>§ 217.1 Purpose.</HEAD><P>(a) A fee of $5 or $6 applies.</P>
       <P>(b) Equals <img src="/graphics/er24ja20.025.gif"></P></DIV8>"""
@@ -163,10 +201,11 @@ def test_other_sources_compare_their_formula_counts(tmp_path: Path) -> None:
 
     leg = """<Legislation><EUBody><P1group><Title>Scope</Title><P1><Pnumber>Article 1</Pnumber>
       <P1para><Text>With <math><mi>x</mi></math> and</Text><Figure><Image ResourceRef="i1"/></Figure>
+      <Formula><math><mi>y</mi></math></Formula>
       </P1para></P1></P1group></EUBody></Legislation>"""
     md = convert_legislation(leg, title="UK", articles=None).markdown
     source = _source(tmp_path, leg, "leg")
-    assert "$x$" in md and "[formula: image]" in md
+    assert "$x$" in md and "$y$" in md and "[formula: image]" in md
     assert _found(check(md, source)) == {("unread_formula", "Article 1", 1)}
     lost = md.replace("$x$", "")
     assert ("missing_formula", "Article 1", 1) in _found(check(lost, source))

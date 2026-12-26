@@ -153,7 +153,8 @@ class _Converter:
         if node.name in {"sub", "sup"}:
             inner = _clean("".join(self.inline(c) for c in node.children))
             return f"{'_' if node.name == 'sub' else '^'}{{{inner}}}" if inner else ""
-        return "".join(self.inline(child) for child in node.children)
+        inner = "".join(self.inline(child) for child in node.children)
+        return f" {inner} " if node.name in {"p", "li", "div"} else inner
 
     # -- blocks -----------------------------------------------------------------
     def table(self, table: Tag) -> str | None:

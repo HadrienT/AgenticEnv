@@ -35,9 +35,11 @@ WHOLE = ""  # the unit of a document read as a whole
 # ------------------------------------------------------------------------- Markdown side
 
 _PLACEHOLDER_RE = re.compile(r"\[formula(?:: [^\]]*)?\]")
-# `$10,000`, `US$1 billion`: an amount, not the start of a formula.
-_AMOUNT_RE = re.compile(r"\$(?>\d[\d,.]*)(?=\s+[^\W\d_\\]|\s*[).;:\]|]|\s*$)", re.MULTILINE)
-_FORMULA_RE = re.compile(r"\$\$.+?\$\$|\$[^$]+?\$", re.DOTALL)
+# An opening `$` touches what follows it, a closing one what precedes it and no digit: two
+# amounts (`$100/day or $200/day`) are not a formula.
+_FORMULA_RE = re.compile(
+    r"\$\$.+?\$\$|\$(?![\s$])(?:(?:[^$\n]|\n(?!\n))*[^\s$])?\$(?!\d)", re.DOTALL
+)
 # PDF formulas `basel_formulas` could not place: listed after the paragraph, on top of the
 # placeholders they may belong to.
 _LISTED_RE = re.compile(r"^Formulas of this paragraph \(from the PDF\):.*$", re.MULTILINE)
@@ -68,7 +70,7 @@ def _squash(text: str) -> str:
 
 
 def _read(text: str) -> _Text:
-    text = _AMOUNT_RE.sub(lambda m: m.group(0).replace("$", " "), _LISTED_RE.sub("", text))
+    text = _LISTED_RE.sub("", text)
     unread = len(_PLACEHOLDER_RE.findall(text))
     text, formulas = _FORMULA_RE.subn(" ", _PLACEHOLDER_RE.sub(" ", text))
     return _Text(unread, formulas, _squash(_NOTE_MARK_RE.sub(" ", text)))
@@ -185,6 +187,8 @@ def _eu(soup: BeautifulSoup) -> dict[str, _Unit]:
         units[label] = _Unit(_formula_count(div), _passages(div))
     # A heading outside any `anx_` block: older pages have no container.
     for p in soup.find_all("p"):
+        if p.find_parent("div", id=re.compile(r"^anx_")) is not None:
+            continue
         text = " ".join(_AMENDMENT_RE.sub("", p.get_text(" ")).split())
         label = _annex_label(text)
         if label and len(label) == len(text) and p.find_parent(["td", "li"]) is None:
@@ -217,8 +221,10 @@ def _leg(soup: BeautifulSoup) -> dict[str, _Unit]:
 def _ecfr(soup: BeautifulSoup) -> dict[str, _Unit]:
     count = 0
     for section in soup.find_all("div8"):
-        images = [i for i in section.find_all("img") if i.find_parent("cita") is None]
-        bare = [m for m in section.find_all(["math", "gph"]) if m.find("img") is None]
+        images = [i for i in section.find_all("img") if i.find_parent(["cita", "ednote"]) is None]
+        bare = [
+            m for m in section.find_all(["math", "gph"]) if m.find(["img", "math", "gph"]) is None
+        ]
         count += len(images) + len(bare)
     return {WHOLE: _Unit(count)}
 
