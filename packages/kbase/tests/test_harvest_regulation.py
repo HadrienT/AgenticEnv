@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from corelib.config import repo_root
 from corelib.errors import ValidationError
 from kbase.harvest.http import RawResponse
 from kbase.harvest.regulation import (
@@ -19,6 +20,9 @@ from kbase.harvest.regulation import (
     convert_pra,
     harvest_regulation,
     load_catalog,
+    manifest_entry,
+    raw_name,
+    upsert_manifest,
 )
 from kbase.ingestion.parsers.markdown import MarkdownParser
 from kbase.regulatory import paragraph_id
@@ -344,3 +348,23 @@ def test_plain_reading_is_the_fallback_and_images_go_on_a_page(tmp_path: Path) -
         assert page.size == (1200, 1536)
         assert page.getpixel((0, 0)) == (255, 255, 255)
         assert page.getpixel((600, 768)) == (0, 0, 0)
+
+
+def test_a_refresh_that_changes_nothing_leaves_the_manifests_as_committed(tmp_path: Path) -> None:
+    """The monthly refresh rewrites these tracked files in the deployed checkout: a
+    difference of its own making, even in the order of the keys, blocks the next `git pull`."""
+    entries: dict[str, list[dict[str, object]]] = {}
+    for path in sorted((repo_root() / "configs/harvest").glob("regulation-wave*.yaml")):
+        catalog = load_catalog(path)
+        for entry in catalog.documents:
+            base = f"regulation/{entry.jurisdiction}"
+            raw = f"{base}/raw/{raw_name(entry)}"
+            text = raw if entry.source == "pdf" else f"{base}/md/{entry.doc_key}.md"
+            entries.setdefault(entry.jurisdiction, []).append(manifest_entry(entry, text, raw))
+    assert set(entries) == {"intl", "eu", "uk", "us"}
+    for jurisdiction, items in entries.items():
+        committed = repo_root() / f"documents/manifest-regulation-{jurisdiction}.yaml"
+        copy = tmp_path / committed.name
+        copy.write_bytes(committed.read_bytes())
+        upsert_manifest(copy, jurisdiction, items)
+        assert copy.read_text(encoding="utf-8") == committed.read_text(encoding="utf-8")

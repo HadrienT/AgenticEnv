@@ -172,8 +172,26 @@ documents under `incomplete`, and stores the result on the document, unchanged o
 included; `kb.get_section` and `kb.get_document` return it as `conversion_issues`. A
 formula read *wrong* is not detected: check a capital formula against the source page.
 
-To repair the texts after a converter change (needs migration 0014: `just migrate`), fetch
-and convert again, then ingest; `infra/scripts/kbase-regulation-refresh.sh` does all of it.
+To repair the texts after a converter change, take the code first, then the migration, then
+the texts. `just migrate` on a checkout that was not pulled answers `applied=[]`, as if all were
+done, and the refresh would then convert with the old code:
+
+```bash
+cd ~/AgenticEnv
+git status --short documents/ configs/   # must be empty: git refuses to pull over a changed manifest
+git pull --ff-only
+just migrate                             # names what it applies (0014 for issue #142)
+systemctl --user restart agenticenv-mcp@kbase
+systemd-run --user --unit=kbase-refresh /bin/bash ~/AgenticEnv/infra/scripts/kbase-regulation-refresh.sh
+```
+
+If the first command lists a manifest, the last refresh changed it: read `git diff documents/`
+and commit it, or drop it with `git restore <file>` (the next refresh writes it again).
+
+The refresh fetches every source again, reads the new formulas on GPU 1, ingests what changed and
+comments on issue #71. It goes on when the terminal closes; its log is in
+`$AGX_PATHS_DOCUMENTS_DIR/logs`. Airflow runs the same script on the first of each month at
+00:00 UTC, so the last command can also wait until then.
 
 ## Measuring search
 
