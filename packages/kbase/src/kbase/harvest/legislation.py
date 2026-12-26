@@ -30,8 +30,6 @@ _SKIP = frozenset(
         "versions",
         "resources",
         "ukm:metadata",
-        "image",
-        "figure",
     }
 )
 _DIVISIONS = frozenset({"eupart", "eutitle", "euchapter", "eusection", "eusubsection"})
@@ -183,6 +181,10 @@ class _Converter:
                 return ""
             self.out.formulas += 1
             return f" ${latex}$ "
+        if name == "image":
+            # A formula served as an image, with no MathML beside it: marked, never guessed.
+            self.out.formulas += 1
+            return " [formula: image] "
         if name == "inferior":
             return f"_{{{clean(self.inline_children(node))}}}"
         if name == "superior":
@@ -229,6 +231,8 @@ class _Converter:
                 continue
             if name == "tabular":
                 self.table(child)
+            elif name == "image":
+                self.out.text(self.inline(child))
             elif name == "text":
                 text = clean(self.inline(child))
                 if text:

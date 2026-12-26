@@ -18,7 +18,8 @@ def get_document(
     ] = None,
 ) -> dict[str, Any]:
     """Metadata + section tree of one document. Give either `doc_key` (latest version)
-    or `document_version_id` (a specific version), never both."""
+    or `document_version_id` (a specific version), never both.
+    `conversion_issues` lists what the text lacks of its source."""
 
     args = call_args(locals())
 

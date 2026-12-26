@@ -41,6 +41,7 @@ documents:
     jurisdiction: uk
     leg_path: eur/2013/575/part/THREE/title/VI
     articles: ["381-386"]
+    annexes: false  # an excerpt of the CRR
     title: "UK CRR (assimilated), CVA risk (Art. 381-386), until 2026-12-31"
     authors: [European Parliament, Council of the European Union, HM Treasury]
     year: 2013
@@ -113,6 +114,7 @@ documents:
     jurisdiction: eu
     celex: 02013R0575-20260626
     articles: ["111-141"]
+    annexes: false  # an excerpt of the CRR
     title: "CRR, credit risk: standardised approach (Art. 111-141)"
     authors: [European Parliament, Council of the European Union]
     year: 2024
@@ -124,6 +126,7 @@ documents:
     jurisdiction: eu
     celex: 02013R0575-20260626
     articles: ["142-191"]
+    annexes: false  # an excerpt of the CRR
     title: "CRR, credit risk: internal ratings based approach (Art. 142-191)"
     authors: [European Parliament, Council of the European Union]
     year: 2024
@@ -135,6 +138,7 @@ documents:
     jurisdiction: eu
     celex: 02013R0575-20260626
     articles: ["192-241"]
+    annexes: false  # an excerpt of the CRR
     title: "CRR, credit risk mitigation: collateral, guarantees, credit derivatives (Art. 192-241)"
     authors: [European Parliament, Council of the European Union]
     year: 2024

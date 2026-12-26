@@ -156,11 +156,46 @@ class ChunkPolicy(BaseModel):
     never_split_within: list[str] = Field(default_factory=lambda: ["equation", "table"])
 
 
+SourceFormat = Literal["basel", "eu", "leg", "ecfr", "pra"]
+
+
+class SourceFile(BaseModel):
+    """The harvested file a Markdown was converted from (`ingestion.completeness`)."""
+
+    path: str
+    format: SourceFormat
+    # False: the Markdown is an excerpt on purpose, without the other articles and annexes.
+    whole: bool = True
+
+
+class ConversionIssue(BaseModel):
+    """Something of the source that the converted text does not hold (issue #142)."""
+
+    kind: Literal[
+        "unread_formula",  # still a `[formula: <image>]` placeholder
+        "missing_formula",  # absent, or read as plain text
+        "missing_text",
+        "missing_paragraph",
+        "missing_article",
+        "missing_annex",
+        "unchecked",  # the source the manifest names could not be read
+    ]
+    where: str  # `MAR21.4`, `Article 274`, `ANNEX I`; "" for the whole document
+    count: int = 1
+    detail: str | None = None  # start of the first absent passage
+
+
+class IncompleteDocument(BaseModel):
+    doc_key: str
+    issues: list[ConversionIssue]
+
+
 class SourceItem(BaseModel):
     """One resolved manifest entry: metadata + a path confined to `paths.documents_dir`."""
 
     meta: DocumentMeta
     resolved_path: str
+    source: SourceFile | None = None
     exclude_sections: list[str] = Field(default_factory=list)
     valid_from: date | None = None
     valid_until: date | None = None
@@ -181,5 +216,7 @@ class IngestionReport(BaseModel):
     chunks_written: int
     equations_written: int
     errors: list[ErrorDTO]
+    # Documents whose text lacks something of their source, unchanged ones included.
+    incomplete: list[IncompleteDocument] = Field(default_factory=list)
     duration_ms: int
     status: Literal["success", "partial", "failed"]

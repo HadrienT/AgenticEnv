@@ -7,6 +7,9 @@ jurisdiction: intl
 documents:
 - doc_key: bcbs-cap10
   path: basel/md/CAP10.md
+  source:
+    path: basel/html/CAP10.html
+    format: basel
   title: CAP10 Definition of eligible capital
   authors:
   - Basel Committee on Banking Supervision
@@ -19,6 +22,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-cap30
   path: basel/md/CAP30.md
+  source:
+    path: basel/html/CAP30.html
+    format: basel
   title: CAP30 Regulatory adjustments
   authors:
   - Basel Committee on Banking Supervision
@@ -31,6 +37,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-cap50
   path: basel/md/CAP50.md
+  source:
+    path: basel/html/CAP50.html
+    format: basel
   title: CAP50 Prudent valuation guidance
   authors:
   - Basel Committee on Banking Supervision
@@ -43,6 +52,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-cap90
   path: basel/md/CAP90.md
+  source:
+    path: basel/html/CAP90.html
+    format: basel
   title: CAP90 Transitional arrangements
   authors:
   - Basel Committee on Banking Supervision
@@ -55,6 +67,9 @@ documents:
   valid_from: '2020-04-03'
 - doc_key: bcbs-cap99
   path: basel/md/CAP99.md
+  source:
+    path: basel/html/CAP99.html
+    format: basel
   title: CAP99 Application guidance
   authors:
   - Basel Committee on Banking Supervision
@@ -67,6 +82,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-cre20
   path: basel/md/CRE20.md
+  source:
+    path: basel/html/CRE20.html
+    format: basel
   title: 'CRE20 Standardised approach: individual exposures'
   authors:
   - Basel Committee on Banking Supervision
@@ -79,6 +97,9 @@ documents:
   valid_from: '2026-11-30'
 - doc_key: bcbs-cre21
   path: basel/md/CRE21.md
+  source:
+    path: basel/html/CRE21.html
+    format: basel
   title: 'CRE21 Standardised approach: use of external ratings'
   authors:
   - Basel Committee on Banking Supervision
@@ -91,6 +112,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre22
   path: basel/md/CRE22.md
+  source:
+    path: basel/html/CRE22.html
+    format: basel
   title: 'CRE22 Standardised approach: credit risk mitigation'
   authors:
   - Basel Committee on Banking Supervision
@@ -103,6 +127,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre30
   path: basel/md/CRE30.md
+  source:
+    path: basel/html/CRE30.html
+    format: basel
   title: 'CRE30 IRB approach: overview and asset class definitions'
   authors:
   - Basel Committee on Banking Supervision
@@ -115,6 +142,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre31
   path: basel/md/CRE31.md
+  source:
+    path: basel/html/CRE31.html
+    format: basel
   title: 'CRE31 IRB approach: risk weight functions'
   authors:
   - Basel Committee on Banking Supervision
@@ -127,6 +157,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre32
   path: basel/md/CRE32.md
+  source:
+    path: basel/html/CRE32.html
+    format: basel
   title: 'CRE32 IRB approach: risk components'
   authors:
   - Basel Committee on Banking Supervision
@@ -139,6 +172,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre33
   path: basel/md/CRE33.md
+  source:
+    path: basel/html/CRE33.html
+    format: basel
   title: 'CRE33 IRB approach: supervisory slotting approach for specialised lending'
   authors:
   - Basel Committee on Banking Supervision
@@ -151,6 +187,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-cre34
   path: basel/md/CRE34.md
+  source:
+    path: basel/html/CRE34.html
+    format: basel
   title: 'CRE34 IRB approach: RWA for purchased receivables'
   authors:
   - Basel Committee on Banking Supervision
@@ -163,6 +202,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre35
   path: basel/md/CRE35.md
+  source:
+    path: basel/html/CRE35.html
+    format: basel
   title: 'CRE35 IRB approach: treatment of expected losses and provisions'
   authors:
   - Basel Committee on Banking Supervision
@@ -175,6 +217,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre36
   path: basel/md/CRE36.md
+  source:
+    path: basel/html/CRE36.html
+    format: basel
   title: 'CRE36 IRB approach: minimum requirements to use IRB approach'
   authors:
   - Basel Committee on Banking Supervision
@@ -187,6 +232,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre40
   path: basel/md/CRE40.md
+  source:
+    path: basel/html/CRE40.html
+    format: basel
   title: 'CRE40 Securitisation: general provisions'
   authors:
   - Basel Committee on Banking Supervision
@@ -199,6 +247,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre41
   path: basel/md/CRE41.md
+  source:
+    path: basel/html/CRE41.html
+    format: basel
   title: 'CRE41 Securitisation: standardised approach'
   authors:
   - Basel Committee on Banking Supervision
@@ -211,6 +262,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-cre42
   path: basel/md/CRE42.md
+  source:
+    path: basel/html/CRE42.html
+    format: basel
   title: 'CRE42 Securitisation: External-ratings-based approach (SEC-ERBA)'
   authors:
   - Basel Committee on Banking Supervision
@@ -223,6 +277,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre43
   path: basel/md/CRE43.md
+  source:
+    path: basel/html/CRE43.html
+    format: basel
   title: 'CRE43 Securitisation: Internal assessment approach (SEC-IAA)'
   authors:
   - Basel Committee on Banking Supervision
@@ -235,6 +292,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-cre44
   path: basel/md/CRE44.md
+  source:
+    path: basel/html/CRE44.html
+    format: basel
   title: 'CRE44 Securitisation: Internal-ratings-based approach'
   authors:
   - Basel Committee on Banking Supervision
@@ -247,6 +307,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre45
   path: basel/md/CRE45.md
+  source:
+    path: basel/html/CRE45.html
+    format: basel
   title: CRE45 Securitisations of non-performing loans
   authors:
   - Basel Committee on Banking Supervision
@@ -259,6 +322,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre50
   path: basel/md/CRE50.md
+  source:
+    path: basel/html/CRE50.html
+    format: basel
   title: CRE50 Counterparty credit risk definitions and terminology
   authors:
   - Basel Committee on Banking Supervision
@@ -271,6 +337,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-cre51
   path: basel/md/CRE51.md
+  source:
+    path: basel/html/CRE51.html
+    format: basel
   title: CRE51 Counterparty credit risk overview
   authors:
   - Basel Committee on Banking Supervision
@@ -283,6 +352,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre52
   path: basel/md/CRE52.md
+  source:
+    path: basel/html/CRE52.html
+    format: basel
   title: CRE52 Standardised approach to counterparty credit risk
   authors:
   - Basel Committee on Banking Supervision
@@ -295,6 +367,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre53
   path: basel/md/CRE53.md
+  source:
+    path: basel/html/CRE53.html
+    format: basel
   title: CRE53 Internal models method for counterparty credit risk
   authors:
   - Basel Committee on Banking Supervision
@@ -307,6 +382,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre54
   path: basel/md/CRE54.md
+  source:
+    path: basel/html/CRE54.html
+    format: basel
   title: CRE54 Capital requirements for bank exposures to central counterparties
   authors:
   - Basel Committee on Banking Supervision
@@ -319,6 +397,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre55
   path: basel/md/CRE55.md
+  source:
+    path: basel/html/CRE55.html
+    format: basel
   title: CRE55 Counterparty credit risk in the trading book
   authors:
   - Basel Committee on Banking Supervision
@@ -331,6 +412,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre56
   path: basel/md/CRE56.md
+  source:
+    path: basel/html/CRE56.html
+    format: basel
   title: CRE56 Minimum haircut floors for securities financing transactions
   authors:
   - Basel Committee on Banking Supervision
@@ -343,6 +427,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre60
   path: basel/md/CRE60.md
+  source:
+    path: basel/html/CRE60.html
+    format: basel
   title: CRE60 Equity investments in funds
   authors:
   - Basel Committee on Banking Supervision
@@ -355,6 +442,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre70
   path: basel/md/CRE70.md
+  source:
+    path: basel/html/CRE70.html
+    format: basel
   title: CRE70 Capital treatment of unsettled transactions and failed trades
   authors:
   - Basel Committee on Banking Supervision
@@ -367,6 +457,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-cre90
   path: basel/md/CRE90.md
+  source:
+    path: basel/html/CRE90.html
+    format: basel
   title: CRE90 Transition
   authors:
   - Basel Committee on Banking Supervision
@@ -379,6 +472,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-cre99
   path: basel/md/CRE99.md
+  source:
+    path: basel/html/CRE99.html
+    format: basel
   title: CRE99 Application guidance
   authors:
   - Basel Committee on Banking Supervision
@@ -391,6 +487,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar10
   path: basel/md/MAR10.md
+  source:
+    path: basel/html/MAR10.html
+    format: basel
   title: MAR10 Market risk terminology
   authors:
   - Basel Committee on Banking Supervision
@@ -403,6 +502,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar11
   path: basel/md/MAR11.md
+  source:
+    path: basel/html/MAR11.html
+    format: basel
   title: MAR11 Definitions and application of market risk
   authors:
   - Basel Committee on Banking Supervision
@@ -415,6 +517,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar12
   path: basel/md/MAR12.md
+  source:
+    path: basel/html/MAR12.html
+    format: basel
   title: MAR12 Definition of trading desk
   authors:
   - Basel Committee on Banking Supervision
@@ -427,6 +532,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar20
   path: basel/md/MAR20.md
+  source:
+    path: basel/html/MAR20.html
+    format: basel
   title: 'MAR20 Standardised approach: general provisions and structure'
   authors:
   - Basel Committee on Banking Supervision
@@ -439,6 +547,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar21
   path: basel/md/MAR21.md
+  source:
+    path: basel/html/MAR21.html
+    format: basel
   title: 'MAR21 Standardised approach: sensitivities-based method'
   authors:
   - Basel Committee on Banking Supervision
@@ -451,6 +562,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar22
   path: basel/md/MAR22.md
+  source:
+    path: basel/html/MAR22.html
+    format: basel
   title: 'MAR22 Standardised approach: default risk capital requirement'
   authors:
   - Basel Committee on Banking Supervision
@@ -463,6 +577,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar23
   path: basel/md/MAR23.md
+  source:
+    path: basel/html/MAR23.html
+    format: basel
   title: 'MAR23 Standardised approach: residual risk add-on'
   authors:
   - Basel Committee on Banking Supervision
@@ -475,6 +592,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar30
   path: basel/md/MAR30.md
+  source:
+    path: basel/html/MAR30.html
+    format: basel
   title: 'MAR30 Internal models approach: general provisions'
   authors:
   - Basel Committee on Banking Supervision
@@ -487,6 +607,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar31
   path: basel/md/MAR31.md
+  source:
+    path: basel/html/MAR31.html
+    format: basel
   title: 'MAR31 Internal models approach: model requirements'
   authors:
   - Basel Committee on Banking Supervision
@@ -499,6 +622,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar32
   path: basel/md/MAR32.md
+  source:
+    path: basel/html/MAR32.html
+    format: basel
   title: 'MAR32 Internal models approach: backtesting and P&L attribution test requirements'
   authors:
   - Basel Committee on Banking Supervision
@@ -511,6 +637,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar33
   path: basel/md/MAR33.md
+  source:
+    path: basel/html/MAR33.html
+    format: basel
   title: 'MAR33 Internal models approach: capital requirements calculation'
   authors:
   - Basel Committee on Banking Supervision
@@ -523,6 +652,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar40
   path: basel/md/MAR40.md
+  source:
+    path: basel/html/MAR40.html
+    format: basel
   title: MAR40 Simplified standardised approach
   authors:
   - Basel Committee on Banking Supervision
@@ -535,6 +667,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar50
   path: basel/md/MAR50.md
+  source:
+    path: basel/html/MAR50.html
+    format: basel
   title: MAR50 Credit valuation adjustment framework
   authors:
   - Basel Committee on Banking Supervision
@@ -547,6 +682,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar90
   path: basel/md/MAR90.md
+  source:
+    path: basel/html/MAR90.html
+    format: basel
   title: MAR90 Transitional arrangements
   authors:
   - Basel Committee on Banking Supervision
@@ -559,6 +697,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-mar99
   path: basel/md/MAR99.md
+  source:
+    path: basel/html/MAR99.html
+    format: basel
   title: MAR99 Guidance on use of the internal models approach
   authors:
   - Basel Committee on Banking Supervision
@@ -571,6 +712,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-sco10
   path: basel/md/SCO10.md
+  source:
+    path: basel/html/SCO10.html
+    format: basel
   title: SCO10 Introduction
   authors:
   - Basel Committee on Banking Supervision
@@ -583,6 +727,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-sco30
   path: basel/md/SCO30.md
+  source:
+    path: basel/html/SCO30.html
+    format: basel
   title: SCO30 Banking, securities and other financial subsidiaries
   authors:
   - Basel Committee on Banking Supervision
@@ -595,6 +742,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-sco40
   path: basel/md/SCO40.md
+  source:
+    path: basel/html/SCO40.html
+    format: basel
   title: SCO40 Global systemically important banks
   authors:
   - Basel Committee on Banking Supervision
@@ -607,6 +757,9 @@ documents:
   valid_from: '2021-11-09'
 - doc_key: bcbs-sco50
   path: basel/md/SCO50.md
+  source:
+    path: basel/html/SCO50.html
+    format: basel
   title: SCO50 Domestic systemically important banks
   authors:
   - Basel Committee on Banking Supervision
@@ -619,6 +772,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-sco60
   path: basel/md/SCO60.md
+  source:
+    path: basel/html/SCO60.html
+    format: basel
   title: SCO60 Cryptoasset exposures
   authors:
   - Basel Committee on Banking Supervision
@@ -631,6 +787,9 @@ documents:
   valid_from: '2026-01-01'
 - doc_key: bcbs-rbc20
   path: basel/md/RBC20.md
+  source:
+    path: basel/html/RBC20.html
+    format: basel
   title: RBC20 Calculation of minimum risk-based capital requirements
   authors:
   - Basel Committee on Banking Supervision
@@ -643,6 +802,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-rbc25
   path: basel/md/RBC25.md
+  source:
+    path: basel/html/RBC25.html
+    format: basel
   title: RBC25 Boundary between the banking book and the trading book
   authors:
   - Basel Committee on Banking Supervision
@@ -655,6 +817,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-rbc30
   path: basel/md/RBC30.md
+  source:
+    path: basel/html/RBC30.html
+    format: basel
   title: RBC30 Buffers above the regulatory minimum
   authors:
   - Basel Committee on Banking Supervision
@@ -667,6 +832,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-rbc40
   path: basel/md/RBC40.md
+  source:
+    path: basel/html/RBC40.html
+    format: basel
   title: RBC40 Systemically important bank buffers
   authors:
   - Basel Committee on Banking Supervision
@@ -679,6 +847,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-rbc90
   path: basel/md/RBC90.md
+  source:
+    path: basel/html/RBC90.html
+    format: basel
   title: RBC90 Transitional arrangements
   authors:
   - Basel Committee on Banking Supervision
@@ -691,6 +862,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-ope10
   path: basel/md/OPE10.md
+  source:
+    path: basel/html/OPE10.html
+    format: basel
   title: OPE10 Definitions and application
   authors:
   - Basel Committee on Banking Supervision
@@ -703,6 +877,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-ope25
   path: basel/md/OPE25.md
+  source:
+    path: basel/html/OPE25.html
+    format: basel
   title: OPE25 Standardised approach
   authors:
   - Basel Committee on Banking Supervision
@@ -715,6 +892,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-lev10
   path: basel/md/LEV10.md
+  source:
+    path: basel/html/LEV10.html
+    format: basel
   title: LEV10 Definitions and application
   authors:
   - Basel Committee on Banking Supervision
@@ -727,6 +907,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-lev20
   path: basel/md/LEV20.md
+  source:
+    path: basel/html/LEV20.html
+    format: basel
   title: LEV20 Calculation
   authors:
   - Basel Committee on Banking Supervision
@@ -739,6 +922,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-lev30
   path: basel/md/LEV30.md
+  source:
+    path: basel/html/LEV30.html
+    format: basel
   title: LEV30 Exposure measurement
   authors:
   - Basel Committee on Banking Supervision
@@ -751,6 +937,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-lev40
   path: basel/md/LEV40.md
+  source:
+    path: basel/html/LEV40.html
+    format: basel
   title: LEV40 Leverage ratio requirements for global systemically important banks
   authors:
   - Basel Committee on Banking Supervision
@@ -763,6 +952,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-lev90
   path: basel/md/LEV90.md
+  source:
+    path: basel/html/LEV90.html
+    format: basel
   title: LEV90 Transition
   authors:
   - Basel Committee on Banking Supervision
@@ -775,6 +967,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-lcr10
   path: basel/md/LCR10.md
+  source:
+    path: basel/html/LCR10.html
+    format: basel
   title: LCR10 Definitions and application
   authors:
   - Basel Committee on Banking Supervision
@@ -787,6 +982,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-lcr20
   path: basel/md/LCR20.md
+  source:
+    path: basel/html/LCR20.html
+    format: basel
   title: LCR20 Calculation
   authors:
   - Basel Committee on Banking Supervision
@@ -799,6 +997,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-lcr30
   path: basel/md/LCR30.md
+  source:
+    path: basel/html/LCR30.html
+    format: basel
   title: LCR30 High-quality liquid assets
   authors:
   - Basel Committee on Banking Supervision
@@ -811,6 +1012,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-lcr31
   path: basel/md/LCR31.md
+  source:
+    path: basel/html/LCR31.html
+    format: basel
   title: LCR31 Alternative liquidity approaches
   authors:
   - Basel Committee on Banking Supervision
@@ -823,6 +1027,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-lcr40
   path: basel/md/LCR40.md
+  source:
+    path: basel/html/LCR40.html
+    format: basel
   title: LCR40 Cash inflows and outflows
   authors:
   - Basel Committee on Banking Supervision
@@ -835,6 +1042,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-lcr90
   path: basel/md/LCR90.md
+  source:
+    path: basel/html/LCR90.html
+    format: basel
   title: LCR90 Transition
   authors:
   - Basel Committee on Banking Supervision
@@ -847,6 +1057,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-lcr99
   path: basel/md/LCR99.md
+  source:
+    path: basel/html/LCR99.html
+    format: basel
   title: LCR99 Application guidance
   authors:
   - Basel Committee on Banking Supervision
@@ -859,6 +1072,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-nsf10
   path: basel/md/NSF10.md
+  source:
+    path: basel/html/NSF10.html
+    format: basel
   title: NSF10 Definitions and applications
   authors:
   - Basel Committee on Banking Supervision
@@ -871,6 +1087,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-nsf20
   path: basel/md/NSF20.md
+  source:
+    path: basel/html/NSF20.html
+    format: basel
   title: NSF20 Calculation and reporting
   authors:
   - Basel Committee on Banking Supervision
@@ -883,6 +1102,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-nsf30
   path: basel/md/NSF30.md
+  source:
+    path: basel/html/NSF30.html
+    format: basel
   title: NSF30 Available and required stable funding
   authors:
   - Basel Committee on Banking Supervision
@@ -895,6 +1117,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-nsf99
   path: basel/md/NSF99.md
+  source:
+    path: basel/html/NSF99.html
+    format: basel
   title: NSF99 Application guidance
   authors:
   - Basel Committee on Banking Supervision
@@ -907,6 +1132,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-lex10
   path: basel/md/LEX10.md
+  source:
+    path: basel/html/LEX10.html
+    format: basel
   title: LEX10 Definitions and application
   authors:
   - Basel Committee on Banking Supervision
@@ -919,6 +1147,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-lex20
   path: basel/md/LEX20.md
+  source:
+    path: basel/html/LEX20.html
+    format: basel
   title: LEX20 Requirements
   authors:
   - Basel Committee on Banking Supervision
@@ -931,6 +1162,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-lex30
   path: basel/md/LEX30.md
+  source:
+    path: basel/html/LEX30.html
+    format: basel
   title: LEX30 Exposure measurement
   authors:
   - Basel Committee on Banking Supervision
@@ -943,6 +1177,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-lex40
   path: basel/md/LEX40.md
+  source:
+    path: basel/html/LEX40.html
+    format: basel
   title: LEX40 Large exposure rules for global systemically important banks
   authors:
   - Basel Committee on Banking Supervision
@@ -955,6 +1192,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-mgn10
   path: basel/md/MGN10.md
+  source:
+    path: basel/html/MGN10.html
+    format: basel
   title: MGN10 Definitions and application
   authors:
   - Basel Committee on Banking Supervision
@@ -967,6 +1207,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-mgn20
   path: basel/md/MGN20.md
+  source:
+    path: basel/html/MGN20.html
+    format: basel
   title: MGN20 Requirements
   authors:
   - Basel Committee on Banking Supervision
@@ -979,6 +1222,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-mgn90
   path: basel/md/MGN90.md
+  source:
+    path: basel/html/MGN90.html
+    format: basel
   title: MGN90 Transition
   authors:
   - Basel Committee on Banking Supervision
@@ -991,6 +1237,9 @@ documents:
   valid_from: '2020-04-03'
 - doc_key: bcbs-srp10
   path: basel/md/SRP10.md
+  source:
+    path: basel/html/SRP10.html
+    format: basel
   title: SRP10 Importance of supervisory review
   authors:
   - Basel Committee on Banking Supervision
@@ -1003,6 +1252,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-srp20
   path: basel/md/SRP20.md
+  source:
+    path: basel/html/SRP20.html
+    format: basel
   title: SRP20 Four key principles
   authors:
   - Basel Committee on Banking Supervision
@@ -1015,6 +1267,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-srp30
   path: basel/md/SRP30.md
+  source:
+    path: basel/html/SRP30.html
+    format: basel
   title: SRP30 Risk management
   authors:
   - Basel Committee on Banking Supervision
@@ -1027,6 +1282,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-srp31
   path: basel/md/SRP31.md
+  source:
+    path: basel/html/SRP31.html
+    format: basel
   title: SRP31 Interest rate risk in the banking book
   authors:
   - Basel Committee on Banking Supervision
@@ -1039,6 +1297,9 @@ documents:
   valid_from: '2026-01-01'
 - doc_key: bcbs-srp32
   path: basel/md/SRP32.md
+  source:
+    path: basel/html/SRP32.html
+    format: basel
   title: SRP32 Credit risk
   authors:
   - Basel Committee on Banking Supervision
@@ -1051,6 +1312,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-srp33
   path: basel/md/SRP33.md
+  source:
+    path: basel/html/SRP33.html
+    format: basel
   title: SRP33 Market risk
   authors:
   - Basel Committee on Banking Supervision
@@ -1063,6 +1327,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-srp35
   path: basel/md/SRP35.md
+  source:
+    path: basel/html/SRP35.html
+    format: basel
   title: SRP35 Compensation practices
   authors:
   - Basel Committee on Banking Supervision
@@ -1075,6 +1342,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-srp36
   path: basel/md/SRP36.md
+  source:
+    path: basel/html/SRP36.html
+    format: basel
   title: SRP36 Risk data aggregation and risk reporting
   authors:
   - Basel Committee on Banking Supervision
@@ -1087,6 +1357,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-srp50
   path: basel/md/SRP50.md
+  source:
+    path: basel/html/SRP50.html
+    format: basel
   title: SRP50 Liquidity monitoring metrics
   authors:
   - Basel Committee on Banking Supervision
@@ -1099,6 +1372,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-srp90
   path: basel/md/SRP90.md
+  source:
+    path: basel/html/SRP90.html
+    format: basel
   title: SRP90 Transition
   authors:
   - Basel Committee on Banking Supervision
@@ -1111,6 +1387,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-srp98
   path: basel/md/SRP98.md
+  source:
+    path: basel/html/SRP98.html
+    format: basel
   title: SRP98 Application guidance on interest rate risk in the banking book
   authors:
   - Basel Committee on Banking Supervision
@@ -1123,6 +1402,9 @@ documents:
   valid_from: '2026-01-01'
 - doc_key: bcbs-srp99
   path: basel/md/SRP99.md
+  source:
+    path: basel/html/SRP99.html
+    format: basel
   title: SRP99 Application guidance
   authors:
   - Basel Committee on Banking Supervision
@@ -1135,6 +1417,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-dis10
   path: basel/md/DIS10.md
+  source:
+    path: basel/html/DIS10.html
+    format: basel
   title: DIS10 Definitions and applications
   authors:
   - Basel Committee on Banking Supervision
@@ -1147,6 +1432,9 @@ documents:
   valid_from: '2026-01-01'
 - doc_key: bcbs-dis20
   path: basel/md/DIS20.md
+  source:
+    path: basel/html/DIS20.html
+    format: basel
   title: DIS20 Overview of risk management, key prudential metrics and RWA
   authors:
   - Basel Committee on Banking Supervision
@@ -1159,6 +1447,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis21
   path: basel/md/DIS21.md
+  source:
+    path: basel/html/DIS21.html
+    format: basel
   title: DIS21 Comparison of modelled and standardised RWA
   authors:
   - Basel Committee on Banking Supervision
@@ -1171,6 +1462,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis25
   path: basel/md/DIS25.md
+  source:
+    path: basel/html/DIS25.html
+    format: basel
   title: DIS25 Composition of capital and TLAC
   authors:
   - Basel Committee on Banking Supervision
@@ -1183,6 +1477,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-dis26
   path: basel/md/DIS26.md
+  source:
+    path: basel/html/DIS26.html
+    format: basel
   title: DIS26 Capital distribution constraints
   authors:
   - Basel Committee on Banking Supervision
@@ -1195,6 +1492,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis30
   path: basel/md/DIS30.md
+  source:
+    path: basel/html/DIS30.html
+    format: basel
   title: DIS30 Links between financial statements and regulatory exposures
   authors:
   - Basel Committee on Banking Supervision
@@ -1207,6 +1507,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-dis31
   path: basel/md/DIS31.md
+  source:
+    path: basel/html/DIS31.html
+    format: basel
   title: DIS31 Asset encumbrance
   authors:
   - Basel Committee on Banking Supervision
@@ -1219,6 +1522,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis35
   path: basel/md/DIS35.md
+  source:
+    path: basel/html/DIS35.html
+    format: basel
   title: DIS35 Remuneration
   authors:
   - Basel Committee on Banking Supervision
@@ -1231,6 +1537,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-dis40
   path: basel/md/DIS40.md
+  source:
+    path: basel/html/DIS40.html
+    format: basel
   title: DIS40 Credit risk
   authors:
   - Basel Committee on Banking Supervision
@@ -1243,6 +1552,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis42
   path: basel/md/DIS42.md
+  source:
+    path: basel/html/DIS42.html
+    format: basel
   title: DIS42 Counterparty credit risk
   authors:
   - Basel Committee on Banking Supervision
@@ -1255,6 +1567,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis43
   path: basel/md/DIS43.md
+  source:
+    path: basel/html/DIS43.html
+    format: basel
   title: DIS43 Securitisation
   authors:
   - Basel Committee on Banking Supervision
@@ -1267,6 +1582,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-dis45
   path: basel/md/DIS45.md
+  source:
+    path: basel/html/DIS45.html
+    format: basel
   title: DIS45 Sovereign exposures
   authors:
   - Basel Committee on Banking Supervision
@@ -1279,6 +1597,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis50
   path: basel/md/DIS50.md
+  source:
+    path: basel/html/DIS50.html
+    format: basel
   title: DIS50 Market risk
   authors:
   - Basel Committee on Banking Supervision
@@ -1291,6 +1612,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis51
   path: basel/md/DIS51.md
+  source:
+    path: basel/html/DIS51.html
+    format: basel
   title: DIS51 Credit valuation adjustment risk
   authors:
   - Basel Committee on Banking Supervision
@@ -1303,6 +1627,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis55
   path: basel/md/DIS55.md
+  source:
+    path: basel/html/DIS55.html
+    format: basel
   title: DIS55 Cryptoasset exposures
   authors:
   - Basel Committee on Banking Supervision
@@ -1315,6 +1642,9 @@ documents:
   valid_from: '2026-01-01'
 - doc_key: bcbs-dis60
   path: basel/md/DIS60.md
+  source:
+    path: basel/html/DIS60.html
+    format: basel
   title: DIS60 Operational risk
   authors:
   - Basel Committee on Banking Supervision
@@ -1327,6 +1657,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis70
   path: basel/md/DIS70.md
+  source:
+    path: basel/html/DIS70.html
+    format: basel
   title: DIS70 Interest rate risk in the banking book
   authors:
   - Basel Committee on Banking Supervision
@@ -1339,6 +1672,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-dis75
   path: basel/md/DIS75.md
+  source:
+    path: basel/html/DIS75.html
+    format: basel
   title: DIS75 Macroprudential supervisory measures
   authors:
   - Basel Committee on Banking Supervision
@@ -1351,6 +1687,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-dis80
   path: basel/md/DIS80.md
+  source:
+    path: basel/html/DIS80.html
+    format: basel
   title: DIS80 Leverage ratio
   authors:
   - Basel Committee on Banking Supervision
@@ -1363,6 +1702,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-dis85
   path: basel/md/DIS85.md
+  source:
+    path: basel/html/DIS85.html
+    format: basel
   title: DIS85 Liquidity
   authors:
   - Basel Committee on Banking Supervision
@@ -1375,6 +1717,9 @@ documents:
   valid_from: '2019-12-15'
 - doc_key: bcbs-dis99
   path: basel/md/DIS99.md
+  source:
+    path: basel/html/DIS99.html
+    format: basel
   title: DIS99 Worked examples
   authors:
   - Basel Committee on Banking Supervision
@@ -1387,6 +1732,9 @@ documents:
   valid_from: '2023-01-01'
 - doc_key: bcbs-bcp01
   path: basel/md/BCP01.md
+  source:
+    path: basel/html/BCP01.html
+    format: basel
   title: BCP01 Foreword
   authors:
   - Basel Committee on Banking Supervision
@@ -1399,6 +1747,9 @@ documents:
   valid_from: '2024-04-25'
 - doc_key: bcbs-bcp02
   path: basel/md/BCP02.md
+  source:
+    path: basel/html/BCP02.html
+    format: basel
   title: BCP02 Introduction to the Core Principles
   authors:
   - Basel Committee on Banking Supervision
@@ -1411,6 +1762,9 @@ documents:
   valid_from: '2024-04-25'
 - doc_key: bcbs-bcp10
   path: basel/md/BCP10.md
+  source:
+    path: basel/html/BCP10.html
+    format: basel
   title: BCP10 Explanation of certain terms used in the Core Principles
   authors:
   - Basel Committee on Banking Supervision
@@ -1423,6 +1777,9 @@ documents:
   valid_from: '2024-04-25'
 - doc_key: bcbs-bcp20
   path: basel/md/BCP20.md
+  source:
+    path: basel/html/BCP20.html
+    format: basel
   title: BCP20 Assessment methodology
   authors:
   - Basel Committee on Banking Supervision
@@ -1435,6 +1792,9 @@ documents:
   valid_from: '2024-04-25'
 - doc_key: bcbs-bcp30
   path: basel/md/BCP30.md
+  source:
+    path: basel/html/BCP30.html
+    format: basel
   title: BCP30 Preconditions for effective banking supervision
   authors:
   - Basel Committee on Banking Supervision
@@ -1447,6 +1807,9 @@ documents:
   valid_from: '2024-04-25'
 - doc_key: bcbs-bcp40
   path: basel/md/BCP40.md
+  source:
+    path: basel/html/BCP40.html
+    format: basel
   title: BCP40 The Core Principles and assessment criteria
   authors:
   - Basel Committee on Banking Supervision
@@ -1459,6 +1822,9 @@ documents:
   valid_from: '2024-04-25'
 - doc_key: bcbs-bcp98
   path: basel/md/BCP98.md
+  source:
+    path: basel/html/BCP98.html
+    format: basel
   title: BCP98 Update on Committee standards, guidelines and sound practices
   authors:
   - Basel Committee on Banking Supervision
@@ -1471,6 +1837,9 @@ documents:
   valid_from: '2024-04-25'
 - doc_key: bcbs-bcp99
   path: basel/md/BCP99.md
+  source:
+    path: basel/html/BCP99.html
+    format: basel
   title: BCP99 Structure and guidance for assessment reports prepared by the International Monetary Fund
     and World Bank
   authors:

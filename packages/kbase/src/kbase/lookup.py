@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import date, datetime
+from typing import Any
 
 from corelib.errors import NotFoundError, ValidationError
 from corelib.hashing import sha256_obj
@@ -16,9 +17,10 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from kbase.contextual import PATH_SEPARATOR
+from kbase.ingestion.completeness import concerning
 from kbase.regulatory import matches_prefix, paragraph_id
 from kbase.retrieval.store import load_section_paths
-from kbase.schemas import Citation, DocumentMeta, Equation, Section
+from kbase.schemas import Citation, ConversionIssue, DocumentMeta, Equation, Section
 from kbase.sections import (
     DEFAULT_MAX_CHARS,
     MIN_MAX_CHARS,
@@ -41,6 +43,8 @@ class DocumentDetail(BaseModel):
     page_count: int | None
     ingestion_date: datetime
     sections: list[Section]
+    # What the text lacks of its source; None when it was never checked.
+    conversion_issues: list[ConversionIssue] | None = None
 
 
 class EquationDetail(BaseModel):
@@ -121,6 +125,14 @@ class ParagraphListing(BaseModel):
     truncated: bool = False
 
 
+# Read through JSON so that a server started before migration 0014 answers None.
+_CONVERSION_ISSUES = "to_jsonb(dv) -> 'conversion_issues' AS conversion_issues"
+
+
+def _issues(raw: list[dict[str, Any]] | None) -> list[ConversionIssue] | None:
+    return None if raw is None else [ConversionIssue.model_validate(i) for i in raw]
+
+
 def get_document(
     session: Session, *, doc_key: str | None = None, document_version_id: str | None = None
 ) -> DocumentDetail:
@@ -134,6 +146,7 @@ def get_document(
 
     base_query = (
         "SELECT dv.id, dv.version, dv.sha256, dv.page_count, dv.ingestion_date, "
+        f" {_CONVERSION_ISSUES}, "
         " d.doc_key, d.title, d.authors, d.year, d.doc_type, d.source_url, d.license, "
         " d.topic, d.asset_class, d.collection, d.jurisdiction "
         "FROM kb.document_versions dv JOIN kb.documents d ON d.id = dv.document_id "
@@ -198,6 +211,7 @@ def get_document(
         page_count=row.page_count,
         ingestion_date=row.ingestion_date,
         sections=sections,
+        conversion_issues=_issues(row.conversion_issues),
     )
 
 
@@ -552,6 +566,9 @@ class SectionText(BaseModel):
     total_chars: int
     truncated: bool
     citation: Citation
+    # What this section lacks of its source: read the source before relying on it. None
+    # when the document was never checked.
+    conversion_issues: list[ConversionIssue] | None = None
 
 
 class SectionDocument(BaseModel):
@@ -567,6 +584,9 @@ class SectionDocument(BaseModel):
     page_end: int | None
     text: str
     citation: Citation
+    # What this section lacks of its source: read the source before relying on it. None
+    # when the document was never checked.
+    conversion_issues: list[ConversionIssue] | None = None
 
     def part(self, *, offset: int = 0, max_chars: int = DEFAULT_MAX_CHARS) -> SectionText:
         if not 0 <= offset <= len(self.text):
@@ -651,7 +671,8 @@ def read_section(
 
     head = session.execute(
         text(
-            "SELECT dv.id, dv.ingestion_date, d.doc_key, d.title, d.authors, d.year, "
+            f"SELECT dv.id, dv.ingestion_date, {_CONVERSION_ISSUES}, "
+            " d.doc_key, d.title, d.authors, d.year, "
             " d.doc_type, d.source_url, d.collection, d.jurisdiction "
             "FROM kb.document_versions dv JOIN kb.documents d ON d.id = dv.document_id "
             "WHERE dv.id = :dv_id"
@@ -708,17 +729,12 @@ def read_section(
             )
         root = matches[0]
 
-    children: dict[str, list[SectionNode]] = {}
-    for node in nodes.values():
-        if node.parent_id is not None:
-            children.setdefault(node.parent_id, []).append(node)
-    descendants: list[SectionNode] = []
-    stack = list(children.get(root.section_id, []))
-    while stack:
-        node = stack.pop()
-        descendants.append(node)
-        stack.extend(children.get(node.section_id, []))
-    descendants.sort(key=lambda n: path_key(n.path))
+    # By path, not `parent_id`: a paragraph right under a chapter title (`####` after `##`)
+    # skips a level, and has no parent row (`1.2.0.4` under `1.2`).
+    descendants = sorted(
+        (n for n in nodes.values() if n.path.startswith(f"{root.path}.")),
+        key=lambda n: path_key(n.path),
+    )
     included = [root, *descendants] if include_subsections else [root]
 
     contents: dict[str, str | None] = {
@@ -736,12 +752,8 @@ def read_section(
         )
     full_text = assemble(included, {k: v for k, v in contents.items() if v is not None})
 
-    titles: list[str] = []
-    current: SectionNode | None = root
-    while current is not None:
-        if current.level > 1:
-            titles.insert(0, current.title)
-        current = nodes.get(current.parent_id) if current.parent_id else None
+    ancestors = [n for n in nodes.values() if f"{root.path}.".startswith(f"{n.path}.")]
+    titles = [n.title for n in sorted(ancestors, key=lambda n: n.level) if n.level > 1]
     section_path = PATH_SEPARATOR.join(titles)
 
     page_starts = [p for n in included if (p := pages[n.section_id][0]) is not None]
@@ -782,6 +794,7 @@ def read_section(
         valid_from=validity.valid_from if validity else None,
         valid_until=validity.valid_until if validity else None,
     )
+    issues = _issues(head.conversion_issues)
     return SectionDocument(
         doc_key=head.doc_key,
         document_version_id=str(head.id),
@@ -793,6 +806,7 @@ def read_section(
         page_end=max(page_ends) if page_ends else None,
         text=full_text,
         citation=citation,
+        conversion_issues=(None if issues is None else concerning(issues, citation.paragraph_ids)),
     )
 
 

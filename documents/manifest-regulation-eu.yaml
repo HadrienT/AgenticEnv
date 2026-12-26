@@ -18,6 +18,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-mr-asa
   path: regulation/eu/md/eu-crr-mr-asa.md
@@ -32,6 +36,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-mr-aima
   path: regulation/eu/md/eu-crr-mr-aima.md
@@ -46,6 +54,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-mr-simplified
   path: regulation/eu/md/eu-crr-mr-simplified.md
@@ -60,6 +72,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-ccr-general
   path: regulation/eu/md/eu-crr-ccr-general.md
@@ -73,6 +89,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-sa-ccr
   path: regulation/eu/md/eu-crr-sa-ccr.md
@@ -86,6 +106,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-imm
   path: regulation/eu/md/eu-crr-imm.md
@@ -99,6 +123,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-ccr-netting-ccp
   path: regulation/eu/md/eu-crr-ccr-netting-ccp.md
@@ -113,6 +141,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-cva
   path: regulation/eu/md/eu-crr-cva.md
@@ -126,6 +158,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-trading-book
   path: regulation/eu/md/eu-crr-trading-book.md
@@ -139,6 +175,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-art105
   path: regulation/eu/md/eu-crr-art105.md
@@ -152,6 +192,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-rts-2016-101
   path: regulation/eu/md/eu-rts-2016-101.md
@@ -164,6 +208,9 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0101-20200626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02016R0101-20200626.xhtml
+    format: eu
   valid_from: '2020-06-26'
 - doc_key: eu-rts-2016-2251
   path: regulation/eu/md/eu-rts-2016-2251.md
@@ -176,6 +223,9 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R2251-20230214
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02016R2251-20230214.xhtml
+    format: eu
   valid_from: '2023-02-14'
 - doc_key: eu-rts-2021-931
   path: regulation/eu/md/eu-rts-2021-931.md
@@ -188,6 +238,9 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02021R0931-20250525
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02021R0931-20250525.xhtml
+    format: eu
   valid_from: '2025-05-25'
 - doc_key: eu-rts-2022-2058
   path: regulation/eu/md/eu-rts-2022-2058.md
@@ -201,6 +254,9 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2058
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/32022R2058.xhtml
+    format: eu
 - doc_key: eu-rts-2022-2059
   path: regulation/eu/md/eu-rts-2022-2059.md
   title: Delegated Regulation 2022/2059, RTS on back-testing and profit and loss attribution
@@ -212,6 +268,9 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2059
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/32022R2059.xhtml
+    format: eu
 - doc_key: eu-rts-2022-2060
   path: regulation/eu/md/eu-rts-2022-2060.md
   title: Delegated Regulation 2022/2060, RTS on the modellability of risk factors
@@ -223,6 +282,9 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2060
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/32022R2060.xhtml
+    format: eu
 - doc_key: eu-rts-2022-2257
   path: regulation/eu/md/eu-rts-2022-2257.md
   title: Delegated Regulation 2022/2257, RTS on gross jump-to-default amounts
@@ -234,6 +296,9 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2257
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/32022R2257.xhtml
+    format: eu
 - doc_key: eu-rts-2022-2328
   path: regulation/eu/md/eu-rts-2022-2328.md
   title: Delegated Regulation 2022/2328, RTS on exotic underlyings and instruments bearing residual risks
@@ -245,6 +310,9 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2328
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/32022R2328.xhtml
+    format: eu
 - doc_key: eu-rts-2026-1221
   path: regulation/eu/md/eu-rts-2026-1221.md
   title: Delegated Regulation 2026/1221, targeted operational relief and multipliers for market risk
@@ -256,6 +324,9 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1221
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/32026R1221.xhtml
+    format: eu
 - doc_key: eu-crr-cr-sa
   path: regulation/eu/md/eu-crr-cr-sa.md
   title: 'CRR, credit risk: standardised approach (Art. 111-141)'
@@ -268,6 +339,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-cr-irb
   path: regulation/eu/md/eu-crr-cr-irb.md
@@ -281,6 +356,10 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
 - doc_key: eu-crr-crm
   path: regulation/eu/md/eu-crr-crm.md
@@ -294,4 +373,8 @@ documents:
   source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626
   license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
     (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02013R0575-20260626.xhtml
+    format: eu
+    whole: false
   valid_from: '2026-06-26'
