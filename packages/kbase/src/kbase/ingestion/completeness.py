@@ -7,6 +7,8 @@ own) and reports what the Markdown does not hold:
 
 - a formula image still written `[formula: <image>]`, which nobody has read yet;
 - a formula of the source with no counterpart in the text;
+- a blank left in a Basel footnote or FAQ: bis.org itself drops their formulas
+  ("is determined by   , where"), so only the PDF has them;
 - an annex, article or numbered paragraph with no heading;
 - in Basel paragraphs and EU annexes, a passage (list item, table cell) that is absent.
 
@@ -99,6 +101,7 @@ def _markdown_units(markdown: str) -> dict[str, str]:
 @dataclass
 class _Unit:
     formulas: int = 0
+    gaps: int = 0
     passages: list[str] = field(default_factory=list)  # texts the Markdown must hold
 
 
@@ -153,6 +156,15 @@ def _passages(root: Tag) -> list[str]:
     return out
 
 
+# `( )`, or several spaces inside a sentence.
+_GAP_RE = re.compile(r"\(\s+\)|(?<=[^\s.:;?!]) {2,}(?=\S)")
+
+
+def _note_gaps(body: Tag) -> int:
+    texts = [t for note in body.select("table.footnote-list") for t in note.find_all(string=True)]
+    return sum(len(_GAP_RE.findall(str(t))) for t in texts)
+
+
 def _formula_count(root: Tag) -> int:
     return len(root.find_all(["img", "math"]))
 
@@ -167,7 +179,9 @@ def _basel(soup: BeautifulSoup) -> dict[str, _Unit]:
         body = item.select_one("div.paragraph-body")
         if standard is None or body is None or not re.fullmatch(r"\d+\.\d+[a-z]?", number):
             continue
-        units[standard.group(1) + number] = _Unit(_formula_count(body), _passages(body))
+        units[standard.group(1) + number] = _Unit(
+            _formula_count(body), _note_gaps(body), _passages(body)
+        )
     return units
 
 
@@ -184,7 +198,7 @@ def _eu(soup: BeautifulSoup) -> dict[str, _Unit]:
     for div in annexes:
         label = next((a for a in map(_annex_label, _passages(div)[:1]) if a), None)
         label = label or f"ANNEX {str(div['id'])[4:]}".upper()
-        units[label] = _Unit(_formula_count(div), _passages(div))
+        units[label] = _Unit(_formula_count(div), passages=_passages(div))
     # A heading outside any `anx_` block: older pages have no container.
     for p in soup.find_all("p"):
         if p.find_parent("div", id=re.compile(r"^anx_")) is not None:
@@ -257,6 +271,8 @@ def _compare(where: str, source: _Unit, markdown: str) -> list[ConversionIssue]:
     missing = source.formulas - text.unread - text.formulas
     if missing > 0:
         issues.append(ConversionIssue(kind="missing_formula", where=where, count=missing))
+    if source.gaps:
+        issues.append(ConversionIssue(kind="source_gap", where=where, count=source.gaps))
     absent = [p for p in source.passages if _squash(p) not in text.words]
     if not absent and where.startswith("ANNEX") and text.words == _squash(where):
         absent = [f"{where}: a heading and nothing under it"]

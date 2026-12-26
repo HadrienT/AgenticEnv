@@ -111,6 +111,18 @@ def test_lost_formulas_lists_and_paragraphs_are_reported_where_they_are(tmp_path
     assert ("missing_paragraph", "MAR21.94", 1) in _found(check(shorter, source))
 
 
+def test_formulas_bis_org_dropped_from_a_note_are_reported(tmp_path: Path) -> None:
+    # As on the page of MAR21.46 and LCR40.5: blanks, and a label outside its paragraph.
+    page = _BASEL.replace(
+        "for a portfolio of two options.",
+        "correlation (   ) is determined by   , where it is set at 3%.  A sentence.",
+    ).replace("<li>Banks may not combine both.</li></ul>", "</ul>- <p>the loan matures;</p>")
+    md = convert_chapter(page, "MAR21").markdown
+    issues = _found(check(md, _source(tmp_path, page, "basel")))
+    assert ("source_gap", "MAR21.5", 2) in issues
+    assert "\n- the loan matures;\n" in md
+
+
 def test_eu_annexes_are_converted_or_reported(tmp_path: Path) -> None:
     source = _source(tmp_path, _EU, "eu")
     md = convert_eu(_EU, title="RTS", doc_key="eu-x", articles=["1-20"]).markdown
