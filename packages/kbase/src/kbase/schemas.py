@@ -174,6 +174,7 @@ class ConversionIssue(BaseModel):
     kind: Literal[
         "unread_formula",  # still a `[formula: <image>]` placeholder
         "missing_formula",  # absent, or read as plain text
+        "source_gap",  # a blank where the source page itself lost a formula
         "missing_text",
         "missing_paragraph",
         "missing_article",

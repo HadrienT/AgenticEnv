@@ -166,7 +166,8 @@ sleep 40; systemctl --user is-active agenticenv-embed@rerank   # active
 
 `uv run kbase check-sources` compares every harvested regulation text with its source file
 (no database, no network): formulas still unread (`[formula: <image>]`), formulas, list
-items, articles or annexes that are absent. `kbase ingest` makes the same check, lists the
+items, articles or annexes that are absent, and blanks where bis.org itself lost the formula of a
+footnote or FAQ (only the chapter PDF has it). `kbase ingest` makes the same check, lists the
 documents under `incomplete`, and stores the result on the document, unchanged ones
 included; `kb.get_section` and `kb.get_document` return it as `conversion_issues`. A
 formula read *wrong* is not detected: check a capital formula against the source page.

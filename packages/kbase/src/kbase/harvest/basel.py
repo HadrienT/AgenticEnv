@@ -37,6 +37,7 @@ _CHAPTER_HREF_RE = re.compile(
 )
 _PARAGRAPH_ID_RE = re.compile(r"^\d{1,3}\.\d{1,3}[a-z]?$")
 _EFFECTIVE_RE = re.compile(r"Effective as of:\s*(\d{1,2} \w{3} \d{4})")
+_BARE_LABEL_RE = re.compile(r"^(?:[-•–]|\([a-z0-9]{1,4}\))$")
 _WS_RE = re.compile(r"\s+")
 
 
@@ -248,7 +249,9 @@ class _Converter:
         def flush() -> None:
             text = _clean("".join(run))
             run.clear()
-            if text:
+            if text and out and _BARE_LABEL_RE.match(out[-1]):
+                out[-1] += f" {text}"  # `(i)` or `-` alone, its text in the next block
+            elif text:
                 out.append(_escape(text))
 
         def walk(node: Tag) -> None:
