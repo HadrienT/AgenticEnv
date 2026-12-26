@@ -15,6 +15,9 @@ documents:
   topic: reg-market-risk
   source_url: https://www.ecfr.gov/current/title-12/part-217/subpart-F
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-217-f.xml
+    format: ecfr
 - doc_key: us-cfr-217-132
   path: regulation/us/md/us-cfr-217-132.md
   title: 12 CFR 217.132, counterparty credit risk of repo-style transactions, margin loans and OTC derivatives
@@ -26,6 +29,9 @@ documents:
   topic: reg-ccr
   source_url: https://www.ecfr.gov/current/title-12/section-217.132
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-217-132.xml
+    format: ecfr
 - doc_key: us-cfr-217-133
   path: regulation/us/md/us-cfr-217-133.md
   title: 12 CFR 217.133, cleared transactions (advanced approaches)
@@ -36,6 +42,9 @@ documents:
   topic: reg-ccr-ccp
   source_url: https://www.ecfr.gov/current/title-12/section-217.133
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-217-133.xml
+    format: ecfr
 - doc_key: us-cfr-217-34-37
   path: regulation/us/md/us-cfr-217-34-37.md
   title: '12 CFR 217.34-217.37, standardized approach: OTC derivatives, cleared transactions, guarantees
@@ -47,6 +56,9 @@ documents:
   topic: reg-ccr
   source_url: https://www.ecfr.gov/current/title-12/section-217.34
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-217-34-37.xml
+    format: ecfr
 - doc_key: us-cfr-237-a
   path: regulation/us/md/us-cfr-237-a.md
   title: 12 CFR 237 Subpart A, margin and capital for covered swap entities (Regulation KK)
@@ -57,6 +69,9 @@ documents:
   topic: reg-margin-requirements
   source_url: https://www.ecfr.gov/current/title-12/part-237/subpart-A
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-237-a.xml
+    format: ecfr
 - doc_key: us-cfr-17-23-margin
   path: regulation/us/md/us-cfr-17-23-margin.md
   title: 17 CFR 23.150-23.161 (CFTC), margin for uncleared swaps of swap dealers
@@ -67,6 +82,9 @@ documents:
   topic: reg-margin-requirements
   source_url: https://www.ecfr.gov/current/title-17/section-23.150
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-17-23-margin.xml
+    format: ecfr
 - doc_key: us-cfr-240-18a-1
   path: regulation/us/md/us-cfr-240-18a-1.md
   title: 17 CFR 240.18a-1 (SEC), net capital of security-based swap dealers
@@ -77,6 +95,9 @@ documents:
   topic: reg-capital-requirements
   source_url: https://www.ecfr.gov/current/title-17/section-240.18a-1
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-240-18a-1.xml
+    format: ecfr
 - doc_key: us-cfr-240-18a-3
   path: regulation/us/md/us-cfr-240-18a-3.md
   title: 17 CFR 240.18a-3 (SEC), margin for non-cleared security-based swaps (single-name equity and credit
@@ -88,6 +109,9 @@ documents:
   topic: reg-margin-requirements
   source_url: https://www.ecfr.gov/current/title-17/section-240.18a-3
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-240-18a-3.xml
+    format: ecfr
 - doc_key: us-cfr-217-32
   path: regulation/us/md/us-cfr-217-32.md
   title: '12 CFR 217.32, standardized approach: general risk weights'
@@ -98,6 +122,9 @@ documents:
   topic: reg-credit-sa
   source_url: https://www.ecfr.gov/current/title-12/section-217.32
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-217-32.xml
+    format: ecfr
 - doc_key: us-cfr-217-131
   path: regulation/us/md/us-cfr-217-131.md
   title: '12 CFR 217.131, advanced approaches: wholesale and retail risk-weighted assets (IRB formulas)'
@@ -108,6 +135,9 @@ documents:
   topic: reg-irb
   source_url: https://www.ecfr.gov/current/title-12/section-217.131
   license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-217-131.xml
+    format: ecfr
 - doc_key: us-fr-2026-erba-f
   path: regulation/us/md/us-fr-2026-erba-f.md
   title: 'US Basel III endgame re-proposal (2026-03-19), proposed subpart F: market risk (FRTB-style)

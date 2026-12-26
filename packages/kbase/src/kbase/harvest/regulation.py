@@ -350,7 +350,8 @@ class _EuConverter:
             return f"_{{{_clean(inner)}}}" if _clean(inner) else ""
         if "superscript" in classes or node.name == "sup":
             return f"^{{{_clean(inner)}}}" if _clean(inner) else ""
-        return inner
+        # Two paragraphs of one table cell are two words apart, whitespace or not.
+        return f" {inner} " if node.name in {"p", "li", "div", "td"} else inner
 
     def image(self, img: Tag) -> str:
         src = str(img.get("src") or "")
@@ -442,10 +443,69 @@ class _EuConverter:
             else:
                 self.block(child)
 
+    def annex(self, label: str, nodes: list[Tag]) -> None:
+        """`## ANNEX I Liquid currencies` then the annex's text, lists and tables."""
+        rest = list(nodes)
+        subtitle = ""
+        if rest and rest[0].name == "p" and _classes(rest[0]) & _ANNEX_TITLE_CLASSES:
+            subtitle = self.inline(rest.pop(0))
+        self.out.heading(2, f"{label} {subtitle}")
+        for node in rest:
+            self.node(node)
 
-def convert_eu(xhtml: str, *, title: str, doc_key: str, articles: list[str]) -> Conversion:
+    def annexes(self, soup: BeautifulSoup) -> None:
+        """Every annex, in order: a block with an `anx_` id, or, in a page without such
+        blocks, what follows an `ANNEX I` heading up to the next one."""
+        blocks = [
+            div
+            for div in soup.find_all("div", id=_ANNEX_ID_RE)
+            if isinstance(div, Tag) and div.find_parent("div", id=_ANNEX_ID_RE) is None
+        ]
+        for div in blocks:
+            head = next((p for p in div.find_all("p") if _clean(p.get_text())), None)
+            title = _clean(self.inline(head)) if head is not None else ""
+            if head is None or not _ANNEX_START_RE.match(title):
+                self.annex(f"ANNEX {str(div['id'])[4:]}", [div])
+                continue
+            # The heading may sit in wrappers of its own: what follows it at every level.
+            nodes: list[Tag] = []
+            level: Tag | None = head
+            while level is not None and level is not div:
+                nodes += [t for t in level.find_next_siblings() if isinstance(t, Tag)]
+                level = level.parent
+            self.annex(title, nodes)
+        for p in soup.find_all("p"):
+            if not isinstance(p, Tag) or not self.annex_label(p):
+                continue
+            if p.find_parent("div", id=_ANNEX_ID_RE) or p.find_parent(["td", "li"]):
+                continue
+            nodes = []
+            for sibling in p.find_next_siblings():
+                if not isinstance(sibling, Tag):
+                    continue
+                if sibling.name == "p" and self.annex_label(sibling):
+                    break
+                nodes.append(sibling)
+            self.annex(self.annex_label(p), nodes)
+
+    def annex_label(self, p: Tag) -> str:
+        """`ANNEX`, `ANNEX II` when that is the whole paragraph, else ""."""
+        text = _clean(self.inline(p)) if p.find("img") is None else ""
+        return text.upper() if _ANNEX_HEADING_RE.match(text) else ""
+
+
+_ANNEX_ID_RE = re.compile(r"^anx_")
+_ANNEX_START_RE = re.compile(r"^ANNEX(?=\s|$)", re.IGNORECASE)
+_ANNEX_HEADING_RE = re.compile(r"^ANNEX(?:\s+(?:[IVXLC]+|\d+)[A-Z]?)?$", re.IGNORECASE)
+_ANNEX_TITLE_CLASSES = frozenset({"oj-doc-ti", "doc-ti", "title-annex-2"})
+
+
+def convert_eu(
+    xhtml: str, *, title: str, doc_key: str, articles: list[str], annexes: bool = True
+) -> Conversion:
     """The articles of `articles` (ranges) from a consolidated regulation, with the
-    division titles (Part, Title, Chapter, Section) that precede them."""
+    division titles (Part, Title, Chapter, Section) that precede them, then its annexes
+    unless `annexes` is false (an excerpt of a long act)."""
     soup = BeautifulSoup(xhtml, "html.parser")
     conv = _EuConverter(title, doc_key)
     pending_division: list[str] = []
@@ -477,6 +537,8 @@ def convert_eu(xhtml: str, *, title: str, doc_key: str, articles: list[str]) -> 
         found += 1
     if found == 0:
         raise ValueError(f"no article of {articles} found")
+    if annexes:
+        conv.annexes(soup)
     return conv.out.result()
 
 
@@ -624,6 +686,9 @@ class CatalogEntry(BaseModel):
     # eu: CELEX of the consolidated text (02013R0575-20250629) and article ranges.
     celex: str | None = None
     articles: list[str] = []
+    # eu, leg: false for an excerpt, whose other articles and annexes are left out on
+    # purpose; else their absence from the text is reported at ingestion.
+    annexes: bool = True
     # pra: rule part slug and the date it is shown at.
     pra_part: str | None = None
     pra_date: date | None = None
@@ -701,7 +766,15 @@ def source_url(entry: CatalogEntry) -> str:
     return f"{PRA_ROOT}/pra-rules/{entry.pra_part}/{entry.pra_date.strftime('%d-%m-%Y')}"
 
 
-def manifest_entry(entry: CatalogEntry, md_path: str) -> dict[str, object]:
+def raw_name(entry: CatalogEntry) -> str:
+    """File name of the downloaded source, under `<jurisdiction>/raw/`."""
+    if entry.source == "eu":
+        return f"{entry.celex}.xhtml"
+    suffix = {"ecfr": "xml", "leg": "xml", "pdf": "pdf"}.get(entry.source, "html")
+    return f"{entry.doc_key}.{suffix}"
+
+
+def manifest_entry(entry: CatalogEntry, md_path: str, raw_path: str) -> dict[str, object]:
     data: dict[str, object] = {
         "doc_key": entry.doc_key,
         "path": md_path,
@@ -713,6 +786,13 @@ def manifest_entry(entry: CatalogEntry, md_path: str) -> dict[str, object]:
         "source_url": source_url(entry),
         "license": entry.license,
     }
+    # A PDF is its own document; a Federal Register page also holds the preamble and the
+    # other subparts, which nothing in it separates reliably: no source to compare with.
+    if entry.source not in {"pdf", "fr"}:
+        source: dict[str, object] = {"path": raw_path, "format": entry.source}
+        if not entry.annexes:
+            source["whole"] = False
+        data["source"] = source
     if entry.valid_from:
         data["valid_from"] = entry.valid_from.isoformat()
     if entry.valid_until:
@@ -782,6 +862,15 @@ _HEADERS: dict[str, dict[str, str]] = {
     "pdf": {},
     "fr": {},
 }
+
+
+def _write_image(target: Path, data: bytes) -> None:
+    """EU images are numbered in page order: when a new version of the act shifts them, the
+    LaTeX read from the old image of that name would be put in place of another formula."""
+    if target.is_file() and target.read_bytes() != data:
+        for suffix in (".tex", ".txt"):
+            target.with_name(target.name + suffix).unlink(missing_ok=True)
+    target.write_bytes(data)
 
 
 def _harvest_pdf(
@@ -855,6 +944,7 @@ def harvest_regulation(
     entries: dict[str, list[dict[str, object]]] = {}
     for entry in selected:
         base = documents_dir / root_dir / entry.jurisdiction
+        raw_rel = f"{root_dir}/{entry.jurisdiction}/raw/{raw_name(entry)}"
         try:
             if entry.source == "ecfr":
                 assert entry.cfr_title is not None
@@ -866,26 +956,26 @@ def harvest_regulation(
                 parts = [_fetch(client, url, "ecfr") for url in ecfr_urls(entry, issue_date)]
                 raw = "\n".join(parts)
                 conversion = convert_ecfr(raw, title=entry.title)
-                raw_name = f"{entry.doc_key}.xml"
             elif entry.source == "eu":
                 assert entry.celex is not None
                 if entry.celex not in cache:
                     cache[entry.celex] = _fetch(client, f"{CELLAR_ROOT}/{entry.celex}", "eu")
                 raw = cache[entry.celex]
                 conversion = convert_eu(
-                    raw, title=entry.title, doc_key=entry.doc_key, articles=entry.articles
+                    raw,
+                    title=entry.title,
+                    doc_key=entry.doc_key,
+                    articles=entry.articles,
+                    annexes=entry.annexes,
                 )
-                raw_name = f"{entry.celex}.xhtml"
             elif entry.source == "pra":
                 raw = _fetch(client, source_url(entry), "pra")
                 conversion = convert_pra(raw, title=entry.title)
-                raw_name = f"{entry.doc_key}.html"
             elif entry.source == "leg":
                 raw = _fetch(client, f"{source_url(entry)}/data.xml", "leg")
                 conversion = convert_legislation(
                     raw, title=entry.title, articles=entry.articles or None
                 )
-                raw_name = f"{entry.doc_key}.xml"
             elif entry.source == "fr":
                 assert entry.url is not None and entry.part and entry.subpart
                 if entry.url not in cache:
@@ -894,13 +984,10 @@ def harvest_regulation(
                 conversion = convert_fr(
                     raw, title=entry.title, part=entry.part, subpart=entry.subpart
                 )
-                raw_name = f"{entry.doc_key}.html"
             else:
                 _harvest_pdf(client, entry, base, report)
                 entries.setdefault(entry.jurisdiction, []).append(
-                    manifest_entry(
-                        entry, f"{root_dir}/{entry.jurisdiction}/raw/{entry.doc_key}.pdf"
-                    )
+                    manifest_entry(entry, raw_rel, raw_rel)
                 )
                 continue
         except (AppError, ValueError) as exc:
@@ -910,14 +997,14 @@ def harvest_regulation(
             report.failed[entry.doc_key] = "no numbered paragraph found"
             continue
         (base / "raw").mkdir(parents=True, exist_ok=True)
-        (base / "raw" / raw_name).write_text(raw, encoding="utf-8")
+        (documents_dir / raw_rel).write_text(raw, encoding="utf-8")
         md_rel = f"{root_dir}/{entry.jurisdiction}/md/{entry.doc_key}.md"
         (documents_dir / md_rel).parent.mkdir(parents=True, exist_ok=True)
         (documents_dir / md_rel).write_text(conversion.markdown, encoding="utf-8")
         if conversion.images or conversion.image_urls:
             (base / "img").mkdir(parents=True, exist_ok=True)
             for name, data in conversion.images.items():
-                (base / "img" / name).write_bytes(data)
+                _write_image(base / "img" / name, data)
             for name, url in conversion.image_urls.items():
                 target = base / "img" / name
                 if target.exists():
@@ -926,7 +1013,7 @@ def harvest_regulation(
                 # A page instead of an image (the eCFR's own /graphics/ path does that).
                 if response.status == 200 and response.body.lstrip()[:1] != b"<":
                     target.write_bytes(response.body)
-        entries.setdefault(entry.jurisdiction, []).append(manifest_entry(entry, md_rel))
+        entries.setdefault(entry.jurisdiction, []).append(manifest_entry(entry, md_rel, raw_rel))
         report.converted.append(
             DocumentReport(
                 doc_key=entry.doc_key,

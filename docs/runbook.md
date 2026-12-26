@@ -140,9 +140,41 @@ systemctl --user restart agenticenv-mcp@kbase agenticenv-mcp@agentmem
 When a search says `embedder unavailable` or `reranker unavailable`, look for what stopped
 the servers: `journalctl -t earlyoom --since today`. On 2026-12-15 and 2026-12-17 (issue #131) it was
 `earlyoom` every time: swap full and less than 5 % of memory available, it sends SIGTERM to
-the process with the highest `oom_score`, often a `llama-server`. llama-server may then exit
-cleanly, which `Restart=on-failure` does not undo: start the units again by hand once the
-memory is back (`systemctl --user start agenticenv-embed@embed agenticenv-embed@rerank`).
+the process with the highest `oom_score`, often a `llama-server`. Since issue #140 the units
+(`agenticenv-embed@`, `agenticenv-mcp@`) use `Restart=always`: they come back by themselves
+30 s later, as many times as needed, and `OOMScoreAdjust=100` makes them less likely victims.
+`systemctl --user stop` still stops them for good. This does not free any memory: a full
+swap still has to be explained.
+
+Install the changed units (a restart is needed for `OOMScoreAdjust`, a few seconds each):
+
+```bash
+install -m 0644 infra/systemd/agenticenv-{embed,mcp}@.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user restart agenticenv-embed@{embed,rerank} agenticenv-mcp@{kbase,agentmem}
+systemctl --user show agenticenv-embed@embed -p Restart -p RestartUSec -p OOMScoreAdjust
+```
+
+Check that a clean exit is undone (search is down for about 30 s):
+
+```bash
+systemctl --user kill --signal=SIGTERM agenticenv-embed@rerank
+sleep 40; systemctl --user is-active agenticenv-embed@rerank   # active
+```
+
+## Texts that lost something in conversion
+
+`uv run kbase check-sources` compares every harvested regulation text with its source file
+(no database, no network): formulas still unread (`[formula: <image>]`), formulas, list
+items, articles or annexes that are absent. `kbase ingest` makes the same check, lists the
+documents under `incomplete`, and stores the result on the document, unchanged ones
+included; `kb.get_section` and `kb.get_document` return it as `conversion_issues`. A
+formula read *wrong* is not detected: check a capital formula against the source page.
+
+To repair the texts after a converter change (needs migration 0014: `just migrate`), fetch
+and convert again, then ingest; `infra/scripts/kbase-regulation-refresh.sh` does all of it.
+
+## Measuring search
 
 Measure a change to search with `uv run kbase eval --label <name>`, on a copy of the
 database (`AGX_DB_NAME=agenticenv_eval`).

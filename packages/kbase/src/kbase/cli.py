@@ -1,11 +1,12 @@
-"""`kbase` CLI: `ingest`, `reindex`, `backfill-sections`, `stats`, `verify`, `search`,
-`eval`, `harvest` (WP04 §10, WP05 §10, WP13, WP18, issue #92)."""
+"""`kbase` CLI: `ingest`, `check-sources`, `reindex`, `backfill-sections`, `stats`, `verify`,
+`search`, `eval`, `harvest` (WP04 §10, WP05 §10, WP13, WP18, issue #92)."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -32,7 +33,7 @@ from kbase.harvest.regulation import (
 )
 from kbase.harvest.runner import HarvestSettings, harvest
 from kbase.harvest.schemas import HarvestProfile
-from kbase.ingestion import ops
+from kbase.ingestion import completeness, ops, sources
 from kbase.ingestion import reindex as reindex_mod
 from kbase.ingestion.backfill import backfill_section_texts
 from kbase.ingestion.chunking import Chunker, SectionChunker, StructuralChunker
@@ -42,7 +43,13 @@ from kbase.ingestion.parsers.pdf import PdfParser
 from kbase.ingestion.pipeline import ingest as run_ingest
 from kbase.retrieval.factory import build_embedder, build_retriever
 from kbase.retrieval.query import RetrievalFilters, RetrievalQuery
-from kbase.schemas import COLLECTIONS, JURISDICTIONS, ChunkPolicy, IngestionRequest
+from kbase.schemas import (
+    COLLECTIONS,
+    JURISDICTIONS,
+    ChunkPolicy,
+    IncompleteDocument,
+    IngestionRequest,
+)
 
 
 def _build_parsers(config: IngestionConfig) -> list[Parser]:
@@ -103,6 +110,49 @@ def _cmd_ingest(args: argparse.Namespace) -> int:
         return 1
     print(report.model_dump_json(indent=2))
     return 0 if report.status != "failed" else 1
+
+
+def _cmd_check_sources(args: argparse.Namespace) -> int:
+    documents_dir = get_settings().paths.documents_dir
+    targets = args.target or sorted(
+        str(p) for p in (repo_root() / "documents").glob("manifest-regulation*.yaml")
+    )
+    checked = 0
+    incomplete: list[IncompleteDocument] = []
+    missing_files: list[str] = []
+    try:
+        for target in targets:
+            for item in sources.resolve(Path(target), documents_dir):
+                path = Path(item.resolved_path)
+                if not path.is_file():
+                    missing_files.append(item.meta.doc_key)
+                    continue
+                issues = completeness.check_file(path, item.source)
+                checked += issues is not None
+                if issues:
+                    incomplete.append(IncompleteDocument(doc_key=item.meta.doc_key, issues=issues))
+    except AppError as exc:
+        print(f"check-sources failed: {exc.code}: {exc.message}")
+        return 2
+    if args.summary:
+        kinds: Counter[str] = Counter()
+        for document in incomplete:
+            for issue in document.issues:
+                kinds[issue.kind] += issue.count
+        detail = ", ".join(f"{kind} {count}" for kind, count in sorted(kinds.items()))
+        print(
+            f"{len(incomplete)} incomplete of {checked} checked" + (f" ({detail})" * bool(detail))
+        )
+        if missing_files:
+            print(f"files not found: {', '.join(missing_files)}")
+    else:
+        report = {
+            "checked": checked,
+            "missing_files": missing_files,
+            "incomplete": [d.model_dump(mode="json", exclude_none=True) for d in incomplete],
+        }
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 1 if incomplete or missing_files else 0
 
 
 def _cmd_reindex(args: argparse.Namespace) -> int:
@@ -414,6 +464,20 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     ingest_parser.add_argument("--force-reparse", action="store_true")
     ingest_parser.add_argument("--dry-run", action="store_true")
     ingest_parser.set_defaults(func=_cmd_ingest)
+
+    check_parser = subparsers.add_parser(
+        "check-sources",
+        help="Compare harvested texts with their sources: lost formulas, lists, annexes",
+        description=(
+            "Reads files only, no database. Exits 1 when a document lacks something of its "
+            "source. `ingest` makes the same check and stores its result."
+        ),
+    )
+    check_parser.add_argument(
+        "--target", action="append", help="Manifest (repeatable; default: every regulation one)"
+    )
+    check_parser.add_argument("--summary", action="store_true", help="Counts only")
+    check_parser.set_defaults(func=_cmd_check_sources)
 
     reindex_parser = subparsers.add_parser("reindex", help="Re-embed existing chunks")
     reindex_parser.add_argument("--model", required=True)

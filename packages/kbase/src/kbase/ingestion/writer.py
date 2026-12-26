@@ -11,6 +11,7 @@ from datetime import date
 
 from corelib.errors import ConfigError
 from corelib.ids import new_uuid7
+from corelib.serialization import to_json
 from corelib.time import utc_now
 from pydantic import BaseModel
 from sqlalchemy import text
@@ -18,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from kbase.embeddings.base import Embedder
 from kbase.provenance import assert_complete, build_citation
-from kbase.schemas import Chunk, ParsedDocument
+from kbase.schemas import Chunk, ConversionIssue, ParsedDocument
 from kbase.sections import own_texts
 
 _VECTOR_DIM_RE = re.compile(r"vector\((\d+)\)")
@@ -134,6 +135,22 @@ def _upsert_document_id(session: Session, doc: ParsedDocument) -> uuid.UUID:
         },
     )
     return document_id
+
+
+def record_conversion_issues(
+    session: Session, sha256: str, issues: Sequence[ConversionIssue] | None
+) -> None:
+    """Keeps on the version of file `sha256` what its text lacks (`kb.get_section` and
+    `kb.get_document` show it); an empty list means checked, nothing found,
+    None never checked."""
+    raw = None if issues is None else to_json([i.model_dump(mode="json") for i in issues])
+    session.execute(
+        text(
+            "UPDATE kb.document_versions SET conversion_issues = CAST(:issues AS jsonb) "
+            "WHERE sha256 = :sha256"
+        ),
+        {"sha256": sha256, "issues": raw},
+    )
 
 
 def upsert(

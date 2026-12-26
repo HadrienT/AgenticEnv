@@ -15,6 +15,9 @@ documents:
   topic: reg-market-risk
   source_url: https://www.prarulebook.co.uk/pra-rules/market-risk-general-provisions-crr/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-mr-general.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-pra-mr-asa
   path: regulation/uk/md/uk-pra-mr-asa.md
@@ -26,6 +29,9 @@ documents:
   topic: reg-frtb-sa
   source_url: https://www.prarulebook.co.uk/pra-rules/market-risk-advanced-standardised-approach-crr/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-mr-asa.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-pra-mr-ssa
   path: regulation/uk/md/uk-pra-mr-ssa.md
@@ -37,6 +43,9 @@ documents:
   topic: reg-frtb-simplified
   source_url: https://www.prarulebook.co.uk/pra-rules/market-risk-simplified-standardised-approach-crr/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-mr-ssa.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-pra-mr-ima
   path: regulation/uk/md/uk-pra-mr-ima.md
@@ -48,6 +57,9 @@ documents:
   topic: reg-frtb-ima
   source_url: https://www.prarulebook.co.uk/pra-rules/market-risk-internal-model-approach-crr/01-01-2028
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-mr-ima.html
+    format: pra
   valid_from: '2028-01-01'
 - doc_key: uk-pra-ccr-2027
   path: regulation/uk/md/uk-pra-ccr-2027.md
@@ -59,6 +71,9 @@ documents:
   topic: reg-ccr
   source_url: https://www.prarulebook.co.uk/pra-rules/counterparty-credit-risk-crr/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-ccr-2027.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-pra-ccr
   path: regulation/uk/md/uk-pra-ccr.md
@@ -71,6 +86,9 @@ documents:
   source_url: https://www.prarulebook.co.uk/pra-rules/counterparty-credit-risk-crr/13-11-2026
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
   valid_until: '2026-12-31'
+  source:
+    path: regulation/uk/raw/uk-pra-ccr.html
+    format: pra
 - doc_key: uk-pra-cva-2027
   path: regulation/uk/md/uk-pra-cva-2027.md
   title: PRA Rulebook, Credit Valuation Adjustment Risk, from 2027
@@ -81,6 +99,9 @@ documents:
   topic: reg-cva-capital
   source_url: https://www.prarulebook.co.uk/pra-rules/credit-valuation-adjustment-risk/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-cva-2027.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-pra-trading-book
   path: regulation/uk/md/uk-pra-trading-book.md
@@ -92,6 +113,9 @@ documents:
   topic: reg-trading-book-boundary
   source_url: https://www.prarulebook.co.uk/pra-rules/trading-book-crr/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-trading-book.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-emir-margin-rts
   path: regulation/uk/md/uk-emir-margin-rts.md
@@ -108,6 +132,9 @@ documents:
   topic: reg-margin-requirements
   source_url: https://www.legislation.gov.uk/eur/2016/2251
   license: Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk)
+  source:
+    path: regulation/uk/raw/uk-emir-margin-rts.xml
+    format: leg
 - doc_key: uk-prudent-valuation-rts
   path: regulation/uk/md/uk-prudent-valuation-rts.md
   title: 'UK prudent valuation RTS (assimilated Delegated Regulation 2016/101): additional valuation adjustments'
@@ -119,6 +146,9 @@ documents:
   topic: reg-prudent-valuation
   source_url: https://www.legislation.gov.uk/eur/2016/101
   license: Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk)
+  source:
+    path: regulation/uk/raw/uk-prudent-valuation-rts.xml
+    format: leg
 - doc_key: uk-crr-cva
   path: regulation/uk/md/uk-crr-cva.md
   title: UK CRR (assimilated), CVA risk (Art. 381-386), until 2026-12-31
@@ -132,6 +162,10 @@ documents:
   source_url: https://www.legislation.gov.uk/eur/2013/575/part/THREE/title/VI
   license: Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk)
   valid_until: '2026-12-31'
+  source:
+    path: regulation/uk/raw/uk-crr-cva.xml
+    format: leg
+    whole: false
 - doc_key: uk-pra-cr-general
   path: regulation/uk/md/uk-pra-cr-general.md
   title: 'PRA Rulebook, Credit Risk: General Provisions (CRR), from 2027'
@@ -142,6 +176,9 @@ documents:
   topic: reg-credit-risk
   source_url: https://www.prarulebook.co.uk/pra-rules/credit-risk-general-provisions-crr/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-cr-general.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-pra-cr-sa
   path: regulation/uk/md/uk-pra-cr-sa.md
@@ -153,6 +190,9 @@ documents:
   topic: reg-credit-sa
   source_url: https://www.prarulebook.co.uk/pra-rules/credit-risk---standardised-approach-crr/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-cr-sa.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-pra-cr-irb
   path: regulation/uk/md/uk-pra-cr-irb.md
@@ -164,6 +204,9 @@ documents:
   topic: reg-irb
   source_url: https://www.prarulebook.co.uk/pra-rules/credit-risk-internal-ratings-based-approach-crr/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-cr-irb.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-pra-crm
   path: regulation/uk/md/uk-pra-crm.md
@@ -175,6 +218,9 @@ documents:
   topic: reg-credit-risk
   source_url: https://www.prarulebook.co.uk/pra-rules/credit-risk-mitigation-crr/01-01-2027
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
+  source:
+    path: regulation/uk/raw/uk-pra-crm.html
+    format: pra
   valid_from: '2027-01-01'
 - doc_key: uk-pra-cp9-26-ima
   path: regulation/uk/raw/uk-pra-cp9-26-ima.pdf

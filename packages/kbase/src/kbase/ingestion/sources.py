@@ -11,7 +11,7 @@ from corelib.ids import deterministic_key
 from pydantic import BaseModel
 from pydantic import ValidationError as PydanticValidationError
 
-from kbase.schemas import Collection, DocumentMeta, Jurisdiction, SourceItem
+from kbase.schemas import Collection, DocumentMeta, Jurisdiction, SourceFile, SourceItem
 
 
 class _ManifestEntry(BaseModel):
@@ -32,6 +32,8 @@ class _ManifestEntry(BaseModel):
     valid_until: date | None = None
     # Extra section-title regexes to leave out of this document (see ingestion.curation).
     exclude_sections: list[str] = []
+    # The harvested file this text was converted from, checked at ingestion.
+    source: SourceFile | None = None
 
 
 class _Manifest(BaseModel):
@@ -93,6 +95,10 @@ def resolve(manifest_path: Path, documents_dir: Path) -> list[SourceItem]:
                 details={"path": str(manifest_path), "doc_key": entry.doc_key},
             )
         resolved_path = _resolve_confined(entry.path, documents_dir)
+        source = entry.source
+        if source is not None:
+            confined = _resolve_confined(source.path, documents_dir)
+            source = source.model_copy(update={"path": str(confined)})
         meta = DocumentMeta(
             doc_key=entry.doc_key,
             title=entry.title,
@@ -110,6 +116,7 @@ def resolve(manifest_path: Path, documents_dir: Path) -> list[SourceItem]:
             SourceItem(
                 meta=meta,
                 resolved_path=str(resolved_path),
+                source=source,
                 valid_from=entry.valid_from,
                 valid_until=entry.valid_until,
                 exclude_sections=entry.exclude_sections,

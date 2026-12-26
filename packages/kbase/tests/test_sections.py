@@ -92,6 +92,9 @@ def test_path_key_orders_like_the_document() -> None:
         ("Abstract", None),
         ("A small title", None),
         ("2019 survey of local volatility", None),
+        ("MAR21 Standardised approach: sensitivities-based method", "MAR21"),
+        ("ANNEX II Liquid currency pairs", "ANNEX II"),
+        ("SVI20 surfaces", None),
     ],
 )
 def test_section_number_reads_what_the_document_prints(title: str, number: str | None) -> None:

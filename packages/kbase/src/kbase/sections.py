@@ -19,7 +19,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from kbase.ingestion.chunking import render_block
-from kbase.regulatory import paragraph_id
+from kbase.regulatory import BASEL_STANDARDS, paragraph_id
 from kbase.schemas import ParsedDocument
 
 # Characters returned by one call when the caller does not say (~10,000 tokens).
@@ -57,12 +57,23 @@ _NUMBER_RE = re.compile(
 _QUERY_PREFIX_RE = re.compile(r"^(?:§+|(?:chapter|section|part|appendix)\b)\s*", re.IGNORECASE)
 
 
+# What a whole regulatory text or annex is called: `MAR21 Standardised approach: …`,
+# `ANNEX II Liquid currency pairs`.
+_CHAPTER_RE = re.compile(
+    rf"^(?:(?:{'|'.join(BASEL_STANDARDS)})\d{{1,3}}|ANNEX(?:\s+(?:[IVXLC]+|\d+)[A-Z]?)?)(?=\s|$)"
+)
+
+
 def section_number(title: str) -> str | None:
     """The number a document prints for a section (`3.5`, `12.2.5`, `A.1`), or the
-    regulatory paragraph the section is (`MAR21.4`, `Article 274(2)`), else None."""
+    regulatory paragraph, chapter or annex the section is (`MAR21.4`, `Article 274(2)`,
+    `MAR21`, `ANNEX I`), else None."""
     pid = paragraph_id(title)
     if pid is not None:
         return pid
+    chapter = _CHAPTER_RE.match(title.strip())
+    if chapter is not None:
+        return chapter.group(0)
     match = _NUMBER_RE.match(title.strip())
     if match is None:
         return None

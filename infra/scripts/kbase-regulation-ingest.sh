@@ -60,6 +60,9 @@ for name in ("regulation", "quant"):
 print("\n".join(lines))
 EOF
 )"
+# Formulas, lists or annexes the texts lack: reported, not a failure of the batch.
+summary="$summary
+- texts against their sources: $(uv run kbase check-sources --summary)"
 echo "=== $(date -Is) done, status=$status"
 echo "$summary"
 

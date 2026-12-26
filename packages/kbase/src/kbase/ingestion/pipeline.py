@@ -34,10 +34,10 @@ from sqlalchemy import text
 
 from kbase.contextual import contextual_text, section_paths
 from kbase.embeddings.base import Embedder
-from kbase.ingestion import curation, dedup, sources, writer
+from kbase.ingestion import completeness, curation, dedup, sources, writer
 from kbase.ingestion.chunking import Chunker
 from kbase.ingestion.parsers.base import Parser
-from kbase.schemas import ChunkPolicy, IngestionReport, IngestionRequest
+from kbase.schemas import ChunkPolicy, IncompleteDocument, IngestionReport, IngestionRequest
 
 logger = get_logger(__name__)
 
@@ -132,6 +132,7 @@ def ingest(
     chunks_written = 0
     equations_written = 0
     errors: list[ErrorDTO] = []
+    incomplete: list[IncompleteDocument] = []
 
     for item in items:
         path = Path(item.resolved_path)
@@ -147,9 +148,19 @@ def ingest(
                     details={"path": str(path), "size": file_size},
                 )
 
+            issues = completeness.check_file(path, item.source)
+            if issues:
+                incomplete.append(IncompleteDocument(doc_key=item.meta.doc_key, issues=issues))
+                logger.warning(
+                    "document incomplete against its source",
+                    extra={"doc_key": item.meta.doc_key, "issues": len(issues)},
+                )
+
             file_sha256 = sha256_file(path)
             with session_scope() as session:
                 existing = dedup.already_ingested(session, file_sha256)
+                if existing is not None and not request.dry_run:
+                    writer.record_conversion_issues(session, file_sha256, issues)
             if existing is not None and not request.force_reparse:
                 documents_skipped += 1
                 continue
@@ -192,6 +203,7 @@ def ingest(
                     require_page=require_page,
                     require_section=require_section,
                 )
+                writer.record_conversion_issues(session, file_sha256, issues)
             documents_ingested += 1
             chunks_written += report.chunks_written
             equations_written += report.equations_written
@@ -238,6 +250,7 @@ def ingest(
         chunks_written=chunks_written,
         equations_written=equations_written,
         errors=errors,
+        incomplete=incomplete,
         duration_ms=duration_ms,
         status=status,
     )

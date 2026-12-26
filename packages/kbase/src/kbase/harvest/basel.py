@@ -153,7 +153,8 @@ class _Converter:
         if node.name in {"sub", "sup"}:
             inner = _clean("".join(self.inline(c) for c in node.children))
             return f"{'_' if node.name == 'sub' else '^'}{{{inner}}}" if inner else ""
-        return "".join(self.inline(child) for child in node.children)
+        inner = "".join(self.inline(child) for child in node.children)
+        return f" {inner} " if node.name in {"p", "li", "div"} else inner
 
     # -- blocks -----------------------------------------------------------------
     def table(self, table: Tag) -> str | None:
@@ -172,8 +173,9 @@ class _Converter:
                     cells.extend([""] * (int(span) - 1))
             if any(cells):
                 rows.append(cells)
-        if len(rows) < 2:
-            return None
+        if len(rows) < 2:  # one row is layout, not a table
+            text = _clean(" ".join(c for row in rows for c in row))
+            return _escape(text) if text else None
         self.tables += 1
         width = max(len(r) for r in rows)
         padded = [r + [""] * (width - len(r)) for r in rows]
@@ -202,58 +204,83 @@ class _Converter:
                     md = self.table(child)
                     if md:
                         out.append(md)
+                elif isinstance(child, Tag) and child.name == "details":
+                    out.extend(self.notes(child))
 
     def notes(self, details: Tag) -> list[str]:
         """Footnotes (`[^1]: …`) and FAQs (`FAQ1: …`) of one paragraph."""
         out: list[str] = []
         is_faq = "faq" in _clean(details.summary.get_text()).lower() if details.summary else False
-        for row in details.select("table.footnote-list tr"):
-            cells = row.find_all("td", recursive=False)
-            if len(cells) < 2:
+        tables = details.select("table.footnote-list")
+        if not tables:
+            return self.body(details)
+        for table in tables:
+            if not isinstance(table, Tag):
                 continue
-            ident = _clean(cells[0].get_text())
-            parts = [
-                _clean(self.inline(p))
-                for p in cells[1].find_all(["p", "li"])
-                if isinstance(p, Tag) and _clean(self.inline(p))
-            ] or [_clean(self.inline(cells[1]))]
-            if is_faq:
-                self.faqs += 1
-                out.append(_escape(f"{ident}: {parts[0]}"))
-                out.extend(_escape(p) for p in parts[1:])
-            else:
-                self.footnotes += 1
-                out.append(_escape(f"[^{ident}]: {' '.join(parts)}"))
+            for row in table.find_all("tr"):
+                if isinstance(row, Tag) and row.find_parent("table") is table:
+                    out.extend(self.note(row, is_faq))
         return out
 
+    def note(self, row: Tag, is_faq: bool) -> list[str]:
+        """One footnote or FAQ, its lists and tables included. A row with a single cell
+        continues the note above it."""
+        cells = [c for c in row.find_all("td", recursive=False) if isinstance(c, Tag)]
+        parts = [part for cell in (cells[1:] or cells) for part in self.body(cell)]
+        if len(cells) < 2:
+            return parts
+        ident = _clean(cells[0].get_text())
+        if is_faq:
+            self.faqs += 1
+            return [f"{ident}: {parts[0]}" if parts else f"{ident}:", *parts[1:]]
+        self.footnotes += 1
+        if any("\n" in part for part in parts):  # a table stays a block of its own
+            return [f"[^{ident}]:", *parts]
+        return [f"[^{ident}]: {' '.join(parts)}"]
+
     def body(self, body: Tag) -> list[str]:
+        """Text, lists and tables in order, then the notes. A wrapper (`div`, `span`) that
+        holds blocks is walked into, so nothing inside it is dropped or run together."""
         out: list[str] = []
         notes: list[str] = []
-        for child in body.children:
-            if isinstance(child, NavigableString):
-                if child.strip():
-                    out.append(_escape(_clean(str(child))))
-                continue
-            if not isinstance(child, Tag):
-                continue
-            if child.name == "details":
-                notes.extend(self.notes(child))
-            elif child.name in {"ol", "ul"}:
-                self.list_items(child, 0, out)
-            elif child.name == "table":
-                md = self.table(child)
-                if md:
-                    out.append(md)
-            elif child.name == "div" and child.find("table") and not child.find("details"):
-                for table in child.find_all("table"):
-                    if isinstance(table, Tag):
-                        md = self.table(table)
-                        if md:
-                            out.append(md)
-            else:
-                text = _clean(self.inline(child))
-                if text:
-                    out.append(_escape(text))
+        run: list[str] = []
+
+        def flush() -> None:
+            text = _clean("".join(run))
+            run.clear()
+            if text:
+                out.append(_escape(text))
+
+        def walk(node: Tag) -> None:
+            for child in node.children:
+                if not isinstance(child, Tag):
+                    run.append(self.inline(child))
+                elif child.name == "summary":
+                    continue
+                elif child.name == "details":
+                    flush()
+                    notes.extend(self.notes(child))
+                elif child.name in {"ol", "ul"}:
+                    flush()
+                    self.list_items(child, 0, out)
+                elif child.name == "table":
+                    flush()
+                    md = self.table(child)
+                    if md:
+                        out.append(md)
+                elif child.find(["p", "ol", "ul", "table", "details"]):
+                    flush()
+                    walk(child)
+                    flush()
+                elif child.name in {"p", "div"}:
+                    flush()
+                    run.append(self.inline(child))
+                    flush()
+                else:
+                    run.append(self.inline(child))
+
+        walk(body)
+        flush()
         return out + notes
 
 
@@ -372,11 +399,12 @@ def doc_key_for(code: str) -> str:
 
 
 def manifest_entry(
-    ref: ChapterRef, conversion: ChapterConversion, md_path: str
+    ref: ChapterRef, conversion: ChapterConversion, md_path: str, html_path: str
 ) -> dict[str, object]:
     return {
         "doc_key": doc_key_for(ref.code),
         "path": md_path,
+        "source": {"path": html_path, "format": "basel"},
         "title": conversion.title,
         "authors": ["Basel Committee on Banking Supervision"],
         "year": ref.published.year,
@@ -491,13 +519,14 @@ def harvest_basel(
         if conversion.paragraphs == 0:
             report.skipped[ref.code] = "no numbered paragraph"
             continue
-        html_path = documents_dir / html_dir / f"{ref.code}.html"
+        html_rel = f"{html_dir.rstrip('/')}/{ref.code}.html"
+        html_path = documents_dir / html_rel
         md_rel = f"{md_dir.rstrip('/')}/{ref.code}.md"
         html_path.parent.mkdir(parents=True, exist_ok=True)
         html_path.write_text(html, encoding="utf-8")
         (documents_dir / md_rel).parent.mkdir(parents=True, exist_ok=True)
         (documents_dir / md_rel).write_text(conversion.markdown, encoding="utf-8")
-        entries.append(manifest_entry(ref, conversion, md_rel))
+        entries.append(manifest_entry(ref, conversion, md_rel, html_rel))
         report.converted.append(ref.code)
         report.paragraphs += conversion.paragraphs
         report.formulas += conversion.formulas
