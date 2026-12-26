@@ -177,16 +177,20 @@ the texts. `just migrate` on a checkout that was not pulled answers `applied=[]`
 done, and the refresh would then convert with the old code:
 
 ```bash
-cd ~/AgenticEnv
-git status --short documents/ configs/   # must be empty: git refuses to pull over a changed manifest
-git pull --ff-only
-just migrate                             # names what it applies (0014 for issue #142)
-systemctl --user restart agenticenv-mcp@kbase
-systemd-run --user --unit=kbase-refresh /bin/bash ~/AgenticEnv/infra/scripts/kbase-regulation-refresh.sh
+cd ~/AgenticEnv && git status --short documents/ configs/   # must print nothing, see below
 ```
 
-If the first command lists a manifest, the last refresh changed it: read `git diff documents/`
-and commit it, or drop it with `git restore <file>` (the next refresh writes it again).
+```bash
+# One command: a step that fails stops the rest. `just migrate` names what it applies.
+git pull --ff-only && just migrate && systemctl --user restart agenticenv-mcp@kbase &&
+  systemd-run --user --collect --unit=kbase-refresh /bin/bash ~/AgenticEnv/infra/scripts/kbase-regulation-refresh.sh
+```
+
+git refuses to pull over a modified file that the new commits also change. If the first command
+lists `manifest-regulation.yaml` or `manifest-regulation-{intl,eu,uk,us}.yaml`, the last refresh
+changed it: look at `git diff documents/`, then `git restore <file>`; the next refresh writes it
+again, and a change worth keeping goes through a pull request. Do not restore any other file this
+way: nothing would write it again.
 
 The refresh fetches every source again, reads the new formulas on GPU 1, ingests what changed and
 comments on issue #71. It goes on when the terminal closes; its log is in
