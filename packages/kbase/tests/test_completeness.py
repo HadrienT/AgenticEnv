@@ -115,11 +115,11 @@ def test_formulas_bis_org_dropped_from_a_note_are_reported(tmp_path: Path) -> No
     # As on the page of MAR21.46 and LCR40.5: blanks, and a label outside its paragraph.
     page = _BASEL.replace(
         "for a portfolio of two options.",
-        "correlation (   ) is determined by   , where it is set at 3%.  A sentence.",
+        "correlation (   ) is determined by   , where the curve is:   .  A sentence.",
     ).replace("<li>Banks may not combine both.</li></ul>", "</ul>- <p>the loan matures;</p>")
     md = convert_chapter(page, "MAR21").markdown
     issues = _found(check(md, _source(tmp_path, page, "basel")))
-    assert ("source_gap", "MAR21.5", 2) in issues
+    assert ("source_gap", "MAR21.5", 3) in issues
     assert "\n- the loan matures;\n" in md
 
 
@@ -205,11 +205,13 @@ def test_other_sources_compare_their_formula_counts(tmp_path: Path) -> None:
     assert _found(check(lost, source)) == {("missing_formula", "", 1)}
 
     pra = """<div class="row-block"><div class="div-row"><span class="rule-number">2.1</span>
-      <div class="div-row__col-2"><p>\\[K = 1\\]</p></div></div></div>"""
+      <div class="div-row__col-2"><p>\\[K = 1\\]</p><p>where \\[c\\] is a cap</p>
+      <p>\\[A\\]<br> \\[B\\]</p></div></div></div>"""
     md = convert_pra(pra, title="PRA").markdown
+    assert "$$\nA\n$$" in md and "$$\nB\n$$" in md  # two formulas in one paragraph stay apart
     source = _source(tmp_path, pra, "pra")
     assert check(md, source) == []
-    assert _found(check(md.replace("$$", ""), source)) == {("missing_formula", "", 1)}
+    assert _found(check(md.replace("$$", ""), source)) == {("missing_formula", "", 3)}
 
     leg = """<Legislation><EUBody><P1group><Title>Scope</Title><P1><Pnumber>Article 1</Pnumber>
       <P1para><Text>With <math><mi>x</mi></math> and</Text><Figure><Image ResourceRef="i1"/></Figure>

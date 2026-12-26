@@ -38,9 +38,10 @@ WHOLE = ""  # the unit of a document read as a whole
 
 _PLACEHOLDER_RE = re.compile(r"\[formula(?:: [^\]]*)?\]")
 # An opening `$` touches what follows it, a closing one what precedes it and no digit: two
-# amounts (`$100/day or $200/day`) are not a formula.
+# amounts (`$100/day or $200/day`) are not a formula. The PRA's own `\[…\]` stays as is when
+# it sits inside a sentence.
 _FORMULA_RE = re.compile(
-    r"\$\$.+?\$\$|\$(?![\s$])(?:(?:[^$\n]|\n(?!\n))*[^\s$])?\$(?!\d)", re.DOTALL
+    r"\\\[.+?\\\]|\$\$.+?\$\$|\$(?![\s$])(?:(?:[^$\n]|\n(?!\n))*[^\s$])?\$(?!\d)", re.DOTALL
 )
 # PDF formulas `basel_formulas` could not place: listed after the paragraph, on top of the
 # placeholders they may belong to.
@@ -156,8 +157,8 @@ def _passages(root: Tag) -> list[str]:
     return out
 
 
-# `( )`, or several spaces inside a sentence.
-_GAP_RE = re.compile(r"\(\s+\)|(?<=[^\s.:;?!]) {2,}(?=\S)")
+# `( )`, several spaces inside a sentence, or before a punctuation mark (`would be:   .`).
+_GAP_RE = re.compile(r"\(\s+\)|(?<=[^\s.:;?!]) {2,}(?=\S)|(?<=[:;]) {2,}(?=[.,;])")
 
 
 def _note_gaps(body: Tag) -> int:

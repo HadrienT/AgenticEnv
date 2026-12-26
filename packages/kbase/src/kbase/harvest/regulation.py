@@ -546,8 +546,10 @@ def convert_eu(
 
 _PRA_ARTICLE_RE = re.compile(r"^Article\s+(\d{1,4}[a-z]*)\b")
 _PRA_SKIP_TEXT = {"[Deleted]", "[Note: Provision left blank]", "[deleted]"}
-# The Rulebook writes display formulas in LaTeX: `\[K_b=\sqrt{...}\]`.
-_PRA_DISPLAY_RE = re.compile(r"^\\\[(.+)\\\]$", re.S)
+# The Rulebook writes display formulas in LaTeX: `\[K_b=\sqrt{...}\]`, sometimes several in one
+# paragraph. The second pattern is a paragraph that holds nothing else.
+_PRA_DISPLAY_RE = re.compile(r"\\\[(.+?)\\\]", re.S)
+_PRA_DISPLAYS_RE = re.compile(r"(?:\s*\\\[.+?\\\])+\s*", re.S)
 
 
 def _pra_inline(node: PageElement) -> str:
@@ -594,9 +596,9 @@ def _pra_blocks(out: _Writer, node: Tag) -> None:
                     _pra_blocks(out, inner)
         elif child.name in {"p", "span", "em", "strong", "a", "li"}:
             text = _pra_inline(child)
-            display = _PRA_DISPLAY_RE.match(text.strip())
-            if display is not None:
-                out.equation(display.group(1))
+            if _PRA_DISPLAYS_RE.fullmatch(text):
+                for formula in _PRA_DISPLAY_RE.findall(text):
+                    out.equation(formula)
                 continue
             out.formulas += text.count("[formula:")
             out.text(text)
