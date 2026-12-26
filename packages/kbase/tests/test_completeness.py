@@ -209,6 +209,8 @@ def test_other_sources_compare_their_formula_counts(tmp_path: Path) -> None:
       <p>\\[A\\]<br> \\[B\\]</p></div></div></div>"""
     md = convert_pra(pra, title="PRA").markdown
     assert "$$\nA\n$$" in md and "$$\nB\n$$" in md  # two formulas in one paragraph stay apart
+    mixed = pra.replace("\\[A\\]<br>", "\\[A\\] where the cap is c and")
+    assert "where the cap is c and" in convert_pra(mixed, title="PRA").markdown
     source = _source(tmp_path, pra, "pra")
     assert check(md, source) == []
     assert _found(check(md.replace("$$", ""), source)) == {("missing_formula", "", 3)}
