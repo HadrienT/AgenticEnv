@@ -73,8 +73,8 @@ for manifest in documents/manifest-regulation.yaml documents/manifest-regulation
                 documents/manifest-regulation-{intl,eu,uk,us}.yaml; do
   [ -f "$manifest" ] && ingested "$manifest"
 done
-verify_base() { uv run kbase verify | tee "$logs/verify-$stamp.json"; }
-step verify_base
+step uv run kbase verify
+cp "$last" "$logs/verify-$stamp.log"
 step uv run kbase eval --queries benchmarks/retrieval/queries-jurisdictions.yaml \
   --label "refresh-$stamp-jurisdictions" --details --output "$logs/eval-$stamp-jurisdictions.json"
 step uv run kbase eval --queries benchmarks/retrieval/queries-regulation.yaml --jurisdiction intl \
@@ -104,7 +104,9 @@ for name in ("jurisdictions", "basel", "quant"):
     lines.append(part)
 # A warning, never a failure: names and counts only, the text stays out of the comment.
 try:
-    suspects = json.loads((logs / f"verify-{stamp}.json").read_text())["injection_suspects"]
+    output = (logs / f"verify-{stamp}.log").read_text()   # the report, then what failed
+    report, _ = json.JSONDecoder().raw_decode(output[output.index("{"):])
+    suspects = report["injection_suspects"]
     names = ", ".join(sorted({s["doc_key"] for s in suspects}))
     lines.append(f"- text that addresses the model (prompt injection?): {len(suspects)} chunk matches"
                  + (f" to read, in {names}" if suspects else ""))
