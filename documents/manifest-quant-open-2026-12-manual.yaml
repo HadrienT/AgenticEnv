@@ -76,3 +76,55 @@ documents:
     topic: backtest-risk-models
     source_url: https://www.msci.com/research-and-insights/paper/1996-riskmetrics-technical-document
     license: "free from MSCI behind a contact form; local copy, not redistributed"
+
+  # Open copies whose sites refused the server on 2026-12-27 (HTTP 403, robot check, or an
+  # empty answer): a browser download works or should.
+  - doc_key: garleanu-pedersen-poteshman-2009-demand-based-option-pricing
+    path: trading/garleanu-pedersen-poteshman-2009-demand-based-option-pricing.pdf
+    title: "Demand-Based Option Pricing"
+    authors: ["Nicolae Garleanu", "Lasse Heje Pedersen", "Allen M. Poteshman"]
+    year: 2009
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://www.nber.org/papers/w11843.pdf
+    license: "NBER Working Paper 11843, December 2005 (Review of Financial Studies 22(10), 2009); local copy, not redistributed"
+
+  - doc_key: coval-shumway-2001-expected-option-returns
+    path: trading/coval-shumway-2001-expected-option-returns.pdf
+    title: "Expected Option Returns"
+    authors: ["Joshua D. Coval", "Tyler Shumway"]
+    year: 2001
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://deepblue.lib.umich.edu/items/455dbe73-b56b-44f3-841f-c7751deffc7a
+    license: "University of Michigan Deep Blue repository copy (Journal of Finance 56(3), 2001); local copy, not redistributed"
+
+  - doc_key: goyal-saretto-2009-cross-section-option-returns
+    path: trading/goyal-saretto-2009-cross-section-option-returns.pdf
+    title: "Cross-Section of Option Returns and Volatility"
+    authors: ["Amit Goyal", "Alessio Saretto"]
+    year: 2009
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1054&context=ciberwp
+    license: "Purdue CIBER Working Paper 2008-002 (Journal of Financial Economics 94(2), 2009); local copy, not redistributed"
+
+  - doc_key: frazzini-pedersen-2022-embedded-leverage
+    path: trading/frazzini-pedersen-2022-embedded-leverage.pdf
+    title: "Embedded Leverage"
+    authors: ["Andrea Frazzini", "Lasse Heje Pedersen"]
+    year: 2022
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://nber.org/system/files/working_papers/w18558/w18558.pdf
+    license: "NBER Working Paper 18558, November 2012 (Review of Asset Pricing Studies 12(1), 2022); local copy, not redistributed"
+
+  - doc_key: leland-1999-optimal-portfolio-transactions-costs-taxes
+    path: classics/leland-1999-optimal-portfolio-transactions-costs-taxes.pdf
+    title: "Optimal Portfolio Management with Transactions Costs and Capital Gains Taxes"
+    authors: ["Hayne E. Leland"]
+    year: 1999
+    doc_type: research_paper
+    topic: backtest-construction
+    source_url: https://escholarship.org/content/qt0fw6k0hm/qt0fw6k0hm.pdf
+    license: "UC Berkeley working paper, December 1999, eScholarship; earlier version of the paper cited as Leland 2000 (#117); local copy, not redistributed"

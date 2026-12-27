@@ -27,7 +27,7 @@ documents:
     doc_type: documentation
     topic: exotics-barrier-lookback
     source_url: https://www.lorenzobergomi.com/_files/ugd/c4ff5c_ef2c336a2cbe4c7ab4f866cb35151900.pdf
-    license: "slides on the author's own site; probably the note on smoothing that #139 asks for; local copy, not redistributed"
+    license: "slides on the author's own site; the note on smoothing that #139 asks for (reference [4] of the scripting draft); local copy, not redistributed"
 
   - doc_key: ore-methodology
     path: classics/ore-methodology.pdf
@@ -58,16 +58,6 @@ documents:
     topic: numerical-aad
     source_url: https://stce.rwth-aachen.de/files/ad_primer_1.pdf
     license: "slides on the author's institute page (RWTH Aachen); stands in for part of Naumann 2012 (#79); local copy, not redistributed"
-
-  - doc_key: naumann-dco-cpp-course-slides
-    path: classics/naumann-dco-cpp-course-slides.pdf
-    title: "Algorithmic Differentiation with dco/c++"
-    authors: ["Uwe Naumann"]
-    year: null
-    doc_type: documentation
-    topic: numerical-aad
-    source_url: https://www.stce.rwth-aachen.de/training/algorithmic-differentiation-with-dco-c-1/slides.pdf/@@download/file/slides.pdf
-    license: "slides on the author's institute page (RWTH Aachen); stands in for the advanced chapters of Naumann 2012 (#79); local copy, not redistributed"
 
   - doc_key: hundsdorfer-1999-splitting-stabilizing-corrections
     path: classics/hundsdorfer-1999-splitting-stabilizing-corrections.pdf
@@ -108,13 +98,3 @@ documents:
     topic: numerical-pde
     source_url: https://people.maths.ox.ac.uk/~gilesm/files/NA-04-17.pdf
     license: "Oxford report NA-04/17, author's page; precursor of Carter & Giles 2007 (#108); local copy, not redistributed"
-
-  - doc_key: leland-1999-optimal-portfolio-transactions-costs-taxes
-    path: classics/leland-1999-optimal-portfolio-transactions-costs-taxes.pdf
-    title: "Optimal Portfolio Management with Transactions Costs and Capital Gains Taxes"
-    authors: ["Hayne E. Leland"]
-    year: 1999
-    doc_type: research_paper
-    topic: backtest-construction
-    source_url: https://escholarship.org/content/qt0fw6k0hm/qt0fw6k0hm.pdf
-    license: "UC Berkeley working paper, December 1999, eScholarship; earlier version of the paper cited as Leland 2000 (#117); local copy, not redistributed"
