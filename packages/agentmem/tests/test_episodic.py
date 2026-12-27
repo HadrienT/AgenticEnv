@@ -3,10 +3,12 @@ from __future__ import annotations
 import pytest
 from agentmem.embeddings import HashingEmbedder
 from agentmem.episodic import get_episode, recall, reembed, remember
-from agentmem.schemas import Episode, EpisodeAction
+from agentmem.schemas import Artifact, Episode, EpisodeAction
+from corelib.db import session_scope
 from corelib.errors import NotFoundError, ValidationError
 from corelib.ids import new_id
 from corelib.time import utc_now
+from sqlalchemy import text
 
 pytestmark = pytest.mark.integration
 
@@ -109,18 +111,59 @@ def test_remember_rejects_empty_lessons() -> None:
         remember(episode, embedder=embedder)
 
 
-def test_remember_rejects_a_secret_pattern() -> None:
-    embedder = HashingEmbedder(dim=_DIM)
-    episode = _episode(summary="used api_key=sk-abcdefghijklmnopqrstuvwx to call the pricing api")
-    with pytest.raises(ValidationError):
-        remember(episode, embedder=embedder)
+def _stored_text() -> str:
+    with session_scope() as session:
+        rows = [
+            session.execute(text(f"SELECT to_jsonb(t)::text FROM {table} t")).scalars().all()
+            for table in ("mem.episodes", "mem.episode_actions", "mem.artifacts")
+        ]
+    return "\n".join(line for table_rows in rows for line in table_rows)
 
 
-def test_remember_rejects_a_host_path() -> None:
-    embedder = HashingEmbedder(dim=_DIM)
-    episode = _episode(goal="fix a bug in /home/alice/project/file.py")
-    with pytest.raises(ValidationError):
-        remember(episode, embedder=embedder)
+def test_no_field_of_an_episode_keeps_a_secret_or_a_host_path(clean_mem_tables: None) -> None:
+    text_with_both = "password=hunter2 in /home/alice/repo"
+    episode = _episode(
+        goal=text_with_both,
+        summary=text_with_both,
+        lessons=[text_with_both, "keep this lesson"],
+        tags=[text_with_both],
+        outcome={"files_changed": ["/home/alice/repo/a.py"], "nested": {"db_password": "hunter2"}},
+        actions=[
+            EpisodeAction(
+                ordinal=0,
+                kind="tool",
+                name="shell",
+                args={"cmd": text_with_both, "env": [{"API_KEY": "hunter2"}]},
+                result_summary=text_with_both,
+                status="ok",
+                duration_ms=1,
+            )
+        ],
+        artifacts=[Artifact(kind="file", path="/home/alice/repo/a.py", sha256="0")],
+    )
+
+    remember(episode, embedder=HashingEmbedder(dim=_DIM))
+
+    stored = _stored_text()
+    assert "hunter2" not in stored
+    assert "alice" not in stored
+    fetched = get_episode(episode.episode_id)
+    assert fetched.lessons == ["password=[redacted] in ~/repo", "keep this lesson"]
+    assert fetched.outcome["files_changed"] == ["~/repo/a.py"]
+
+
+def test_the_embedded_text_is_redacted(clean_mem_tables: None) -> None:
+    seen: list[str] = []
+
+    class _Spy(HashingEmbedder):
+        def embed(self, text: str) -> list[float]:
+            seen.append(text)
+            return super().embed(text)
+
+    remember(_episode(goal="token: hunter2"), embedder=_Spy(dim=_DIM))
+
+    assert seen
+    assert not any("hunter2" in embedded for embedded in seen)
 
 
 def test_get_episode_returns_the_full_trace(clean_mem_tables: None) -> None:
@@ -150,9 +193,6 @@ def test_get_episode_unknown_raises_not_found(clean_mem_tables: None) -> None:
 
 
 def test_episode_is_immutable(clean_mem_tables: None) -> None:
-    from corelib.db import session_scope
-    from sqlalchemy import text
-
     embedder = HashingEmbedder(dim=_DIM)
     episode = _episode()
     remember(episode, embedder=embedder)
