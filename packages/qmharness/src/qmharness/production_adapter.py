@@ -130,6 +130,7 @@ def _setup(root: Path) -> dict[str, Any]:
         m = current["market"]
         spot, r, q = float(m["spot"]), float(m["rate"]), float(m.get("dividend", 0.0))
         vol = float(m.get("local_vol", 0.2))
+        horizon = float(horizon or 1.0)
         return market_snapshot.LocalVolMarket(
             ticker=ticker,
             valuation_date=valuation_date,
@@ -140,12 +141,14 @@ def _setup(root: Path) -> dict[str, Any]:
             sigma_loc_flat=[vol] * 4,
             rate=r,
             carry=chain_iv.MarketCarry(
-                horizon=float(horizon or 1.0),
+                horizon=horizon,
                 market_rate=r,
                 carry=r - q,
                 rate=r,
                 dividend=q,
                 typed=False,
+                # exp(-r t) counts calendar time: the years of interest are t itself.
+                interest=horizon,
             ),
             curve=chain_iv.MarketCurve(
                 times=_CURVE_TIMES,
