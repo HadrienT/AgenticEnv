@@ -17,3 +17,25 @@ documents:
   source_url: https://www.bis.org/publications/201907-standards-margin-requirements-non-centrally-cleared-derivatives.pdf
   license: (c) Bank for International Settlements; excerpts may be reproduced with the source stated.
     Kept local, not redistributed.
+- doc_key: bcbs-d450-stress-testing-principles
+  path: regulation/intl/raw/bcbs-d450-stress-testing-principles.pdf
+  title: BCBS, Stress testing principles (October 2018, d450)
+  authors:
+  - Basel Committee on Banking Supervision
+  year: 2018
+  doc_type: guidance
+  topic: reg-stress-testing
+  source_url: https://www.bis.org/publications/201810-guidelines-stress-testing-principles.pdf
+  license: (c) Bank for International Settlements; excerpts may be reproduced with the source stated.
+    Kept local, not redistributed.
+- doc_key: iosco-2011-technological-changes
+  path: regulation/intl/raw/iosco-2011-technological-changes.pdf
+  title: IOSCO FR09/11, Regulatory Issues Raised by the Impact of Technological Changes on Market Integrity
+    and Efficiency
+  authors:
+  - International Organization of Securities Commissions
+  year: 2011
+  doc_type: guidance
+  topic: reg-algo-trading
+  source_url: https://www.iosco.org/library/pubdocs/pdf/ioscopd361.pdf
+  license: (c) IOSCO; kept local, not redistributed

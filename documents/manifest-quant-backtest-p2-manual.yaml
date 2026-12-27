@@ -60,9 +60,7 @@ documents:
     doc_type: research_paper
     topic: backtest-costs
     source_url: https://cims.nyu.edu/~almgren/papers/costestim.pdf
-    license: 'free preprint copy (author), not fetched by the server: Almgren''s NYU homepage copy (redirects to courant.nyu.edu); it returns 403 to curl and WebFetch, so it is unverified. A May 2005 version
-      of the same file exists [Risk 18(7), July 2005; the pages are given as 57-62 or 58-62 in different sources. Risk.net lists it as ''Equity market impact'' (the ''Direct Estimation...'' title is the preprint''s).];
-      local copy, not redistributed'
+    license: "author's preprint of 10 May 2005 on Almgren's NYU page, opened on 2026-12-27; the page returns 403 to curl [Risk 18(7), July 2005, as 'Equity market impact']; local copy, not redistributed"
   # The md was written by hand from the HTML page (#123): its formulas are GIF images,
   # transcribed to LaTeX; the charts are described in text, values read off the images
   # (approximate). Equation (4) prints R_i where the text means R_p; the md notes it.
@@ -399,8 +397,7 @@ documents:
     doc_type: research_paper
     topic: backtest-hedging
     source_url: https://wilmott.com/?p=1358
-    license: 'paywalled, no legitimate free copy found [Full title: ''Which Free Lunch Would You Like Today, Sir?: Delta Hedging, Volatility Arbitrage and Optimal Portfolios'', Wilmott Magazine, Nov 2005.];
-      local copy, not redistributed'
+    license: "free for wilmott.com members (free 'Inner Circle' registration) ['Which Free Lunch Would You Like Today, Sir?: Delta Hedging, Volatility Arbitrage and Optimal Portfolios', Wilmott Magazine, November 2005]; local copy, not redistributed"
   - doc_key: whalley-wilmott-1997-asymptotic-analysis-optimal-hedging
     path: backtest/md/whalley-wilmott-1997-asymptotic-analysis-optimal-hedging.md
     title: An Asymptotic Analysis of an Optimal Hedging Model for Option Pricing with Transaction Costs
@@ -603,6 +600,6 @@ documents:
     year: 1989
     doc_type: research_paper
     topic: backtest-hedging
-    source_url: ''
-    license: 'no copy found: Nothing found online: the Review of Futures Markets (CBOT) 1989 volume is not digitized, has no DOI and no working-paper copy. Library/ILL only.'
+    source_url: https://warwick.ac.uk/fac/soc/wbs/subjects/finance/research/wpaperseries/1989/89-07.pdf
+    license: "Warwick FORC working paper 89-07, listed on the series page, PDF not opened yet [Review of Futures Markets 8(2), 1989]; local copy, not redistributed"
 

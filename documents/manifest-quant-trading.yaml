@@ -1,0 +1,117 @@
+# quant-trading references (issue #118): option trading costs, option strategies and the
+# industry texts on automated trading controls. Open copies only (author, employer,
+# institution, working-paper series or issuer), addresses checked on 2026-12-27; `license`
+# says which version the text is. Paths are relative to AGX_PATHS_DOCUMENTS_DIR (host:
+# /srv/knowledge/documents). Parsed through MinerU (PdfParser). The regulatory texts are in
+# configs/harvest/regulation-wave3.yaml.
+#
+# Left out on purpose: the Cboe PutWrite and BuyWrite methodologies, whose notice forbids
+# storing them in a database or retrieval system without Cboe's written consent; the CME and
+# OCC documents, whose website terms forbid copying them (the SEC's Federal Register orders
+# in regulation-wave3.yaml cover part of OCC's rules); and the FIX specification, whose site
+# bans robots and copying.
+#
+#   uv run kbase ingest --target documents/manifest-quant-trading.yaml
+
+collection: quant
+
+documents:
+  - doc_key: christoffersen-goyenko-jacobs-karoui-2018-illiquidity-premia-options
+    path: trading/christoffersen-goyenko-jacobs-karoui-2018-illiquidity-premia-options.pdf
+    title: "Illiquidity Premia in the Equity Options Market"
+    authors: ["Peter Christoffersen", "Ruslan Goyenko", "Kris Jacobs", "Mehdi Karoui"]
+    year: 2018
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://repec.econ.au.dk/repec/creates/rp/13/rp13_48.pdf
+    license: "CREATES Research Paper 2013-48 (Aarhus), an early version of the article in Review of Financial Studies 31(3), 2018: check numbers against the article; local copy, not redistributed"
+
+  - doc_key: garleanu-pedersen-poteshman-2009-demand-based-option-pricing
+    path: trading/garleanu-pedersen-poteshman-2009-demand-based-option-pricing.pdf
+    title: "Demand-Based Option Pricing"
+    authors: ["Nicolae Garleanu", "Lasse Heje Pedersen", "Allen M. Poteshman"]
+    year: 2009
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://www.nber.org/papers/w11843.pdf
+    license: "NBER Working Paper 11843, December 2005 (Review of Financial Studies 22(10), 2009); local copy, not redistributed"
+
+  - doc_key: coval-shumway-2001-expected-option-returns
+    path: trading/coval-shumway-2001-expected-option-returns.pdf
+    title: "Expected Option Returns"
+    authors: ["Joshua D. Coval", "Tyler Shumway"]
+    year: 2001
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://deepblue.lib.umich.edu/items/455dbe73-b56b-44f3-841f-c7751deffc7a
+    license: "University of Michigan Deep Blue repository copy (Journal of Finance 56(3), 2001); local copy, not redistributed"
+
+  - doc_key: goyal-saretto-2009-cross-section-option-returns
+    path: trading/goyal-saretto-2009-cross-section-option-returns.pdf
+    title: "Cross-Section of Option Returns and Volatility"
+    authors: ["Amit Goyal", "Alessio Saretto"]
+    year: 2009
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1054&context=ciberwp
+    license: "Purdue CIBER Working Paper 2008-002 (Journal of Financial Economics 94(2), 2009); local copy, not redistributed"
+
+  - doc_key: israelov-nielsen-2015-covered-calls-uncovered
+    path: trading/israelov-nielsen-2015-covered-calls-uncovered.pdf
+    title: "Covered Calls Uncovered"
+    authors: ["Roni Israelov", "Lars N. Nielsen"]
+    year: 2015
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/Covered-Calls-Uncovered.pdf
+    license: "copy on AQR's site, the authors' employer (Financial Analysts Journal 71(6), 2015); local copy, not redistributed"
+
+  - doc_key: frazzini-pedersen-2022-embedded-leverage
+    path: trading/frazzini-pedersen-2022-embedded-leverage.pdf
+    title: "Embedded Leverage"
+    authors: ["Andrea Frazzini", "Lasse Heje Pedersen"]
+    year: 2022
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://nber.org/system/files/working_papers/w18558/w18558.pdf
+    license: "NBER Working Paper 18558, November 2012 (Review of Asset Pricing Studies 12(1), 2022); local copy, not redistributed"
+
+  - doc_key: fia-2024-automated-trading-risk-controls
+    path: trading/fia-2024-automated-trading-risk-controls.pdf
+    title: "Best Practices for Automated Trading Risk Controls and System Safeguards"
+    authors: ["FIA"]
+    year: 2024
+    doc_type: guidance
+    topic: trading-controls
+    source_url: https://fia.org/sites/default/files/2024-07/FIA_WP_AUTOMATED%20TRADING%20RISK%20CONTROLS_FINAL_0.pdf
+    license: "free download from FIA; local copy, not redistributed"
+
+  - doc_key: fia-ptg-2010-risk-controls
+    path: trading/fia-ptg-2010-risk-controls.pdf
+    title: "Recommendations for Risk Controls for Trading Firms"
+    authors: ["FIA Principal Traders Group"]
+    year: 2010
+    doc_type: guidance
+    topic: trading-controls
+    source_url: https://www.fia.org/sites/default/files/2020-04/Trading_Best_Pratices%20-%20published.pdf
+    license: "free download from FIA; local copy, not redistributed"
+
+  - doc_key: fia-ptg-epta-2012-software-change-management
+    path: trading/fia-ptg-epta-2012-software-change-management.pdf
+    title: "Software Development and Change Management Recommendations"
+    authors: ["FIA Principal Traders Group", "FIA European Principal Traders Association"]
+    year: 2012
+    doc_type: guidance
+    topic: trading-controls
+    source_url: https://www.fia.org/sites/default/files/d7/content_attachments/2012_Software_Change_Management.pdf
+    license: "free download from FIA; local copy, not redistributed"
+
+  - doc_key: fia-2015-automated-trading-guide
+    path: trading/fia-2015-automated-trading-guide.pdf
+    title: "Guide to the Development and Operation of Automated Trading Systems"
+    authors: ["FIA Market Technology Division, Automated Trading Committee"]
+    year: 2015
+    doc_type: guidance
+    topic: trading-controls
+    source_url: https://www.fia.org/sites/default/files/2019-09/FIA-Guide-to-the-Development-and-Operation-of-Automated-Trading-Systems.pdf
+    license: "free download from FIA; local copy, not redistributed"

@@ -1,0 +1,78 @@
+# References of issues #117, #118 and #138 that a person has to download: free, but behind a
+# robot check, a form or a membership. Put each PDF at its `path` under
+# /srv/knowledge/documents, then ingest (missing files are skipped).
+#
+#   uv run kbase ingest --target documents/manifest-quant-open-2026-12-manual.yaml
+
+collection: quant
+
+documents:
+  - doc_key: anfuso-et-al-2017-forecasting-initial-margin
+    path: classics/anfuso-et-al-2017-forecasting-initial-margin.pdf
+    title: "A Sound Modelling and Backtesting Framework for Forecasting Initial Margin Requirements"
+    authors: ["Fabrizio Anfuso", "Daniel Aziz", "Paul Giltinan", "Klearchos Loukopoulos"]
+    year: 2017
+    doc_type: research_paper
+    topic: cva-xva
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2716279
+    license: "SSRN working paper (Risk, May 2017); local copy, not redistributed"
+
+  - doc_key: caspers-et-al-2017-forecasting-initial-margin-evaluation
+    path: classics/caspers-et-al-2017-forecasting-initial-margin-evaluation.pdf
+    title: "Forecasting Initial Margin Requirements - A Model Evaluation"
+    authors: ["Peter Caspers", "Paul Giltinan", "Roland Lichters", "Nikolai Nowaczyk"]
+    year: 2017
+    doc_type: research_paper
+    topic: cva-xva
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2911167
+    license: "SSRN working paper (Journal of Risk Management in Financial Institutions 10(4), 2017); local copy, not redistributed"
+
+  - doc_key: muravyev-pearson-2020-options-trading-costs-lower
+    path: classics/muravyev-pearson-2020-options-trading-costs-lower.pdf
+    title: "Options Trading Costs Are Lower than You Think"
+    authors: ["Dmitriy Muravyev", "Neil D. Pearson"]
+    year: 2020
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2580548
+    license: "SSRN working paper (Review of Financial Studies 33(11), 2020); local copy, not redistributed"
+
+  - doc_key: muravyev-2016-order-flow-expected-option-returns
+    path: classics/muravyev-2016-order-flow-expected-option-returns.pdf
+    title: "Order Flow and Expected Option Returns"
+    authors: ["Dmitriy Muravyev"]
+    year: 2016
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://www.ssrn.com/abstract=1963865
+    license: "SSRN working paper (Journal of Finance 71(2), 2016); local copy, not redistributed"
+
+  - doc_key: cao-han-2013-option-returns-idiosyncratic-volatility
+    path: classics/cao-han-2013-option-returns-idiosyncratic-volatility.pdf
+    title: "Cross Section of Option Returns and Idiosyncratic Stock Volatility"
+    authors: ["Jie Cao", "Bing Han"]
+    year: 2013
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1786607
+    license: "SSRN working paper (Journal of Financial Economics 108(1), 2013); local copy, not redistributed"
+
+  - doc_key: bondarenko-2014-why-put-options-expensive
+    path: classics/bondarenko-2014-why-put-options-expensive.pdf
+    title: "Why Are Put Options So Expensive?"
+    authors: ["Oleg Bondarenko"]
+    year: 2014
+    doc_type: research_paper
+    topic: options-trading
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=375784
+    license: "SSRN working paper (Quarterly Journal of Finance 4(3), 2014); local copy, not redistributed"
+
+  - doc_key: jpmorgan-reuters-1996-riskmetrics-technical-document
+    path: classics/jpmorgan-reuters-1996-riskmetrics-technical-document.pdf
+    title: "RiskMetrics - Technical Document"
+    authors: ["J.P. Morgan", "Reuters"]
+    year: 1996
+    doc_type: documentation
+    topic: backtest-risk-models
+    source_url: https://www.msci.com/research-and-insights/paper/1996-riskmetrics-technical-document
+    license: "free from MSCI behind a contact form; local copy, not redistributed"

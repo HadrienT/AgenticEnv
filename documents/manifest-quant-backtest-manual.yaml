@@ -35,7 +35,7 @@ documents:
     doc_type: research_paper
     topic: backtest-inference
     source_url: https://papers.ssrn.com/abstract=412588
-    license: SSRN copy (Finance Letters 1, 2003, journal defunct); local copy, not redistributed
+    license: "no copy found: SSRN has the abstract only ('Not Available for Download') and the journal, Finance Letters 1, 2003, is defunct; local copy, not redistributed"
   # The md was written by hand from the HTML page (#123): its formulas are GIF images,
   # transcribed to LaTeX; the charts are described in text, values read off the images
   # (approximate). Reconvert from the page and this work is lost.
