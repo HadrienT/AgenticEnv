@@ -85,10 +85,10 @@ documents:
   topic: reg-ccr
   source_url: https://www.prarulebook.co.uk/pra-rules/counterparty-credit-risk-crr/13-11-2026
   license: (c) Bank of England, PRA Rulebook; free access, kept local, not redistributed
-  valid_until: '2026-12-31'
   source:
     path: regulation/uk/raw/uk-pra-ccr.html
     format: pra
+  valid_until: '2026-12-31'
 - doc_key: uk-pra-cva-2027
   path: regulation/uk/md/uk-pra-cva-2027.md
   title: PRA Rulebook, Credit Valuation Adjustment Risk, from 2027
@@ -161,11 +161,11 @@ documents:
   topic: reg-cva-capital
   source_url: https://www.legislation.gov.uk/eur/2013/575/part/THREE/title/VI
   license: Contains public sector information licensed under the Open Government Licence v3.0 (legislation.gov.uk)
-  valid_until: '2026-12-31'
   source:
     path: regulation/uk/raw/uk-crr-cva.xml
     format: leg
     whole: false
+  valid_until: '2026-12-31'
 - doc_key: uk-pra-cr-general
   path: regulation/uk/md/uk-pra-cr-general.md
   title: 'PRA Rulebook, Credit Risk: General Provisions (CRR), from 2027'
