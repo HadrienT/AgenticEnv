@@ -201,3 +201,32 @@ comments on issue #71. It runs as a user service, not in the terminal; its log i
 
 Measure a change to search with `uv run kbase eval --label <name>`, on a copy of the
 database (`AGX_DB_NAME=agenticenv_eval`).
+
+The copy is a restore of the last dump, as in "Backups" above, under the name `agenticenv_eval`.
+The measurements still open in issue #85 run in one command, which refuses any other
+database, starts and stops no service, and ends with one table:
+
+```bash
+AGX_DB_NAME=agenticenv_eval bash ~/AgenticEnv/infra/scripts/kbase-eval-open.sh
+```
+
+Its reports go to `$AGX_PATHS_DOCUMENTS_DIR/logs/eval-85-<date>`; copy the ones a decision rests
+on to `benchmarks/retrieval/results`. It loads the reranker the live search uses: run it when
+nobody searches, or the latencies mean little.
+
+## Text that addresses the model
+
+`uv run kbase verify` lists under `injection_suspects` the chunks whose text speaks to the model
+that reads it ("ignore previous instructions", chat markup, "do not tell the user"), with the
+document, the chunk and the words found. It is a warning: the command still exits 0, and the
+monthly refresh reports the count without failing. Read each one:
+
+```bash
+uv run kbase verify | jq '.injection_suspects'
+```
+
+- a paper that quotes a prompt: add the document **and** the pattern to
+  `verify.injection_allowlist` in `configs/kbase.yaml`; the other patterns stay watched in it;
+- anything else: `uv run kbase delete --doc-key <key>`, and remove it from its manifest.
+
+The patterns are literal: a hidden instruction worded another way is not found.

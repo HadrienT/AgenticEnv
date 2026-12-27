@@ -73,7 +73,8 @@ for manifest in documents/manifest-regulation.yaml documents/manifest-regulation
                 documents/manifest-regulation-{intl,eu,uk,us}.yaml; do
   [ -f "$manifest" ] && ingested "$manifest"
 done
-step uv run kbase verify
+verify_base() { uv run kbase verify | tee "$logs/verify-$stamp.json"; }
+step verify_base
 step uv run kbase eval --queries benchmarks/retrieval/queries-jurisdictions.yaml \
   --label "refresh-$stamp-jurisdictions" --details --output "$logs/eval-$stamp-jurisdictions.json"
 step uv run kbase eval --queries benchmarks/retrieval/queries-regulation.yaml --jurisdiction intl \
@@ -101,6 +102,14 @@ for name in ("jurisdictions", "basel", "quant"):
     if m.get("section_recall_at_10") is not None:
         part += f", paragraph recall@10 {m['section_recall_at_10']:.3f}"
     lines.append(part)
+# A warning, never a failure: names and counts only, the text stays out of the comment.
+try:
+    suspects = json.loads((logs / f"verify-{stamp}.json").read_text())["injection_suspects"]
+    names = ", ".join(sorted({s["doc_key"] for s in suspects}))
+    lines.append(f"- text that addresses the model (prompt injection?): {len(suspects)} chunk matches"
+                 + (f" to read, in {names}" if suspects else ""))
+except (OSError, ValueError, KeyError):
+    lines.append("- text that addresses the model (prompt injection?): not checked")
 print("\n".join(lines))
 PY
 )"

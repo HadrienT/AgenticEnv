@@ -274,6 +274,7 @@ def _cmd_verify(_args: argparse.Namespace) -> int:
             model_name=config.embeddings.model_name,
             model_version=config.embeddings.model_version,
             require_section=config.provenance.require_section,
+            injection_allowlist=config.verify.injection_allowlist,
         )
     print(report.model_dump_json(indent=2))
     found = {k: v for k, v in report.model_dump(exclude={"dimension_ok"}).items() if v}
@@ -556,7 +557,14 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     usage_parser.add_argument("--json", action="store_true")
     usage_parser.set_defaults(func=_cmd_usage)
 
-    verify_parser = subparsers.add_parser("verify", help="Check provenance and consistency")
+    verify_parser = subparsers.add_parser(
+        "verify",
+        help="Check provenance and consistency",
+        description=(
+            "Exits 1 on a defect of the base. `injection_suspects` lists chunks whose text "
+            "addresses the model that reads it (prompt injection): a warning, exit 0."
+        ),
+    )
     verify_parser.set_defaults(func=_cmd_verify)
 
     search_parser = subparsers.add_parser("search", help="Hybrid retrieval over the kbase")
