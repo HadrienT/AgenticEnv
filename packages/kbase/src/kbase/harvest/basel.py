@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from pathlib import Path
 from typing import Protocol
@@ -468,6 +468,47 @@ class _Getter(Protocol):
     def get(self, url: str) -> RawResponse: ...
 
 
+def _known_urls(manifest: Path) -> dict[str, str]:
+    """doc_key -> address of the publication the manifest holds."""
+    raw = yaml.safe_load(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
+    documents = (raw.get("documents") or []) if isinstance(raw, dict) else []
+    return {d["doc_key"]: str(d.get("source_url", "")) for d in documents if isinstance(d, dict)}
+
+
+def _latest_known(ref: ChapterRef, known_url: str) -> ChapterRef:
+    """`ref`, or the later publication of the same version that the manifest holds: bis.org's
+    navigation links CAP10's of 2020-06-05 on some days and 2019-12-15's on others, and going
+    back would lose an FAQ, then rewrite the entry at the next refresh."""
+    match = _CHAPTER_HREF_RE.match(known_url.removeprefix(BIS_ROOT))
+    if match is None or match["inforce"] != ref.in_force.isoformat():
+        return ref
+    published = date.fromisoformat(match["published"])
+    return replace(ref, url=known_url, published=published) if published > ref.published else ref
+
+
+# A dead site costs up to 5 minutes a chapter in retries: give up on it, not on the run.
+_MAX_UNANSWERED = 3
+
+
+def _fetch_chapter(client: _Getter, ref: ChapterRef) -> tuple[ChapterRef, str] | int:
+    """The chapter's page and the publication it is, or the HTTP status of a refusal."""
+    response = client.get(ref.url)
+    if response.status != 200:
+        return response.status
+    html = response.body.decode("utf-8", errors="replace")
+    # The seed may link an older publication of the chapter than the chapter's own
+    # page does (CAP10: 2019-12-15 on the seed, 2020-06-05 on its page).
+    newer = next(
+        (r for r in chapter_refs(html) if r.code == ref.code and r.published > ref.published),
+        None,
+    )
+    if newer is not None and newer.in_force <= date.today():
+        again = client.get(newer.url)
+        if again.status == 200:
+            return newer, again.body.decode("utf-8", errors="replace")
+    return ref, html
+
+
 def harvest_basel(
     client: _Getter,
     *,
@@ -497,23 +538,27 @@ def harvest_basel(
         report.requests = client.requests_made
         return report
 
+    known = _known_urls(manifest)
     entries: list[dict[str, object]] = []
+    unanswered = 0  # chapters in a row bis.org did not answer for, every retry used
     for ref in selected:
-        response = client.get(ref.url)
-        if response.status != 200:
-            report.failed[ref.code] = f"HTTP {response.status}"
+        if unanswered >= _MAX_UNANSWERED:
+            report.failed[ref.code] = "not asked: bis.org stopped answering"
             continue
-        html = response.body.decode("utf-8", errors="replace")
-        # The seed may link an older publication of the chapter than the chapter's own
-        # page does (CAP10: 2019-12-15 on the seed, 2020-06-05 on its page).
-        newer = next(
-            (r for r in chapter_refs(html) if r.code == ref.code and r.published > ref.published),
-            None,
-        )
-        if newer is not None and newer.in_force <= date.today():
-            again = client.get(newer.url)
-            if again.status == 200:
-                ref, html = newer, again.body.decode("utf-8", errors="replace")
+        try:
+            latest = _latest_known(ref, known.get(doc_key_for(ref.code), ""))
+            fetched = _fetch_chapter(client, latest)
+            if isinstance(fetched, int) and latest != ref:  # withdrawn since
+                fetched = _fetch_chapter(client, ref)
+        except DependencyError as exc:
+            unanswered += 1
+            report.failed[ref.code] = exc.message
+            continue
+        unanswered = 0
+        if isinstance(fetched, int):
+            report.failed[ref.code] = f"HTTP {fetched}"
+            continue
+        ref, html = fetched
         try:
             conversion = convert_chapter(html, ref.code, ref.url)
         except ValueError as exc:
@@ -578,7 +623,11 @@ def fetch_chapter_pdfs(
         if url is None:
             report.failed[code] = "no PDF link in the saved chapter page"
             continue
-        response = client.get(url)
+        try:
+            response = client.get(url)
+        except DependencyError as exc:
+            report.failed[code] = exc.message
+            continue
         if response.status != 200 or not response.body.startswith(b"%PDF"):
             report.failed[code] = f"HTTP {response.status} for {url}"
             continue

@@ -5,11 +5,12 @@ from __future__ import annotations
 
 import base64
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
 from corelib.config import repo_root
-from corelib.errors import ValidationError
+from corelib.errors import DependencyError, ValidationError
 from kbase.harvest.http import RawResponse
 from kbase.harvest.regulation import (
     Catalog,
@@ -291,6 +292,56 @@ def test_harvest_writes_markdown_images_and_one_manifest_per_jurisdiction(tmp_pa
     uk = yaml.safe_load((tmp_path / "repo/manifest-regulation-uk.yaml").read_text())
     assert uk["documents"][0]["valid_from"] == "2027-01-01"
     assert uk["documents"][0]["source_url"].endswith("/pra-rules/market-risk/01-01-2027")
+
+
+def test_a_source_without_an_answer_does_not_stop_the_others(tmp_path: Path) -> None:
+    class _Client(_FakeClient):
+        def get(self, url: str, headers: dict[str, str] | None = None) -> RawResponse:
+            if "ecfr.gov" in url:
+                raise DependencyError(f"GET {url} failed after 4 attempts", details={})
+            return super().get(url, headers)
+
+    report = harvest_regulation(
+        _Client({"celex/02013R0575-20260626": _EU, "pra-rules/market-risk/01-01-2027": _PRA}),
+        Catalog.model_validate(_CATALOG),
+        documents_dir=tmp_path / "docs",
+        root_dir="regulation",
+        manifest_dir=tmp_path / "repo",
+    )
+    assert [d.doc_key for d in report.converted] == ["uk-x", "eu-x", "eu-y"]
+    assert list(report.failed) == ["us-x"] and "titles.json" in report.failed["us-x"]
+    assert set(report.manifests) == {"uk", "eu"}
+
+
+def test_formulas_already_read_go_back_in_when_mineru_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from kbase.config import load_kbase_config
+
+    from kbase import cli
+
+    settings = SimpleNamespace(paths=SimpleNamespace(documents_dir=tmp_path))
+    monkeypatch.setattr(cli, "get_settings", lambda: settings)
+    base = tmp_path / load_kbase_config().regulation_harvest.root_dir / "eu"
+    for name, text in {
+        "img/a.jpg": "x", "img/a.jpg.tex": "K_{b}", "img/b.jpg": "new image",
+        "md/eu-x.md": "[formula: a.jpg] then [formula: b.jpg]",
+    }.items():  # fmt: skip
+        (base / name).parent.mkdir(parents=True, exist_ok=True)
+        (base / name).write_text(text)
+
+    def _no_gpu(*args: object, **kwargs: object) -> dict[str, str]:
+        raise DependencyError("MinerU failed on formula images: out of memory", details={})
+
+    monkeypatch.setattr(cli, "convert_images", _no_gpu)
+    with pytest.raises(SystemExit) as exit_:
+        cli.main(["regulation-formulas", "--jurisdiction", "eu"])
+    assert exit_.value.code == 1
+    assert (base / "md/eu-x.md").read_text() == "$K_{b}$ then [formula: b.jpg]"
+    last_line = capsys.readouterr().err.splitlines()[-1]
+    assert last_line == (
+        "regulation-formulas failed: eu: MinerU failed on formula images: out of memory"
+    )
 
 
 def test_formula_sidecars_replace_placeholders_and_mark_images_done(tmp_path: Path) -> None:

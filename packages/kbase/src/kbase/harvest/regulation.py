@@ -940,8 +940,12 @@ def harvest_regulation(
     if dry_run:
         return report
     latest: dict[int, date] = {}
+    no_issue_date = "no eCFR issue date for this title"
     if catalog.ecfr_date is None and any(e.source == "ecfr" for e in selected):
-        latest = ecfr_latest_issues(client)
+        try:
+            latest = ecfr_latest_issues(client)
+        except AppError as exc:  # the EU and UK documents do not depend on it
+            no_issue_date = exc.message
     cache: dict[str, str] = {}
     entries: dict[str, list[dict[str, object]]] = {}
     for entry in selected:
@@ -952,9 +956,7 @@ def harvest_regulation(
                 assert entry.cfr_title is not None
                 issue_date = catalog.ecfr_date or latest.get(entry.cfr_title)
                 if issue_date is None:
-                    raise ValidationError(
-                        f"no eCFR issue date for title {entry.cfr_title}", details={}
-                    )
+                    raise ValidationError(no_issue_date, details={"title": entry.cfr_title})
                 parts = [_fetch(client, url, "ecfr") for url in ecfr_urls(entry, issue_date)]
                 raw = "\n".join(parts)
                 conversion = convert_ecfr(raw, title=entry.title)
@@ -1011,7 +1013,11 @@ def harvest_regulation(
                 target = base / "img" / name
                 if target.exists():
                     continue
-                response = client.get(url)
+                try:
+                    response = client.get(url)
+                except DependencyError as exc:  # the text keeps its placeholder until then
+                    report.failed[f"{entry.doc_key}/{name}"] = exc.message
+                    continue
                 # A page instead of an image (the eCFR's own /graphics/ path does that).
                 if response.status == 200 and response.body.lstrip()[:1] != b"<":
                     target.write_bytes(response.body)

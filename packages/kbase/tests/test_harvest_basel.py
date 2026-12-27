@@ -9,6 +9,7 @@ from corelib.errors import DependencyError
 from kbase.harvest.basel import (
     chapter_refs,
     convert_chapter,
+    fetch_chapter_pdfs,
     harvest_basel,
     topic_for,
     upsert_manifest,
@@ -194,3 +195,86 @@ def test_harvest_follows_a_newer_publication_linked_from_the_chapter_page(
     assert client.urls == [seed, older_url, current.url]
     (item,) = resolve(tmp_path / "manifest-regulation.yaml", tmp_path)
     assert item.meta.source_url == current.url
+
+
+class _DeafClient(_FakeClient):
+    """Answers only for `pages`; any other address uses up its retries."""
+
+    def get(self, url: str) -> RawResponse:
+        if url not in self.pages:
+            self.requests_made += 1
+            raise DependencyError(f"GET {url} failed after 4 attempts: timed out", details={})
+        return super().get(url)
+
+
+def test_one_chapter_without_an_answer_does_not_lose_the_others(tmp_path: Path) -> None:
+    seed = "https://www.bis.org/seed"
+    refs = {r.code: r for r in chapter_refs(_HTML)}
+    report = harvest_basel(
+        _DeafClient({seed: _HTML, refs["MAR21"].url: _HTML}),
+        seed_url=seed,
+        standards=["MAR"],
+        chapters=[],
+        documents_dir=tmp_path,
+        html_dir="h",
+        md_dir="m",
+        manifest=tmp_path / "manifest.yaml",
+    )
+    assert report.converted == ["MAR21"] and report.manifest_added == 1
+    assert list(report.failed) == ["MAR20"] and "timed out" in report.failed["MAR20"]
+
+
+def test_a_dead_site_is_not_asked_for_every_chapter(tmp_path: Path) -> None:
+    seed = "https://www.bis.org/seed"
+    link = '<a href="/committees/bcbs/basel-framework/standard/mar/{}/inforce/2023-01-01/published/'
+    link += '2023-01-01"><span class="accordion-subitem__label">x</span></a>'
+    client = _DeafClient({seed: "".join(link.format(n) for n in range(10, 20))})
+    report = harvest_basel(
+        client,
+        seed_url=seed,
+        standards=["MAR"],
+        chapters=[],
+        documents_dir=tmp_path,
+        html_dir="h",
+        md_dir="m",
+        manifest=tmp_path / "manifest.yaml",
+    )
+    assert len(report.failed) == 10 and client.requests_made == 1 + 3
+    assert "not asked" in report.failed["MAR19"]
+
+
+def test_a_chapter_pdf_without_an_answer_is_reported(tmp_path: Path) -> None:
+    (tmp_path / "h").mkdir()
+    (tmp_path / "h/MAR21.html").write_text(
+        '<a href="/committees/bcbs/basel-framework/81340/chapter-no-footnotes.pdf">PDF</a>'
+    )
+    report = fetch_chapter_pdfs(
+        _DeafClient({}), documents_dir=tmp_path, html_dir="h", pdf_dir="p", codes=["MAR21"]
+    )
+    assert "timed out" in report.failed["MAR21"]
+
+
+@pytest.mark.parametrize("still_served", [True, False])
+def test_harvest_keeps_the_later_publication_the_manifest_holds(
+    tmp_path: Path, still_served: bool
+) -> None:
+    seed = "https://www.bis.org/seed"
+    held = {r.code: r for r in chapter_refs(_HTML)}["MAR21"].url
+    # The navigation links an older publication than the one harvested last time.
+    older_html = _HTML.replace("published/2026-03-23", "published/2025-01-01")
+    older = held.replace("published/2026-03-23", "published/2025-01-01")
+    manifest = tmp_path / "manifest.yaml"
+    upsert_manifest(manifest, [{"doc_key": "bcbs-mar21", "path": "x", "source_url": held}])
+    pages = {seed: older_html, older: older_html} | ({held: older_html} if still_served else {})
+    harvest_basel(
+        _FakeClient(pages),
+        seed_url=seed,
+        standards=[],
+        chapters=["MAR21"],
+        documents_dir=tmp_path,
+        html_dir="h",
+        md_dir="m",
+        manifest=manifest,
+    )
+    (entry,) = yaml.safe_load(manifest.read_text())["documents"]
+    assert entry["source_url"] == (held if still_served else older)

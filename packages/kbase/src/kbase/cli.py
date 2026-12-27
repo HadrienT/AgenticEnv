@@ -52,6 +52,17 @@ from kbase.schemas import (
 )
 
 
+def _failed(command: str, failures: list[str]) -> int:
+    """Exit code of a command, with what failed as the last line of its output: the monthly
+    refresh quotes that line in its comment, and a report ends with a brace."""
+    if not failures:
+        return 0
+    shown = "; ".join(failures[:5]) + (f"; {len(failures) - 5} more" * (len(failures) > 5))
+    sys.stdout.flush()
+    print(f"{command} failed: {shown}", file=sys.stderr)
+    return 1
+
+
 def _build_parsers(config: IngestionConfig) -> list[Parser]:
     root = repo_root()
     return [
@@ -106,10 +117,10 @@ def _cmd_ingest(args: argparse.Namespace) -> int:
             contextual_embeddings=config.embeddings.contextual,
         )
     except AppError as exc:
-        print(f"ingestion failed: {exc.code}: {exc.message}")
-        return 1
+        return _failed("ingest", [f"{exc.code}: {exc.message}"])
     print(report.model_dump_json(indent=2))
-    return 0 if report.status != "failed" else 1
+    code = _failed("ingest", [e.message for e in report.errors])
+    return code if report.status == "failed" else 0
 
 
 def _cmd_check_sources(args: argparse.Namespace) -> int:
@@ -265,7 +276,10 @@ def _cmd_verify(_args: argparse.Namespace) -> int:
             require_section=config.provenance.require_section,
         )
     print(report.model_dump_json(indent=2))
-    return 0 if report.ok else 1
+    found = {k: v for k, v in report.model_dump(exclude={"dimension_ok"}).items() if v}
+    if not report.dimension_ok:
+        found["dimension_ok"] = False
+    return _failed("verify", [f"{k}: {v}" for k, v in found.items()])
 
 
 def _cmd_search(args: argparse.Namespace) -> int:
@@ -358,7 +372,7 @@ def _cmd_harvest_basel(args: argparse.Namespace) -> int:
         print(f"harvest-basel failed: {exc.code}: {exc.message}")
         return 1
     print(report.model_dump_json(indent=2))
-    return 0 if not report.failed else 1
+    return _failed("harvest-basel", [f"{k}: {v}" for k, v in report.failed.items()])
 
 
 def _cmd_harvest_regulation(args: argparse.Namespace) -> int:
@@ -383,13 +397,14 @@ def _cmd_harvest_regulation(args: argparse.Namespace) -> int:
         print(f"harvest-regulation failed: {exc.code}: {exc.message}")
         return 1
     print(report.model_dump_json(indent=2))
-    return 0 if not report.failed else 1
+    return _failed("harvest-regulation", [f"{k}: {v}" for k, v in report.failed.items()])
 
 
 def _cmd_regulation_formulas(args: argparse.Namespace) -> int:
     config = load_kbase_config()
     root = get_settings().paths.documents_dir / config.regulation_harvest.root_dir
     summary: dict[str, dict[str, int]] = {}
+    failures: list[str] = []
     for jurisdiction in args.jurisdiction or ["eu", "uk", "us"]:
         img_dir = root / jurisdiction / "img"
         pending = pending_images(img_dir)
@@ -401,8 +416,9 @@ def _cmd_regulation_formulas(args: argparse.Namespace) -> int:
                     timeout_s=config.ingestion.pdf_timeout_s,
                 )
         except AppError as exc:
-            print(f"regulation-formulas failed: {exc.code}: {exc.message}")
-            return 1
+            # The harvest wrote placeholders again: the formulas already read must go back
+            # in, or `kbase ingest` would replace good texts by texts without formulas.
+            failures.append(f"{jurisdiction}: {exc.message}")
         placed = total = 0
         for md_path in sorted((root / jurisdiction / "md").glob("*.md")):
             text, n_placed, n_total = apply_image_formulas(md_path.read_text("utf-8"), img_dir)
@@ -416,7 +432,7 @@ def _cmd_regulation_formulas(args: argparse.Namespace) -> int:
             "placeholders": total,
         }
     print(json.dumps(summary, indent=2))
-    return 0
+    return _failed("regulation-formulas", failures)
 
 
 def _cmd_basel_formulas(args: argparse.Namespace) -> int:
@@ -451,7 +467,7 @@ def _cmd_basel_formulas(args: argparse.Namespace) -> int:
             report=report,
         )
     print(report.model_dump_json(indent=2))
-    return 0 if not report.failed else 1
+    return _failed("basel-formulas", [f"{k}: {v}" for k, v in report.failed.items()])
 
 
 def _build_arg_parser() -> argparse.ArgumentParser:
