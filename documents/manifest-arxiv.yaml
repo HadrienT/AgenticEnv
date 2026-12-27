@@ -6750,3 +6750,37 @@ documents:
   topic: backtest-risk-models
   source_url: https://arxiv.org/abs/1611.04851v1
   license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1011.6528
+  path: arxiv/md/1011.6528.md
+  title: Stability of the Modified Craig-Sneyd scheme for two-dimensional convection-diffusion equations
+    with mixed derivative term
+  authors:
+  - K. J. in 't Hout
+  - C. Mishra
+  year: 2010
+  doc_type: research_paper
+  topic: numerical-pde
+  source_url: https://arxiv.org/abs/1011.6528v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1205.1163
+  path: arxiv/md/1205.1163.md
+  title: Stability of ADI schemes for multidimensional diffusion equations with mixed derivative terms
+  authors:
+  - Karel in 't Hout
+  - Chittaranjan Mishra
+  year: 2012
+  doc_type: research_paper
+  topic: numerical-pde
+  source_url: https://arxiv.org/abs/1205.1163v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1609.00232
+  path: arxiv/md/1609.00232.md
+  title: An adjoint method for the exact calibration of Stochastic Local Volatility models
+  authors:
+  - Maarten Wyns
+  - Karel in 't Hout
+  year: 2016
+  doc_type: research_paper
+  topic: volatility-local
+  source_url: https://arxiv.org/abs/1609.00232v1
+  license: arXiv preprint; terms on the abs page
