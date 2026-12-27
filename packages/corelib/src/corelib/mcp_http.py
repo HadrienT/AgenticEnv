@@ -69,6 +69,17 @@ class BearerAuth:
         await send({"type": "http.response.body", "body": b"invalid or missing MCP token\n"})
 
 
+def _http_app(server: Any) -> Any:
+    from mcp.server.transport_security import TransportSecuritySettings
+
+    # The DNS-rebinding check is for browsers, which the token already shuts out,
+    # and it would refuse `host.docker.internal`.
+    return server.streamable_http_app(
+        stateless_http=True,
+        transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
+    )
+
+
 def run_server(server: Any, *, transport: str, host: str, port: int) -> None:
     """Runs `server` the way the environment asks, over the configured default."""
     transport = os.environ.get("AGX_MCP_TRANSPORT", transport)
@@ -77,17 +88,25 @@ def run_server(server: Any, *, transport: str, host: str, port: int) -> None:
         return
 
     import uvicorn
-    from mcp.server.transport_security import TransportSecuritySettings
 
-    # The DNS-rebinding check is for browsers, which the token already shuts out,
-    # and it would refuse `host.docker.internal`.
-    app = server.streamable_http_app(
-        stateless_http=True,
-        transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
-    )
     uvicorn.run(
-        BearerAuth(app, mcp_token()),
+        BearerAuth(_http_app(server), mcp_token()),
         host=os.environ.get("AGX_MCP_HOST", host),
         port=int(os.environ.get("AGX_MCP_PORT", port)),
+        log_level="warning",
+    )
+
+
+def run_published_server(server: Any, *, host: str, port: int) -> None:
+    """Runs `server` for a Cloudflare tunnel: always HTTP, always behind Cloudflare
+    Access's token (`corelib.access_auth`), whatever the environment says."""
+    import uvicorn
+
+    from corelib.access_auth import AccessPolicy, CloudflareAccessAuth
+
+    uvicorn.run(
+        CloudflareAccessAuth(_http_app(server), AccessPolicy.from_env()),
+        host=os.environ.get("AGX_MCP_HOST", host),
+        port=port,
         log_level="warning",
     )

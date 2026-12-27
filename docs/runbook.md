@@ -162,6 +162,11 @@ systemctl --user kill --signal=SIGTERM agenticenv-embed@rerank
 sleep 40; systemctl --user is-active agenticenv-embed@rerank   # active
 ```
 
+## The knowledge base as a Claude connector
+
+Optional: [`remote-kbase.md`](remote-kbase.md) publishes the read-only `kb.*` tools to the maintainer's
+Claude account, behind Cloudflare Access (unit `agenticenv-kbase-remote`).
+
 ## Texts that lost something in conversion
 
 `uv run kbase check-sources` compares every harvested regulation text with its source file

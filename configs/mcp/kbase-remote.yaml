@@ -1,0 +1,26 @@
+# The knowledge base as a Claude connector (docs/remote-kbase.md). Who gets in is not
+# here: ~/.config/agenticenv/kbase-remote.env, on the server only.
+name: kbase                     # as the local server: `kbase usage` counts both, by caller
+transport: streamable-http      # the only one kbase-remote-mcp serves
+host: 127.0.0.1                 # the systemd unit binds the docker0 gateway instead
+port: 8206
+default_timeout_s: 30
+max_result_bytes: 100000        # Claude caps a result at 150,000 characters (claude.ai) or 25,000 tokens (Claude Code)
+tools_allowlist:
+  - kb.search
+  - kb.get_document
+  - kb.get_equation
+  - kb.get_section
+  - kb.list_topics
+  - kb.list_paragraphs
+  - kb.list_documents
+  - kb.stats
+per_tool_timeout_s:
+  kb.search: 30
+  kb.get_document: 10
+  kb.get_equation: 10
+  kb.get_section: 10
+  kb.list_topics: 5
+  kb.list_paragraphs: 10
+  kb.list_documents: 10
+  kb.stats: 5
