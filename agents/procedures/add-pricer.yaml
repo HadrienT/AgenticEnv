@@ -1,25 +1,66 @@
 name: add-pricer
-version: "1"
+version: "2"
 description: >-
   Add a pricing engine for an (instrument, model) pair in quant-modeling and expose it
-  to Python, from the input struct to a reference case in the harness.
+  to Python, from the input struct to a reference case in the harness. Paths are those of
+  the quant-modeling checkout unless a step says AgenticEnv.
 preconditions:
-  - the instrument and model already exist in InstrumentKind and ModelKind
-  - a published formula or reference value exists to check the result against
+  - the instrument and the model exist in InstrumentKind and ModelKind (`include/quantModeling/pricers/registry.hpp`)
+  - a published formula exists, and a reference value that does not come from the new code
+  - "`scripts/dev_install.sh` has run in the checkout, so that `.venv/bin/python -c 'import quantmodeling'` recompiles what changed"
 tags:
   - quant-modeling
   - pricer
   - registry
 steps:
-  - objective: Add or extend the input struct in include/quantModeling/pricers/inputs.hpp.
-    verification: the struct builds and every field has a default value
-  - objective: Implement the pricing function, returning a PricingResult.
-    verification: the function compiles and fills npv and diagnostics
-  - objective: Register it in default_registry(), in src/pricers/registry.cpp, under r.register_pricer({InstrumentKind, ModelKind, EngineKind}, fn).
-    verification: code.registry_matrix lists the new (instrument, model, engine) triplet
-  - objective: Expose the input class and a price_* function in src/module.cpp.
-    verification: the rebuilt quantmodeling module has the function and the input fields
-  - objective: Add the function to the api table of configs/qmharness.yaml in AgenticEnv.
-    verification: qm.list_cases shows no unmapped case
-  - objective: Add a golden case citing an independent source, and an invariant if one applies.
-    verification: qm.run in full mode passes, and fails if the reference value is altered
+  - objective: >-
+      Add or extend the input struct in `include/quantModeling/pricers/inputs.hpp`. A new struct
+      also goes into the `PricingInput` variant of `include/quantModeling/pricers/registry.hpp`.
+    verification: >-
+      an optional field (a dividend, a number of steps) has a default value; the contract and
+      market fields (spot, strike, vol) have none, as in VanillaBSInput
+  - objective: >-
+      Implement the engine in `include/quantModeling/engines/` and `src/engines/`, and the function
+      that builds instrument, model and engine from the input struct in `src/pricers/adapters/`.
+      Add every new .cpp file to the library's sources in `CMakeLists.txt`.
+    verification: >-
+      the function returns a PricingResult with npv, the greeks it can give (a closed form gets them
+      from `include/quantModeling/engines/analytic/closed_form_greeks.hpp`) and diagnostics. An
+      "undefined symbol" when the module is imported means a file is missing from CMakeLists.txt
+  - objective: >-
+      Register it in default_registry(), in `src/pricers/registry.cpp`, under
+      r.register_pricer({InstrumentKind, ModelKind, EngineKind}, fn).
+    verification: >-
+      `code.registry_matrix` lists the new (instrument, model, engine) triplet. Pass build_dir
+      build/pypkg when that editable build is the only one; a triplet registered in a loop over
+      models shows "?" as its model
+  - objective: >-
+      Bind the input class in `bindings/python/bind_core.cpp` and a price_* function in
+      `bindings/python/bind_pricing.cpp`.
+    verification: >-
+      `.venv/bin/python -c 'import quantmodeling'` rebuilds and succeeds, and the new function called on
+      the new input class returns the reference value
+  - objective: >-
+      Write the C++ test in `tests/` and add it to the test sources in `CMakeLists.txt`; prefer
+      properties (put-call parity, a limit that is Black-Scholes).
+    verification: the new tests pass
+  - objective: >-
+      Add the reference case. A published value goes to quant-modeling's `tests/literature/`, with its
+      provenance block (`tests/literature/README.md`), and its instrument/model/method needs an entry
+      in dispatch() of `tests/testLiteratureCorpus.cpp`. A production case goes to AgenticEnv's
+      `benchmarks/golden/`, and so does an invariant, if one applies.
+    verification: >-
+      the case's test in testLiteratureCorpus passes; "no library entry point" means that the
+      dispatch() entry is missing
+  - objective: >-
+      Map (instrument, model, method) to the function and its input class in the api table of
+      AgenticEnv's `configs/qmharness.yaml`, with the names the case uses (EquityEuropeanOption, not
+      EquityVanillaOption).
+    verification: >-
+      the case has its own line in the table `uv run qm run --root ~/quant-modeling --mode quick` prints.
+      A case with no entry in the api table is left out of the run without a message, while
+      `qm.list_cases` still lists it
+  - objective: Check that the case can fail. Alter its expected price by more than its tolerance, run again, then restore it.
+    verification: >-
+      `qm.run` reports the case as fail with the altered value and as pass once it is restored; the run
+      warns about no module older than its sources
