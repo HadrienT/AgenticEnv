@@ -182,7 +182,7 @@ cd ~/AgenticEnv && git status --short documents/ configs/   # must print nothing
 
 ```bash
 # One command: a step that fails stops the rest. `just migrate` names what it applies.
-git pull --ff-only && just migrate && systemctl --user restart agenticenv-mcp@kbase &&
+cd ~/AgenticEnv && git pull --ff-only && just migrate && systemctl --user restart agenticenv-mcp@kbase &&
   systemd-run --user --collect --unit=kbase-refresh /bin/bash ~/AgenticEnv/infra/scripts/kbase-regulation-refresh.sh
 ```
 
@@ -193,7 +193,7 @@ again, and a change worth keeping goes through a pull request. Do not restore an
 way: nothing would write it again.
 
 The refresh fetches every source again, reads the new formulas on GPU 1, ingests what changed and
-comments on issue #71. It goes on when the terminal closes; its log is in
+comments on issue #71. It runs as a user service, not in the terminal; its log is in
 `$AGX_PATHS_DOCUMENTS_DIR/logs`. Airflow runs the same script on the first of each month at
 00:00 UTC, so the last command can also wait until then.
 
