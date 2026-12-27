@@ -145,6 +145,15 @@ curation:
     - '(document )?revision history'
     - 'legal (notices?|information|disclaimer)'
 
+verify:
+  # Documents that quote a pattern of `kbase.ingestion.injection`, and which one: read and
+  # found harmless. `kbase verify` still reports any other pattern in them (issue #85).
+  injection_allowlist:
+    arxiv-2404.16130: [role_prompt]   # GraphRAG: its prompt templates, in the appendix
+    arxiv-2402.03216: [role_prompt]   # M3-Embedding: the prompt of its synthetic data
+    arxiv-2510.15994: [role_prompt]   # MCP Security Bench: the agent roles of its tasks
+    arxiv-2512.08290: [override]      # SoK on MCP security: quotes the attack it describes
+
 provenance:
   require_page: false
   require_section: true

@@ -8,6 +8,7 @@ from typing import Literal
 from corelib.config import load_yaml_config
 from pydantic import BaseModel, ConfigDict, field_validator
 
+from kbase.ingestion.injection import PatternName
 from kbase.schemas import COLLECTIONS, JURISDICTIONS
 
 
@@ -128,6 +129,12 @@ class ProvenanceConfig(BaseModel):
     require_section: bool
 
 
+class VerifyConfig(BaseModel):
+    # Documents known to quote injection patterns (doc_key -> the patterns expected in it,
+    # see `ingestion.injection`); any other match is reported by `kbase verify`.
+    injection_allowlist: dict[str, list[PatternName]] = {}
+
+
 class IngestionConfig(BaseModel):
     max_file_size_mb: int
     parse_timeout_s: int
@@ -198,6 +205,7 @@ class KbaseConfig(BaseModel):
     provenance: ProvenanceConfig
     ingestion: IngestionConfig
     curation: CurationConfig = CurationConfig()
+    verify: VerifyConfig = VerifyConfig()
     harvest: HarvestConfig = HarvestConfig()
     basel: BaselHarvestConfig = BaselHarvestConfig()
     regulation_harvest: RegulationHarvestConfig = RegulationHarvestConfig()
