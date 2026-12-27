@@ -230,6 +230,18 @@ def _read_cmake_cache(build_dir: Path) -> dict[str, str]:
     return values
 
 
+def module_cache_dir(module_path: Path, build_dir: Path) -> Path:
+    """The directory of the `CMakeCache.txt` that configured the module's own build: the
+    nearest one above it, up to `build_dir`. quant-modeling's editable install builds in
+    `build/pypkg`, a tree of its own, whatever `build/` itself holds."""
+    for directory in module_path.parents:
+        if directory == build_dir or not directory.is_relative_to(build_dir):
+            break
+        if (directory / "CMakeCache.txt").is_file():
+            return directory
+    return build_dir
+
+
 def extension_suffix(python: Path, *, run: CommandRunner = _default_run) -> str:
     """The extension-module suffix `python` loads, e.g. `.cpython-313-x86_64-linux-gnu.so`."""
     if python == Path(sys.executable):
@@ -274,7 +286,9 @@ def build_fingerprint(
 ) -> BuildFingerprint:
     """WP09 §8: commit + preset + compiler + version + optimization + `.so` path/hash, so
     `qmharness.compare.compare_builds()` can refuse to compare non-comparable results."""
-    cache = _read_cmake_cache(build_dir)
+    if module_path is None:
+        module_path = find_module_file(build_dir)
+    cache = _read_cmake_cache(module_cache_dir(module_path, build_dir))
     compiler = cache.get("CMAKE_CXX_COMPILER", "unknown")
     optimization = cache.get("CMAKE_BUILD_TYPE", "unknown")
     commit = run(["git", "rev-parse", "HEAD"], root)
@@ -285,8 +299,6 @@ def build_fingerprint(
             compiler_version = output_lines[0] if output_lines else "unknown"
         except ModuleFingerprintError:
             compiler_version = "unknown"
-    if module_path is None:
-        module_path = find_module_file(build_dir)
     return BuildFingerprint(
         commit=commit,
         build_preset=preset,

@@ -48,7 +48,8 @@ def _load_procedure_file(path: Path, *, root: Path) -> Procedure:
 
 def sync_from_git(root: Path, *, source_dir: str = DEFAULT_SOURCE_DIR) -> SyncReport:
     """Idempotent (A8): re-scans `root/source_dir/*.yaml`, upserts by `(name, version)`,
-    and deletes any cached row whose `source_path` is no longer present on disk (A9).
+    and deletes any cached row that no file on disk defines any more (A9): its file is
+    gone, or the file now holds another name or version.
     Per-file parse failures are collected in `errors[]`, they never abort the whole sync."""
     procedures_dir = root / source_dir
     found: list[Procedure] = []
@@ -90,13 +91,11 @@ def sync_from_git(root: Path, *, source_dir: str = DEFAULT_SOURCE_DIR) -> SyncRe
                 },
             )
 
-        known_paths = {proc.source_path for proc in found}
-        existing = session.execute(
-            text("SELECT name, version, source_path FROM mem.procedures")
-        ).all()
+        known = {(proc.name, proc.version) for proc in found}
+        existing = session.execute(text("SELECT name, version FROM mem.procedures")).all()
         removed = 0
         for row in existing:
-            if row.source_path not in known_paths:
+            if (row.name, row.version) not in known:
                 session.execute(
                     text("DELETE FROM mem.procedures WHERE name = :name AND version = :version"),
                     {"name": row.name, "version": row.version},
