@@ -378,3 +378,89 @@ documents:
     format: eu
     whole: false
   valid_from: '2026-06-26'
+- doc_key: eu-rts6-algorithmic-trading
+  path: regulation/eu/md/eu-rts6-algorithmic-trading.md
+  title: 'RTS 6 (Delegated Regulation 2017/589): organisational requirements of investment firms engaged
+    in algorithmic trading'
+  authors:
+  - European Commission
+  year: 2017
+  doc_type: law
+  topic: reg-algo-trading
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0589
+  license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
+    (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/32017R0589.xhtml
+    format: eu
+- doc_key: eu-rts24-order-records
+  path: regulation/eu/md/eu-rts24-order-records.md
+  title: 'RTS 24 (Delegated Regulation 2017/580): maintenance of relevant data relating to orders in financial
+    instruments'
+  authors:
+  - European Commission
+  year: 2017
+  doc_type: law
+  topic: reg-order-records
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0580
+  license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
+    (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/32017R0580.xhtml
+    format: eu
+- doc_key: eu-mifir-art-25
+  path: regulation/eu/md/eu-mifir-art-25.md
+  title: MiFIR (Regulation 600/2014), obligation to maintain records (Art. 25)
+  authors:
+  - European Parliament
+  - Council of the European Union
+  year: 2014
+  doc_type: law
+  topic: reg-order-records
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02014R0600-20251123
+  license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
+    (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02014R0600-20251123.xhtml
+    format: eu
+    whole: false
+  valid_from: '2025-11-23'
+- doc_key: eu-mifid2-art-16-17
+  path: regulation/eu/md/eu-mifid2-art-16-17.md
+  title: MiFID II (Directive 2014/65/EU), organisational requirements and algorithmic trading (Art. 16-17)
+  authors:
+  - European Parliament
+  - Council of the European Union
+  year: 2014
+  doc_type: law
+  topic: reg-algo-trading
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02014L0065-20260606
+  license: (c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged
+    (Decision 2011/833/EU)
+  source:
+    path: regulation/eu/raw/02014L0065-20260606.xhtml
+    format: eu
+    whole: false
+  valid_from: '2026-06-06'
+- doc_key: eu-esma-2026-algo-trading-briefing
+  path: regulation/eu/raw/eu-esma-2026-algo-trading-briefing.pdf
+  title: ESMA, Supervisory Briefing on Algorithmic Trading in the EU
+  authors:
+  - European Securities and Markets Authority
+  year: 2026
+  doc_type: guidance
+  topic: reg-algo-trading
+  source_url: https://www.esma.europa.eu/sites/default/files/2026-02/ESMA74-1505669079-10311_Supervisory_Briefing_on_Algorithmic_Trading_in_the_EU.pdf
+  license: (c) ESMA; reproduction authorised with the source acknowledged; kept local, not redistributed
+- doc_key: eu-esma-2012-122-automated-trading
+  path: regulation/eu/raw/eu-esma-2012-122-automated-trading.pdf
+  title: ESMA/2012/122, Guidelines on systems and controls in an automated trading environment (withdrawn;
+    annex of CSSF Circular 12/536)
+  authors:
+  - European Securities and Markets Authority
+  year: 2012
+  doc_type: guidance
+  topic: reg-algo-trading
+  source_url: https://www.cssf.lu/wp-content/uploads/cssf12_536eng.pdf
+  license: (c) ESMA; reproduction authorised with the source acknowledged; kept local, not redistributed
+  valid_until: '2018-09-26'

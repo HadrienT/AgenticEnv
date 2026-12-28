@@ -164,3 +164,78 @@ documents:
   topic: reg-credit-risk
   source_url: https://www.federalregister.gov/documents/full_text/html/2026/03/27/2026-05959.html
   license: US government work, public domain
+- doc_key: us-sec-15c3-5-market-access
+  path: regulation/us/raw/us-sec-15c3-5-market-access.pdf
+  title: SEC, Risk Management Controls for Brokers or Dealers With Market Access, final rule (Rule 15c3-5,
+    Release 34-63241)
+  authors:
+  - Securities and Exchange Commission
+  year: 2010
+  doc_type: law
+  topic: reg-algo-trading
+  source_url: https://www.govinfo.gov/content/pkg/FR-2010-11-15/pdf/2010-28303.pdf
+  license: US government work, public domain
+- doc_key: us-sec-2008-occ-exercise-by-exception
+  path: regulation/us/raw/us-sec-2008-occ-exercise-by-exception.pdf
+  title: SEC order on OCC's threshold for exercise by exception (Rule 805), 73 FR, 24 January 2008
+  authors:
+  - Securities and Exchange Commission
+  year: 2008
+  doc_type: law
+  topic: reg-listed-derivatives
+  source_url: https://www.govinfo.gov/content/pkg/FR-2008-01-24/pdf/E8-1155.pdf
+  license: US government work, public domain
+- doc_key: us-sec-2025-occ-adjustments
+  path: regulation/us/raw/us-sec-2025-occ-adjustments.pdf
+  title: SEC order approving OCC's rule change on the adjustment of options contracts (SR-OCC-2025-017)
+  authors:
+  - Securities and Exchange Commission
+  year: 2025
+  doc_type: law
+  topic: reg-listed-derivatives
+  source_url: https://www.govinfo.gov/content/pkg/FR-2025-12-17/pdf/2025-23077.pdf
+  license: US government work, public domain
+- doc_key: us-sec-2020-occ-stans
+  path: regulation/us/raw/us-sec-2020-occ-stans.pdf
+  title: SEC notice of OCC's proposed rule change on the STANS margin methodology
+  authors:
+  - Securities and Exchange Commission
+  year: 2020
+  doc_type: law
+  topic: reg-listed-derivatives
+  source_url: https://www.govinfo.gov/content/pkg/FR-2020-12-29/pdf/2020-28662.pdf
+  license: US government work, public domain
+- doc_key: us-cfr-220-reg-t
+  path: regulation/us/md/us-cfr-220-reg-t.md
+  title: '12 CFR 220, Regulation T: credit by brokers and dealers'
+  authors:
+  - Board of Governors of the Federal Reserve System
+  year: null
+  doc_type: law
+  topic: reg-margin-requirements
+  source_url: https://www.ecfr.gov/current/title-12/section-220.1
+  license: US government work, public domain
+  source:
+    path: regulation/us/raw/us-cfr-220-reg-t.xml
+    format: ecfr
+- doc_key: us-sec-2013-knight-capital
+  path: regulation/us/raw/us-sec-2013-knight-capital.pdf
+  title: SEC, In the Matter of Knight Capital Americas LLC (Release 34-70694)
+  authors:
+  - Securities and Exchange Commission
+  year: 2013
+  doc_type: law
+  topic: reg-algo-trading
+  source_url: https://www.sec.gov/litigation/admin/2013/34-70694.pdf
+  license: US government work, public domain
+- doc_key: us-cftc-sec-2010-may-6
+  path: regulation/us/raw/us-cftc-sec-2010-may-6.pdf
+  title: CFTC and SEC staffs, Findings Regarding the Market Events of May 6, 2010
+  authors:
+  - Commodity Futures Trading Commission
+  - Securities and Exchange Commission
+  year: 2010
+  doc_type: guidance
+  topic: reg-algo-trading
+  source_url: https://www.sec.gov/files/marketevents-report.pdf
+  license: US government work, public domain

@@ -1,0 +1,171 @@
+# WP21 wave 3 (issue #118): automated trading controls, order records and the margin of
+# listed derivatives, for quant-trading (its ADR-005, ADR-006, ADR-007 and ADR-013).
+# - EU: RTS 6 (algorithmic trading controls), RTS 24 (order records), MiFIR Art. 25 and
+#   MiFID II Art. 16-17, with ESMA's texts;
+# - US: the market access rule (15c3-5), Regulation T, the orders on OCC exercise by
+#   exception and contract adjustments, the STANS notice, Knight Capital, 6 May 2010;
+# - international: IOSCO FR09/11 and the BCBS stress testing principles.
+#
+#   uv run kbase harvest-regulation --catalog configs/harvest/regulation-wave3.yaml
+#   uv run kbase ingest --target documents/manifest-regulation-<jurisdiction>.yaml
+#
+# Addresses checked on 2026-12-27.
+
+ecfr_date: null
+
+documents:
+  # ======================================================================= EU
+  - doc_key: eu-rts6-algorithmic-trading
+    source: eu
+    jurisdiction: eu
+    celex: 32017R0589
+    articles: ["1-19"]
+    title: "RTS 6 (Delegated Regulation 2017/589): organisational requirements of investment firms engaged in algorithmic trading"
+    authors: [European Commission]
+    year: 2017
+    topic: reg-algo-trading
+    license: &eu "(c) European Union, https://eur-lex.europa.eu; reuse authorised with the source acknowledged (Decision 2011/833/EU)"
+  - doc_key: eu-rts24-order-records
+    source: eu
+    jurisdiction: eu
+    celex: 32017R0580
+    articles: ["1-17"]
+    title: "RTS 24 (Delegated Regulation 2017/580): maintenance of relevant data relating to orders in financial instruments"
+    authors: [European Commission]
+    year: 2017
+    topic: reg-order-records
+    license: *eu
+  - doc_key: eu-mifir-art-25
+    source: eu
+    jurisdiction: eu
+    celex: 02014R0600-20251123
+    articles: ["25"]
+    annexes: false  # an excerpt of MiFIR
+    title: "MiFIR (Regulation 600/2014), obligation to maintain records (Art. 25)"
+    authors: [European Parliament, Council of the European Union]
+    year: 2014
+    topic: reg-order-records
+    license: *eu
+    valid_from: 2025-11-23
+  - doc_key: eu-mifid2-art-16-17
+    source: eu
+    jurisdiction: eu
+    celex: 02014L0065-20260606
+    articles: ["16-17"]
+    annexes: false  # an excerpt of MiFID II
+    title: "MiFID II (Directive 2014/65/EU), organisational requirements and algorithmic trading (Art. 16-17)"
+    authors: [European Parliament, Council of the European Union]
+    year: 2014
+    topic: reg-algo-trading
+    license: *eu
+    valid_from: 2026-06-06
+  - doc_key: eu-esma-2026-algo-trading-briefing
+    source: pdf
+    jurisdiction: eu
+    doc_type: guidance
+    url: https://www.esma.europa.eu/sites/default/files/2026-02/ESMA74-1505669079-10311_Supervisory_Briefing_on_Algorithmic_Trading_in_the_EU.pdf
+    title: "ESMA, Supervisory Briefing on Algorithmic Trading in the EU"
+    authors: [European Securities and Markets Authority]
+    year: 2026
+    topic: reg-algo-trading
+    license: &esma "(c) ESMA; reproduction authorised with the source acknowledged; kept local, not redistributed"
+  - doc_key: eu-esma-2012-122-automated-trading
+    source: pdf
+    jurisdiction: eu
+    doc_type: guidance
+    url: https://www.cssf.lu/wp-content/uploads/cssf12_536eng.pdf
+    title: "ESMA/2012/122, Guidelines on systems and controls in an automated trading environment (withdrawn; annex of CSSF Circular 12/536)"
+    authors: [European Securities and Markets Authority]
+    year: 2012
+    topic: reg-algo-trading
+    license: *esma
+    valid_until: 2018-09-26  # withdrawn: MiFID II and its RTS cover the subject
+
+  # ======================================================================= US
+  - doc_key: us-sec-15c3-5-market-access
+    source: pdf
+    jurisdiction: us
+    url: https://www.govinfo.gov/content/pkg/FR-2010-11-15/pdf/2010-28303.pdf
+    title: "SEC, Risk Management Controls for Brokers or Dealers With Market Access, final rule (Rule 15c3-5, Release 34-63241)"
+    authors: [Securities and Exchange Commission]
+    year: 2010
+    topic: reg-algo-trading
+    license: &us "US government work, public domain"
+  - doc_key: us-cfr-220-reg-t
+    source: ecfr
+    jurisdiction: us
+    cfr_title: 12
+    part: "220"
+    sections: ["220.1", "220.2", "220.3", "220.4", "220.5", "220.6", "220.7", "220.8", "220.9", "220.10", "220.11", "220.12"]
+    title: "12 CFR 220, Regulation T: credit by brokers and dealers"
+    authors: [Board of Governors of the Federal Reserve System]
+    topic: reg-margin-requirements
+    license: *us
+  - doc_key: us-sec-2008-occ-exercise-by-exception
+    source: pdf
+    jurisdiction: us
+    url: https://www.govinfo.gov/content/pkg/FR-2008-01-24/pdf/E8-1155.pdf
+    title: "SEC order on OCC's threshold for exercise by exception (Rule 805), 73 FR, 24 January 2008"
+    authors: [Securities and Exchange Commission]
+    year: 2008
+    topic: reg-listed-derivatives
+    license: *us
+  - doc_key: us-sec-2025-occ-adjustments
+    source: pdf
+    jurisdiction: us
+    url: https://www.govinfo.gov/content/pkg/FR-2025-12-17/pdf/2025-23077.pdf
+    title: "SEC order approving OCC's rule change on the adjustment of options contracts (SR-OCC-2025-017)"
+    authors: [Securities and Exchange Commission]
+    year: 2025
+    topic: reg-listed-derivatives
+    license: *us
+  - doc_key: us-sec-2020-occ-stans
+    source: pdf
+    jurisdiction: us
+    url: https://www.govinfo.gov/content/pkg/FR-2020-12-29/pdf/2020-28662.pdf
+    title: "SEC notice of OCC's proposed rule change on the STANS margin methodology"
+    authors: [Securities and Exchange Commission]
+    year: 2020
+    topic: reg-listed-derivatives
+    license: *us
+  - doc_key: us-sec-2013-knight-capital
+    source: pdf
+    jurisdiction: us
+    url: https://www.sec.gov/litigation/admin/2013/34-70694.pdf
+    title: "SEC, In the Matter of Knight Capital Americas LLC (Release 34-70694)"
+    authors: [Securities and Exchange Commission]
+    year: 2013
+    topic: reg-algo-trading
+    license: *us
+  - doc_key: us-cftc-sec-2010-may-6
+    source: pdf
+    jurisdiction: us
+    doc_type: guidance
+    url: https://www.sec.gov/files/marketevents-report.pdf
+    title: "CFTC and SEC staffs, Findings Regarding the Market Events of May 6, 2010"
+    authors: [Commodity Futures Trading Commission, Securities and Exchange Commission]
+    year: 2010
+    topic: reg-algo-trading
+    license: *us
+
+  # ===================================================================== intl
+  - doc_key: iosco-2011-technological-changes
+    source: pdf
+    jurisdiction: intl
+    doc_type: guidance
+    url: https://www.iosco.org/library/pubdocs/pdf/ioscopd361.pdf
+    title: "IOSCO FR09/11, Regulatory Issues Raised by the Impact of Technological Changes on Market Integrity and Efficiency"
+    authors: [International Organization of Securities Commissions]
+    year: 2011
+    topic: reg-algo-trading
+    license: (c) IOSCO; kept local, not redistributed
+  - doc_key: bcbs-d450-stress-testing-principles
+    source: pdf
+    jurisdiction: intl
+    doc_type: guidance
+    url: https://www.bis.org/publications/201810-guidelines-stress-testing-principles.pdf
+    title: "BCBS, Stress testing principles (October 2018, d450)"
+    authors: [Basel Committee on Banking Supervision]
+    year: 2018
+    topic: reg-stress-testing
+    license: "(c) Bank for International Settlements; excerpts may be reproduced with the source stated. Kept local, not redistributed."

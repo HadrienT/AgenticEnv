@@ -1,0 +1,18 @@
+# Tenth arXiv wave for quant-modeling (2026-12-27, issue #108): the close extras of that
+# issue that arXiv has. Checked absent from the manifests.
+#
+#   uv run kbase harvest --profile configs/harvest/quant-modeling-wave10.yaml --dry-run
+#   uv run kbase harvest --profile configs/harvest/quant-modeling-wave10.yaml
+#   uv run kbase ingest --target documents/manifest-arxiv.yaml
+name: quant-modeling-wave10
+sort_by: relevance
+queries:
+  # 1205.1163 and 1011.6528 in 't Hout & Mishra, stability of ADI schemes and of the
+  # Modified Craig-Sneyd scheme with mixed derivatives
+  - topic: numerical-pde
+    query: 'id:1205.1163 OR id:1011.6528'
+    max_results: 2
+  # 1609.00232 Wyns & in 't Hout, adjoint method for the exact calibration of SLV models
+  - topic: volatility-local
+    query: 'id:1609.00232'
+    max_results: 1

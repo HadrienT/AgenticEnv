@@ -1,0 +1,100 @@
+# Open copies found on 2026-12-27 for references the base was missing (issues #79, #108, #117,
+# #138 and #139). When the reference itself is only sold, the entry is a free text by the
+# same authors on the same subject, and `license` says what it stands in for. Paths are
+# relative to AGX_PATHS_DOCUMENTS_DIR (host: /srv/knowledge/documents). Parsed through
+# MinerU (PdfParser).
+#
+#   uv run kbase ingest --target documents/manifest-quant-open-2026-12.yaml
+
+collection: quant
+
+documents:
+  - doc_key: andreasen-savine-2020-scripting-draft
+    path: classics/andreasen-savine-2020-scripting-draft.pdf
+    title: "Modern Computational Finance Volume 2: Scripting for Derivatives and xVA (draft preview)"
+    authors: ["Jesper Andreasen", "Antoine Savine"]
+    year: 2020
+    doc_type: book
+    topic: numerical-aad
+    source_url: https://antoinesavine.com/wp-content/uploads/2020/11/modern_computational_finance__volume_2-4_watermark-1.pdf
+    license: "watermarked draft of November 2020 that the authors made freely available on Savine's site; the published book (Wiley, 2021) is sold (#139); local copy, not redistributed"
+
+  - doc_key: bergomi-2018-theta-smooth-barriers
+    path: classics/bergomi-2018-theta-smooth-barriers.pdf
+    title: "Theta (and other Greeks): smooth barriers"
+    authors: ["Lorenzo Bergomi"]
+    year: 2018
+    doc_type: documentation
+    topic: exotics-barrier-lookback
+    source_url: https://www.lorenzobergomi.com/_files/ugd/c4ff5c_ef2c336a2cbe4c7ab4f866cb35151900.pdf
+    license: "slides on the author's own site; the note on smoothing that #139 asks for (reference [4] of the scripting draft); local copy, not redistributed"
+
+  - doc_key: ore-methodology
+    path: classics/ore-methodology.pdf
+    title: "Open Source Risk Engine: Methodology"
+    authors: ["Open Source Risk Engine contributors"]
+    year: 2026
+    doc_type: documentation
+    topic: cva-xva
+    source_url: https://raw.githubusercontent.com/OpenSourceRisk/Engine/master/Docs/methods.pdf
+    license: "Open Source Risk Engine repository, BSD-style licence; dynamic initial margin by regression (#138); local copy, not redistributed"
+
+  - doc_key: caspers-lichters-2025-dynamic-simm
+    path: classics/caspers-lichters-2025-dynamic-simm.pdf
+    title: "Forecasting Initial Margin: Dynamic SIMM"
+    authors: ["Peter Caspers", "Roland Lichters"]
+    year: 2025
+    doc_type: research_paper
+    topic: cva-xva
+    source_url: https://raw.githubusercontent.com/OpenSourceRisk/Engine/master/Docs/dynamicsimm.pdf
+    license: "Open Source Risk Engine repository, BSD-style licence; follow-up to Caspers et al. 2017 by two of its authors (#138); local copy, not redistributed"
+
+  - doc_key: naumann-2014-ad-primer-dco
+    path: classics/naumann-2014-ad-primer-dco.pdf
+    title: "Algorithmic Differentiation Primer, Part II: Overloading with dco/c++"
+    authors: ["Uwe Naumann"]
+    year: 2014
+    doc_type: documentation
+    topic: numerical-aad
+    source_url: https://stce.rwth-aachen.de/files/ad_primer_1.pdf
+    license: "slides on the author's institute page (RWTH Aachen); stands in for part of Naumann 2012 (#79); local copy, not redistributed"
+
+  - doc_key: hundsdorfer-1999-splitting-stabilizing-corrections
+    path: classics/hundsdorfer-1999-splitting-stabilizing-corrections.pdf
+    title: "Accuracy and Stability of Splitting with Stabilizing Corrections"
+    authors: ["Willem Hundsdorfer"]
+    year: 1999
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://ir.cwi.nl/pub/4504/04504D.pdf
+    license: "CWI report MAS-R9935, CWI repository; stands in for part of Hundsdorfer & Verwer 2003 (#108); local copy, not redistributed"
+
+  - doc_key: hundsdorfer-1996-douglas-splitting-stability
+    path: classics/hundsdorfer-1996-douglas-splitting-stability.pdf
+    title: "A note on stability of the Douglas splitting method"
+    authors: ["Willem Hundsdorfer"]
+    year: 1996
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://ir.cwi.nl/pub/4862/04862D.pdf
+    license: "CWI report NM-R9606, CWI repository; stands in for part of Hundsdorfer & Verwer 2003 (#108); local copy, not redistributed"
+
+  - doc_key: achdou-pironneau-2005-american-options-calibration
+    path: classics/achdou-pironneau-2005-american-options-calibration.pdf
+    title: "American Options. Pricing and Volatility Calibration"
+    authors: ["Yves Achdou", "Olivier Pironneau"]
+    year: 2005
+    doc_type: research_paper
+    topic: numerical-american
+    source_url: https://pos.sissa.it/018/020/pdf
+    license: "open proceedings (Proceedings of Science); stands in for two chapters of Achdou & Pironneau 2005 (#108); local copy, not redistributed"
+
+  - doc_key: giles-2004-dirac-initial-data
+    path: classics/giles-2004-dirac-initial-data.pdf
+    title: "Sharp error estimates for a discretisation of the 1D convection/diffusion equation with Dirac initial data"
+    authors: ["Michael B. Giles"]
+    year: 2004
+    doc_type: research_paper
+    topic: numerical-pde
+    source_url: https://people.maths.ox.ac.uk/~gilesm/files/NA-04-17.pdf
+    license: "Oxford report NA-04/17, author's page; precursor of Carter & Giles 2007 (#108); local copy, not redistributed"
