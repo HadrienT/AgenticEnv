@@ -36,13 +36,26 @@ import sys
 from datetime import datetime
 
 from corelib.config import get_settings
-from corelib.db import session_scope
+from corelib.db import pending_migrations, session_scope
+from corelib.errors import ConfigError
+from kbase.config import load_kbase_config
+from kbase.ingestion.writer import assert_model_matches
 from sqlalchemy import text
+
+again = "make the copy again: bash infra/scripts/kbase-eval-copy.sh --replace"
 
 with session_scope() as session:
     name, chunks = session.execute(
         text("SELECT current_database(), (SELECT count(*) FROM kb.chunks)")
     ).one()
+    # An old copy fails in the middle of a search, or measures vectors nobody uses any more.
+    if name == sys.argv[1] and (pending := pending_migrations(session)):
+        sys.exit(f"refusing to run: {name} lacks {', '.join(pending)}; {again}")
+    model = load_kbase_config().embeddings
+    try:
+        assert_model_matches(session, model.model_name, model.model_version)
+    except ConfigError as exc:
+        sys.exit(f"refusing to run: {exc.message}; {again}")
 if name != sys.argv[1] or not chunks:
     sys.exit(f"refusing to run: connected to {name!r}, {chunks} chunks")
 print(f"database {name}: {chunks} chunks", file=sys.stderr)

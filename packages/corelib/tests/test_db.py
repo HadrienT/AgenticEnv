@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 
 import pytest
-from corelib.db import apply_migrations, session_scope
+from corelib.db import apply_migrations, pending_migrations, session_scope
 from sqlalchemy import text
 
 pytestmark = pytest.mark.integration
@@ -71,3 +71,22 @@ def test_session_scope_commits_on_normal_exit() -> None:
             text("SELECT 1 FROM obs.tool_invocations WHERE id = :id"), {"id": marker}
         ).first()
     assert row is not None
+
+
+@pytest.mark.integration
+def test_pending_migrations_names_what_an_old_copy_lacks() -> None:
+    apply_migrations()
+    with session_scope() as session:
+        assert pending_migrations(session) == []
+        session.execute(
+            text(
+                "DELETE FROM public.schema_migrations WHERE version >= '0013' AND version < '0015'"
+            )
+        )
+        assert pending_migrations(session)[:2] == [
+            "0013_kb_fk_indexes.sql",
+            "0014_kb_conversion_issues.sql",
+        ]
+        session.execute(text("DROP TABLE public.schema_migrations"))
+        assert pending_migrations(session)[0] == "0001_extensions.sql"
+        session.rollback()
