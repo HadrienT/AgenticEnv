@@ -91,6 +91,19 @@ def check_health() -> HealthStatus:
         return HealthStatus(ok=False, migration_version=None, detail=str(exc))
 
 
+def pending_migrations(session: Session) -> list[str]:
+    """The migration files not applied to the database of `session`, in order."""
+    migrations_dir = repo_root() / get_settings().migrations_dir
+    known = session.execute(text("SELECT to_regclass('public.schema_migrations')")).scalar()
+    applied = (
+        {row[0] for row in session.execute(text("SELECT version FROM public.schema_migrations"))}
+        if known is not None
+        else set()
+    )
+    files = sorted(p.name for p in migrations_dir.glob("*.sql") if _MIGRATION_NAME_RE.match(p.name))
+    return [name for name in files if name not in applied]
+
+
 def apply_migrations(target: str | None = None) -> MigrationReport:
     """Applies `migrations/NNNN_*.sql` in order; idempotent via `public.schema_migrations`."""
     engine = get_engine()

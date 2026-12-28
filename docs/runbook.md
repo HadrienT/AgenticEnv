@@ -288,7 +288,13 @@ comments on issue #71. It runs as a user service, not in the terminal; its log i
 Measure a change to search with `uv run kbase eval --label <name>`, on a copy of the
 database (`AGX_DB_NAME=agenticenv_eval`).
 
-The copy is a restore of the last dump, as in "Backups" above, under the name `agenticenv_eval`.
+The copy, `agenticenv_eval`, is a restore of the last dump. Renew it when the base has gained a
+migration, a model or many documents (about 2 GB, the old copy stays until the new one is ready):
+
+```bash
+bash ~/AgenticEnv/infra/scripts/kbase-eval-copy.sh --replace   # or --keep-old
+```
+
 The measurements still open in issue #85 run in one command, which refuses any other
 database, starts and stops no service, and ends with one table:
 
