@@ -218,24 +218,3 @@ documents:
   source:
     path: regulation/us/raw/us-cfr-220-reg-t.xml
     format: ecfr
-- doc_key: us-sec-2013-knight-capital
-  path: regulation/us/raw/us-sec-2013-knight-capital.pdf
-  title: SEC, In the Matter of Knight Capital Americas LLC (Release 34-70694)
-  authors:
-  - Securities and Exchange Commission
-  year: 2013
-  doc_type: law
-  topic: reg-algo-trading
-  source_url: https://www.sec.gov/litigation/admin/2013/34-70694.pdf
-  license: US government work, public domain
-- doc_key: us-cftc-sec-2010-may-6
-  path: regulation/us/raw/us-cftc-sec-2010-may-6.pdf
-  title: CFTC and SEC staffs, Findings Regarding the Market Events of May 6, 2010
-  authors:
-  - Commodity Futures Trading Commission
-  - Securities and Exchange Commission
-  year: 2010
-  doc_type: guidance
-  topic: reg-algo-trading
-  source_url: https://www.sec.gov/files/marketevents-report.pdf
-  license: US government work, public domain

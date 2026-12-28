@@ -3,7 +3,8 @@
 # - EU: RTS 6 (algorithmic trading controls), RTS 24 (order records), MiFIR Art. 25 and
 #   MiFID II Art. 16-17, with ESMA's texts;
 # - US: the market access rule (15c3-5), Regulation T, the orders on OCC exercise by
-#   exception and contract adjustments, the STANS notice, Knight Capital, 6 May 2010;
+#   exception and contract adjustments, the STANS notice (Knight Capital and 6 May 2010 are in
+#   documents/manifest-us-enforcement-manual.yaml: sec.gov refuses automated downloads);
 # - international: IOSCO FR09/11 and the BCBS stress testing principles.
 #
 #   uv run kbase harvest-regulation --catalog configs/harvest/regulation-wave3.yaml
@@ -19,7 +20,7 @@ documents:
     source: eu
     jurisdiction: eu
     celex: 32017R0589
-    articles: ["1-19"]
+    articles: ["1-29"]
     title: "RTS 6 (Delegated Regulation 2017/589): organisational requirements of investment firms engaged in algorithmic trading"
     authors: [European Commission]
     year: 2017
@@ -127,25 +128,6 @@ documents:
     authors: [Securities and Exchange Commission]
     year: 2020
     topic: reg-listed-derivatives
-    license: *us
-  - doc_key: us-sec-2013-knight-capital
-    source: pdf
-    jurisdiction: us
-    url: https://www.sec.gov/litigation/admin/2013/34-70694.pdf
-    title: "SEC, In the Matter of Knight Capital Americas LLC (Release 34-70694)"
-    authors: [Securities and Exchange Commission]
-    year: 2013
-    topic: reg-algo-trading
-    license: *us
-  - doc_key: us-cftc-sec-2010-may-6
-    source: pdf
-    jurisdiction: us
-    doc_type: guidance
-    url: https://www.sec.gov/files/marketevents-report.pdf
-    title: "CFTC and SEC staffs, Findings Regarding the Market Events of May 6, 2010"
-    authors: [Commodity Futures Trading Commission, Securities and Exchange Commission]
-    year: 2010
-    topic: reg-algo-trading
     license: *us
 
   # ===================================================================== intl
