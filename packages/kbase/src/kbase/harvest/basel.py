@@ -29,6 +29,7 @@ from pydantic import BaseModel
 
 from kbase.harvest.basel_formulas import merge_formulas
 from kbase.harvest.http import RawResponse
+from kbase.harvest.readings import Readings, fill_notes, place
 
 BIS_ROOT = "https://www.bis.org"
 _CHAPTER_HREF_RE = re.compile(
@@ -587,12 +588,17 @@ _PDF_HREF_RE = re.compile(
     r'href="(/committees/bcbs/basel-framework/\d+/chapter-no-footnotes\.pdf)"'
 )
 _PLACEHOLDER = "[formula"
+_NAMED_PLACEHOLDER_RE = re.compile(r"\[formula: ([^\]]+)\]")
 
 
 class FormulaReport(BaseModel):
     chapters_with_formulas: list[str] = []
     pdfs_fetched: list[str] = []
-    merged: dict[str, str] = {}  # code -> "placed/placeholders (listed)"
+    merged: dict[str, str] = {}  # code -> "placed/placeholders (listed)", from the PDF
+    read: dict[str, int] = {}  # code -> formulas that had a kept reading
+    notes_filled: dict[str, int] = {}  # code -> blanks of the notes filled
+    # Notes whose passage is no longer in the page: their fills are to be looked at.
+    notes_not_found: list[str] = []
     failed: dict[str, str] = {}
     requests: int = 0
 
@@ -607,6 +613,23 @@ def chapter_pdf_url(html: str) -> str | None:
 def chapters_with_formulas(documents_dir: Path, md_dir: str) -> list[str]:
     folder = documents_dir / md_dir
     return sorted(p.stem for p in folder.glob("*.md") if _PLACEHOLDER in p.read_text("utf-8"))
+
+
+def _apply_readings(markdown: str, readings: Readings) -> tuple[str, int]:
+    return place(markdown, _NAMED_PLACEHOLDER_RE, readings.images.get)
+
+
+def chapters_needing_pdf(
+    documents_dir: Path, md_dir: str, codes: list[str], readings: Readings
+) -> list[str]:
+    """Those with a formula that has no kept reading: a new or changed one."""
+    out: list[str] = []
+    for code in codes:
+        path = documents_dir / md_dir / f"{code}.md"
+        text = path.read_text("utf-8") if path.is_file() else _PLACEHOLDER
+        if _PLACEHOLDER in _apply_readings(text, readings)[0]:
+            out.append(code)
+    return out
 
 
 def fetch_chapter_pdfs(
@@ -647,24 +670,39 @@ def apply_formulas(
     codes: list[str],
     to_markdown: Callable[[Path], Path],
     report: FormulaReport,
+    readings: Readings | None = None,
 ) -> FormulaReport:
-    """Rebuilds each chapter's Markdown from its saved page and fills in the formulas
-    from its PDF (MinerU). Always starts from the page, so running it twice is safe."""
+    """Rebuilds each chapter's Markdown from its saved page, puts in the kept readings,
+    and fills in what they lack from its PDF (MinerU). Always starts from the page, so
+    running it twice is safe."""
+    readings = readings or Readings()
 
     for code in codes:
         html_path = documents_dir / html_dir / f"{code}.html"
         pdf_path = documents_dir / pdf_dir / f"{code}.pdf"
-        if not html_path.is_file() or not pdf_path.is_file():
-            report.failed.setdefault(code, "page or PDF missing")
+        if not html_path.is_file():
+            report.failed.setdefault(code, "page missing")
             continue
         try:
-            html = html_path.read_text("utf-8")
-            pristine = convert_chapter(html, code).markdown
-            pdf_markdown = to_markdown(pdf_path).read_text("utf-8")
+            markdown = convert_chapter(html_path.read_text("utf-8"), code).markdown
         except (ValueError, AppError) as exc:
             report.failed[code] = str(exc)
             continue
-        merged, stats = merge_formulas(pristine, pdf_markdown)
-        (documents_dir / md_dir / f"{code}.md").write_text(merged, encoding="utf-8")
-        report.merged[code] = f"{stats.placed}/{stats.placeholders} ({stats.listed} listed)"
+        markdown, report.read[code] = _apply_readings(markdown, readings)
+        markdown, fills = fill_notes(markdown, readings.notes)
+        if fills.filled:
+            report.notes_filled[code] = fills.filled
+        report.notes_not_found += [f"{p}: {n}" for p, n in fills.not_found.items()]
+        if _PLACEHOLDER in markdown:
+            # Whatever the PDF gives, the kept readings are written.
+            try:
+                if not pdf_path.is_file():
+                    raise ValueError("PDF missing")
+                pdf_markdown = to_markdown(pdf_path).read_text("utf-8")
+            except (ValueError, AppError) as exc:
+                report.failed.setdefault(code, str(exc))
+            else:
+                markdown, stats = merge_formulas(markdown, pdf_markdown)
+                report.merged[code] = f"{stats.placed}/{stats.placeholders} ({stats.listed} listed)"
+        (documents_dir / md_dir / f"{code}.md").write_text(markdown, encoding="utf-8")
     return report

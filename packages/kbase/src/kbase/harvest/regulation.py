@@ -37,6 +37,7 @@ from pydantic import BaseModel, model_validator
 from kbase.harvest.basel_formulas import clean_latex
 from kbase.harvest.http import RawResponse
 from kbase.harvest.legislation import convert_legislation
+from kbase.harvest.readings import Readings, place
 from kbase.harvest.regulation_common import Conversion, article_selected
 from kbase.harvest.regulation_common import Writer as _Writer
 from kbase.harvest.regulation_common import classes as _classes
@@ -1046,14 +1047,17 @@ _IMAGE_PLACEHOLDER_RE = re.compile(r"\[formula: ([A-Za-z0-9_.-]+\.(?:jpg|png|gif
 _MD_FORMULA_RE = re.compile(r"\$\$\s*(.+?)\s*\$\$|\$(.+?)\$", re.DOTALL)
 
 
-def pending_images(img_dir: Path) -> list[Path]:
-    """Formula images that have no LaTeX sidecar (`<image>.tex`) yet."""
+def pending_images(img_dir: Path, readings: Readings | None = None) -> list[Path]:
+    """Formula images that have neither a kept reading (`harvest.readings`) nor a LaTeX
+    sidecar (`<image>.tex`) yet."""
     if not img_dir.is_dir():
         return []
     return sorted(
         p
         for p in img_dir.iterdir()
-        if p.suffix in {".jpg", ".png", ".gif"} and not p.with_name(p.name + ".tex").exists()
+        if p.suffix in {".jpg", ".png", ".gif"}
+        and not p.with_name(p.name + ".tex").exists()
+        and (readings is None or readings.of_file(p) is None)
     )
 
 
@@ -1074,16 +1078,22 @@ def text_from_markdown(markdown: str) -> str:
     return text if 0 < len(text) <= 200 else ""
 
 
-def apply_image_formulas(markdown: str, img_dir: Path) -> tuple[str, int, int]:
-    """Replaces each `[formula: <image>]` whose sidecar holds LaTeX by `$<latex>$`, else
-    by MinerU's plain reading (`<image>.txt`) when it has one; returns (markdown,
-    placed, placeholders)."""
+def apply_image_formulas(
+    markdown: str, img_dir: Path, readings: Readings | None = None
+) -> tuple[str, int, int]:
+    """Replaces each `[formula: <image>]` by its kept reading, else by `$<latex>$` when its
+    sidecar holds LaTeX; returns (markdown, placed, placeholders). MinerU's plain reading
+    (`<image>.txt`) is garbled as often as not (`EffNotCr Credit`): it is added inside the
+    placeholder, to be found by a search, and the formula stays unread."""
+    total = len(_IMAGE_PLACEHOLDER_RE.findall(markdown))
     placed = 0
-    total = 0
+    if readings is not None:
+        markdown, placed = place(
+            markdown, _IMAGE_PLACEHOLDER_RE, lambda name: readings.of_file(img_dir / name)
+        )
 
     def _sub(match: re.Match[str]) -> str:
-        nonlocal placed, total
-        total += 1
+        nonlocal placed
         sidecar = img_dir / f"{match.group(1)}.tex"
         latex = sidecar.read_text(encoding="utf-8").strip() if sidecar.is_file() else ""
         if latex:
@@ -1092,8 +1102,8 @@ def apply_image_formulas(markdown: str, img_dir: Path) -> tuple[str, int, int]:
         fallback = img_dir / f"{match.group(1)}.txt"
         text = fallback.read_text(encoding="utf-8").strip() if fallback.is_file() else ""
         if text:
-            placed += 1
-            return text
+            text = text.replace("[", "(").replace("]", ")")
+            return f"[formula: {match.group(1)}, unchecked reading: {text}]"
         return match.group(0)
 
     return _IMAGE_PLACEHOLDER_RE.sub(_sub, markdown), placed, total

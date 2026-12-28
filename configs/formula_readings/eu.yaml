@@ -1,0 +1,858 @@
+# Readings of the images of the consolidated EU regulations, by SHA-256 of the image.
+# See README.md in this folder.
+images:
+  392c56f8cb2380ef6616f20dd608f024caa3f10f645e62f75f0f998732926a84:
+    image: eu-crr-ccr-netting-ccp-001.jpg
+    latex: \mathrm{K}_{\mathrm{i}} = \max\left\{ \mathrm{K}_{\mathrm{CCP}} \cdot \frac{\mathrm{DF}_{\mathrm{i}}}{\mathrm{DF}_{\mathrm{CCP}} + \mathrm{DF}_{\mathrm{CM}}}, 8\,\% \cdot 2\,\% \cdot \mathrm{DF}_{\mathrm{i}} \right\}
+  47f1dc894e99bd16250809c15c83b3a779608a9ca07cd5df7c54bfa4daf36ac9:
+    image: eu-crr-cr-irb-001.jpg
+    latex: \mathrm{RW} = \max\left\{ 0; 12.5 \cdot \left( \mathrm{LGD} - \mathrm{EL}_{\mathrm{BE}} \right) \right\}
+  044dc0d0d2110a532fe373e44b00ef79c2960791e61c7e207a57ca2bfbedfb18:
+    image: eu-crr-cr-irb-002.jpg
+    latex: \mathrm{RW} = \left( \mathrm{LGD} \cdot N\left( \frac{1}{\sqrt{1 - R}} \cdot G(\mathrm{PD}) + \sqrt{\frac{R}{1 - R}} \cdot G(0{,}999) \right) - \mathrm{LGD} \cdot \mathrm{PD} \right) \cdot \frac{1 + (\mathrm{M} - 2{,}5) \cdot b}{1 - 1{,}5 \cdot b} \cdot 12{,}5
+  6d0b5aa462300e3459d27df09d65322d11e12ec5235b47da9b136bbc9a94cac5:
+    image: eu-crr-cr-irb-003.jpg
+    latex: R = 0{,}12 \cdot \frac{1 - e^{-50 \cdot \mathrm{PD}}}{1 - e^{-50}} + 0{,}24 \cdot \left( 1 - \frac{1 - e^{-50 \cdot \mathrm{PD}}}{1 - e^{-50}} \right)
+  96970a5ba6d38b257a117edf7cf60b61fd0e9988cd1c837c421c68b9478decd2:
+    image: eu-crr-cr-irb-004.jpg
+    latex: \mathrm{R} = 0.12 \cdot \frac{1 - \mathrm{e}^{-50 \cdot \mathrm{PD}}}{1 - \mathrm{e}^{-50}} + 0.24 \cdot \left( 1 - \frac{1 - \mathrm{e}^{-50 \cdot \mathrm{PD}}}{1 - \mathrm{e}^{-50}} \right) - 0.04 \cdot \left( 1 - \frac{\min\left\{ \max\left\{ 5, \mathrm{S} \right\}, 50 \right\} - 5}{45} \right)
+  418ef3208fb6c1d21c195689961e43065c459d70ba24a289e27423cdc407f6dd:
+    image: eu-crr-cr-irb-005.jpg
+    latex: \mathrm{RW} = \max\left\{ 0; 12.5 \cdot \left( \mathrm{LGD} - \mathrm{EL}_{\mathrm{BE}} \right) \right\}
+  2b8259a6bea0b585f955be0f21ac0e12351754d9cc49de4233f9e9b60eb00baf:
+    image: eu-crr-cr-irb-006.jpg
+    latex: \mathrm{RW} = \left( \mathrm{LGD} \cdot N\left( \frac{1}{\sqrt{1 - R}} \cdot G(\mathrm{PD}) + \sqrt{\frac{R}{1 - R}} \cdot G(0{,}999) \right) - \mathrm{LGD} \cdot \mathrm{PD} \right) \cdot 12{,}5
+  2603db97426e0c968456e88971013a20a429e2df5d479be95f8dce22f00c72b8:
+    image: eu-crr-cr-irb-007.jpg
+    latex: R = 0{,}03 \cdot \frac{1 - e^{-35 \cdot \mathrm{PD}}}{1 - e^{-35}} + 0{,}16 \cdot \left( 1 - \frac{1 - e^{-35 \cdot \mathrm{PD}}}{1 - e^{-35}} \right)
+  e9ef04f5d4bc67abfdfc811dd7c5cdb55d9adcfd4fd2fed1dab1763fc18aaa43:
+    image: eu-crr-cr-irb-008.jpg
+    latex: \frac{1}{\mathrm{t}} \cdot 100\,\% \cdot \text{exposure value}
+  65acacf559f84dfb3d5337852120934e2e7c56aaea7444e4218333100392df0c:
+    image: eu-crr-cr-irb-009.jpg
+    latex: \mathit{LGD}_{\text{floor}} = \mathit{LGD}_{U\text{-floor}} \cdot \frac{E_U}{E \cdot (1 + H_E)} + \mathit{LGD}_{S\text{-floor}} \cdot \frac{E_S}{E \cdot (1 + H_E)}
+  80621ad664f0abee5f39d1bbebd973c8d375307020a92e2d0b0c625a3b886210:
+    image: eu-crr-cr-irb-010.jpg
+    latex: \mathrm{M} = \max\left\{ 1, \min\left\{ \frac{\sum_{\mathrm{t}} \mathrm{t} \cdot \mathrm{CF}_{\mathrm{t}}}{\sum_{\mathrm{t}} \mathrm{CF}_{\mathrm{t}}}, 5 \right\} \right\}
+  745d7cfc80d3ae6dd0c773ae42f6c84581f225847c9d0e8f9ffc7f6a9d911a22:
+    image: eu-crr-cr-irb-011.jpg
+    latex: \mathrm{M} = \min\left\{ \frac{\sum_{\mathrm{k}} \text{Effective}\,\mathrm{EE}_{\mathrm{t}_{\mathrm{k}}} \cdot \Delta\mathrm{t}_{\mathrm{k}} \cdot \mathrm{df}_{\mathrm{t}_{\mathrm{k}}} \cdot \mathrm{s}_{\mathrm{t}_{\mathrm{k}}} + \sum_{\mathrm{k}} \mathrm{EE}_{\mathrm{t}_{\mathrm{k}}} \cdot \Delta\mathrm{t}_{\mathrm{k}} \cdot \mathrm{df}_{\mathrm{t}_{\mathrm{k}}} \cdot \left( 1 - \mathrm{s}_{\mathrm{t}_{\mathrm{k}}} \right)}{\sum_{\mathrm{k}} \text{Effective}\,\mathrm{EE}_{\mathrm{t}_{\mathrm{k}}} \cdot \Delta\mathrm{t}_{\mathrm{k}} \cdot \mathrm{df}_{\mathrm{t}_{\mathrm{k}}} \cdot \mathrm{s}_{\mathrm{t}_{\mathrm{k}}}}, 5 \right\}
+  5feee3cfa5aa9209522f493946d1123868f6e1ce3cc1b5bc7e5a975a58f88ea1:
+    image: eu-crr-cr-irb-012.jpg
+    latex: \mathrm{S}_{\mathrm{t}_{\mathrm{k}}}
+  ddeedf49c1bdab87285673b82866c9bc2f8c5d24d837112db2e6d566b45347a9:
+    image: eu-crr-cr-irb-013.jpg
+    latex: \mathrm{EE}_{\mathrm{t}_{\mathrm{k}}}
+  2a11652e07da8fb48db8c70157dd1dda8dca4458bf8631bcfd732b22b04ddf2f:
+    image: eu-crr-cr-irb-014.jpg
+    latex: \text{Effective}\,\mathrm{EE}_{\mathrm{t}_{\mathrm{k}}}
+  756dc9aaf8145759b5653f19b465c3031608614a2d0c1992998c8fc317f39bd4:
+    image: eu-crr-cr-irb-015.jpg
+    latex: \mathrm{df}_{\mathrm{t}_{\mathrm{k}}}
+  844e7e53f46bc789c6e2185a721c1717d60cda9a276584a44b9b92e2ef50aa60:
+    image: eu-crr-cr-irb-016.jpg
+    latex: \Delta\mathrm{t}_{\mathrm{k}} = \mathrm{t}_{\mathrm{k}} - \mathrm{t}_{\mathrm{k}-1}
+  8b4a956f43192b2621341d087d9f1a3c440a9f937605802b6de5a0af3d8db9e5:
+    image: eu-crr-cr-sa-001.jpg
+    latex: \mathrm{RW}_{\mathrm{i}}^{*}
+  fc6436034ae6427bc061f099caf2b1a4c649a01f24304237d224d5032065bf41:
+    image: eu-crr-cr-sa-002.jpg
+    latex: \mathrm{RW}_{\mathrm{i}}^{*} = \frac{\mathrm{RWAE}_{\mathrm{i}}}{\mathrm{E}_{\mathrm{i}}^{*}} \cdot \frac{\mathrm{A}_{\mathrm{i}}}{\mathrm{EQ}_{\mathrm{i}}}
+  d075628885ab151b813c9b39c137bcef0b9731830f051761d2e500b197c76fde:
+    image: eu-crr-cr-sa-004.jpg
+    latex: \mathrm{E}_{\mathrm{i}}^{*}
+  7eaabb96ac994aa3140b887f597bc54c943b513c89bb7def78a9f40e4b530ea2:
+    image: eu-crr-cr-sa-005.jpg
+    latex: \mathrm{RW}_{\mathrm{i}}^{*} = 1\,250\,\%
+  0ca96b91ab5a67c4e6bd42e8661c5d4c365ec36839c76106ac19c633355fcd2e:
+    image: eu-crr-crm-001.jpg
+    latex: E^{*} = \max\left( 0; \sum_{i} E_i - \sum_{j} C_j + 0{,}4 \cdot E_{\mathrm{net}} + 0{,}6 \cdot \frac{E_{\mathrm{gross}}}{\sqrt{N}} + \sum_{k} \left| E_k^{\mathrm{fx}} \right| \cdot H_k^{\mathrm{fx}} \right)
+  2a09df37436ed8976a53ee8192682793a784b9673d59149925be9ca23141e866:
+    image: eu-crr-crm-002.jpg
+    latex: E_k^{\mathrm{fx}}
+  045406da44221e67e95a5cd435a30fb3ded3a883c3bc091c65d231f863a208a4:
+    image: eu-crr-crm-003.jpg
+    latex: H_k^{\mathrm{fx}}
+  a194e2c1a0b48b776e0dc80abd3ccd18c09446aff1a1e7141bf2ebd09df5f59a:
+    image: eu-crr-crm-004.jpg
+    latex: E_{\mathrm{net}} = \left| \sum_{l=1}^{N} \left| E_l^{\mathrm{sec}} \right| \cdot H_l^{\mathrm{sec}} \right|
+  b3eb3bb4cf4fba62468724c7f71840566484097f4ed9ac61048433282bbec6d1:
+    image: eu-crr-crm-005.jpg
+    latex: E_l^{\mathrm{sec}}
+  1f4a7350b8d1ac42d63fb8bec9bbe66f6256addbcf9521bd9cdb15a890a53e0d:
+    image: eu-crr-crm-006.jpg
+    latex: H_l^{\mathrm{sec}}
+  273ead06183d8d67b3730a585d9e07da1705a9b51f465afc5b8baa13031b476f:
+    image: eu-crr-crm-009.jpg
+    latex: \left| E_l^{\mathrm{sec}} \right|
+  c51749c0cf3068d2b37cfbd5ecb812167edabca22d55c9513ebcfdc0c4b95e2f:
+    image: eu-crr-crm-010.jpg
+    latex: \frac{1}{10} \max_{l}\left( \left| E_l^{\mathrm{sec}} \right| \right)
+  0911da8d3f6cc429e9fc10ee0dd61cf7802091f4b95f254b0862dc4c5328def0:
+    image: eu-crr-crm-011.jpg
+    latex: E_{\mathrm{gross}} = \sum_{l=1}^{N} \left| E_l^{\mathrm{sec}} \right| \cdot \left| H_l^{\mathrm{sec}} \right|
+  2413b79452afd5ddfd9b2ca42fcbd5f27ba91c7d6f15ac58f3d2d7436aa234db:
+    image: eu-crr-crm-012.jpg
+    latex: \mathrm{E}^{*} = \max\left\{ 0, \left( \sum_{\mathrm{i}} \mathrm{E}_{\mathrm{i}} - \sum_{\mathrm{i}} \mathrm{C}_{\mathrm{i}} \right) + \text{potential change in value} \right\}
+  d64f3c1d3f6b061ed2139a8c21da83c29aa7c63312f0743cde356b6b3cf86084:
+    image: eu-crr-crm-013.jpg
+    latex: \mathrm{C}_{\mathrm{VA}} = \mathrm{C} \cdot \left( 1 - \mathrm{H}_{\mathrm{C}} - \mathrm{H}_{\mathrm{fx}} \right)
+  6bd6f37c32ab6f064ea952658d0da28a551b590b7b0778e3b05269e73a0a89c5:
+    image: eu-crr-crm-014.jpg
+    latex: \mathrm{E}_{\mathrm{VA}} = \mathrm{E} \cdot \left( 1 + \mathrm{H}_{\mathrm{E}} \right)
+  871e31d4b6c20828e0644adf45595d340d883bf12160ead80682019570e13bae:
+    image: eu-crr-crm-015.jpg
+    latex: \mathrm{E}^{*} = \max\left\{ 0, \mathrm{E}_{\mathrm{VA}} - \mathrm{C}_{\mathrm{VAM}} \right\}
+  712106974e8cb2fbbf77b3be3822735573b0be1a8ba27f9be6e8d28c549d8b61:
+    image: eu-crr-crm-016.jpg
+    latex: \mathrm{H} = \sum_{\mathrm{i}} \mathrm{a}_{\mathrm{i}} \mathrm{H}_{\mathrm{i}}
+  3b4c6486f4281e0d50831a26b4cc1bc31c1b7f5ea9a563830185b9875a8ef359:
+    image: eu-crr-crm-017.jpg
+    latex: H = H_M \cdot \sqrt{\frac{N_R + (T_M - 1)}{T_M}}
+  4d6b5fc8e7675b40a458aa96580ba5c05da58dbe1134a5d8eae94c4f79916a2b:
+    image: eu-crr-crm-018.jpg
+    latex: \mathrm{LGD}^* = \mathrm{LGD}_U \cdot \frac{E_U}{E \cdot (1 + H_E)} + \mathrm{LGD}_S \cdot \frac{E_S}{E \cdot (1 + H_E)}
+  9f9b2ddf80198e1d5e865134aedcf1e0d3f595bf1d1bb3556f9457e1575bb4f0:
+    image: eu-crr-crm-019.jpg
+    latex: \mathrm{LGD}^* = \mathrm{LGD}_U \cdot \frac{E_U}{E \cdot (1 + H_E)} + \sum_{i} \mathrm{LGD}_{S,i} \cdot \frac{E_{S,i}}{E \cdot (1 + H_E)}
+  a0584113ec007cee0e7caba8e3a470d6d8a55691a9d757a613805d39cccb3cd7:
+    image: eu-crr-crm-020.jpg
+    latex: G^* = G \cdot (1 - H_{\mathrm{fx}})
+  c70de89237e2bd96c6dedea3f4ea2fe2d64747ec84ea5faa46c0213713532432:
+    image: eu-crr-crm-021.jpg
+    latex: C_{\mathrm{VAM}} = C_{\mathrm{VA}} \cdot \frac{t - t^*}{T - t^*}
+  a9eef72980e8e824dbfa98bccbcdc399fe68a39bd917b70b9b1db7b380f7b90e:
+    image: eu-crr-crm-022.jpg
+    latex: G_A = G^* \cdot \frac{t - t^*}{T - t^*}
+  2834ca112fb25437cd1ed4558482dd70be982a660de27d628e838d128f1320b3:
+    image: eu-crr-cva-001.jpg
+    latex: \mathrm{WS}_k^{\mathrm{CVA}} = \mathrm{RW}_k \cdot S_k^{\mathrm{CVA}}
+  41ed65c23918406ef8385d08bf2b048afddf84efe7da593184279b98a4aff3ba:
+    image: eu-crr-cva-002.jpg
+    latex: \mathrm{WS}_k^{\mathrm{hedges}} = \mathrm{RW}_k \cdot S_k^{\mathrm{hedges}}
+  2742adba6320c392a23959e4dc6d5a1084845b782d04b00b21bb28e124d22150:
+    image: eu-crr-cva-003.jpg
+    latex: \mathrm{WS}_k^{\mathrm{CVA}}
+  9aea53178c00515cd6cc1a4ae4367d4944fb71cdb5553049778db593fae8edb3:
+    image: eu-crr-cva-004.jpg
+    latex: S_k^{\mathrm{CVA}}
+  4c60d5b49846ef4b8bff1dd9649fa663414528cc10b46565832252d1f893bd2e:
+    image: eu-crr-cva-005.jpg
+    latex: \mathrm{WS}_k^{\mathrm{hedges}}
+  e03a541c7dacee498e957c07b29abbc78d4afbb2d0eef74cad2fff432da33dcf:
+    image: eu-crr-cva-006.jpg
+    latex: S_k^{\mathrm{hedges}}
+  27fd0d54fae001b8274373f28f4093cc311284ff89560b4d9b0b84c666dc7e03:
+    image: eu-crr-cva-007.jpg
+    latex: \mathrm{WS}_k = \mathrm{WS}_k^{\mathrm{CVA}} - \mathrm{WS}_k^{\mathrm{hedges}}
+  719516b6f210f5fd969a2d186c257452bbdbec0a0b59e8b7fd03b9b6c54454cd:
+    image: eu-crr-cva-008.jpg
+    latex: K_b = \sqrt{\sum_{k \in b} \mathrm{WS}_k^2 + \sum_{k \in b} \sum_{l \in b, k \neq l} \rho_{kl} \mathrm{WS}_k \mathrm{WS}_l + R \cdot \sum_{k \in b} \left( \left( \mathrm{WS}_k^{\mathrm{hedges}} \right)^2 \right)}
+  95a502883ca70fa1e811ededfce2e6d387cdaa549f2db259361f93e024105bbf:
+    image: eu-crr-cva-009.jpg
+    latex: \text{risk-class specific own funds requirement for delta or vega risk} = m_{\mathrm{CVA}} \sqrt{\sum_{b} K_b^2 + \sum_{b} \sum_{b \neq c} \gamma_{bc} S_b S_c}
+  8accef93a434e17897592b8a2499e362295207bd97f6479f7657e9c546966fa8:
+    image: eu-crr-cva-010.jpg
+    latex: S_b = \max \left\{ -K_b ; \min \left( \sum_{k \in b} \mathrm{WS}_k ; K_b \right) \right\}
+  2ade1ea1b68d4eb395c4ab91ce616880e263f398239f4bfb8cdd5726b4b74df8:
+    image: eu-crr-cva-011.jpg
+    latex: S_c = \max \left\{ -K_c ; \min \left( \sum_{k \in c} \mathrm{WS}_k ; K_c \right) \right\}
+  eae1c096c3f209a23dedf205fb774661789fb239e950b09eda0127214cd7bc1b:
+    image: eu-crr-cva-012.jpg
+    latex: S_{r_{kt}}^{\mathrm{CVA}} = \frac{V_{\mathrm{CVA}}(r_{kt} + 0{,}0001, x, y \ldots) - V_{\mathrm{CVA}}(r_{kt}, x, y \ldots)}{0{,}0001}
+  88efa94ba1ef340766c0c9e7650ea1bfca5da99cca33dd3b4853924c2e03071e:
+    image: eu-crr-cva-013.jpg
+    latex: S_{r_{kt}}^{\mathrm{hedge}_i} = \frac{V_i(r_{kt} + 0{,}0001, w, z \ldots) - V_i(r_{kt}, w, z \ldots)}{0{,}0001}
+  5db936e7521c448f759fb8222c1c45468aa0fc8da720b056bc8435ed162f81c9:
+    image: eu-crr-cva-014.jpg
+    latex: S_{r_{kt}}^{\mathrm{CVA}}
+  9c89ba78aeecc7e67545e4947cbd03a6c29c9287535023695457583491be6b85:
+    image: eu-crr-cva-015.jpg
+    latex: S_{r_{kt}}^{\mathrm{hedge}_i}
+  be02c0bb11838e35a06d6cde5f916342236efec870db9b6d16d2af8cf2ef5c03:
+    image: eu-crr-cva-016.jpg
+    latex: S_{\mathrm{infl}_{kt}}^{\mathrm{CVA}} = \frac{V_{\mathrm{CVA}}(\mathrm{infl}_{kt} + 0{,}0001, x, y \ldots) - V_{\mathrm{CVA}}(\mathrm{infl}_{kt}, x, y \ldots)}{0{,}0001}
+  9687a7d750e584a4045705ec250f32f8e6f8d83dac5c2d396309256dbb161acf:
+    image: eu-crr-cva-017.jpg
+    latex: S_{\mathrm{infl}_{kt}}^{\mathrm{hedge}_i} = \frac{V_i(\mathrm{infl}_{kt} + 0{,}0001, w, z \ldots) - V_i(\mathrm{infl}_{kt}, w, z \ldots)}{0{,}0001}
+  b0148aa874671e7950d19c98f27c1d72c94d979e341c619eaf88c7cfa29ae98f:
+    image: eu-crr-cva-018.jpg
+    latex: S_{\mathrm{infl}_{kt}}^{\mathrm{CVA}}
+  bc30d3dd62b41406a7a45890c2931230e641dc6c8fce625f83f4b98a51221a78:
+    image: eu-crr-cva-019.jpg
+    latex: S_{\mathrm{infl}_{kt}}^{\mathrm{hedge}_i}
+  7d993f5f0105b87340b8e62afd3a0984525dbc41d8060dfecb9bd572772e5b3e:
+    image: eu-crr-cva-020.jpg
+    latex: S_{\mathrm{FX}_k}^{\mathrm{CVA}} = \frac{V_{\mathrm{CVA}}(\mathrm{FX}_k \cdot 1{,}01, x, y \ldots) - V_{\mathrm{CVA}}(\mathrm{FX}_k, x, y \ldots)}{0{,}01}
+  a0d4a58eb7aa811534e3c39bb2bccdf789383383d7e4e279c5da0bc6d2c8d79e:
+    image: eu-crr-cva-021.jpg
+    latex: S_{\mathrm{FX}_k}^{\mathrm{hedge}_i} = \frac{V_i(\mathrm{FX}_k \cdot 1{,}01, w, z \ldots) - V_i(\mathrm{FX}_k, w, z \ldots)}{0{,}01}
+  b26f2f1dc918a613e26e0978053055e84404329e2f8527cfbb54aaef36d4e4f1:
+    image: eu-crr-cva-022.jpg
+    latex: S_{\mathrm{FX}_k}^{\mathrm{CVA}}
+  b8d14bcf9547a69dda99d426304df930a5984a36dc9de759a691e4d954b65a66:
+    image: eu-crr-cva-023.jpg
+    latex: S_{\mathrm{FX}_k}^{\mathrm{hedge}_i}
+  b06788d869d5becb2a09eed04e069a33d79009c380cbfa81895fc1a6ebcc587f:
+    image: eu-crr-cva-024.jpg
+    latex: S_{\mathrm{ccs}_{kt}}^{\mathrm{CVA}} = \frac{V_{\mathrm{CVA}}(\mathrm{ccs}_{kt} + 0{,}0001, x, y \ldots) - V_{\mathrm{CVA}}(\mathrm{ccs}_{kt}, x, y \ldots)}{0{,}0001}
+  663c90e7d65bb48f543720d1ad2a5d67fdb024edfff87335c9e3cd2646698a4f:
+    image: eu-crr-cva-025.jpg
+    latex: S_{\mathrm{ccs}_{kt}}^{\mathrm{hedge}_i} = \frac{V_i(\mathrm{ccs}_{kt} + 0{,}0001, w, z \ldots) - V_i(\mathrm{ccs}_{kt}, w, z \ldots)}{0{,}0001}
+  bba5152150be5a73f82b39115896b6273554987aa8c121331019c042da69f296:
+    image: eu-crr-cva-026.jpg
+    latex: S_{\mathrm{ccs}_{kt}}^{\mathrm{CVA}}
+  3261e14d3b3683797e724a2e0be81175a2afde982d14ef6036b8856916fb9d38:
+    image: eu-crr-cva-027.jpg
+    latex: S_{\mathrm{ccs}_{kt}}^{\mathrm{hedge}_i}
+  c24223587506ed3b4e4912a38f12c282f0f7471762c7a969778cb31e2b647328:
+    image: eu-crr-cva-028.jpg
+    latex: S_{\mathrm{rcs}_{kt}}^{\mathrm{CVA}} = \frac{V_{\mathrm{CVA}}(\mathrm{rcs}_{kt} + 0{,}0001, x, y \ldots) - V_{\mathrm{CVA}}(\mathrm{rcs}_{kt}, x, y \ldots)}{0{,}0001}
+  486c12b59319356b6f2e0d62bbde962d9ab7115bbf89fd3434e22829873189aa:
+    image: eu-crr-cva-029.jpg
+    latex: S_{\mathrm{rcs}_{kt}}^{\mathrm{hedge}_i} = \frac{V_i(\mathrm{rcs}_{kt} + 0{,}0001, w, z \ldots) - V_i(\mathrm{rcs}_{kt}, w, z \ldots)}{0{,}0001}
+  fda7e35f3883a5e89e81508222c6e27da4f2aca52b4d4b80b645c71d84de0e1c:
+    image: eu-crr-cva-030.jpg
+    latex: S_{\mathrm{rcs}_{kt}}^{\mathrm{CVA}}
+  796eb0912fa3a16564cb63cc2de629000bec3873013245d6782fc70cc7d51533:
+    image: eu-crr-cva-031.jpg
+    latex: S_{\mathrm{rcs}_{kt}}^{\mathrm{hedge}_{i}}
+  9798346f077cd6e70cd0928583c1ca85a4a728dd44e3a748a610863b5532ff76:
+    image: eu-crr-cva-032.jpg
+    latex: S_{\mathrm{EQ}}^{\mathrm{CVA}} = \frac{V_{\mathrm{CVA}}\left(\mathrm{EQ} \cdot 1{,}01, x, y \ldots\right) - V_{\mathrm{CVA}}\left(\mathrm{EQ}, x, y \ldots\right)}{0{,}01}
+  6fa2bc5f940edf2c0987b3d0c436dfb8a7f5d84934746d4ad9713e618ddeac08:
+    image: eu-crr-cva-033.jpg
+    latex: S_{\mathrm{EQ}}^{\mathrm{hedge}_{i}} = \frac{V_{i}\left(\mathrm{EQ} \cdot 1{,}01, w, z \ldots\right) - V_{i}\left(\mathrm{EQ}, w, z \ldots\right)}{0{,}01}
+  f17144cb6e25d7c168467849ad3bb5194de3c5f757582391a41eb9f7a3d3c45b:
+    image: eu-crr-cva-034.jpg
+    latex: S_{\mathrm{EQ}}^{\mathrm{CVA}}
+  da7d645b2fc79464cef8da1fe0970244632df99a9e09d3bbf69e1ac11a0a11c2:
+    image: eu-crr-cva-035.jpg
+    latex: S_{\mathrm{EQ}}^{\mathrm{hedge}_{i}}
+  1c824fafa77aaa15a3f78f8e3952016b567f18fa4a801e7e9041f7d02fc44aae:
+    image: eu-crr-cva-036.jpg
+    latex: S_{\mathrm{CTY}}^{\mathrm{CVA}} = \frac{V_{\mathrm{CVA}}\left(1{,}01 \cdot \mathrm{CTY}, x, y \ldots\right) - V_{\mathrm{CVA}}\left(\mathrm{CTY}, x, y \ldots\right)}{0{,}01}
+  d9fd40a0bcf174bb4c8c07bf6e6a39a77d047c5852420c6dc7f58c643263fecc:
+    image: eu-crr-cva-037.jpg
+    latex: S_{\mathrm{CTY}}^{\mathrm{hedge}_{i}} = \frac{V_{i}\left(1{,}01 \cdot \mathrm{CTY}, w, z \ldots\right) - V_{i}\left(\mathrm{CTY}, w, z \ldots\right)}{0{,}01}
+  bcae3db6b862f82adbd634d64bdc33dd889dfd4509a4a0bc36b26239cada0beb:
+    image: eu-crr-cva-038.jpg
+    latex: S_{\mathrm{CTY}}^{\mathrm{CVA}}
+  d966f5fd23b390520ec66c8986ff439363f416d5c60274ba7b9d87a967a23e41:
+    image: eu-crr-cva-039.jpg
+    latex: S_{\mathrm{CTY}}^{\mathrm{hedge}_{i}}
+  9afe61a10c1f88063769adbcb971cfde23f2341414380fa02ecf37fd6a7a43b7:
+    image: eu-crr-cva-040.jpg
+    latex: S_{\mathrm{vol}_{k}}^{\mathrm{CVA}} = \frac{V_{\mathrm{CVA}}\left(\mathrm{vol}_{k} \cdot 1{,}01, x, y \ldots\right) - V_{\mathrm{CVA}}\left(\mathrm{vol}_{k}, x, y \ldots\right)}{0{,}01}
+  9b1310853f1ecfb9c24ef48740073932ae59a9e85496619df1006ee21243a784:
+    image: eu-crr-cva-041.jpg
+    latex: S_{\mathrm{vol}_{k}}^{\mathrm{hedge}_{i}} = \frac{V_{i}\left(\mathrm{vol}_{k} \cdot 1{,}01, w, z \ldots\right) - V_{i}\left(\mathrm{vol}_{k}, w, z \ldots\right)}{0{,}01}
+  6eadd17fa59c72ba7e0c57f2bf66382038475cc351f0d8314677d26c3dd312e0:
+    image: eu-crr-cva-042.jpg
+    latex: S_{\mathrm{vol}_{k}}^{\mathrm{CVA}}
+  fe5dfba3d7a273dfa6ba5b6213df31de469d0990bb3b166d934167cbbef3d7aa:
+    image: eu-crr-cva-043.jpg
+    latex: S_{\mathrm{vol}_{k}}^{\mathrm{hedge}_{i}}
+  cd69f4448c38fdda161729da7c416870716f6cb0dd62eda718fe342bf3a76bba:
+    image: eu-crr-cva-044.jpg
+    latex: \rho_{kl} = \rho_{kl}^{(\mathrm{tenor})} \cdot \rho_{kl}^{(\mathrm{name})} \cdot \rho_{kl}^{(\mathrm{quality})}
+  03143ebd9a6b71032a15b2466b7c41a0d80a7879e6fc12a6d17e888a6e5f9dcf:
+    image: eu-crr-cva-045.jpg
+    latex: \rho_{kl}^{(\mathrm{tenor})}
+  5a3468778c58d7da34b67e73865ee1b3c44bd44b9e17afd68272bd4746cc8cb4:
+    image: eu-crr-cva-046.jpg
+    latex: \rho_{kl}^{(\mathrm{name})}
+  1ffc6bbb0bc26ece89d526961d73884062242eedf82dc02574fecf4c3fae7c5b:
+    image: eu-crr-cva-047.jpg
+    latex: \rho_{kl}^{(\mathrm{quality})}
+  8d173199df026d1c91735481a3af45ab378891da453de6f593d798735e94ccb7:
+    image: eu-crr-cva-060.jpg
+    latex: \mathrm{BACVA}^{\mathrm{csr-hedged}} = \sqrt{\left(\rho \cdot \sum_{c} \left(\mathrm{SCVA}_{c} - \mathrm{SNH}_{c}\right) - \mathrm{IH}\right)^{2} + \left(1 - \rho^{2}\right) \cdot \sum_{c} \left(\mathrm{SCVA}_{c} - \mathrm{SNH}_{C}\right)^{2} + \sum_{c} \mathrm{HMA}_{c}}
+  6688c376fac2d3067f35ec3a7c3c1f25672e1d521f67c8032a3154e8934b8328:
+    image: eu-crr-cva-061.jpg
+    latex: \mathrm{SCVA}_{c} = \frac{1}{a} \cdot \mathrm{RW}_{c} \cdot \sum_{\mathrm{NS} \in c} M_{\mathrm{NS}}^{c} \cdot \mathrm{EAD}_{\mathrm{NS}}^{c} \cdot \mathrm{DF}_{\mathrm{NS}}^{c}
+    warning: the denominator is printed as the letter a; the definitions that follow give alpha = 1,4
+  361c1cafce0efb4a99c2deee19a5712dd10c8f6e916589bf1b85886381710716:
+    image: eu-crr-cva-062.jpg
+    latex: \mathrm{SNH}_{c} = \sum_{h \in c} r_{hc} \cdot \mathrm{RW}_{h}^{\mathrm{SN}} \cdot M_{h}^{\mathrm{SN}} \cdot B_{h}^{\mathrm{SN}} \cdot \mathrm{DF}_{h}^{\mathrm{SN}}
+  ac3adf56357d4bd6d4b9a10fb7d41b254cd6f5d12bcdcc65d34b8f6ed5af66e8:
+    image: eu-crr-cva-063.jpg
+    latex: \mathrm{IH} = \sum_{i} \mathrm{RW}_{i}^{\mathrm{ind}} \cdot M_{i}^{\mathrm{ind}} \cdot B_{i}^{\mathrm{ind}} \cdot \mathrm{DF}_{i}^{\mathrm{ind}}
+  9b357cc085de3ff7fa15c595857429db6135db1b72bff62379a650dd76e3e970:
+    image: eu-crr-cva-064.jpg
+    latex: \mathrm{HMA}_{c} = \sum_{h} \left(1 - r_{hc}^{2}\right) \cdot \left(\mathrm{RW}_{h} \cdot M_{h}^{\mathrm{SN}} \cdot B_{h}^{\mathrm{SN}} \cdot \mathrm{DF}_{h}^{\mathrm{SN}}\right)^{2}
+    warning: RW_h is printed without the superscript SN of the definitions that follow
+  570c193c41ffe322cc3943c15bd482bdaef36c2aca40755fe934703d22ed2e4f:
+    image: eu-crr-cva-065.jpg
+    latex: M_{\mathrm{NS}}^{c}
+  8ac8e86ba356dc71f2110453e8ba19813c2d4a8cb72c9bca8422eafe41320978:
+    image: eu-crr-cva-068.jpg
+    latex: \mathrm{EAD}_{\mathrm{NS}}^{c}
+  5d770a01198bde611c4e7242e08c0987e82e7e480daf47ed13de528f1a6ec888:
+    image: eu-crr-cva-069.jpg
+    latex: \mathrm{DF}_{\mathrm{NS}}^{c}
+  e11c6a71b9ca09a988ca5ec48ea3887637d9b06de3b55cc1478fc8e3313cca15:
+    image: eu-crr-cva-070.jpg
+    latex: \frac{1 - e^{-0{,}05 \cdot M_{\mathrm{NS}}^{c}}}{0{,}05 \cdot M_{\mathrm{NS}}^{c}}
+  be5d340fa882ff840918cba7edba1234b9bbabfd00d921fb8053eb1ed4288c27:
+    image: eu-crr-cva-071.jpg
+    latex: M_{h}^{\mathrm{SN}}
+  16d6553c0cc17a8dccfd5d64dcaa27516505cbcd568edc38d09d0b4b81679f5e:
+    image: eu-crr-cva-072.jpg
+    latex: B_{h}^{\mathrm{SN}}
+  1a19916570aafcb3d21b80989474ffb7ad12021c569a61586360c0518781f1fb:
+    image: eu-crr-cva-073.jpg
+    latex: \mathrm{DF}_{h}^{\mathrm{SN}}
+  fd47ce7d2e971c1a93f24941cabf86b8ceaccd390b7000b06c2e6e17ee0fd5b3:
+    image: eu-crr-cva-074.jpg
+    latex: \frac{1 - e^{-0{,}05 \cdot M_{h}^{\mathrm{SN}}}}{0{,}05 \cdot M_{h}^{\mathrm{SN}}}
+  2d207d8cfd71fb4d9701524d9605a21d6d64d28ec1dafe3aab63bffae041deb6:
+    image: eu-crr-cva-075.jpg
+    latex: \mathrm{RW}_{h}^{\mathrm{SN}}
+  fd8f7e763abe2108010ab02021b1815b841e3e7d554781fa91ba2b722c7648bc:
+    image: eu-crr-cva-076.jpg
+    latex: M_{i}^{\mathrm{ind}}
+  b7342890a5910c0041dd36039acab6d1a6c114564583381499069157c6fe555c:
+    image: eu-crr-cva-078.jpg
+    latex: B_{i}^{\mathrm{ind}}
+  4eac10a538e0fae978ff2e754f3f64b9b91b293cc05cb5e6dfab640db7c26367:
+    image: eu-crr-cva-079.jpg
+    latex: \mathrm{DF}_{i}^{\mathrm{ind}}
+  297632628bdbe6a0533afcb8a2c1b21a3306c08478b4d293c4ba4ef2ba911a6e:
+    image: eu-crr-cva-080.jpg
+    latex: \frac{1 - e^{-0{,}05 \cdot M_{i}^{\mathrm{ind}}}}{0{,}05 \cdot M_{i}^{\mathrm{ind}}}
+  3681e1feac160ffee5604f27990b0cfa66e97976fa3ec780ab16cf10573a32c1:
+    image: eu-crr-cva-081.jpg
+    latex: \mathrm{RW}_{i}^{\mathrm{ind}}
+  5ce07592c3afefcbc247f535fe6ae47f477973b29e10a221db39ca03b481c116:
+    image: eu-crr-cva-085.jpg
+    latex: \mathrm{BACVA}^{\mathrm{csr-unhedged}} = \mathrm{DS}_{\mathrm{CVA}} \cdot \sqrt{\left(\rho \cdot \sum_{c} \mathrm{SCVA}_{c}\right)^{2} + (1 - \rho^{2}) \cdot \sum_{c} \mathrm{SCVA}_{c}^{2}}
+  8cca26556c102464725359f86af2c3329b4ecbd8e1c2e82844f599050da8b09e:
+    image: eu-crr-imm-001.jpg
+    latex: \text{Effective } \mathrm{EE}_{tk} = \max \{\text{Effective } \mathrm{EE}_{tk-1}, \mathrm{EE}_{tk}\}
+    warning: the subscripts tk and tk-1 are printed flat, presumably t_k and t_(k-1)
+  e50e7ba05191e5984e4ccc62eb5d070d9af642a5ee0bcb392e97bdb3ec14b8c2:
+    image: eu-crr-imm-002.jpg
+    latex: \text{Effective } \mathrm{EPE} = \frac{1}{\min \{1 \text{ year}, \text{maturity}\}} \cdot \sum_{k=1}^{\min\{1 \text{ year}, \text{maturity}\}} \text{Effective } \mathrm{EE}_{t_{k}} \cdot \Delta t_{k}
+  1caa36d291f4435f6ff5acb955c70b464f67990c974ad7face1cad3246aa19ad:
+    image: eu-crr-imm-003.jpg
+    latex: \Delta t_{k} = t_{k} - t_{k-1}
+  e32c4e4e6144a1bc2c744bf997fe66f699f505320b683ace50b644d782bd167a:
+    image: eu-crr-mr-aima-001.jpg
+    latex: \mathrm{AIMA}_{\mathrm{total}} = \min(\mathrm{AIMA} + \mathrm{PLA}_{\mathrm{addon}} + \mathrm{ASA}_{\mathrm{non-aima}} ; \mathrm{ASA}_{\text{all portfolio}}) + \max(\mathrm{AIMA} - \mathrm{ASA}_{\mathrm{aima}} ; 0)
+  036c48244d128ee4be1714f91e0d0637690f6d5155bcad106e15d2d56d501190:
+    image: eu-crr-mr-aima-002.jpg
+    latex: \mathrm{ES}_{t} = \rho \cdot (\mathrm{UES}_{t}) + (1 - \rho) \cdot \sum_{i} \mathrm{UES}_{t}^{i}
+  f275bfe5f10a69c3c1b386425d60b083b35b2d8a781bddc017852f91e7839e4f:
+    image: eu-crr-mr-aima-003.jpg
+    latex: \mathrm{UES}_{t} = \mathrm{PES}_{t}^{\mathrm{RS}} \cdot \max\left(\frac{\mathrm{PES}_{t}^{\mathrm{FC}}}{\mathrm{PES}_{t}^{\mathrm{RC}}}, 1\right)
+  5f816fcd595c6773b27d0b4a10c263f7211aad3dd0e28ab65a83517ae2e9aa9d:
+    image: eu-crr-mr-aima-004.jpg
+    latex: \mathrm{UES}_{t}^{i}
+  edee01d75187e1d8c7b4195f6d4ae1f4b210d70e9fc0192f9facb99dbabc8177:
+    image: eu-crr-mr-aima-005.jpg
+    latex: \mathrm{UES}_{t}^{i} = \mathrm{PES}_{t}^{\mathrm{RS},i} \cdot \max\left(\frac{\mathrm{PES}_{t}^{\mathrm{FC},i}}{\mathrm{PES}_{t}^{\mathrm{RC},i}}, 1\right)
+  425b1acbcca53c0ebcebb7ce4bf8b2a7b2c485de991e7e866153fa23698a0fe0:
+    image: eu-crr-mr-aima-006.jpg
+    latex: \mathrm{PES}_{t}^{\mathrm{RS}}
+  6df11e486ad167cadbb27641ead3126ade00b0db7be9fb3a31b305d35d26b95a:
+    image: eu-crr-mr-aima-007.jpg
+    latex: \mathrm{PES}_{t}^{\mathrm{RC}}
+  068cf868687f0ef9cc178f96a8421da1979ba585acc9860c179539e35314933f:
+    image: eu-crr-mr-aima-008.jpg
+    latex: \mathrm{PES}_{t}^{\mathrm{FC}}
+  04bda6aeac0bf128d159e701370a4d5efdda5a6c12196b3661c757fb597b12d3:
+    image: eu-crr-mr-aima-012.jpg
+    latex: \mathrm{PES}_{t}^{\mathrm{RS},i}
+  d19ba5c4a38703f7930a2778abdd19591879af716bda8438ba29e9870fb67093:
+    image: eu-crr-mr-aima-013.jpg
+    latex: \mathrm{PES}_{t}^{\mathrm{RC},i}
+  f27553b061034fd848e64ba7b70ab65cf5268d115ffdf3caa8afe52c263fddf2:
+    image: eu-crr-mr-aima-014.jpg
+    latex: \mathrm{PES}_{t}^{\mathrm{FC},i}
+  8593d278a88b7e1530141631f58ebcc6823ac7e727d2139ada1c0128a04b0b84:
+    image: eu-crr-mr-aima-024.jpg
+    latex: \mathrm{PES}_{t} = \sqrt{\left(\mathrm{PES}_{t}(T)\right)^{2} + \sum_{j \geq 2} \left(\mathrm{PES}_{t}(T, j) \cdot \sqrt{\frac{(\mathrm{LH}_{j} - \mathrm{LH}_{j-1})}{10}}\right)^{2}}
+  6a304003b1160c6c19fcb2aa30bcbca48a902716a41d34a9f637713b171cf59d:
+    image: eu-crr-mr-aima-028.jpg
+    latex: \frac{1}{60} \cdot \sum_{k=0}^{59} \frac{\mathrm{PES}_{t-k}^{\mathrm{RC}}}{\mathrm{PES}_{t-k}^{\mathrm{FC}}} \geq 75\%
+  8c204074fd52fe08add1b8dabbe4edb732105626267705e322798f0d37273f53:
+    image: eu-crr-mr-aima-040.jpg
+    latex: \{
+  a6309a4ecd8ccf72eeedd7c299a0fbbfd7a5034dcac6028d769f000e13fa8984:
+    image: eu-crr-mr-asa-001.jpg
+    latex: K_{b} = \sqrt{\sum_{k} \mathrm{WS}_{k}^{2} + \sum_{k} \sum_{kl} \rho_{kl} \mathrm{WS}_{k} \mathrm{WS}_{l}}
+    warning: the second inner sum is printed over kl, presumably k different from l
+  c4eeff8d83b48113a895a30605e963ebbefd9ecff1b8411c9448a16b130d7c1b:
+    image: eu-crr-mr-asa-002.jpg
+    latex: \text{Risk-class specific own funds requirement for delta or vega risk} = \sqrt{\sum_{b} K_{b}^{2} + \sum_{b} \sum_{cb} \gamma_{bc} S_{b} S_{c}}
+    warning: the second inner sum is printed over cb, presumably c different from b
+  d4c6fe1097e78a338b091af1533b3f0ef95199bca600d584a95cfe51da13120d:
+    image: eu-crr-mr-asa-003.jpg
+    latex: \sum_{b} K_{b}^{2} + \sum_{b} \sum_{c \neq b} \gamma_{bc} S_{b} S_{c}
+  e0d476ecd171a243306f409a9b447f73e9a17c3c7d7a97dd9f90ce22b0b337f2:
+    image: eu-crr-mr-asa-004.jpg
+    latex: \mathrm{CVR}_{k}^{+}
+  98f0c7208f3298679ce622ac9ff4cc47858de3d47ef1828b86c6bd2e458578ee:
+    image: eu-crr-mr-asa-005.jpg
+    latex: \mathrm{CVR}_{k}^{-}
+  9cd5fe3448ad7ffa5b2e6bb95e6cf5db3b5f6588dadf1a71309e466216396077:
+    image: eu-crr-mr-asa-006.jpg
+    latex: \mathrm{CVR}_{k}^{+} = - \sum_{i} \mathrm{CVR}_{ik}^{+}
+  de7e1fc394a4bd099ee0bc5661d11b27ea77b2f13b93656368b04d1e17e3d8c7:
+    image: eu-crr-mr-asa-007.jpg
+    latex: \mathrm{CVR}_{k}^{-} = - \sum_{i} \mathrm{CVR}_{ik}^{-}
+  f8abc39954eb02797815d8a21d8080343cdf9895f453d0f2ad8966e46650cf5b:
+    image: eu-crr-mr-asa-008.jpg
+    latex: \mathrm{CVR}_{ik}^{+} = V_{i}\left(x_{k}^{\mathrm{RW}(\mathrm{Curvature})^{+}}\right) - V_{i}(x_{k}) - \mathrm{RW}_{k}^{\mathrm{Curvature}} \times s_{ik}
+  9a3070a3def6fc7a1a475a893cb24f0aa8f5c2d5c537dbd55748208a845027e5:
+    image: eu-crr-mr-asa-009.jpg
+    latex: \mathrm{CVR}_{ik}^{-} = V_{i}\left(x_{k}^{\mathrm{RW}(\mathrm{Curvature})^{-}}\right) - V_{i}(x_{k}) + \mathrm{RW}_{k}^{\mathrm{Curvature}} \times s_{ik}
+  072282f855d54b23439c3028364f4bea7b639dac5da604ba2462fa1360b85b4c:
+    image: eu-crr-mr-asa-010.jpg
+    latex: V_{i}\left(x_{k}^{\mathrm{RW}(\mathrm{Curvature})^{+}}\right)
+  a7bcc4707f5c23b4cce1989ae7b63fc4e6dbe62de7812b4b97d96d330555d05a:
+    image: eu-crr-mr-asa-011.jpg
+    latex: V_{i}\left(x_{k}^{\mathrm{RW}(\mathrm{Curvature})^{-}}\right)
+  e8f31c66b4518f44665b516527bc4170013cd2cc6220ff458f89753ce5b7b353:
+    image: eu-crr-mr-asa-012.jpg
+    latex: \mathrm{RW}_{k}^{\mathrm{Curvature}}
+  14ffa64d63fe33c7536f869973a692ab617c1f83f352003b7abfdb410e0646f1:
+    image: eu-crr-mr-asa-013.jpg
+    latex: K_{b} = \begin{cases} \max(K_{b}^{+}, K_{b}^{-}), & \text{where } K_{b}^{+} \neq K_{b}^{-} \\ K_{b}^{+}, & \text{where } K_{b}^{+} = K_{b}^{-} \text{ and } \sum_{k} \mathrm{CVR}_{k}^{+} > \sum_{k} \mathrm{CVR}_{k}^{-} \\ K_{b}^{-}, & \text{otherwise} \end{cases}
+  f98f3e9f0818cf32589e0736c606e41de60520e6657508d67a1793f69c565ea2:
+    image: eu-crr-mr-asa-014.jpg
+    latex: K_{b}^{+} = \sqrt{\max\left(0, \sum_{k} \max(\mathrm{CVR}_{k}^{+}, 0)^{2} + \sum_{l \neq k} \sum_{k} p_{kl} \mathrm{CVR}_{k}^{+} \mathrm{CVR}_{l}^{+} \psi(\mathrm{CVR}_{k}^{+}, \mathrm{CVR}_{l}^{+})\right)}
+    warning: the correlation is printed as the letter p, presumably rho_kl
+  3b763ef1d79cba9f408e9ec550eb172cce52bef43c770965e20f6bc318c1597a:
+    image: eu-crr-mr-asa-015.jpg
+    latex: K_{b}^{-} = \sqrt{\max\left(0, \sum_{k} \max(\mathrm{CVR}_{k}^{-}, 0)^{2} + \sum_{l \neq k} \sum_{k} p_{kl} \mathrm{CVR}_{k}^{-} \mathrm{CVR}_{l}^{-} \psi(\mathrm{CVR}_{k}^{-}, \mathrm{CVR}_{l}^{-})\right)}
+    warning: the correlation is printed as the letter p, presumably rho_kl
+  501ce8c525684e80fad077a7a47dffd4474580001eb51e52dfebaaa3478d6f37:
+    image: eu-crr-mr-asa-016.jpg
+    latex: \psi(x,y) = \begin{cases} 0, & \text{where } x < 0 \text{ and } y < 0 \\ 1, & \text{otherwise} \end{cases}
+  3138330274cae661cbd1c0fff4eddcc19dfbd54423cee1a15b4e01dd1212fc5c:
+    image: eu-crr-mr-asa-019.jpg
+    latex: K_b = \max\left( \sum_{k} \max(\mathrm{CVR}_k^{+}, 0), \sum_{k} \max(\mathrm{CVR}_k^{-}, 0) \right)
+  c2ea71b2a443b80eea2bc47b883b5d34bbc6528611183a3de96f2d2bb15a7c20:
+    image: eu-crr-mr-asa-020.jpg
+    latex: \mathrm{RCCR} = \sqrt{\max\left( 0, \sum_{b} K_b^2 + \sum_{c \neq b} \sum_{b} \gamma_{bc} S_b S_c \psi(S_b, S_c) \right)}
+  a4e02bec2bf0e949989f387020021c269afcaa51fc5379929a639d1384fcccfa:
+    image: eu-crr-mr-asa-021.jpg
+    latex: S_b = \begin{cases} \sum_{k} \mathrm{CVR}_k^{+}, & \text{where } K_b = K_b^{+} \text{ in accordance with paragraph 4} \\ \sum_{k} \mathrm{CVR}_k^{-}, & \text{otherwise} \end{cases}
+  395649b508ade67c07651ac0d474f6ad432f8a96099a06369e12fe55bd6645bd:
+    image: eu-crr-mr-asa-022.jpg
+    latex: \psi(x,y) = \begin{cases} 0, & \text{where } x < 0 \text{ and } y < 0 \\ 1, & \text{otherwise} \end{cases}
+  7d2058c37b363f96d46c30bc0c00078cbd62b7af812f9c333a1f19b252e5afd8:
+    image: eu-crr-mr-asa-023.jpg
+    latex: \rho_{kl}^{\mathrm{low}} = \max(2 \cdot \rho_{kl} - 100\%; 75\% \cdot \rho_{kl})
+  da1ebc39ebb7b29f512a5a1597ec3c2eae145e88ccebcb0a74107ca4c42301bf:
+    image: eu-crr-mr-asa-024.jpg
+    latex: \gamma_{bc}^{\mathrm{low}} = \max(2 \cdot \gamma_{bc} - 100\%; 75\% \cdot \gamma_{bc})
+  42ef2ef71cb8218186b46b9553fe5be79b49f9685daf40922f1319b0062ea4ff:
+    image: eu-crr-mr-asa-025.jpg
+    latex: \mathrm{CVR}_{ik}^{-}
+  cfcb0d1c155ab445d49b4f65b2066974054effab829f26d5cc528a13eee16dd2:
+    image: eu-crr-mr-asa-026.jpg
+    latex: \mathrm{CVR}_{ik}^{+}
+  8ba22b350f55ba2a430ca6536758d9ab2d950812ceb436242b9d9aec0f900a70:
+    image: eu-crr-mr-asa-029.jpg
+    latex: S_{r_{kt}} = \frac{V_i(r_{kt} + 0{,}0001, x, y \ldots) - V_i(r_{kt}, x, y \ldots)}{0{,}0001}
+  2b492262d23eecd572e5db4cfc74f25a7ad019c0ae9540f0e3ef6faf818da6b8:
+    image: eu-crr-mr-asa-030.jpg
+    latex: S_{r_{kt}}
+  e2274770abf4197f66aeabc0d7a77ee15a845b4a7b0cdbf7986c6a6ac02a8841:
+    image: eu-crr-mr-asa-031.jpg
+    latex: S_{x_j} = \frac{V_i\left(\overline{x}_{ji} + 0{,}0001\, \overline{I_m}, y, z \ldots\right) - V_i\left(\overline{x}_{ji}, y, z \ldots\right)}{0{,}0001}
+  5a788f48da316e21b17730d878b891ea77c4f58b975dde94dbe1b2b73692bc74:
+    image: eu-crr-mr-asa-032.jpg
+    latex: S_{x_j}
+  84f10a17ee4c2e7ea031068ae59405f1d238f9585ed1b50ce5334a50e8ae99ad:
+    image: eu-crr-mr-asa-033.jpg
+    latex: \overline{x}_{ji}
+  c82509171e19dfb9bc342dc9be73bf536ec61cf3ac0567cdd6fab61268c74bdb:
+    image: eu-crr-mr-asa-034.jpg
+    latex: \overline{I_m}
+  9e26a33ab4d7d885daf00f6c747b9d0bcb562477a4c6dfec2cb559bbb3e0811b:
+    image: eu-crr-mr-asa-035.jpg
+    latex: S_{\mathrm{CS}_{kt}} = \frac{V_i(\mathrm{CS}_{kt} + 0{,}0001, x, y \ldots) - V_i(\mathrm{CS}_{kt}, x, y \ldots)}{0{,}0001}
+  4371ceaa4c4604c072530e1949e5ed19b134c21ed4cf0417c0722d5cc045d959:
+    image: eu-crr-mr-asa-036.jpg
+    latex: S_{\mathrm{CS}_{kt}}
+  35d908ca895fe9835830b66cba4a4bbf06f8ad94b2b7028078313ca55887efb6:
+    image: eu-crr-mr-asa-037.jpg
+    latex: S_k = \frac{V_i(1{,}01\, \mathrm{EQ}_k, x, y, \ldots) - V_i(\mathrm{EQ}_k, x, y, \ldots)}{0{,}01}
+  96e69893aead637b6f46f7f44648228b4cb68ce24d1d18ff985512c5f50a48f9:
+    image: eu-crr-mr-asa-038.jpg
+    latex: S_{x_k} = \frac{V_i\left(\overline{x}_{ki} + 0{,}0001\, \overline{I_m}, y, z \ldots\right) - V_i\left(\overline{x}_{ji}, y, z \ldots\right)}{0{,}0001}
+    warning: the second term prints x_ji where the first term and the definitions have x_ki
+  b294c3d973e4a27f8a5637d0e169b80efa7fc5077eb27eac9a29ccce3753e633:
+    image: eu-crr-mr-asa-039.jpg
+    latex: S_{x_k}
+  223ed5397cf052587b1883c97050984faf01058ed1d8a7da19b07c8f3a5951f8:
+    image: eu-crr-mr-asa-040.jpg
+    latex: \overline{x}_{ki}
+  531dc5c1f56c94658933db9ecd712f123d677e068bc8d75fb2e1d5bab0933dd3:
+    image: eu-crr-mr-asa-043.jpg
+    latex: S_k = \frac{V_i(1{,}01\, \mathrm{CTY}_k, \gamma, z \ldots) - V_i(\mathrm{CTY}_k, \gamma, z \ldots)}{0{,}01}
+    warning: the second argument is printed gamma where the definitions have y
+  29b966caf33bb50bd090a1afab04450a5a882d825cdb88da9565ebbc5db4240b:
+    image: eu-crr-mr-asa-044.jpg
+    latex: S_k = \frac{V_i(1{,}01\, \mathrm{FX}_k, y, z \ldots) - V_i(\mathrm{FX}_k, y, z \ldots)}{0{,}01}
+  6dd19f82a91cbc25db429853121871e2a6e4bba56de6b10d84cc708330bf34ac:
+    image: eu-crr-mr-asa-045.jpg
+    latex: s_k = \frac{V_i(1{,}01 \cdot \mathrm{vol}_k, x, y) - V_i(\mathrm{vol}_k, x, y)}{0{,}01}
+  f4e41d1309a71585c9ea80e7915dedf74ed886bff84b1d6a3fed59a64d2ea0b5:
+    image: eu-crr-mr-asa-046.jpg
+    latex: \mathrm{WtS} = \frac{\sum \mathrm{netJTD}_{\mathrm{long}}}{\sum \mathrm{netJTD}_{\mathrm{long}} + \sum \left| \mathrm{netJTD}_{\mathrm{short}} \right|}
+  b8f3585eb9e8fefba6ee0f5523cbaacc14157fd520e04bbf726f3fb63e1154d7:
+    image: eu-crr-mr-asa-047.jpg
+    latex: \mathrm{DRC}_b = \sum_{i \in \mathrm{long}} \mathrm{RW}_i \cdot \mathrm{netJTD}_i - \mathrm{WtS}_{\mathrm{ACTP}} \cdot \left( \sum_{i \in \mathrm{short}} \mathrm{RW}_i \cdot \left| \mathrm{netJTD}_i \right| \right)
+  d95814e1d02bd0f91e1bf2308d64d04be2a249b48347eb08e2670651ad210eed:
+    image: eu-crr-mr-asa-048.jpg
+    latex: \mathrm{DRC}_{\mathrm{ACTP}} = \max\left\{ \sum_{b} \left( \max\{\mathrm{DRC}_b, 0\} + 0{,}5 \cdot \min\{\mathrm{DRC}_b, 0\} \right); 0 \right\}
+  acea7b52df26b7a0e974c1256f11f8d28f22d589fd014c9176917141faa7eb2c:
+    image: eu-crr-mr-asa-049.jpg
+    latex: \sqrt{2}
+  dc0cf8189df32361fad4b8728acddcd7d7f3144b95770b7df366e91d3ca5029f:
+    image: eu-crr-mr-asa-051.jpg
+    latex: \max\left[ e^{\left( -\vartheta \cdot \frac{\left| T_k - T_l \right|}{\min\{T_k; T_l\}} \right)}; 40\,\% \right]
+  e31d9b0db8ce3efe9367f0eeecc6a772e1917b93744384fa7690b860ff15862a:
+    image: eu-crr-mr-asa-052.jpg
+    latex: K_{b\,(\text{bucket 18})} = \sum_{k} \left| \mathrm{WS}_k \right|
+  f1484d8bdb172086b8769d4483a3034e47443eb06c0670085c01e5aba4d701cf:
+    image: eu-crr-mr-asa-053.jpg
+    latex: K_{b\,(\text{bucket 25})} = \sum_{k} \left| \mathrm{WS}_k \right|
+  d8896228ae222a810bc187490da1faa9bafdd4daee0103d8adb225102e7f8c44:
+    image: eu-crr-mr-asa-054.jpg
+    latex: K_{b\,(\text{bucket 11})} = \sum_{k} \left| \mathrm{WS}_k \right|
+  e40a8583fd5960c156dee499f9d284956e4f2cb72d9b3efe0712cf0c0fefc36d:
+    image: eu-crr-mr-asa-055.jpg
+    latex: \rho_{kl} = \min\left\{ \rho_{kl}^{(\text{option maturity})} \cdot \rho_{kl}^{(\text{underlying maturity})}; 1 \right\}
+  6f365485f2ee8478d88cc99e1b6fda8d7979d3de17054e6f32c511cee96fac71:
+    image: eu-crr-mr-asa-056.jpg
+    latex: \rho_{kl}^{(\text{option maturity})}
+  e645feedaadccc0dec484919f65498bc7cb1bfa33526709847bab4f778adaff3:
+    image: eu-crr-mr-asa-057.jpg
+    latex: e^{-\alpha \cdot \frac{\left| T_k - T_l \right|}{\min\{T_k; T_l\}}}
+  6540b10d2c7829c1c66e2f39a35504b71f6bb48c2b82ea9ca10859e9f68e76ce:
+    image: eu-crr-mr-asa-058.jpg
+    latex: \rho_{kl}^{(\text{underlying maturity})}
+  3759b5b7d967e71e0b1eece687d142f87a5c0adaefe284a4ca63f5e6c960406a:
+    image: eu-crr-mr-asa-059.jpg
+    latex: e^{-\alpha \cdot \frac{\left| T_k^U - T_l^U \right|}{\min\left\{ T_k^U ; T_l^U \right\}}}
+  7b38081c805dd3744b701ed5d9dc97e9266b17d7afde3cb7331be09fce161d80:
+    image: eu-crr-mr-asa-060.jpg
+    latex: T_k^U
+  1f4d1e3166054803cc59efe6f64935567423865cc74a758e99b701dfda057624:
+    image: eu-crr-mr-asa-061.jpg
+    latex: T_l^U
+  bbd27ef8c7073327ee16b1800c5b366cb8a492f570ed2f4d81b01b05e9c2f646:
+    image: eu-crr-mr-asa-062.jpg
+    latex: \rho_{kl} = \min\left\{ \rho_{kl}^{(\mathrm{DELTA})} \cdot \rho_{kl}^{(\text{option maturity})} ; 1 \right\}
+  8f8394fd7926d85afa0ecea1a1ee5fd542d8526d66bc11d264d93798fbc4ea8e:
+    image: eu-crr-mr-asa-063.jpg
+    latex: \rho_{kl}^{(\mathrm{DELTA})}
+  9b9ec04abedbd50e95a59c9a7e1be69967274ad71f79431b280729b71125fcaa:
+    image: eu-crr-mr-simplified-001.jpg
+    latex: \text{modified duration} = \frac{D}{1 + R}
+  db714c76f6a1a866f59d0f98cd304194306e8436573a750df8f7dcf30194e92b:
+    image: eu-crr-mr-simplified-002.jpg
+    latex: D = \frac{\sum_{t=1}^{M} \frac{t \cdot C_t}{(1 + R)^t}}{\sum_{t=1}^{M} \frac{C_t}{(1 + R)^t}}
+  74bc48f7f79e68c4ffdd9883eb2c454fdd94fd837b7244aec2461d78b115a092:
+    image: eu-crr-sa-ccr-001.jpg
+    latex: \sum_{a} \mathrm{AddOn}^{(a)}
+  037a8ad8d3e7f53057cb898dae7d6188caf50ea8385317e20fb8831608016926:
+    image: eu-crr-sa-ccr-002.jpg
+    latex: \mathrm{RC} = \max\left\{ \sum_{i} \max\left\{ \mathrm{CMV}_i, 0 \right\} - \max\left\{ \mathrm{VM}_{\mathrm{MA}} + \mathrm{NICA}_{\mathrm{MA}}, 0 \right\}, 0 \right\} + \max\left\{ \sum_{i} \min\left\{ \mathrm{CMV}_i, 0 \right\} - \min\left\{ \mathrm{VM}_{\mathrm{MA}} + \mathrm{NICA}_{\mathrm{MA}}, 0 \right\}, 0 \right\}
+  6d664ac7cee08772d9c1f830e465b1b878085c13c4e8a822ac900cd6d8c9aeb9:
+    image: eu-crr-sa-ccr-003.jpg
+    latex: \mathrm{PFE} = \text{multiplier} \cdot \sum_{a} \mathrm{AddOn}^{(a)}
+  b924e12a1ac326fafe6206e7b7d99d5e9dd03a379e7d57c455a918cb8181e4cd:
+    image: eu-crr-sa-ccr-006.jpg
+    latex: \min\left\{ 1, \mathrm{Floor}_m + (1 - \mathrm{Floor}_m) \cdot \exp\left( \frac{z}{y} \right) \right\}
+  dcfe27242418d0f42c347abfa7a9487497e935372ee02a2f8f2f510b3297a286:
+    image: eu-crr-sa-ccr-007.jpg
+    latex: z < 0
+  9eb284f205924c70a96a763a743af1e9eed5cf7f04b3d06b6d707e52dac81370:
+    image: eu-crr-sa-ccr-010.jpg
+    latex: \delta = \text{sign} \cdot N\left( \text{type} \cdot \frac{\ln(P/K) + 0{,}5 \cdot \sigma^2 \cdot T}{\sigma \cdot \sqrt{T}} \right)
+  ef43913ce45e0e4215471d70e9ae75dd38f47fc62db080151533cf2deba7dd18:
+    image: eu-crr-sa-ccr-011.jpg
+    latex: \delta = \text{sign} \cdot \frac{15}{(1 + 14 \cdot A) \cdot (1 + 14 \cdot D)}
+  0f6ee7594895cdf15a799763b9aeb86e8528814e7777f2ca879aecb0a97a5653:
+    image: eu-crr-sa-ccr-014.jpg
+    latex: \text{supervisory duration factor} = \max\left\{ \frac{\exp(-R \cdot S) - \exp(-R \cdot E)}{R} ; 10/\mathrm{OneBusinessYear} \right\}
+  9641dfad5e3bf10af8ba4cbed36f0f2fee8a649dd61399a02f4391016dbb7b81:
+    image: eu-crr-sa-ccr-015.jpg
+    latex: \mathrm{MF} = \sqrt{\min\left\{ \max\left\{ M, 10/\mathrm{OneBusinessYear} \right\}, 1 \right\}}
+  ce06a88e9f1214897a3cbd9c10041f5442d8f59482c4957a4c3324f94378408c:
+    image: eu-crr-sa-ccr-016.jpg
+    latex: \mathrm{MF} = \frac{3}{2} \sqrt{\frac{\mathrm{MPOR}}{\mathrm{OneBusinessYear}}}
+  b334cb7eb2f8f907d8b8b14836f53f7d24d99a04906122f57add9d99b6533263:
+    image: eu-crr-sa-ccr-019.jpg
+    latex: \mathrm{AddOn}^{\mathrm{IR}} = \sum_{j} \mathrm{AddOn}_j^{\mathrm{IR}}
+  273e91c43ef472fa78c15e6c4df04588add016f7451813883537c0fa7ece2fb1:
+    image: eu-crr-sa-ccr-020.jpg
+    latex: \mathrm{AddOn}_j^{\mathrm{IR}}
+  c6d601ff7c09b0e09d664349983f452f65aa72bdec5c1339d3ca493d48c4b12f:
+    image: eu-crr-sa-ccr-021.jpg
+    latex: \mathrm{AddOn}_j^{\mathrm{IR}} = {}_{j} \cdot \mathrm{SF}^{\mathrm{IR}} \cdot \mathrm{EffNot}_j^{\mathrm{IR}}
+    warning: 'the print lost the factor before the subscript j: epsilon_j in the definitions that follow'
+  dd8fe3961dff027aef369ac3276a0f38a62d60d7417976521484049a520bf839:
+    image: eu-crr-sa-ccr-022.jpg
+    latex: \mathrm{EffNot}_j^{\mathrm{IR}}
+  de88ef3145203df2ba9237e625efbbfa6e9892d1e886e0f8c6d90d3368f54d2a:
+    image: eu-crr-sa-ccr-023.jpg
+    latex: \mathrm{EffNot}_j^{\mathrm{IR}} = \sqrt{\left[ \left( D_{j,1} \right)^2 + \left( D_{j,2} \right)^2 + \left( D_{j,3} \right)^2 + 1{,}4 \cdot D_{j,1} \cdot D_{j,2} + 1{,}4 \cdot D_{j,2} \cdot D_{j,3} + 0{,}6 \cdot D_{j,1} \cdot D_{j,3} \right]}
+  6ffd3ba1eab092ed953372a3f66f96b6b7fc48644d2b0146bf3a24c6c3e66438:
+    image: eu-crr-sa-ccr-025.jpg
+    latex: D_{j,k} = \sum_{l \ \text{Bucket } k} \mathrm{RiskPosition}_l
+    warning: the print lost the sign after l under the sum, presumably "l in"
+  ace22ba44a4d79e0d13e706c1961b6c2904f353eef922d2f34a9c86ed5a32188:
+    image: eu-crr-sa-ccr-026.jpg
+    latex: \mathrm{AddOn}^{\mathrm{FX}} = \sum_{j} \mathrm{AddOn}_j^{\mathrm{FX}}
+  500ca210dfb0c2e76eaca1aa9f5fdd51e432a15916710f68f69302faeca05279:
+    image: eu-crr-sa-ccr-027.jpg
+    latex: \mathrm{AddOn}_j^{\mathrm{FX}}
+  7c655d4dcb9691c54d15f2ecf286fd12de414d004dbd5139dd05d085ce846438:
+    image: eu-crr-sa-ccr-028.jpg
+    latex: \mathrm{AddOn}_j^{\mathrm{FX}} = {}_{j} \cdot \mathrm{SF}^{\mathrm{FX}} \cdot \left| \mathrm{EffNot}_j^{\mathrm{FX}} \right|
+    warning: 'the print lost the factor before the subscript j: epsilon_j in the definitions that follow'
+  d01da9c92e5a09590f22a3c670cf273e5bfd1b4040213fa91800acf770bcdebf:
+    image: eu-crr-sa-ccr-029.jpg
+    latex: \mathrm{EffNot}_j^{\mathrm{FX}}
+  b9f50e5267a9d8d3d0402aa20662de731bf5bf2f685deb0ca958191557c239f3:
+    image: eu-crr-sa-ccr-030.jpg
+    latex: \mathrm{EffNot}_j^{\mathrm{FX}} = \sum_{l \ \text{Hedging set } j} \mathrm{RiskPosition}_l
+    warning: the print lost the sign after l under the sum, presumably "l in"
+  8a8485404afb263c8fbd01c92dd6be2cb15fa1407ad0289b0ca10339df3f986b:
+    image: eu-crr-sa-ccr-031.jpg
+    latex: \mathrm{AddOn}^{\mathrm{Credit}} = \sum_{j} \mathrm{AddOn}_j^{\mathrm{Credit}}
+  c25f16989bc07ab8e167c830ad9a8e87307c27820e6bd94f29c89e8c0c49ec1a:
+    image: eu-crr-sa-ccr-032.jpg
+    latex: \mathrm{AddOn}_j^{\mathrm{Credit}}
+  49bc873e4326e69455cf5f6ff6218f2c9f56af072391dfe21d50410408183fd5:
+    image: eu-crr-sa-ccr-033.jpg
+    latex: \mathrm{AddOn}_j^{\mathrm{Credit}} = \epsilon_j \sqrt{\left( \sum_{k} \rho_k^{\mathrm{Credit}} \cdot \mathrm{AddOn}(\mathrm{Entity}_k) \right)^2 + \sum_{k} \left( 1 - \left( \rho_k^{\mathrm{Credit}} \right)^2 \right) \cdot \left( \mathrm{AddOn}(\mathrm{Entity}_k) \right)^2}
+  2c8cc2a13decb9c2108aa5f1c409f3b5cc13ad7c577934a2ca09c7693c4bbe13:
+    image: eu-crr-sa-ccr-035.jpg
+    latex: \rho_k^{\mathrm{Credit}}
+  f27c935c5268e663f8f8fe17a9ddfe29790c2a8ca3e1d0c17d6de4a0f81a4a56:
+    image: eu-crr-sa-ccr-036.jpg
+    latex: \rho_k^{\mathrm{Credit}} = 50\,\%
+  4683d58bf35d04b634dfccd58ce2d28999ef12c217d904ed1724315b89b07ba4:
+    image: eu-crr-sa-ccr-037.jpg
+    latex: \rho_k^{\mathrm{Credit}} = 80\,\%
+  ea1db5c55a844074162c9870d3c7e2d4b116d06f190dc6c6201618144728d2b0:
+    image: eu-crr-sa-ccr-038.jpg
+    latex: \mathrm{AddOn}\left( \mathrm{Entity}_{k} \right) = \mathrm{EffNot}_{k}^{\mathrm{Credit}}
+  3cd0cfe5939c0cb7cca9a3f3bd185e5d4c94c833013ed9b9e1125be69d002509:
+    image: eu-crr-sa-ccr-039.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Credit}}
+  d02cc7d56331e2753367b80313c9ff10a5dd249c382678ff534435a668227469:
+    image: eu-crr-sa-ccr-040.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Credit}} = \sum_{l\ \text{Credit reference entity k}} \mathrm{SF}_{k,l}^{\mathrm{Credit}} \cdot \mathrm{RiskPosition}_{l}
+    warning: the print lost the sign after l under the sum, presumably "l in"
+  1096ed1b48dde48670a4d5fac271c75b5639d5a44aefd55c8dd93894b8a5afe5:
+    image: eu-crr-sa-ccr-041.jpg
+    latex: \mathrm{SF}_{k,l}^{\mathrm{Credit}}
+  517e97c962c3cdb81a40808040b684b0f0aceb072fb377d1e48d674838b52172:
+    image: eu-crr-sa-ccr-044.jpg
+    latex: \mathrm{SF}_{k,l}^{\mathrm{Credit}} = 0{,}54\,\%
+  2442a8f48083e944a090d24ba95f41bda5e1c64a7d12a55605af6f3e89611162:
+    image: eu-crr-sa-ccr-045.jpg
+    latex: \mathrm{SF}_{k,l}^{\mathrm{Credit}} = 1{,}6\,\%
+  b3257529278c7a9f748ad2c239e3224de10b4f8b3cc62f04d12b5464418a1d50:
+    image: eu-crr-sa-ccr-048.jpg
+    latex: \mathrm{AddOn}^{\mathrm{Equity}} = \sum_{j} \mathrm{AddOn}_{j}^{\mathrm{Equity}}
+  08510457581ab1512a713fe747dda4f33d9878287a8bbceeef45d8cd100b1e60:
+    image: eu-crr-sa-ccr-049.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Equity}}
+  c0d0d3546c13366e8b1acef1b50bf06b18c3203d027b896b85a0f7d6ce3cced5:
+    image: eu-crr-sa-ccr-050.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Equity}} = \epsilon_{j} \sqrt{\left( \sum_{k} \rho_{k}^{\mathrm{Equity}} \cdot \mathrm{AddOn}\left( \mathrm{Entity}_{k} \right) \right)^{2} + \sum_{k} \left( 1 - \left( \rho_{k}^{\mathrm{Equity}} \right)^{2} \right) \cdot \left( \mathrm{AddOn}\left( \mathrm{Entity}_{k} \right) \right)^{2}}
+  839735d67c6fd8ac433cf1bf09a131a2e8afa78932b2d59f9fe303fcd50f532b:
+    image: eu-crr-sa-ccr-051.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Equity}}
+  6d8c71e8002cab24cf897f149d1f0ed80fbc47a2225acc2a1b05a5813ffee68a:
+    image: eu-crr-sa-ccr-052.jpg
+    latex: \rho_{k}^{\mathrm{Equity}}
+  80cbd47dfca2a6a1769be51b770d9220de5e590f0262dbc769dc0f762bff4948:
+    image: eu-crr-sa-ccr-053.jpg
+    latex: \rho_{k}^{\mathrm{Equity}} = 50\,\%
+  3c4e1d2382a1f818fae3fab91f47fef4c00f73a50179a49e738b8c33207a57e2:
+    image: eu-crr-sa-ccr-054.jpg
+    latex: \rho_{k}^{\mathrm{Equity}} = 80\,\%
+  2da9632c298eb377a69a05033683a65fb046e64e0f6937ee0f0c3c9bca82c5e4:
+    image: eu-crr-sa-ccr-055.jpg
+    latex: \mathrm{AddOn}\left( \mathrm{Entity}_{k} \right) = \mathrm{SF}_{k}^{\mathrm{Equity}} \cdot \mathrm{EffNot}_{k}^{\mathrm{Equity}}
+  1ee99bc4743d59f2a632043f78897b9d4b7c9452641dc5a069fbc9354416b1cc:
+    image: eu-crr-sa-ccr-056.jpg
+    latex: \mathrm{SF}_{k}^{\mathrm{Equity}}
+  310d9f4cc6778734c5c4198652459a13653ae0ce37cbf01c1bad002af81379c3:
+    image: eu-crr-sa-ccr-057.jpg
+    latex: \mathrm{SF}_{k}^{\mathrm{Equity}} = 32\,\%
+  e2fda6eb4a72dc6feecc494cf85dff1b37d9a2d943fe6beaf29485299043a812:
+    image: eu-crr-sa-ccr-058.jpg
+    latex: \mathrm{SF}_{k}^{\mathrm{Equity}} = 20\,\%
+  423d25bdc495642e384be9eb0b698a9b0be5fa9cdcbb60791676a3864f537c48:
+    image: eu-crr-sa-ccr-059.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Equity}}
+  b18d687f0e50e844723d4ab88fb520a528d766330d4d11b329e0d995766aac86:
+    image: eu-crr-sa-ccr-060.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Equity}} = \sum_{l\ \text{Equity reference entity k}} \mathrm{RiskPosition}_{l}
+    warning: the print lost the sign after l under the sum, presumably "l in"
+  768581c3fe6caff16bcc14a414480ffc0788c7f68dd30d3628b1edddedbd7d0b:
+    image: eu-crr-sa-ccr-061.jpg
+    latex: \mathrm{AddOn}^{\mathrm{Com}} = \sum_{j} \mathrm{AddOn}_{j}^{\mathrm{Com}}
+  b81201b436b97f63d70d6f87efcfe06098c8700b391216a6aef914480a67ca11:
+    image: eu-crr-sa-ccr-062.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Com}}
+  b0ede9755f47e9932535a0d499d2d944258e82180219591c36a1cde355c446d7:
+    image: eu-crr-sa-ccr-063.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Com}} = \epsilon_{j} \sqrt{\left( \rho^{\mathrm{Com}} \cdot \sum_{k} \mathrm{AddOn}\left( \mathrm{Type}_{k}^{j} \right) \right)^{2} + \left( 1 - \left( \rho^{\mathrm{Com}} \right)^{2} \right) \cdot \sum_{k} \left( \mathrm{AddOn}\left( \mathrm{Type}_{k}^{j} \right) \right)^{2}}
+  f0f4408c3cc809809ca632ea3366d1e64d7fe27420ee47695a636979b29813ed:
+    image: eu-crr-sa-ccr-065.jpg
+    latex: \mathrm{AddOn}\left( \mathrm{Type}_{k}^{j} \right)
+  994d260b77b72e64c45d790160fc9fec84d616f4ff43d220f2081c6e1db8cadc:
+    image: eu-crr-sa-ccr-066.jpg
+    latex: \mathrm{AddOn}\left( \mathrm{Type}_{k}^{j} \right) = \mathrm{SF}_{k}^{\mathrm{Com}} \cdot \mathrm{EffNot}_{k}^{\mathrm{Com}}
+  c7ea5dfa5f93bfd647a071f52dd54d023889250c9487bbb2e0efc0bb9cd481ab:
+    image: eu-crr-sa-ccr-068.jpg
+    latex: \mathrm{SF}_{k}^{\mathrm{Com}}
+  45528ef45b9378c822a13025c4991a5e15784939cdfb1556a6c473b62dcbfded:
+    image: eu-crr-sa-ccr-069.jpg
+    latex: \mathrm{SF}_{k}^{\mathrm{Com}} = 18\,\%
+  cfa0c2d1b839c4780db575405660fbce3dc840cbaa06c52fdc0720413c57468d:
+    image: eu-crr-sa-ccr-070.jpg
+    latex: \mathrm{SF}_{k}^{\mathrm{Com}} = 40\,\%
+  e0eaee8c872d4bacfb6577e462d8f0fac8122482844463bf8a892eb01f67925c:
+    image: eu-crr-sa-ccr-071.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Com}}
+  f9d9018d37da73c2531db4068083be2745e275222c7cfe876e17cc04f527a491:
+    image: eu-crr-sa-ccr-072.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Com}} = \sum_{l\ \text{Commodity reference type k}} \mathrm{RiskPosition}_{l}
+    warning: the print lost the sign after l under the sum, presumably "l in"
+  641b6d005d2bc204c8d14c1bb73867a8b975759c87d77f49c185a583fb531188:
+    image: eu-crr-sa-ccr-073.jpg
+    latex: \mathrm{AddOn}^{\mathrm{Other}} = \sum_{j} \mathrm{AddOn}_{j}^{\mathrm{Other}}
+  e0ebc54da7760283b06f154c65315779121d95f74259bb5b6230b0e663e4b3e5:
+    image: eu-crr-sa-ccr-074.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Other}}
+  ee97f96cc7710486a6167429a17ee433c74301d1e85d592dec2525f7adadf954:
+    image: eu-crr-sa-ccr-075.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Other}} = {}_{j} \cdot \mathrm{SF}^{\mathrm{Other}} \cdot \left| \mathrm{EffNot}_{j}^{\mathrm{Other}} \right|
+    warning: 'the print lost the factor before the subscript j: epsilon_j in the definitions that follow'
+  b5eeedcd796807b02e7a251b9251ebf8d8977b5a1f850c109dc1f51196b2d33b:
+    image: eu-crr-sa-ccr-077.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{Other}}
+  bcafa08f92a2e4dcab808cdd9755423413e52329de186bd5c9a1f0781284c617:
+    image: eu-crr-sa-ccr-078.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{Other}} = \sum_{l\ \text{Hedging set j}} \mathrm{RiskPosition}_{l}
+    warning: the print lost the sign after l under the sum, presumably "l in"
+  25ad57ffeb0804767b170c4d043f0c50e5e106a289474969d680715aa506007c:
+    image: eu-crr-sa-ccr-079.jpg
+    latex: \mathrm{PFE} = \sum_{a} \mathrm{AddOn}^{(a)}
+  4a4d689f9d76365abfe280d679ddfefd1e6cc5c270ab85ff82299d48a4ea1283:
+    image: eu-crr-sa-ccr-081.jpg
+    latex: \mathrm{EffNot}_j^{\mathrm{IR}} = |D_{j,1}| + |D_{j,2}| + |D_{j,3}|
+  441e4352a642ad6a60c832adefc0d48ea94420586f1ac4e29c891cf97eb34fcb:
+    image: eu-crr-sa-ccr-083.jpg
+    latex: \mathrm{AddOn}_j^{\mathrm{Credit}} = \sum_{k} \left|\mathrm{AddOn}\left(\mathrm{Entity}_k\right)\right|
+  0fdb9beb6683d272a2dba6ea4155be20614e2c2883178dcf1877254a1a107b6a:
+    image: eu-crr-sa-ccr-085.jpg
+    latex: \mathrm{AddOn}_j^{\mathrm{Equity}} = \sum_{k} \left|\mathrm{AddOn}\left(\mathrm{Entity}_k\right)\right|
+  ab0d0eb09d6f7fee289ba3df32506aae7ec7602b876195bf89705675fd27d0cb:
+    image: eu-crr-sa-ccr-087.jpg
+    latex: \mathrm{AddOn}_j^{\mathrm{Com}} = \sum_{k} \left|\mathrm{AddOn}\left(\mathrm{Type}_k^j\right)\right|
+  ae877899047bea4c8f022bd81d47844c7db71e57c31da9fdf964a4c068f730f1:
+    image: eu-rts-2016-2251-001.jpg
+    latex: H = H_M \cdot \sqrt{\frac{N_R + (T_M - 1)}{T_M}}
+  8af12cb1f14a4b40b48fa21a35e27c3f38f867918981d6d7624cfd830008ea4f:
+    image: eu-rts-2021-931-001.jpg
+    latex: \frac{\sum_{j=1}^{i} a_j}{\sum_{k=1}^{6} a_k} < Y\%
+  70d11f4226e26a093be0c1e050e2f3534c050bdcb7a39b8ee47ab96427fea27d:
+    image: eu-rts-2021-931-002.jpg
+    latex: \frac{a_i}{\sum_{k=1}^{6} a_k} \geq Z\%
+  a6cd54ace6cdef7729786a9fd5046c8e181e30dd0805c2bf9fb1cc3cac317f39:
+    image: eu-rts-2021-931-003.jpg
+    latex: \delta = \mathrm{sign} \cdot N\left(\mathrm{type} \cdot \frac{\ln\left((P + \lambda) / (K + \lambda)\right) + 0{,}5 \cdot \sigma^2 \cdot T}{\sigma \cdot \sqrt{T}}\right)
+  f81b758ee568a12eeab17e2b130e8478c48e1845fdfaa775b14328f29d479730:
+    image: eu-rts-2021-931-004.jpg
+    latex: \mathrm{type} = \begin{cases} -1 & \text{where the transaction is a put option} \\ +1 & \text{where the transaction is a call option} \end{cases}
+  00eaa91dd95c4476ac49d049732ef654066c6f232e82d063fdabd08ac8bed168:
+    image: eu-rts-2021-931-005.jpg
+    latex: \mathrm{sign} = \begin{cases} -1 & \text{where the transaction is a sold call option or a bought put option} \\ +1 & \text{where the transaction is a sold put option or a bought call option} \end{cases}
+  de84c184e3ade30c0b921e8a5732702d52784913b68db8d7261f4b983c95e442:
+    image: eu-rts-2022-2059-001.jpg
+    latex: r_s = \frac{\mathrm{cov}\left(R_{\mathrm{HPL}}, R_{\mathrm{RTPL}}\right)}{\sigma_{R_{\mathrm{HPL}}} \cdot \sigma_{R_{\mathrm{RTPL}}}}
+  e05b4b4f821541d339c57cf764ef2e08be99f438c2da56c22c451419e85754cf:
+    image: eu-rts-2022-2059-002.jpg
+    latex: \sigma_{R_{\mathrm{HPL}}}
+  858e162b070166ff9abcedf147974472e457b83bdf19442c67eb91b5ee040ce5:
+    image: eu-rts-2022-2059-003.jpg
+    latex: \sigma_{R_{\mathrm{RTPL}}}
+  7b67bb1585b459f74a16c345d577d03d98ac78210febc585b46e6c5c77c34404:
+    image: eu-rts-2022-2059-006.jpg
+    latex: \frac{(N - 1)}{2}
+  02fe1e7c24ad83c1b674bbeeb264cd9aabf37bc56d61427c9167eefad1e0cd3c:
+    image: eu-rts-2022-2059-007.jpg
+    latex: \sigma_{R_{\mathrm{HPL}}} = \sqrt{\frac{\sum_{i=1}^{250} \left(R_{\mathrm{HPL}i} - \mu_{R_{\mathrm{HPL}}}\right)^2}{249}}
+  098a11bac76ff0e8e480ca983aa3636375579e5c5ed3ae8b9016f8be4a9da3b0:
+    image: eu-rts-2022-2059-008.jpg
+    latex: \sigma_{R_{\mathrm{RTPL}}} = \sqrt{\frac{\sum_{i=1}^{250} \left(R_{\mathrm{RTPL}i} - \mu_{R_{\mathrm{RTPL}}}\right)^2}{249}}
+  0a6eb18367c0b2444844e2023a99ee338627251f7ea5e27eeb3ae36291c7d38b:
+    image: eu-rts-2022-2059-009.jpg
+    latex: \mathrm{cov}\left(R_{\mathrm{HPL}}, R_{\mathrm{RTPL}}\right) = \frac{\sum_{i=1}^{250} \left(R_{\mathrm{HPL}_i} - \mu_{R_{\mathrm{HPL}}}\right) \cdot \left(R_{\mathrm{RTPL}_i} - \mu_{R_{\mathrm{RTPL}}}\right)}{249}
+  03f9cbab047aa399fb503ff865d558601f1cf399f771705286c0b655d84dc5d3:
+    image: eu-rts-2022-2059-010.jpg
+    latex: R_{\mathrm{HPL}i}
+  c9d74d18692b6709fc2c792659195d505e215228ae76ba22d0c75ba62a58974e:
+    image: eu-rts-2022-2059-011.jpg
+    latex: \mu_{R_{\mathrm{HPL}}}
+  74581478f1a024dcdc4ee2ecdc96e429a2286365bacf6f6a1ce616b65cf83914:
+    image: eu-rts-2022-2059-012.jpg
+    latex: R_{\mathrm{RTPL}i}
+  c7fd583cef56729ae4f962a6f3cf6f034e2ee80750534804407ccd08c4c2b76b:
+    image: eu-rts-2022-2059-013.jpg
+    latex: \mu_{R_{\mathrm{RTPL}}}
+  e9ce8be99746c944603db8ac687ec70db1584fae4c352e528064c490f49a143a:
+    image: eu-rts-2022-2059-018.jpg
+    latex: \text{Capital surcharge} = k \cdot \max\left\{\mathrm{SA}_{\mathrm{ima}} - \mathrm{IMA}_{\mathrm{ima}}; 0\right\}
+  fe29d204cbedd2d990cd3ec8395d5dcd9a0c06e011a055c38f3c49305c38b134:
+    image: eu-rts-2022-2059-019.jpg
+    latex: k = 0{,}5 \cdot \frac{\sum_{i\mathrm{NG}} \mathrm{SA}_i}{\sum_{i\mathrm{ima}} \mathrm{SA}_i}
+    warning: the sum indices iNG and iima are printed run together, presumably "i in NG" and "i in ima"
+  187f187c039f47c6c82067899aefad98231e2690c8c173e2a0aba082344e034e:
+    image: eu-rts-2022-2059-020.jpg
+    latex: i\mathrm{NG}
+    warning: the sum indices iNG and iima are printed run together, presumably "i in NG" and "i in ima"
+  fa9857ef2e7208347824d23e26f38b8ba1b427ec3d15c70bb7d13c25a28037df:
+    image: eu-rts-2022-2059-021.jpg
+    latex: i\mathrm{ima}
+    warning: the sum indices iNG and iima are printed run together, presumably "i in NG" and "i in ima"
+  34f444a328e4afdb5747331adb9fffcfe4e835ac0c67bd3a2ad9fb943120d0a0:
+    image: eu-rts-2022-2059-022.jpg
+    latex: \min\left\{\mathrm{IMA}_{\mathrm{ima}} + \text{Capital surcharge} + C_U; \mathrm{SA}_{\text{all desks}}\right\}
+  ad7ef94559c43bd804d0f176352c3ee814f5be7d93af50a36fce827fbdb87913:
+    image: eu-rts-2022-2059-023.jpg
+    latex: \max\left\{\mathrm{IMA}_{\mathrm{ima}} - \mathrm{SA}_{\mathrm{ima}}; 0\right\}
+  e70cf6f52e04ca84e5f02253cf3e38fbd9566cc1e33e0e1f7529d65fca2c0bad:
+    image: eu-rts-2022-2257-001.jpg
+    latex: \mathrm{PL}_{\mathrm{long}} = V_A - V_{\mathrm{notional}}
+  d445e65262fadc3481c1e51d551c222ada800f57bd62ca2b0a90c66a0a573fd5:
+    image: eu-rts-2022-2257-002.jpg
+    latex: \mathrm{PL}_{\mathrm{short}} = V_A - V_{\mathrm{notional}}
+  e1c6207dbaaf990638c92bc1269524df18cc92572e2a66d69a656d666ab3abca:
+    image: eu-rts-2022-2257-003.jpg
+    latex: \mathrm{Adjustment}_{\mathrm{long}} = -V_F
+  2631f5af57fc4cc4c155175f1a146f84a9a1863698ef05f6d87fa31db7b783ca:
+    image: eu-rts-2022-2257-004.jpg
+    latex: \mathrm{Adjustment}_{\mathrm{short}} = -V_F
+  3810b6f9b87683f894b268b0a334241a611ad6b4445cfda23da548cb33a63307:
+    image: eu-rts-2022-2257-007.jpg
+    latex: \text{Notional amount} = \frac{V_D - V_F}{1 - \mathrm{LGD}}
+  a44f2c0db0aabc8e7ffc8d33a1177da52aecb1c0f574f0d0672c7495856a5bda:
+    image: eu-rts-2022-2257-008.jpg
+    latex: \text{Notional amount} = \frac{V_F - V_D}{1 - \mathrm{LGD}}

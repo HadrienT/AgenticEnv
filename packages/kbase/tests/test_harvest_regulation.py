@@ -382,7 +382,7 @@ def test_cfr_chunks_carry_every_paragraph_id_including_heading_only_ones(tmp_pat
     assert any("§ 217.132(a) Methodologies." in c.content for c in chunks)
 
 
-def test_plain_reading_is_the_fallback_and_images_go_on_a_page(tmp_path: Path) -> None:
+def test_plain_reading_stays_in_the_placeholder_and_images_go_on_a_page(tmp_path: Path) -> None:
     from kbase.harvest.regulation import _on_page, apply_image_formulas, text_from_markdown
     from PIL import Image
 
@@ -391,7 +391,8 @@ def test_plain_reading_is_the_fallback_and_images_go_on_a_page(tmp_path: Path) -
     (tmp_path / "a.jpg.tex").write_text("\n")
     (tmp_path / "a.jpg.txt").write_text("SCVA\n")
     text, placed, total = apply_image_formulas("x [formula: a.jpg] y", tmp_path)
-    assert text == "x SCVA y" and (placed, total) == (1, 1)
+    # Searchable, and still unread: such readings are garbled as often as not.
+    assert text == "x [formula: a.jpg, unchecked reading: SCVA] y" and (placed, total) == (0, 1)
 
     Image.new("RGB", (200, 96), "black").save(tmp_path / "small.jpg")
     _on_page(tmp_path / "small.jpg", tmp_path / "small.png")

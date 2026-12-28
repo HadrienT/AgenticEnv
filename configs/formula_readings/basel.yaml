@@ -1,0 +1,1279 @@
+# Readings of the images of the Basel Framework chapters, by image name (read in the chapter PDF).
+# See README.md in this folder.
+images:
+  MAR21_20220101_1.svg:
+    latex: \mathrm{WS}_k = \mathrm{RW}_k s_k
+  MAR21_20220101_2.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_3.svg:
+    latex: K_b = \sqrt{\max\left( 0, \sum_{k} \mathrm{WS}_k^2 + \sum_{k} \sum_{k \neq l} \rho_{kl} \mathrm{WS}_k \mathrm{WS}_l \right)}
+  MAR21_20220101_4.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_5.svg:
+    latex: S_b = \sum_{k} \mathrm{WS}_k
+  MAR21_20220101_6.svg:
+    latex: S_c = \sum_{k} \mathrm{WS}_k
+  MAR21_20220101_7.svg:
+    latex: S_b
+  MAR21_20220101_8.svg:
+    latex: S_c
+  MAR21_20220101_9.svg:
+    latex: \sum_{b} K_b^2 + \sum_{b} \sum_{c \neq b} \gamma_{bc} S_b S_c
+  MAR21_20220101_10.svg:
+    latex: S_b = \max\left[ \min\left( \sum_{k} \mathrm{WS}_k, K_b \right), -K_b \right]
+  MAR21_20220101_11.svg:
+    latex: S_c = \max\left[ \min\left( \sum_{k} \mathrm{WS}_k, K_c \right), -K_c \right]
+  MAR21_20220101_12.svg:
+    latex: \text{Delta (respectively vega)} = \sqrt{\sum_{b} K_b^2 + \sum_{b} \sum_{c \neq b} \gamma_{bc} S_b S_c}
+  MAR21_20220101_13.svg:
+    latex: \mathrm{CVR}_k^{+}
+  MAR21_20220101_14.svg:
+    latex: \mathrm{CVR}_k^{-}
+  MAR21_20220101_15.svg:
+    latex: x_k
+  MAR21_20220101_16.svg:
+    latex: V_i\left( x_k \right)
+  MAR21_20220101_17.svg:
+    latex: V_i\left( x_k^{\left( \mathrm{RW}^{(\text{curvature})}+ \right)} \right)
+  MAR21_20220101_18.svg:
+    latex: V_i\left( x_k^{\left( \mathrm{RW}^{(\text{curvature})}- \right)} \right)
+  MAR21_20220101_19.svg:
+    latex: x_k
+  MAR21_20220101_20.svg:
+    latex: \mathrm{RW}_k^{(\text{curvature})}
+  MAR21_20220101_21.svg:
+    latex: s_{ik}
+  MAR21_20220101_22.svg:
+    latex: s_{ik}
+  MAR21_20220101_23.svg:
+    latex: s_{ik}
+  MAR21_20220101_24.svg:
+    latex: \mathrm{CVR}_k^{+} = -\sum_{i} \left\{ V_i\left( x_k^{\mathrm{RW}(\text{Curvature})^{+}} \right) - V_i\left( x_k \right) - \mathrm{RW}_k^{\text{Curvature}} \times s_{ik} \right\}
+  MAR21_20220101_25.svg:
+    latex: \mathrm{CVR}_k^{-} = -\sum_{i} \left\{ V_i\left( x_k^{\mathrm{RW}(\text{Curvature})^{-}} \right) - V_i\left( x_k \right) + \mathrm{RW}_k^{\text{Curvature}} \times s_{ik} \right\}
+  MAR21_20220101_26.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_27.svg:
+    latex: K_b
+  MAR21_20220101_28.svg:
+    latex: K_b^{+}
+  MAR21_20220101_29.svg:
+    latex: K_b^{-}
+  MAR21_20220101_30.svg:
+    latex: K_b = K_b^{+}
+  MAR21_20220101_31.svg:
+    latex: K_b = K_b^{-}
+  MAR21_20220101_32.svg:
+    latex: K_b^{+} = K_b^{-}
+  MAR21_20220101_33.svg:
+    latex: \sum_{k} \mathrm{CVR}_k^{+} > \sum_{k} \mathrm{CVR}_k^{-}
+  MAR21_20220101_34.svg:
+    latex: \psi\left( \mathrm{CVR}_k, \mathrm{CVR}_l \right)
+  MAR21_20220101_35.svg:
+    latex: \mathrm{CVR}_k
+  MAR21_20220101_36.svg:
+    latex: \mathrm{CVR}_l
+  MAR21_20220101_37.svg:
+    latex: K_b = \max\left( K_b^{+}, K_b^{-} \right)
+  MAR21_20220101_38.svg:
+    latex: \text{where } \begin{cases} K_b^{+} = \sqrt{\max\left( 0, \sum_{k} \max\left( \mathrm{CVR}_k^{+}, 0 \right)^2 + \sum_{l \neq k} \sum_{k} \rho_{kl} \mathrm{CVR}_k^{+} \mathrm{CVR}_l^{+} \psi\left( \mathrm{CVR}_k^{+}, \mathrm{CVR}_l^{+} \right) \right)} \\ K_b^{-} = \sqrt{\max\left( 0, \sum_{k} \max\left( \mathrm{CVR}_k^{-}, 0 \right)^2 + \sum_{l \neq k} \sum_{k} \rho_{kl} \mathrm{CVR}_k^{-} \mathrm{CVR}_l^{-} \psi\left( \mathrm{CVR}_k^{-}, \mathrm{CVR}_l^{-} \right) \right)} \end{cases}
+  MAR21_20220101_39.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_40.svg:
+    latex: S_b = \sum_{k} \mathrm{CVR}_k^{+}
+  MAR21_20220101_41.svg:
+    latex: S_b = \sum_{k} \mathrm{CVR}_k^{-}
+  MAR21_20220101_42.svg:
+    latex: \psi\left( S_b, S_c \right)
+  MAR21_20220101_43.svg:
+    latex: S_b
+  MAR21_20220101_44.svg:
+    latex: S_c
+  MAR21_20220101_45.svg:
+    latex: \text{Curvature risk} = \sqrt{\max\left( 0, \sum_{b} K_b^2 + \sum_{c \neq b} \sum_{b} \gamma_{bc} S_b S_c \psi\left( S_b, S_c \right) \right)}
+  MAR21_20220101_46.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_47.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_48.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_49.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_50.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_51.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_52.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_53.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_54.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_55.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_56.svg:
+    latex: \rho_{kl}^{\text{low}} = \max\left( 2 \times \rho_{kl} - 100\% ; 75\% \times \rho_{kl} \right)
+  MAR21_20220101_57.svg:
+    latex: \gamma_{bc}^{\text{low}} = \max\left( 2 \times \gamma_{bc} - 100\% ; 75\% \times \gamma_{bc} \right)
+  MAR21_20220101_60.svg:
+    latex: s_{k,r_t} = \frac{V_i\left(r_t + 0.0001, \mathrm{cs}_t\right) - V_i\left(r_t, \mathrm{cs}_t\right)}{0.0001}
+  MAR21_20220101_61.svg:
+    latex: s_{k,\mathrm{cs}_t} = \frac{V_i\left(r_t, \mathrm{cs}_t + 0.0001\right) - V_i\left(r_t, \mathrm{cs}_t\right)}{0.0001}
+  MAR21_20220101_62.svg:
+    latex: s_k = \frac{V_i\left(1.01\,\mathrm{EQ}_k\right) - V_i\left(\mathrm{EQ}_k\right)}{0.01}
+  MAR21_20220101_63.svg:
+    latex: \mathrm{RTS}_k
+  MAR21_20220101_64.svg:
+    latex: s_k = \frac{V_i\left(\mathrm{RTS}_k + 0.0001\right) - V_i\left(\mathrm{RTS}_k\right)}{0.0001}
+  MAR21_20220101_65.svg:
+    latex: s_k = \frac{V_i\left(1.01\,\mathrm{CTY}_k\right) - V_i\left(\mathrm{CTY}_k\right)}{0.01}
+  MAR21_20220101_66.svg:
+    latex: s_k = \frac{V_i\left(1.01\,\mathrm{FX}_k\right) - V_i\left(\mathrm{FX}_k\right)}{0.01}
+  MAR21_20220101_67.svg:
+    latex: \frac{\partial V_i}{\partial \sigma_i}
+  MAR21_20220101_68.svg:
+    latex: V_i
+  MAR21_20220101_69.svg:
+    latex: \sigma_i
+  MAR21_20220101_70.svg:
+    latex: s_k = \text{vega} \times \text{implied volatility}
+  MAR21_20220101_73.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_74.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_75.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_76.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_77.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_78.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_79.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_86.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_87.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_88.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_90.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_91.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_92.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_93.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_94.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_95.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_96.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_97.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_98.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_99.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_100.svg:
+    latex: \rho_{kl}^{(\text{name})}
+  MAR21_20220101_101.svg:
+    latex: \rho_{kl}^{(\text{tenor})}
+  MAR21_20220101_102.svg:
+    latex: \rho_{kl}^{(\text{basis})}
+  MAR21_20220101_103.svg:
+    latex: \rho_{kl} = \rho_{kl}^{(\text{name})} \cdot \rho_{kl}^{(\text{tenor})} \cdot \rho_{kl}^{(\text{basis})}
+  MAR21_20220101_107.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_108.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_109.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_110.svg:
+    latex: \rho_{kl}^{(\text{name})}
+  MAR21_20220101_111.svg:
+    latex: \rho_{kl}^{(\text{tenor})}
+  MAR21_20220101_112.svg:
+    latex: \rho_{kl}^{(\text{basis})}
+  MAR21_20220101_113.svg:
+    latex: \rho_{kl} = \rho_{kl}^{(\text{name})} \cdot \rho_{kl}^{(\text{tenor})} \cdot \rho_{kl}^{(\text{basis})}
+  MAR21_20220101_114.svg:
+    latex: K_{b(\text{other bucket})} = \sum_{k} \left| \mathrm{WS}_k \right|
+  MAR21_20220101_115.svg:
+    latex: K_{b(\text{other bucket})} = \max\left( \sum_{k} \max\left( \mathrm{CVR}_k^{+}, 0 \right), \sum_{k} \max\left( \mathrm{CVR}_k^{-}, 0 \right) \right)
+  MAR21_20220101_116.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_117.svg:
+    latex: \gamma_{bc}^{(\mathrm{rating})}
+  MAR21_20220101_118.svg:
+    latex: \gamma_{bc}^{(\mathrm{rating})}
+  MAR21_20220101_119.svg:
+    latex: \gamma_{bc}^{(\mathrm{sector})}
+  MAR21_20220101_120.svg:
+    latex: \gamma_{bc} = \gamma_{bc}^{(\mathrm{rating})} \cdot \gamma_{bc}^{(\mathrm{sector})}
+  MAR21_20220101_121.svg:
+    latex: \gamma_{bc}^{(\mathrm{sector})}
+  MAR21_20220101_122.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_123.svg:
+    latex: \rho_{kl}^{(\mathrm{basis})}
+  MAR21_20220101_124.svg:
+    latex: \rho_{kl}^{(\mathrm{basis})}
+  MAR21_20220101_125.svg:
+    latex: \rho_{kl}^{(\mathrm{name})}
+  MAR21_20220101_126.svg:
+    latex: \rho_{kl}^{(\mathrm{tenor})}
+  MAR21_20220101_127.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_128.svg:
+    latex: 1.25 \times 0.9\% = 1.125\%
+  MAR21_20220101_129.svg:
+    latex: 1.75 \times 0.9\% = 1.575\%
+  MAR21_20220101_130.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_131.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_132.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_133.svg:
+    latex: \rho_{kl}^{(\mathrm{tranche})}
+  MAR21_20220101_134.svg:
+    latex: \rho_{kl}^{(\mathrm{tenor})}
+  MAR21_20220101_135.svg:
+    latex: \rho_{kl}^{(\mathrm{basis})}
+  MAR21_20220101_136.svg:
+    latex: \rho_{kl} = \rho_{kl}^{(\mathrm{tranche})} \cdot \rho_{kl}^{(\mathrm{tenor})} \cdot \rho_{kl}^{(\mathrm{basis})}
+  MAR21_20220101_138.svg:
+    latex: K_{b(\text{other bucket})} = \sum_{k} \left| \mathrm{WS}_k \right|
+  MAR21_20220101_139.svg:
+    latex: K_{b(\text{other bucket})} = \max\left( \sum_{k} \max\left( \mathrm{CVR}_k^{+}, 0 \right), \sum_{k} \max\left( \mathrm{CVR}_k^{-}, 0 \right) \right)
+  MAR21_20220101_140.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_142.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_143.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_144.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_145.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_146.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_147.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_148.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_149.svg:
+    latex: K_{b(\text{other bucket})} = \sum_{k} \left| \mathrm{WS}_k \right|
+  MAR21_20220101_150.svg:
+    latex: K_{b(\text{other bucket})} = \max\left( \sum_{k} \max\left( \mathrm{CVR}_k^{+}, 0 \right), \sum_{k} \max\left( \mathrm{CVR}_k^{-}, 0 \right) \right)
+  MAR21_20220101_151.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_152.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_153.svg:
+    latex: \mathrm{WS}_k
+  MAR21_20220101_154.svg:
+    latex: \mathrm{WS}_l
+  MAR21_20220101_155.svg:
+    latex: \rho_{kl}^{(\mathrm{cty})}
+  MAR21_20220101_156.svg:
+    latex: \rho_{kl}^{(\mathrm{tenor})}
+  MAR21_20220101_157.svg:
+    latex: \rho_{kl}^{(\mathrm{basis})}
+  MAR21_20220101_158.svg:
+    latex: \rho_{kl} = \rho_{kl}^{(\mathrm{cty})} \cdot \rho_{kl}^{(\mathrm{tenor})} \cdot \rho_{kl}^{(\mathrm{basis})}
+  MAR21_20220101_159.svg:
+    latex: \rho_{kl}^{(\mathrm{cty})}
+  MAR21_20220101_160.svg:
+    latex: \rho_{kl}^{(\mathrm{cty})}
+  MAR21_20220101_162.svg:
+    latex: (\rho_{kl}^{(\mathrm{cty})})
+  MAR21_20220101_163.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_164.svg:
+    latex: \mathrm{LH}_{\text{risk class}}
+  MAR21_20220101_165.svg:
+    latex: \mathrm{LH}_{\text{risk class}}
+  MAR21_20220101_169.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_170.svg:
+    latex: \rho_{kl}^{(\text{option maturity})}
+  MAR21_20220101_171.svg:
+    latex: e^{-\alpha \cdot \frac{\left|T_{k}-T_{l}\right|}{\min\left\{T_{k};T_{l}\right\}}}
+  MAR21_20220101_172.svg:
+    latex: \alpha
+  MAR21_20220101_173.svg:
+    latex: T_{k}
+  MAR21_20220101_174.svg:
+    latex: T_{l}
+  MAR21_20220101_175.svg:
+    latex: \mathrm{VR}_{k}
+  MAR21_20220101_176.svg:
+    latex: \mathrm{VR}_{l}
+  MAR21_20220101_177.svg:
+    latex: \rho_{kl}^{(\text{underlying maturity})}
+  MAR21_20220101_178.svg:
+    latex: e^{-\alpha \cdot \frac{\left|T_{k}^{U}-T_{l}^{U}\right|}{\min\left\{T_{k}^{U};T_{l}^{U}\right\}}}
+  MAR21_20220101_179.svg:
+    latex: \alpha
+  MAR21_20220101_180.svg:
+    latex: T_{k}^{U}
+  MAR21_20220101_181.svg:
+    latex: T_{l}^{U}
+  MAR21_20220101_182.svg:
+    latex: \mathrm{VR}_{k}
+  MAR21_20220101_183.svg:
+    latex: \mathrm{VR}_{l}
+  MAR21_20220101_184.svg:
+    latex: \rho_{kl} = \min\left[\rho_{kl}^{(\text{option maturity})} \cdot \rho_{kl}^{(\text{underlying maturity})};1\right]
+  MAR21_20220101_185.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_186.svg:
+    latex: \rho_{kl}^{(\mathrm{DELTA})}
+  MAR21_20220101_187.svg:
+    latex: \rho_{kl}^{(\mathrm{DELTA})}
+  MAR21_20220101_188.svg:
+    latex: \rho_{kl}^{(\text{option maturity})}
+  MAR21_20220101_189.svg:
+    latex: \rho_{kl} = \min\left[\rho_{kl}^{(\mathrm{DELTA})} \cdot \rho_{kl}^{(\text{option maturity})};1\right]
+  MAR21_20220101_190.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_191.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_192.svg:
+    latex: \mathrm{CVR}_{k}
+  MAR21_20220101_193.svg:
+    latex: \mathrm{CVR}_{k}^{+}
+  MAR21_20220101_194.svg:
+    latex: \mathrm{CVR}_{k}^{-}
+  MAR21_20220101_195.svg:
+    latex: \mathrm{CVR}_{k}
+  MAR21_20220101_196.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_197.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_199.svg:
+    latex: \rho_{kl}
+  MAR21_20220101_200.svg:
+    latex: \rho_{kl}^{(\mathrm{basis})}
+  MAR21_20220101_201.svg:
+    latex: \rho_{kl}^{(\mathrm{tenor})}
+  MAR21_20220101_202.svg:
+    latex: \rho_{kl}^{(\mathrm{name})}
+  MAR21_20220101_207.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_208.svg:
+    latex: \gamma_{bc}
+  MAR21_20220101_209.svg:
+    latex: \mathrm{CVR}_{\mathrm{EUR}}
+  MAR21_20220101_210.svg:
+    latex: \mathrm{CVR}_{\mathrm{USD}}
+  MAR21_20220101_211.svg:
+    latex: 50\%^{2} = 25\%
+  MAR21_20220101_212.svg:
+    latex: \gamma_{bc}
+  MAR50_20220101_1.svg:
+    latex: K_{\mathrm{reduced}} = \sqrt{\left( \rho \cdot \sum_{C} \mathrm{SCVA}_{C} \right)^{2} + \left( 1 - \rho^{2} \right) \cdot \sum_{C} \mathrm{SCVA}_{C}^{2}}
+  MAR50_20220101_2.svg:
+    latex: \frac{1 - e^{-0.05 \cdot M_{\mathrm{NS}}}}{0.05 \cdot M_{\mathrm{NS}}}
+  MAR50_20220101_3.svg:
+    latex: \mathrm{SCVA}_{C} = \frac{1}{\alpha} \cdot \mathrm{RW}_{C} \cdot \sum_{\mathrm{NS}} M_{\mathrm{NS}} \cdot \mathrm{EAD}_{\mathrm{NS}} \cdot \mathrm{DF}_{\mathrm{NS}}
+  MAR50_20220101_4.svg:
+    latex: K_{\mathrm{full}} = \beta \cdot K_{\mathrm{reduced}} + \left( 1 - \beta \right) \cdot K_{\mathrm{hedged}}
+  MAR50_20220101_5.svg:
+    latex: K_{\mathrm{hedged}} = \sqrt{\left( \rho \cdot \sum_{C} \left( \mathrm{SCVA}_{C} - \mathrm{SNH}_{C} \right) - \mathrm{IH} \right)^{2} + \left( 1 - \rho^{2} \right) \cdot \sum_{C} \left( \mathrm{SCVA}_{C} - \mathrm{SNH}_{C} \right)^{2} + \sum_{C} \mathrm{HMA}_{C}}
+  MAR50_20220101_6.svg:
+    latex: (\rho \cdot \sum_{c} (\mathrm{SCVA}_{c} - \mathrm{SNH}_{c}) - \mathrm{IH})^{2}
+  MAR50_20220101_7.svg:
+    latex: (1 - \rho^{2}) \cdot \sum_{c} (\mathrm{SCVA}_{c} - \mathrm{SNH}_{c})^{2}
+  MAR50_20220101_8.svg:
+    latex: \sum_{c} \mathrm{HMA}_{c}
+  MAR50_20220101_9.svg:
+    latex: M_{h}^{\mathrm{SN}}
+  MAR50_20220101_10.svg:
+    latex: B_{h}^{\mathrm{SN}}
+  MAR50_20220101_11.svg:
+    latex: \mathrm{DF}_{h}^{\mathrm{SN}}
+  MAR50_20220101_12.svg:
+    latex: \frac{1 - e^{-0.05 \cdot M_{h}^{\mathrm{SN}}}}{0.05 \cdot M_{h}^{\mathrm{SN}}}
+  MAR50_20220101_13.svg:
+    latex: \mathrm{SNH}_{c} = \sum_{h \in c} r_{hc} \cdot \mathrm{RW}_{h} \cdot M_{h}^{\mathrm{SN}} \cdot B_{h}^{\mathrm{SN}} \cdot \mathrm{DF}_{h}^{\mathrm{SN}}
+  MAR50_20220101_14.svg:
+    latex: M_{i}^{\mathrm{ind}}
+  MAR50_20220101_15.svg:
+    latex: B_{i}^{\mathrm{ind}}
+  MAR50_20220101_16.svg:
+    latex: \mathrm{DF}_{i}^{\mathrm{ind}}
+  MAR50_20220101_17.svg:
+    latex: \frac{1 - e^{-0.05 \cdot M_{i}^{\mathrm{ind}}}}{0.05 \cdot M_{i}^{\mathrm{ind}}}
+  MAR50_20220101_18.svg:
+    latex: \mathrm{IH} = \sum_{i} \mathrm{RW}_{i} \cdot M_{i}^{\mathrm{ind}} \cdot B_{i}^{\mathrm{ind}} \cdot \mathrm{DF}_{i}^{\mathrm{ind}}
+  MAR50_20220101_19.svg:
+    latex: r_{hc}, M_{h}^{\mathrm{SN}}, B_{h}^{\mathrm{SN}}, \mathrm{DF}_{h}^{\mathrm{SN}}
+  MAR50_20220101_20.svg:
+    latex: \mathrm{HMA}_{c} = \sum_{h \in c} \left( 1 - r_{hc}^{2} \right) \cdot \left( \mathrm{RW}_{h} \cdot M_{h}^{\mathrm{SN}} \cdot B_{h}^{\mathrm{SN}} \cdot \mathrm{DF}_{h}^{\mathrm{SN}} \right)^{2}
+  MAR50_20230101_21.svg:
+    latex: \mathrm{WS}_{k}^{\mathrm{Hdg}}
+  MAR50_20230101_22.svg:
+    latex: \mathrm{WS}_{k}^{\mathrm{CVA}}
+  MAR50_20220101_21.svg:
+    latex: S_{k}^{\mathrm{CVA}}
+  MAR50_20220101_22.svg:
+    latex: S_{k}^{\mathrm{Hdg}}
+  MAR50_20230101_25.svg:
+    latex: \mathrm{WS}_{k}^{\mathrm{CVA}}
+  MAR50_20230101_26.svg:
+    latex: \mathrm{WS}_{k}^{\mathrm{Hdg}}
+  MAR50_20230101_27.svg:
+    latex: S_{k}^{\mathrm{CVA}}
+  MAR50_20230101_28.svg:
+    latex: S_{k}^{\mathrm{Hdg}}
+  MAR50_20230101_29.svg:
+    latex: \mathrm{WS}_{k}^{\mathrm{CVA}} = \mathrm{RW}_{k} s_{k}^{\mathrm{CVA}}
+  MAR50_20230101_30.svg:
+    latex: \mathrm{WS}_{k}^{\mathrm{Hdg}} = \mathrm{RW}_{k} s_{k}^{\mathrm{Hdg}}
+  MAR50_20230101_31.svg:
+    latex: \mathrm{WS}_{k} = \mathrm{WS}_{k}^{\mathrm{CVA}} - \mathrm{WS}_{k}^{\mathrm{Hdg}}
+  MAR50_20230101_32.svg:
+    latex: K_{b} = \sqrt{\left( \sum_{k \in b} \mathrm{WS}_{k}^{2} + \sum_{k \in b} \sum_{l \in b, l \neq k} \rho_{kl} \mathrm{WS}_{k} \mathrm{WS}_{l} \right) + R \cdot \sum_{k \in b} \left( \left( \mathrm{WS}_{k}^{\mathrm{Hdg}} \right)^{2} \right)}
+  MAR50_20230101_33.svg:
+    latex: K = m_{\mathrm{CVA}} \sqrt{\sum_{b} K_{b}^{2} + \sum_{b} \sum_{b \neq c} \gamma_{bc} S_{b} S_{c}}
+  MAR50_20230101_34.svg:
+    latex: S_{b} = \max \left\{ -K_{b} ; \min \left( \sum_{k \in b} \mathrm{WS}_{k} ; K_{b} \right) \right\}
+  MAR50_20230101_35.svg:
+    latex: S_{c} = \max \left\{ -K_{c} ; \min \left( \sum_{k \in c} \mathrm{WS}_{k} ; K_{c} \right) \right\}
+  MAR50_20230101_36.svg:
+    latex: \rho_{kl} = \rho_{\mathrm{tenor}} \cdot \rho_{\mathrm{name}} \cdot \rho_{\mathrm{quality}}
+  MAR50_20230101_37.svg:
+    latex: \rho_{kl} = \rho_{\mathrm{tenor}} \cdot \rho_{\mathrm{name}} \cdot \rho_{\mathrm{quality}}
+  MAR32_20220101_1.svg:
+    latex: (R_{\mathrm{HPL}})
+  MAR32_20220101_2.svg:
+    latex: (R_{\mathrm{RTPL}})
+  MAR32_20220101_3.svg:
+    latex: R_{\mathrm{RTPL}} \text{ and } R_{\mathrm{HPL}}
+  MAR32_20220101_4.svg:
+    latex: \sigma_{R_{\mathrm{HPL}}}
+  MAR32_20220101_5.svg:
+    latex: \sigma_{R_{\mathrm{RTPL}}}
+  MAR32_20220101_6.svg:
+    latex: R_{\mathrm{RTPL}} \text{ and } R_{\mathrm{HPL}}
+  MAR32_20220101_7.svg:
+    latex: r_{S} = \frac{\mathrm{cov} \left( R_{\mathrm{HPL}}, R_{\mathrm{RTPL}} \right)}{\sigma_{R_{\mathrm{HPL}}} \times \sigma_{R_{\mathrm{RTPL}}}}
+  MAR33_20220101_1.svg:
+    latex: \mathrm{ES} = \sqrt{\left( \mathrm{ES}_{T} \left( P \right) \right)^{2} + \sum_{j \geq 2} \left( \mathrm{ES}_{T} \left( P, j \right) \sqrt{\frac{\left( \mathrm{LH}_{j} - \mathrm{LH}_{j-1} \right)}{T}} \right)^{2}}
+  MAR33_20220101_2.svg:
+    latex: \mathrm{ES} = \mathrm{ES}_{R,S} \times \frac{\mathrm{ES}_{F,C}}{\mathrm{ES}_{R,C}}
+    warning: the text floors the ratio ES_F,C / ES_R,C at 1
+  MAR33_20220101_3.svg:
+    latex: \begin{aligned} & \mathrm{IMCC} = \rho \left( \mathrm{IMCC} \left( C \right) \right) + \left( 1 - \rho \right) \left( \sum_{i=1}^{B} \mathrm{IMCC} \left( C_{i} \right) \right) \\ & \text{where } \mathrm{IMCC} \left( C \right) = \mathrm{ES}_{R,S} \frac{\mathrm{ES}_{F,C}}{\mathrm{ES}_{R,C}} \text{ and } \mathrm{IMCC} \left( C_{i} \right) = \mathrm{ES}_{R,S,i} \frac{\mathrm{ES}_{F,C,i}}{\mathrm{ES}_{R,C,i}} \end{aligned}
+  MAR33_20220101_12.svg:
+    latex: \rho
+  MAR33_20220101_13.svg:
+    latex: \mathrm{SES} = \sqrt{\sum_{i=1}^{I} \mathrm{ISES}_{\mathrm{NM},i}^{2}} + \sqrt{\sum_{j=1}^{J} \mathrm{ISES}_{\mathrm{NM},j}^{2}} + \sqrt{\left( \rho \times \sum_{k=1}^{K} \mathrm{SES}_{\mathrm{NM},k} \right)^{2} + \left( 1 - \rho^{2} \right) \times \sum_{k=1}^{K} \mathrm{SES}_{\mathrm{NM},k}^{2}}
+  MAR33_20220101_29.svg:
+    latex: C_{A} = \max \left\{ \mathrm{IMCC}_{t-1} + \mathrm{SES}_{t-1} ; m_{c} \cdot \mathrm{IMCC}_{\mathrm{avg}} + \mathrm{SES}_{\mathrm{avg}} \right\}
+  MAR33_20220101_30.svg:
+    latex: \mathrm{ACR}_{\mathrm{total}} = \min \left\{ \mathrm{IMA}_{G,A} + \text{Capital surcharge} + C_{U} ; \mathrm{SA}_{\text{all desk}} \right\} + \max \left\{ 0 ; \mathrm{IMA}_{G,A} - \mathrm{SA}_{G,A} \right\}
+  MAR33_20220101_31.svg:
+    latex: \mathrm{IMA}_{G,A} = C_{A} + \mathrm{DRC}
+  MAR33_20220101_32.svg:
+    latex: k = 0.5 \times \frac{\sum_{i \in A} \mathrm{SA}_{i}}{\sum_{i \in G,A} \mathrm{SA}_{i}}
+  MAR33_20220101_33.svg:
+    latex: \mathrm{SA}_{i}
+  MAR33_20220101_34.svg:
+    latex: i \in A
+  MAR33_20220101_35.svg:
+    latex: i \in G,A
+  MAR33_20220101_36.svg:
+    latex: \text{Capital surcharge} = k \cdot \max \left\{ 0, \mathrm{SA}_{G,A} - \mathrm{IMA}_{G,A} \right\}
+  CRE99_20220101_1.svg:
+    latex: \mathrm{EAD} = \mathrm{alpha} * (\mathrm{RC} + \mathrm{multiplier} * \mathrm{AddOn}^{\mathrm{aggregate}})
+  CRE99_20220101_2.svg:
+    latex: \mathrm{RC} = \max\left\{ V - C; 0 \right\}
+  CRE99_20220101_3.svg:
+    latex: \mathrm{RC} = \max\left\{ 30 - 20 + 50 - 0; 0 \right\} = 60
+  CRE99_20220101_4.svg:
+    latex: \mathrm{SD}_{i} = \frac{\exp\left( -0.05 * S_{i} \right) - \exp\left( -0.05 * E_{i} \right)}{0.05}
+  CRE99_20220101_5.svg:
+    latex: \delta_{i} = -\Phi\left( -\frac{\ln(0.06 / 0.05) + 0.5 \cdot 0.5^{2} \cdot 1}{0.5 \cdot \sqrt{1}} \right) = -0.2694
+  CRE99_20220101_6.svg:
+    latex: '\text{Offset formula}: \mathrm{EN}_{\mathrm{hs}} = \left[ \left( D^{B1} \right)^{2} + \left( D^{B2} \right)^{2} + \left( D^{B3} \right)^{2} + 1.4 * D^{B1} * D^{B2} + 1.4 * D^{B2} * D^{B3} + 0.6 * D^{B1} * D^{B3} \right]^{\frac{1}{2}}'
+  CRE99_20220101_7.svg:
+    latex: '\text{No offset formula}: \mathrm{EN}_{\mathrm{hs}} = \left| D^{B1} \right| + \left| D^{B2} \right| + \left| D^{B3} \right|'
+  CRE99_20220101_8.svg:
+    latex: \mathrm{EN}_{\mathrm{USD}} = \left[ \left( -36{,}254 \right)^{2} + \left( 78{,}694 \right)^{2} + 1.4 * (-36{,}254) * 78{,}694 \right]^{\frac{1}{2}} = 59{,}270
+  CRE99_20220101_9.svg:
+    latex: \mathrm{EN}_{\mathrm{EUR}} = \left[ (-10{,}083)^{2} \right]^{\frac{1}{2}} = 10{,}083
+  CRE99_20220101_10.svg:
+    latex: \mathrm{AddOn}_{\mathrm{USD}} = 59{,}270 * 0.005 = 296.35
+  CRE99_20220101_11.svg:
+    latex: \mathrm{AddOn}_{\mathrm{EUR}} = 10{,}083 * 0.005 = 50.415
+  CRE99_20220101_12.svg:
+    latex: \mathrm{AddOn}^{\mathrm{IR}} = 296.35 + 50.415 = 347
+  CRE99_20220101_13.svg:
+    latex: \mathrm{EAD} = \mathrm{alpha} * (\mathrm{RC} + \mathrm{multiplier} * \mathrm{AddOn}^{\mathrm{aggregate}}) = 1.4 * \left( 60 + 1 * 347 \right) = 569
+  CRE99_20220101_14.svg:
+    latex: \mathrm{RC} = \max\left\{ V - C; 0 \right\}
+  CRE99_20220101_15.svg:
+    latex: \mathrm{RC} = \max\left\{ 20 - 40 + 0 - 0; 0 \right\} = 0
+  CRE99_20220101_16.svg:
+    latex: \mathrm{AddOn}^{\mathrm{Credit}} = \left[ \underbrace{\left( \sum_{\mathrm{entity}} \rho_{\mathrm{entity}} * \mathrm{AddOn}_{\mathrm{entity}} \right)^{2}}_{\text{systematic component}} + \underbrace{\sum_{\mathrm{entity}} \left( 1 - \left( \rho_{\mathrm{entity}} \right)^{2} \right) * \left( \mathrm{AddOn}_{\mathrm{entity}} \right)^{2}}_{\text{idiosyncratic component}} \right]^{\frac{1}{2}}
+  CRE99_20220101_17.svg:
+    latex: \mathrm{AddOn}^{\mathrm{Credit}} = \left[ 2{,}253 + 77{,}344 \right]^{\frac{1}{2}} = 282
+  CRE99_20220101_18.svg:
+    latex: \mathrm{multiplier} = \min\left\{ 1; 0.05 + 0.95 * \exp\left( \frac{-20}{2 * 0.95 * 282} \right) \right\} = 0.965
+  CRE99_20220101_19.svg:
+    latex: \mathrm{EAD} = 1.4 * (0 + 0.965 * 282) = 381
+  CRE99_20220101_20.svg:
+    latex: \mathrm{RC} = \max\left\{ V - C; 0 \right\} = \max\left\{ 100 - 30 - 50 - 0; 0 \right\} = 20
+  CRE99_20220101_21.svg:
+    latex: \mathrm{MF} = \sqrt{\frac{\min\{M_{i}; 1\,\text{year}\}}{1\,\text{year}}} = \sqrt{\frac{\min\{9/12; 1\}}{1}} = \sqrt{9/12}
+  CRE99_20220101_22.svg:
+    latex: \mathrm{AddOn}_{\mathrm{HS}} = \left[ \left( \sum_{\mathrm{ComType}} \rho_{\mathrm{ComType}} * \mathrm{AddOn}_{\mathrm{ComType}} \right)^{2} + \sum_{\mathrm{ComType}} \left( 1 - \left( \rho_{\mathrm{ComType}} \right)^{2} \right) * \left( \mathrm{AddOn}_{\mathrm{ComType}} \right)^{2} \right]^{\frac{1}{2}}
+  CRE99_20220101_23.svg:
+    latex: \begin{aligned} \mathrm{AddOn}_{\mathrm{Energy}} &= \left[ \left( \rho_{\mathrm{CrudeOil}} * \mathrm{AddOn}_{\mathrm{CrudeOil}} \right)^{2} + \left( 1 - \left( \rho_{\mathrm{CrudeOil}} \right)^{2} \right) * \left( \mathrm{AddOn}_{\mathrm{CrudeOil}} \right)^{2} \right]^{\frac{1}{2}} \\ \mathrm{AddOn}_{\mathrm{Energy}} &= \left[ \left( 0.4 * (-2{,}041) \right)^{2} + \left( 1 - \left( 0.4 \right)^{2} \right) * \left( -2{,}041 \right)^{2} \right]^{\frac{1}{2}} = 2{,}041 \end{aligned}
+  CRE99_20220101_24.svg:
+    latex: \mathrm{AddOn}_{\mathrm{Metals}} = \left| \mathrm{AddOn}_{\mathrm{Silver}} \right| = 1{,}800
+  CRE99_20220101_25.svg:
+    latex: \mathrm{AddOn}^{\mathrm{Commodity}} = \sum_{\mathrm{HS}} \mathrm{AddOn}_{\mathrm{HS}} = \mathrm{AddOn}_{\mathrm{Energy}} + \mathrm{AddOn}_{\mathrm{Metals}} = 2{,}041 + 1{,}800 = 3841
+  CRE99_20220101_26.svg:
+    latex: \mathrm{EAD} = 1.4 * (20 + 1 * 3{,}841) = 5{,}406
+  CRE99_20220101_27.svg:
+    latex: \mathrm{RC} = \max\left\{ V - C; 0 \right\} = \max\left\{ 30 - 20 + 50 + 20 - 40 + 0; 0 \right\} = 40
+  CRE99_20220101_28.svg:
+    latex: \mathrm{AddOn}^{\mathrm{aggregate}} = \mathrm{AddOn}^{\mathrm{IR}} + \mathrm{AddOn}^{\mathrm{Credit}} = 347 + 282 = 629
+  CRE99_20220101_29.svg:
+    latex: \mathrm{EAD} = 1.4 * (40 + 1 * 629) = 936
+  CRE99_20220101_30.svg:
+    latex: \mathrm{RC} = \max\left\{ V - C; \mathrm{TH} + \mathrm{MTA} - \mathrm{NICA}; 0 \right\} = \max\left\{ 80 - 200; 0 + 5 - 150; 0 \right\} = 0
+  CRE99_20220101_31.svg:
+    latex: \mathrm{MF}_{i}^{(\text{margined})} = \frac{3}{2} \sqrt{\frac{\mathrm{MPOR}_{i}}{1\,\text{year}}} = 1.5 * \sqrt{14/250}
+  CRE99_20220101_32.svg:
+    latex: 1.5 * \sqrt{14/250}
+  CRE99_20220101_33.svg:
+    latex: 1.5 * \sqrt{14/250}
+  CRE99_20220101_34.svg:
+    latex: 1.5 * \sqrt{14/250}
+  CRE99_20220101_35.svg:
+    latex: \mathrm{EN}_{\mathrm{USD}} = \left[ \left( -12{,}869 \right)^{2} + \left( 27{,}934 \right)^{2} + 1.4 * (-12{,}869) * 27{,}934 \right]^{\frac{1}{2}} = 21{,}039
+  CRE99_20220101_36.svg:
+    latex: \mathrm{EN}_{\mathrm{EUR}} = \left[ (-3{,}579)^{2} \right]^{\frac{1}{2}} = 3{,}579
+  CRE99_20220101_37.svg:
+    latex: \mathrm{AddOn}_{\mathrm{USD}} = 21{,}039 * 0.005 = 105
+  CRE99_20220101_38.svg:
+    latex: \mathrm{AddOn}_{\mathrm{EUR}} = 3{,}579 * 0.005 = 18
+  CRE99_20220101_39.svg:
+    latex: \mathrm{AddOn}^{\mathrm{IR}} = 105 + 18 = 123
+  CRE99_20220101_40.svg:
+    latex: 1.5 * \sqrt{14/250}
+  CRE99_20220101_41.svg:
+    latex: 1.5 * \sqrt{14/250}
+  CRE99_20220101_42.svg:
+    latex: 1.5 * \sqrt{14/250}
+  CRE99_20220101_43.svg:
+    latex: \mathrm{AddOn}_{\mathrm{Energy}} = \left| \mathrm{AddOn}_{\mathrm{CrudeOil}} \right| = 639
+  CRE99_20220101_44.svg:
+    latex: \mathrm{AddOn}_{\mathrm{Metals}} = \left| \mathrm{AddOn}_{\mathrm{Silver}} \right| = 639
+  CRE99_20220101_45.svg:
+    latex: \mathrm{AddOn}^{\mathrm{Commodity}} = \sum_{\mathrm{HS}} \mathrm{AddOn}_{\mathrm{HS}} = 639 + 639 = 1{,}278
+  CRE99_20220101_46.svg:
+    latex: \mathrm{AddOn}^{\mathrm{aggregate}} = \sum_{\mathrm{assetclass}} \mathrm{AddOn}^{(\mathrm{assetclass})} = \mathrm{AddOn}^{\mathrm{IR}} + \mathrm{AddOn}^{\mathrm{Commodity}} = 123 + 1{,}278 = 1{,}401
+  CRE99_20220101_47.svg:
+    latex: \mathrm{multiplier} = \min\left( 1; 0.05 + 0.95 * \exp\left( \frac{80 - 200}{2 * 0.95 * 1{,}401} \right) \right) = 0.958
+  CRE99_20220101_48.svg:
+    latex: \mathrm{EAD} = 1.4 * (0 + 0.958 * 1{,}401) = 1{,}879
+  CRE99_20220101_49.svg:
+    latex: \mathrm{RC} = \max\left\{ V - C; \mathrm{TH} + \mathrm{MTA} - \mathrm{NICA}; 0 \right\}
+  CRE99_20220101_50.svg:
+    latex: \mathrm{RWA} = \frac{\mathrm{RWA}_{\mathrm{fund}}}{\text{Total Assets}_{\mathrm{fund}}} * \text{Leverage} * \text{Equity investment} = \frac{251.12}{100} * \frac{100}{95} * (95 * 20\%) = \text{USD}\,50.2
+  CRE22_20220101_1.svg:
+    latex: P_{a} = P \cdot \frac{t - 0.25}{T - 0.25}
+  CRE22_20220101_2.svg:
+    latex: E^{*} = \max\left\{ 0, E \cdot \left( 1 + H_{e} \right) - C \cdot \left( 1 - H_{c} - H_{\mathrm{fx}} \right) \right\}
+  CRE22_20220101_3.svg:
+    latex: H = \sum_{i} a_{i} H_{i}
+  CRE22_20220101_4.svg:
+    latex: H = H_{10} \sqrt{\frac{N_{R} + \left( T_{M} - 1 \right)}{10}}
+  CRE22_20220101_5.svg:
+    latex: \text{net exposure} = \left| \sum_{s} E_{s} H_{s} \right|
+  CRE22_20220101_6.svg:
+    latex: \text{gross exposure} = \sum_{s} E_{s} \left| H_{s} \right|
+  CRE22_20220101_7.svg:
+    latex: E^{*} = \max\left\{ 0; \sum_{i} E_{i} - \sum_{j} C_{j} + 0.4 \cdot \text{net exposure} + 0.6 \cdot \frac{\text{gross exposure}}{\sqrt{N}} + \sum_{\mathrm{fx}} \left( E_{\mathrm{fx}} \cdot H_{\mathrm{fx}} \right) \right\}
+  CRE22_20220101_8.svg:
+    latex: \text{Exposure amount} = \mathrm{alpha} \cdot \left( \mathrm{RC} + \mathrm{PFE} \right)
+  CRE22_20220101_9.svg:
+    latex: G_{A} = G \cdot \left( 1 - H_{\mathrm{FX}} \right)
+  CAP99_20190101_1.png:
+    text: |-
+      1. **1. Issue date**
+         - Before 12.9.2010: go to **2. Incentive to redeem**
+           - No: go to **3. All critieria (including PONV)**
+             - No: Phase-out from Jan 2013
+             - Yes: Fully recognised
+           - Yes: go to **3. Effective maturity date**
+             - Before 12.9.2010: go to **4. Call option exercised**
+               - No: go to **5. All criteria (including PONV)**
+                 - No: Phase-out from Jan 2013
+                 - Yes: Fully recognised
+               - Yes: Extinguished
+             - 12.9.2010 to 31.12.2012: go to **4. Call option exercised**
+               - No: go to **5 All criteria (including POnV)**
+                 - No: Fully derecognised
+                 - Yes except PONV: Phase-out from Jan 2013
+                 - Yes: Fully recognised
+               - Yes: Extinguished
+             - 1.1.2013 onwards: go to **4. Call option exercised**
+               - No: go to **5. All criteria (including PONV)**
+                 - No: Phase-out from Jan 2013, fully derecognised after call date
+                 - Yes: Phase-out from Jan 2013, fully recognised after call date
+               - Yes: Phase-out from Jan 2013, extinguished after call date
+         - 12.9.2010 to 31.12.2012: go to **3. All criteria (including PONV)**
+           - No: Fully derecognised
+           - Yes except PONV: Phase-out from Jan 2013
+           - Yes: Fully recognised
+         - 1.1.2013 onwards: go to **3. All criteria (including PONV)**
+           - No: Fully derecognised
+           - Yes: Fully recognised
+  CAP99_20190101_2.png:
+    text: |-
+      1. **1. Issue date**
+         - Before 12.9.2010: go to **2. All criteria**
+           - No: go to **3. Three conditions**
+             - No: Fully derecognised
+             - Yes: Phase-out from 1 Jan 2013
+           - Yes: Fully recognised
+         - 12.9.2010 onwards: go to **2. All criteria**
+           - No: Fully derecognised
+           - Yes: Fully recognised
+  CRE52_20190101_1.svg:
+    latex: \mathrm{EAD} = \mathrm{alpha} * (\mathrm{RC} + \mathrm{PFE})
+  CRE52_20190101_2.svg:
+    latex: \mathrm{RC} = \max\{V - C;\ 0\}
+  CRE52_20190101_3.svg:
+    latex: \mathrm{RC} = \max\{V - C;\ \mathrm{TH} + \mathrm{MTA} - \mathrm{NICA};\ 0\}
+  CRE52_20190101_4.svg:
+    latex: \mathrm{PFE} = \mathrm{multiplier} * \mathrm{AddOn}^{\mathrm{aggregate}}
+  CRE52_20190101_5.svg:
+    latex: \mathrm{multiplier} = \min\left\{1;\ \mathrm{Floor} + (1 - \mathrm{Floor}) * \exp\left(\frac{V - C}{2 * (1 - \mathrm{Floor}) * \mathrm{AddOn}^{\mathrm{aggregate}}}\right)\right\}
+  CRE52_20190101_6.svg:
+    latex: \mathrm{AddOn}^{\mathrm{aggregate}} = \sum_{\text{assetclass}} \mathrm{AddOn}^{(\text{assetclass})}
+  CRE52_20190101_7.svg:
+    latex: \mathrm{SD}_{i} = \frac{\exp\left(-0.05 * S_{i}\right) - \exp\left(-0.05 * E_{i}\right)}{0.05}
+  CRE52_20190101_8.svg:
+    latex: \delta_{i}
+  CRE52_20190101_9.svg:
+    latex: \delta_{i}
+  CRE52_20190101_10.svg:
+    latex: +\Phi\left(\frac{\ln(P_{i} / K_{i}) + 0.5 * \sigma_{i}^{2} * T_{i}}{\sigma_{i} * \sqrt{T_{i}}}\right)
+  CRE52_20190101_11.svg:
+    latex: -\Phi\left(\frac{\ln(P_{i} / K_{i}) + 0.5 * \sigma_{i}^{2} * T_{i}}{\sigma_{i} * \sqrt{T_{i}}}\right)
+  CRE52_20190101_12.svg:
+    latex: -\Phi\left(-\frac{\ln(P_{i} / K_{i}) + 0.5 * \sigma_{i}^{2} * T_{i}}{\sigma_{i} * \sqrt{T_{i}}}\right)
+  CRE52_20190101_13.svg:
+    latex: +\Phi\left(-\frac{\ln(P_{i} / K_{i}) + 0.5 * \sigma_{i}^{2} * T_{i}}{\sigma_{i} * \sqrt{T_{i}}}\right)
+  CRE52_20190101_18.svg:
+    latex: \delta_{i}
+  CRE52_20190101_19.svg:
+    latex: +\frac{15}{\left(1 + 14 * A_{i}\right) * \left(1 + 14 * D_{i}\right)}
+  CRE52_20190101_20.svg:
+    latex: -\frac{15}{\left(1 + 14 * A_{i}\right) * \left(1 + 14 * D_{i}\right)}
+  CRE52_20190101_21.svg:
+    latex: \mathrm{MF}_{i}^{(\text{unmargined})} = \sqrt{\frac{\min\{M_{i};\ 1\ \text{year}\}}{1\ \text{year}}}
+  CRE52_20190101_22.svg:
+    latex: \mathrm{MF}_{i}^{(\text{margined})} = \frac{3}{2} \sqrt{\frac{\mathrm{MPOR}_{i}}{1\ \text{year}}}
+  CRE52_20190101_23.svg:
+    latex: '\text{Offset formula}: \mathrm{EN}_{\mathrm{HS}} = \left[\left(D^{B1}\right)^{2} + \left(D^{B2}\right)^{2} + \left(D^{B3}\right)^{2} + 1.4 * D^{B1} * D^{B2} + 1.4 * D^{B2} * D^{B3} + 0.6 * D^{B1} * D^{B3}\right]^{\frac{1}{2}}'
+  CRE52_20190101_24.svg:
+    latex: '\text{No offset formula}: \mathrm{EN}_{\mathrm{HS}} = \left|D^{B1}\right| + \left|D^{B2}\right| + \left|D^{B3}\right|'
+  CRE52_20190101_25.svg:
+    latex: \mathrm{AddOn}^{\mathrm{IR}} = \sum_{\mathrm{HS}} \mathrm{AddOn}_{\mathrm{HS}}
+  CRE52_20190101_26.svg:
+    latex: \mathrm{AddOn}^{\mathrm{FX}} = \sum_{\mathrm{HS}} \mathrm{AddOn}_{\mathrm{HS}}
+  CRE52_20190101_27.svg:
+    latex: \mathrm{AddOn}^{\mathrm{Credit}} = \left[\left(\sum_{\mathrm{entity}} \rho_{\mathrm{entity}} * \mathrm{AddOn}_{\mathrm{entity}}\right)^{2} + \sum_{\mathrm{entity}} \left(1 - \left(\rho_{\mathrm{entity}}\right)^{2}\right) * \left(\mathrm{AddOn}_{\mathrm{entity}}\right)^{2}\right]^{\frac{1}{2}}
+  CRE52_20190101_28.svg:
+    latex: \mathrm{AddOn}^{\mathrm{Equity}} = \left[\left(\sum_{\mathrm{entity}} \rho_{\mathrm{entity}} * \mathrm{AddOn}_{\mathrm{entity}}\right)^{2} + \sum_{\mathrm{entity}} \left(1 - \left(\rho_{\mathrm{entity}}\right)^{2}\right) * \left(\mathrm{AddOn}_{\mathrm{entity}}\right)^{2}\right]^{\frac{1}{2}}
+  CRE52_20190101_29.svg:
+    latex: \mathrm{AddOn}_{\mathrm{HS}} = \left[\left(\sum_{\mathrm{ComType}} \rho_{\mathrm{ComType}} * \mathrm{AddOn}_{\mathrm{ComType}}\right)^{2} + \sum_{\mathrm{ComType}} \left(1 - \left(\rho_{\mathrm{ComType}}\right)^{2}\right) * \left(\mathrm{AddOn}_{\mathrm{ComType}}\right)^{2}\right]^{\frac{1}{2}}
+  CRE52_20190101_30.svg:
+    latex: \mathrm{AddOn}^{\mathrm{Commodity}} = \sum_{\mathrm{HS}} \mathrm{AddOn}_{\mathrm{HS}}
+  CRE52_20190101_31.svg:
+    latex: \mathrm{RC}_{\mathrm{MA}} = \max\left\{\sum_{\mathrm{NS} \in \mathrm{MA}} \max\left\{V_{\mathrm{NS}};\ 0\right\} - \max\left\{C_{\mathrm{MA}};\ 0\right\};\ 0\right\} + \max\left\{\sum_{\mathrm{NS} \in \mathrm{MA}} \min\left\{V_{\mathrm{NS}};\ 0\right\} - \min\left\{C_{\mathrm{MA}};\ 0\right\};\ 0\right\}
+  CRE52_20190101_32.svg:
+    latex: \mathrm{PFE}_{\mathrm{NS}}^{(\text{unmargined})}
+  CRE52_20190101_33.svg:
+    latex: \mathrm{PFE}_{\mathrm{MA}} = \sum_{\mathrm{NS} \in \mathrm{MA}} \mathrm{PFE}_{\mathrm{NS}}^{(\text{unmargined})}
+  CRE31_20220101_1.svg:
+    latex: \text{Correlation} = R = 0.12 \cdot \frac{\left(1 - e^{-50 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-50}\right)} + 0.24 \cdot \left(1 - \frac{\left(1 - e^{-50 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-50}\right)}\right)
+  CRE31_20220101_2.svg:
+    latex: \text{Maturity adjustment} = b = \left[0.11852 - 0.05478 \cdot \ln\left(\mathrm{PD}\right)\right]^{2}
+  CRE31_20220101_3.svg:
+    latex: \text{Capital requirement} = K = \left[\mathrm{LGD} \cdot N\left[\frac{G\left(\mathrm{PD}\right)}{\sqrt{\left(1 - R\right)}} + \sqrt{\frac{R}{1 - R}} \cdot G\left(0.999\right)\right] - \mathrm{PD} \cdot \mathrm{LGD}\right] \cdot \frac{\left(1 + \left(M - 2.5\right) \cdot b\right)}{\left(1 - 1.5 \cdot b\right)}
+  CRE31_20220101_4.svg:
+    latex: \mathrm{RWA} = K \cdot 12.5 \cdot \mathrm{EAD}
+  CRE31_20220101_5.svg:
+    latex: \text{Full maturity adjustment} = \frac{\left(1 + \left(M - 2.5\right) \cdot b\right)}{\left(1 - 1.5 \cdot b\right)}
+  CRE31_20220101_6.svg:
+    latex: \text{Correlation} = \mathrm{R\_FI} = 1.25 \cdot \left[0.12 \cdot \frac{\left(1 - e^{-50 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-50}\right)} + 0.24 \cdot \left(1 - \frac{\left(1 - e^{-50 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-50}\right)}\right)\right]
+  CRE31_20220101_7.svg:
+    latex: \text{Correlation} = R = 0.12 \cdot \frac{\left(1 - e^{-50 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-50}\right)} + 0.24 \cdot \left(1 - \frac{\left(1 - e^{-50 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-50}\right)}\right) - 0.04 \cdot \left(1 - \frac{\left(S - 5\right)}{45}\right)
+  CRE31_20220101_8.svg:
+    latex: \text{Correlation} = R = 0.12 \cdot \frac{\left(1 - e^{-50 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-50}\right)} + 0.30 \cdot \left(1 - \frac{\left(1 - e^{-50 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-50}\right)}\right)
+  CRE31_20220101_9.svg:
+    latex: \text{Correlation} = R = 0.15
+  CRE31_20220101_10.svg:
+    latex: \text{Capital requirement} = K = \left[\mathrm{LGD} \cdot N\left[\frac{G\left(\mathrm{PD}\right)}{\sqrt{\left(1 - R\right)}} + \sqrt{\frac{R}{1 - R}} \cdot G\left(0.999\right)\right] - \mathrm{PD} \cdot \mathrm{LGD}\right]
+  CRE31_20220101_11.svg:
+    latex: \mathrm{RWA} = K \cdot 12.5 \cdot \mathrm{EAD}
+  CRE31_20220101_12.svg:
+    latex: \text{Correlation} = R = 0.04
+  CRE31_20220101_13.svg:
+    latex: \text{Capital requirement} = K = \left[\mathrm{LGD} \cdot N\left[\frac{G\left(\mathrm{PD}\right)}{\sqrt{\left(1 - R\right)}} + \sqrt{\frac{R}{1 - R}} \cdot G\left(0.999\right)\right] - \mathrm{PD} \cdot \mathrm{LGD}\right]
+  CRE31_20220101_14.svg:
+    latex: \mathrm{RWA} = K \cdot 12.5 \cdot \mathrm{EAD}
+  CRE31_20220101_15.svg:
+    latex: \text{Correlation} = R = 0.03 \cdot \frac{\left(1 - e^{-35 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-35}\right)} + 0.16 \cdot \left(1 - \frac{\left(1 - e^{-35 \cdot \mathrm{PD}}\right)}{\left(1 - e^{-35}\right)}\right)
+  CRE31_20220101_16.svg:
+    latex: \text{Capital requirement} = K = \left[\mathrm{LGD} \cdot N\left[\frac{G\left(\mathrm{PD}\right)}{\sqrt{\left(1 - R\right)}} + \sqrt{\frac{R}{1 - R}} \cdot G\left(0.999\right)\right] - \mathrm{PD} \cdot \mathrm{LGD}\right]
+  CRE31_20220101_17.svg:
+    latex: \mathrm{RWA} = K \cdot 12.5 \cdot \mathrm{EAD}
+  CRE32_20220101_1.svg:
+    latex: \mathrm{LGD}^{*} = \mathrm{LGD}_{U} \cdot \frac{E_{U}}{E \cdot \left(1 + H_{E}\right)} + \mathrm{LGD}_{S} \cdot \frac{E_{S}}{E \cdot \left(1 + H_{E}\right)}
+  CRE32_20220101_2.svg:
+    latex: \mathrm{LGD}^{*} = \mathrm{LGD}_{U} \cdot \frac{E_{U}}{E \cdot \left(1 + H_{E}\right)} + \sum_{i} \mathrm{LGD}_{Si} \cdot \frac{E_{Si}}{E \cdot \left(1 + H_{E}\right)}
+  CRE32_20220101_3.svg:
+    latex: \mathrm{Floor} = \mathrm{LGD}_{U\,\text{floor}} \cdot \frac{E_{U}}{E \cdot \left(1 + H_{E}\right)} + \mathrm{LGD}_{S\,\text{floor}} \cdot \frac{E_{S}}{E \cdot \left(1 + H_{E}\right)}
+  CRE22_20190101_7.svg:
+    latex: E^{*} = \max\left\{0, \left[\left(\sum E - \sum C\right) + \text{VaR output from internal model}\right]\right\}
+  CRE32_20220101_5.svg:
+    latex: \text{Effective maturity} = M = \sum_{t} t \cdot \mathrm{CF}_{t} / \sum_{t} \mathrm{CF}_{t}
+  CRE40_20220101_1.svg:
+    latex: M_{T} = \frac{\sum_{t} t \mathrm{CF}_{t}}{\sum_{t} \mathrm{CF}_{t}}
+  CRE40_20220101_2.svg:
+    latex: M_{T} = 1 + 80\% \left(M_{L} - 1\right)
+  CRE40_20220101_3.svg:
+    latex: \text{capital charge for mixed pool} = d \times K_{\mathrm{IRB}} + \left(1 - d\right) \times K_{\mathrm{SA}}
+  CRE41_20190101_1.svg:
+    latex: K_{A} = \left(1 - W\right) \times K_{\mathrm{SA}} + 0.5 W
+  CRE41_20190101_2.svg:
+    latex: K_{A} = \left(\frac{\mathrm{EAD}_{\text{subpool 1 where } W \text{ known}}}{\mathrm{EAD}\ \text{Total}} \times K_{A}^{\text{subpool 1 where } W \text{ known}}\right) + \frac{\mathrm{EAD}_{\text{subpool 2 where } W \text{ unknown}}}{\mathrm{EAD}\ \text{Total}}
+  CRE41_20190101_3.svg:
+    latex: K_{\mathrm{SSFA}(K_{A})} = \frac{e^{au} - e^{al}}{a(u - l)}
+  CRE41_20190101_4.svg:
+    latex: K_{\mathrm{SSFA}(K_{A})}
+  CRE41_20190101_5.svg:
+    latex: K_{\mathrm{SSFA}(K_{A})}
+  CRE41_20190101_6.svg:
+    latex: \mathrm{RW} = \left(12.5 \times \frac{K_{A} - A}{D - A}\right) + \left(12.5 \times K_{\mathrm{SSFA}(K_{A})} \times \frac{D - K_{A}}{D - A}\right)
+  CRE42_20190101_1.svg:
+    latex: \text{Risk weight} = (\text{risk weight from table after adjusting for maturity}) \times (1 - \min(T, 50\%))
+  CRE43_20190101_1.svg:
+    latex: p = \max\left[0.3, \left(A + \frac{B}{N} + (C \times K_{\mathrm{IRB}}) + (D \times \mathrm{LGD}) + (E \times M_{T})\right)\right]
+  CRE43_20190101_2.svg:
+    latex: N = \frac{\left(\sum_{i} \mathrm{EAD}_{i}\right)^{2}}{\sum_{i} \mathrm{EAD}_{i}^{2}}
+  CRE43_20190101_3.svg:
+    latex: \mathrm{LGD} = \frac{\sum_{i} \mathrm{LGD}_{i} \times \mathrm{EAD}_{i}}{\sum_{i} \mathrm{EAD}_{i}}
+  CRE43_20190101_4.svg:
+    latex: N = \left((C_{1} \times C_{m}) + \frac{(C_{m} - C_{1}) \times \max(1 - m \times C_{1}, 0)}{m - 1}\right)^{-1}
+  CRE43_20190101_5.svg:
+    latex: K_{\mathrm{SSFA}(K_{\mathrm{IRB}})}
+  CRE43_20190101_6.svg:
+    latex: K_{\mathrm{SSFA}(K_{\mathrm{IRB}})} = \frac{e^{au} - e^{al}}{a(u - l)}
+  CRE43_20190101_7.svg:
+    latex: K_{\mathrm{SSFA}(K_{\mathrm{IRB}})}
+  CRE43_20190101_8.svg:
+    latex: K_{\mathrm{SSFA}(K_{\mathrm{IRB}})}
+  CRE43_20190101_9.svg:
+    latex: \mathrm{RW} = \frac{12.5 \times (K_{\mathrm{IRB}} - A)}{D - A} + \frac{12.5 \times K_{\mathrm{SSFA}(K_{\mathrm{IRB}})} \times (D - K_{\mathrm{IRB}})}{D - A}
+  CRE43_20190101_10.svg:
+    latex: p = \max\left[0.3, 0.5\left(A + \frac{B}{N} + (C \times K_{\mathrm{IRB}}) + (D \times \mathrm{LGD}) + (E \times M_{T})\right)\right]
+  SRP31_20260101_0.svg:
+    latex: \overline{S}_{\mathrm{shocktype},c}
+  SRP31_20260101_1.svg:
+    latex: \Delta S_{\mathrm{parallel},c}\left(t_k\right) = \pm \overline{S}_{\mathrm{parallel},c}
+  SRP31_20260101_2a.svg:
+    latex: \alpha_{\mathrm{short}}\left(t_k\right) = e^{\frac{-t_k}{x}}
+  SRP31_20260101_2b.svg:
+    latex: \Delta S_{\mathrm{short},c}\left(t_k\right) = \pm \overline{S}_{\mathrm{short},c} \cdot \alpha_{\mathrm{short}}\left(t_k\right) = \pm \overline{S}_{\mathrm{short},c} \cdot e^{\frac{-t_k}{x}}
+  SRP31_20260101_3a.svg:
+    latex: \alpha_{\mathrm{long}}\left(t_k\right) = 1 - \alpha_{\mathrm{short}}\left(t_k\right)
+  SRP31_20260101_3b.svg:
+    latex: \Delta S_{\mathrm{long},c}\left(t_k\right) = \pm \overline{S}_{\mathrm{long},c} \cdot \alpha_{\mathrm{long}}\left(t_k\right) = \pm \overline{S}_{\mathrm{long},c} \cdot \left(1 - e^{\frac{-t_k}{x}}\right)
+  SRP31_20260101_4a.svg:
+    latex: \Delta S_{\mathrm{steepener},c}\left(t_k\right) = -0.65 \cdot \left|\Delta S_{\mathrm{short},c}\left(t_k\right)\right| + 0.9 \cdot \left|\Delta S_{\mathrm{long},c}\left(t_k\right)\right|
+  SRP31_20260101_4b.svg:
+    latex: \Delta S_{\mathrm{flattener},c}\left(t_k\right) = +0.8 \cdot \left|\Delta S_{\mathrm{short},c}\left(t_k\right)\right| - 0.6 \cdot \left|\Delta S_{\mathrm{long},c}\left(t_k\right)\right|
+  SRP31_20260101_5.svg:
+    latex: \alpha_{\mathrm{short}}\left(t_k\right) = e^{\frac{-3.5}{4}}
+  SRP31_20190101_12.png:
+    latex: \mathrm{CPR}_{0,c}^{p}
+  SRP31_20190101_13.png:
+    latex: p
+  SRP31_20190101_14.svg:
+    latex: \mathrm{CPR}_{0,c}^{p}
+  SRP31_20190101_15.svg:
+    latex: \mathrm{CPR}_{i,c}^{p} = \min(1, \gamma_i \times \mathrm{CPR}_{0,c}^{p})
+  SRP31_20190101_17.svg:
+    latex: \mathrm{CF}_{i,c}^{S}(k)
+  SRP31_20190101_18.svg:
+    latex: N_{i,c}^{p}(k-1)
+  SRP31_20190101_19.svg:
+    latex: \mathrm{CF}_{i,c}^{p}(k) = \mathrm{CF}_{i,c}^{s}(k) + \mathrm{CPR}_{i,c}^{p} \cdot N_{i,c}^{p}(k-1)
+  SRP31_20190101_20.svg:
+    latex: \mathrm{TDRR}_{o,c}^{p}
+    warning: the index o of TDRR is presumably 0, the baseline scenario, as in CPR and TD
+  SRP31_20190101_21.svg:
+    latex: \mathrm{TDRR}_{o,c}^{p}
+    warning: the index o of TDRR is presumably 0, the baseline scenario, as in CPR and TD
+  SRP31_20190101_22.svg:
+    latex: \mathrm{TDRR}_{i,c}^{p} = \min(1, u_i \cdot \mathrm{TDRR}_{o,c}^{p})
+    warning: the index o of TDRR is presumably 0, the baseline scenario, as in CPR and TD
+  SRP31_20190101_23.svg:
+    latex: \mathrm{TD}_{0,c}^{p}
+  SRP31_20190101_24.svg:
+    latex: \mathrm{CF}_{i,c}^{p}(1) = \mathrm{TD}_{0,c}^{p} \cdot \mathrm{TDRR}_{i,c}^{p}
+  SRP31_20190101_25.svg:
+    latex: \Delta \mathrm{FVAO}_{i,c}^{o}
+  SRP31_20190101_26.png:
+    latex: i
+  SRP31_20190101_27.svg:
+    latex: \Delta \mathrm{FVAO}_{i,c}^{q}
+  SRP31_20190101_28.svg:
+    latex: \mathrm{KAO}_{i,c} = \sum_{o=1}^{n_c} \Delta \mathrm{FVAO}_{i,c}^{o} - \sum_{q=1}^{m_c} \Delta \mathrm{FVAO}_{i,c}^{q}
+  SRP31_20190101_29.svg:
+    latex: \mathrm{DF}_{i,c}(t_k) = \exp(-R_{i,c}(t_k) \cdot t_k)
+  SRP31_20190101_30.svg:
+    latex: \mathrm{EVE}_{i,c}^{\mathrm{nao}} = \sum_{k=1}^{K} \mathrm{CF}_{i,c}(k) \cdot \mathrm{DF}_{i,c}(t_k)
+  SRP31_20190101_31.svg:
+    latex: \mathrm{EVE}_{i,c}^{\mathrm{nao}} = \sum_{k=1}^{K} \mathrm{CF}_{i,c}(t_k) \cdot \mathrm{DF}_{i,c}(t_k)
+  SRP31_20190101_32.svg:
+    latex: \mathrm{EVE}_{i,c}^{\mathrm{nao}}
+  SRP31_20190101_33.svg:
+    latex: \mathrm{EVE}_{0,c}^{\mathrm{nao}}
+  SRP31_20190101_34.svg:
+    latex: \Delta \mathrm{EVE}_{i,c} = \sum_{k=1}^{K} \mathrm{CF}_{0,c}(k) \cdot \mathrm{DF}_{0,c}(t_k) - \sum_{k=1}^{K} \mathrm{CF}_{i,c}(k) \cdot \mathrm{DF}_{i,c}(t_k) + \mathrm{KAO}_{i,c}
+  SRP31_20190101_35.svg:
+    latex: \Delta \mathrm{EVE}_{i,c} = \sum_{k=1}^{K} \mathrm{CF}_{0,c}(t_k) \cdot \mathrm{DF}_{0,c}(t_k) - \sum_{k=1}^{K} \mathrm{CF}_{i,c}(t_k) \cdot \mathrm{DF}_{i,c}(t_k) + \mathrm{KAO}_{i,c}
+  SRP31_20190101_36.svg:
+    latex: \text{Standardised EVE risk measure} = \max_{i \in \left\{1,2,\ldots,6\right\}} \left\{ \max\left( 0; \sum_{c:\Delta \mathrm{EVE}_{i,c}>0} \underbrace{\Delta \mathrm{EVE}_{i,c}}_{\text{loss in currency } c} \right) \right\}
+  SRP50_20190101_1.svg:
+    latex: \text{Foreign currency LCR} = \frac{\text{Stock of HQLA in each significant currency}}{\text{Total net cash outflows over a 30 day time period in each significant currency}}
+  CRE53_20220101_1.svg:
+    latex: \mathrm{EAD} = \alpha \times \text{Effective EPE} \qquad \left( \text{equation 1} \right)
+  CRE53_20220101_2.svg:
+    latex: \text{Effective EE}_{t_{k}} = \max \left( \text{Effective EE}_{t_{k-1}} , \mathrm{EE}_{t_{k}} \right) \qquad \left( \text{equation 2} \right)
+  CRE53_20220101_3.svg:
+    latex: \text{Effective EPE} = \sum_{k=1}^{\min (1\mathrm{year},\mathrm{maturity})} \text{Effective EE}_{t_{k}} \times \Delta t_{k} \qquad \left( \text{equation 3} \right)
+  CRE53_20220101_4.svg:
+    latex: M = \frac{\sum_{k=1}^{t_k \leq 1\,\text{year}} (\text{Effective EE}_k \times \Delta t_k \times \mathrm{df}_k) + \sum_{t_k > 1\,\text{year}}^{\text{maturity}} (\mathrm{EE}_k \times \Delta t_k \times \mathrm{df}_k)}{\sum_{k=1}^{t_k \leq 1\,\text{year}} (\text{Effective EE}_k \times \Delta t_k \times \mathrm{df}_k)}
+  CRE53_20220101_5.svg:
+    latex: \text{Margin Period of Risk} = F + N - 1
+  CRE54_20220101_1.svg:
+    latex: K_{\mathrm{CCP}} = \sum_{\mathrm{CM}_i} \mathrm{EAD}_i \cdot \mathrm{RW} \cdot \text{capital ratio}
+  CRE54_20220101_2.svg:
+    latex: K_{\mathrm{CM}_i} = \max\left( K_{\mathrm{CCP}} \cdot \left( \frac{\mathrm{DF}_i^{\mathrm{pref}}}{\mathrm{DF}_{\mathrm{CCP}} + \mathrm{DF}_{\mathrm{CM}}^{\mathrm{pref}}} \right); 8\% * 2\% * \mathrm{DF}_i^{\mathrm{pref}} \right)
+  CRE56_20220101_1.svg:
+    latex: f = \left[ \left( \frac{1}{1+f_A} \right) \middle/ \left( \frac{1}{1+f_B} \right) \right] - 1 = \frac{1+f_B}{1+f_A} - 1
+  CRE56_20230101_2.svg:
+    latex: f_{\mathrm{Portfolio}} = \left[ \left( \frac{\sum_{s} \left( \frac{E_s}{1+f_s} \right)}{\sum_{s} E_s} \right) \middle/ \left( \frac{\sum_{t} \left( \frac{C_t}{1+f_t} \right)}{\sum_{t} C_t} \right) \right] - 1
+  CRE56_20220101_3.svg:
+    latex: \frac{\sum C_t - \sum E_s}{\sum E_s} \geq f_{\mathrm{Portfolio}}
+  CRE56_20220101_4.svg:
+    latex: f_{\mathrm{Portfolio}}
+  CRE56_20220101_5.svg:
+    latex: \frac{\sum C_t - \sum E_s}{\sum E_s}
+  MAR22_20220101_1.svg:
+    latex: \mathrm{JTD}(\text{long}) = \max\left( \mathrm{LGD} \times \text{notional} + \mathrm{P\&L}, 0 \right)
+  MAR22_20220101_2.svg:
+    latex: \mathrm{JTD}(\text{short}) = \min\left( \mathrm{LGD} \times \text{notional} + \mathrm{P\&L}, 0 \right)
+  MAR22_20220101_3.svg:
+    latex: \mathrm{HBR} = \frac{\sum \text{net }\mathrm{JTD}_{\text{long}}}{\sum \text{net }\mathrm{JTD}_{\text{long}} + \sum \left| \text{net }\mathrm{JTD}_{\text{short}} \right|}
+  MAR22_20220101_4.svg:
+    latex: \mathrm{DRC}_b = \max\left[ \left( \sum_{i \in \text{Long}} \mathrm{RW}_i \cdot \text{net }\mathrm{JTD}_i \right) - \mathrm{HBR} \cdot \left( \sum_{i \in \text{Short}} \mathrm{RW}_i \cdot \left| \text{net }\mathrm{JTD}_i \right| \right); 0 \right]
+  MAR22_20220101_5.svg:
+    latex: \mathrm{DRC}_b
+  MAR22_20220101_6.svg:
+    latex: \mathrm{DRC}_b = \left( \sum_{i \in \text{Long}} \mathrm{RW}_i \cdot \text{net }\mathrm{JTD}_i \right) - \mathrm{HBR}_{\mathrm{ctp}} \cdot \left( \sum_{i \in \text{Short}} \mathrm{RW}_i \cdot \left| \text{net }\mathrm{JTD}_i \right| \right)
+  MAR22_20220101_7.svg:
+    latex: 100 - 0.5 \times 100 = 50
+  MAR22_20220101_8.svg:
+    latex: \mathrm{DRC}_{\mathrm{CTP}} = \max\left[ \sum_{b} \left( \max\left[ \mathrm{DRC}_b, 0 \right] + 0.5 \times \min\left[ \mathrm{DRC}_b, 0 \right] \right), 0 \right]
+  MAR40_20220101_1.svg:
+    latex: \mathrm{CR}_{\mathrm{IRR}}
+  MAR40_20220101_2.svg:
+    latex: \mathrm{CR}_{\mathrm{EQ}}
+  MAR40_20220101_3.svg:
+    latex: \mathrm{CR}_{\mathrm{FX}}
+  MAR40_20220101_4.svg:
+    latex: \mathrm{CR}_{\mathrm{COMM}}
+  MAR40_20220101_5.svg:
+    latex: \mathrm{SF}_{\mathrm{IRR}}
+  MAR40_20220101_6.svg:
+    latex: \mathrm{SF}_{\mathrm{EQ}}
+  MAR40_20220101_7.svg:
+    latex: \mathrm{SF}_{\mathrm{COMM}}
+  MAR40_20220101_8.svg:
+    latex: \mathrm{SF}_{\mathrm{FX}}
+  MAR40_20220101_9.svg:
+    latex: \text{Capital requirement} = \mathrm{CR}_{\mathrm{IRR}} * \mathrm{SF}_{\mathrm{IRR}} + \mathrm{CR}_{\mathrm{EQ}} * \mathrm{SF}_{\mathrm{EQ}} + \mathrm{CR}_{\mathrm{FX}} * \mathrm{SF}_{\mathrm{FX}} + \mathrm{CR}_{\mathrm{COMM}} * \mathrm{SF}_{\mathrm{Comm}}
+  MAR40_20220101_10.svg:
+    latex: \text{Gamma impact} = \frac{1}{2} \times \text{Gamma} \times \mathrm{VU}^2
+  SRP98_20190101_1.png:
+    text: |-
+      Diagram of two side-by-side stacks of interest rate components, each listed from top to bottom. The box colour and dashed outline give the legend category.
+
+      1. Left stack: Items at amortised cost
+         1. First column (eg consumer loans)
+            1. Administered rate
+            2. Funding rate [General IRRBB]
+         2. Second column (eg corporate loans)
+            1. Credit margin
+            2. Funding margin [General IRRBB]
+            3. Reference rate [General IRRBB]
+      2. Right stack: Items at fair value (mark-to-market), with the sub-headings Sector, Geography and Instrument (eg bonds / interest-earning securities)
+         1. Idiosyncratic credit spread
+         2. Market credit spread [CSRBB]
+         3. Market liquidity spread [CSRBB]
+         4. Market duration spread [General IRRBB]
+         5. "Risk-free" rate [General IRRBB]
+      3. Legend
+         1. General IRRBB: blue boxes with a dashed outline (Funding rate, Funding margin, Reference rate, Market duration spread, "Risk-free" rate)
+         2. CSRBB: red boxes with a dashed outline (Market credit spread, Market liquidity spread)
+  SRP98_20260101_1.svg:
+    latex: R_{k,c}
+  SRP98_20260101_2a.svg:
+    latex: \Delta R_{k,c}
+  SRP98_20260101_2b.svg:
+    latex: \Delta R_{k,c}\left( t \right) = R_{k,c}\left( t \right) - R_{k,c}\left( t - h \right)
+  SRP98_20260101_3a.svg:
+    latex: N_i
+  SRP98_20260101_3b.svg:
+    latex: \Delta R_{i,c}\left( t \right) = \frac{1}{N_i} \sum_{k} \Delta R_{k,c}\left( t \right)
+  SRP98_20260101_3c.svg:
+    latex: \Delta R_{\text{parallel},c}\left( t \right)
+  SRP98_20260101_3d.svg:
+    latex: \Delta R_{\text{short},c}\left( t \right)
+  SRP98_20260101_3e.svg:
+    latex: \Delta R_{\text{long},c}\left( t \right)
+  SRP98_20260101_4a.svg:
+    latex: \Delta R_{i,c}
+  SRP98_20260101_4b.svg:
+    latex: \left| \Delta R_{i,c}\left( t \right) \right|
+    warning: the 99.9th percentile is S_i,c in the next formula
+  SRP98_20260101_4c.svg:
+    latex: S_{i,c} = P_{99.9}\left( \left| \Delta R_{i,c}\left( t \right) \right| \right)
+  SRP98_20260101_5a.svg:
+    latex: \bar{C}_i
+  SRP98_20260101_5b.svg:
+    latex: \bar{S}_{i,c} = \max\left\{ 100, \min\left\{ S_{i,c}, \bar{C}_i \right\} \right\}
+  SRP98_20260101_5c.svg:
+    latex: \bar{C}_i
+  SRP98_20260101_6a.svg:
+    latex: \bar{R}_{j,c}
+  SRP98_20260101_6b.svg:
+    latex: \bar{R}_{j,c}\left( t_k \right) = \max\left( \bar{R}_{0,c}\left( t_k \right) + \Delta \bar{S}_{j,c}\left( t_k \right), \text{zero or negative lower bound set} \right)
+  DIS99_20230101_1.svg:
+    latex: C_A = \max\left\{ \mathrm{IMCC}_{t-1} + \mathrm{SES}_{t-1}; m_c \cdot \mathrm{IMCC}_{\mathrm{avg}} + \mathrm{SES}_{\mathrm{avg}} \right\}
+  DIS99_20230101_2.svg:
+    latex: \text{Capital surcharge} = k \cdot \max\left\{ 0, \mathrm{SA}_{G,A} - \mathrm{IMA}_{G,A} \right\}
+  DIS99_20230101_3.svg:
+    latex: k = 0.5 \times \frac{\sum_{i \in A} \mathrm{SA}_i}{\sum_{i \in G,A} \mathrm{SA}_i}
+  CRE60_20220101_1.svg:
+    latex: \mathrm{RWA}\text{investment} = \text{Avg }\mathrm{RW}\text{fund} * \mathrm{Lvg} * \text{equity investment}
+  CRE60_20220101_2.svg:
+    latex: \mathrm{RWA}\text{investment} = \mathrm{RWA}\text{fund} * \text{percentage of shares}
+  LCR20_20190101_1.svg:
+    latex: \frac{\text{Stock of HQLA}}{\text{Total net cash outflows over the next 30 calendar days}} \geq 100\%
+  LCR30_20190101_1.svg:
+    latex: \text{Stock of HQLA} = \text{Level 1} + \text{Level 2A} + \text{Level 2B} - \text{Adjustment for 15\% cap} - \text{Adjustment for 40\% cap}
+  LCR30_20190101_2.svg:
+    latex: \text{Adjustment for 15\% cap} = \max\left( \left( \text{adjusted Level 2B} - \frac{15}{85} \times \left( \text{adjusted Level 1} + \text{adjusted Level 2A} \right) \right), \left( \text{adjusted Level 2B} - \frac{15}{60} \times \left( \text{adjusted Level 1} \right) \right), 0 \right)
+  LCR30_20190101_3.svg:
+    latex: \text{Adjustment for 40\% cap} = \max\left( \left( \text{adjusted Level 2A} + \text{adjusted Level 2B} - \text{Adjustment for 15\% cap} \right) - \frac{2}{3} \left( \text{adjusted Level 1} \right), 0 \right)
+  LCR40_20190101_1.svg:
+    latex: \begin{aligned} &\text{Total net cash outflows over the next 30 days} \\ &= \text{Total expected cash outflows} - \min\left( \text{Total expected cash inflows}, 75\% \text{ of total expected cash outflows} \right) \end{aligned}
+  LEV20_20220101_1.svg:
+    latex: \text{Leverage ratio} = \frac{\text{capital measure}}{\text{exposure measure}}
+  LEV30_20220101_1.svg:
+    latex: \text{exposure measure} = \mathrm{alpha} \times \left( \mathrm{RC} + \mathrm{PFE} \right)
+  LEV30_20220101_2.svg:
+    latex: \mathrm{RC} = \max\left( V - \mathrm{CVM}_r + \mathrm{CVM}_P, 0 \right)
+  LEV30_20220101_3.svg:
+    latex: \mathrm{PFE} = \mathrm{multiplier} \times \mathrm{AddOn}^{\mathrm{aggregate}}
+  LEV30_20220101_4.svg:
+    latex: E^{*} = \max\left( 0, \left( \sum E_i - \sum C_i \right) \right)
+  LEV30_20220101_5.svg:
+    latex: E_i^{*} = \max\left( 0, \left( E_i - C_i \right) \right)
+  MGN20_20190101_1.svg:
+    latex: \text{Net standardised initial margin} = 0.4 \times \text{gross initial margin} + 0.6 \times \mathrm{NGR} \times \text{gross initial margin}
+  NSF20_20190101_1.svg:
+    latex: \frac{\text{Available amount of stable funding}}{\text{Required amount of stable funding}} \geq 100\%
+  OPE25_20220101_1.svg:
+    latex: \mathrm{ORC} = \mathrm{BIC} \times \mathrm{ILM}
+  OPE25_20220101_2.svg:
+    latex: \mathrm{BI} = \mathrm{ILDC} + \mathrm{SC} + \mathrm{FC}
+  OPE25_20220101_3.svg:
+    latex: \mathrm{ILDC} = \min\left( \overline{\mathrm{Abs}\left( \text{interest income} - \text{interest expense} \right)}, 2.25\% \times \overline{\text{interest earning assets}} \right) + \overline{\text{dividend income}}
+  OPE25_20220101_4.svg:
+    latex: \mathrm{SC} = \max\left( \overline{\text{other operating income}}, \overline{\text{other operating expense}} \right) + \max\left( \overline{\text{fee income}}, \overline{\text{fee expense}} \right)
+  OPE25_20220101_5.svg:
+    latex: \mathrm{FC} = \overline{\mathrm{Abs}\left( \text{Net P\&L trading book} \right)} + \overline{\mathrm{Abs}\left( \text{Net P\&L banking book} \right)}
+  OPE25_20220101_6.svg:
+    latex: \mathrm{ILM} = \ln\left( \exp(1) - 1 + \left( \frac{\mathrm{LC}}{\mathrm{BIC}} \right)^{0.8} \right)
+  SCO10_20190101_1.png:
+    text: |-
+      1. Diversified financial group (outside all boundaries); linked down to box 2.
+      2. Holding company (inside boundary (A)); linked down to box 3.
+      3. Internationally active bank (inside boundaries (A) and (B)); branches down to boxes 4 and 5.
+      4. Internationally active bank (inside boundaries (A), (B) and (C)); branches down to boxes 6 and 7.
+      5. Internationally active bank (inside boundaries (A), (B) and (D)); no box below it.
+      6. Domestic bank (inside boundaries (A), (B) and (C)).
+      7. Securities firm (inside boundaries (A), (B) and (C)).
+
+      Boundaries drawn around the boxes:
+
+      - (A), dashed line: boxes 2 to 7 (everything except the diversified financial group).
+      - (B), dotted line, inside (A): boxes 3 to 7.
+      - (C), dotted line, inside (B): boxes 4, 6 and 7.
+      - (D), dotted line, inside (B): box 5.
+  SCO60_20250101_1.svg:
+    latex: \text{Net position}_k = \max\left( \text{Long position}_k, \left| \text{Short position}_k \right| \right) - 0.65 \cdot \min\left( \text{Long position}_k, \left| \text{Short position}_k \right| \right)
+  SCO60_20250101_2.svg:
+    latex: s_k = \frac{V_i(1.01 \cdot \mathrm{CRYPTO}(\mathrm{G2a})_k) - V_i(\mathrm{CRYPTO}(\mathrm{G2a})_k)}{0.01}
+  SCO60_20250101_3.svg:
+    latex: \rho_{kl} = 94\%
+  SCO60_20250101_4.svg:
+    latex: K_b = \sqrt{\max\left( 0, \sum_{k} \mathrm{WS}_k^2 + \sum_{k} \sum_{k \neq l} \rho_{kl} \mathrm{WS}_k \mathrm{WS}_l \right)}
+  SCO60_20250101_5.svg:
+    latex: \sum_{b} K_b
+  SCO60_20260101_6.svg:
+    latex: \begin{aligned} K_b &= \max\left( K_b^{+}, K_b^{-} \right), \text{ where} \\ K_b^{+} &= \sum_{k} \max(\mathrm{CVR}_k^{+}, 0) \\ K_b^{-} &= \sum_{k} \max(\mathrm{CVR}_k^{-}, 0) \end{aligned}
+  SCO60_20250101_7.svg:
+    latex: \sum_{b} K_b
+  SCO60_20250101_8.svg:
+    latex: \mathrm{RWA} = \mathrm{RW} \cdot \max\left[ \left| \text{Long exposure} \right|, \left| \text{Short exposure} \right| \right]
+  SCO60_20260101_118.svg:
+    latex: \mathrm{RWA} = A + (B - A) \times \frac{\text{Group 2 exposure} - 1\% \text{ of Tier 1 capital}}{2\% \text{ of Tier 1 capital} - 1\% \text{ of Tier 1 capital}}
+notes:
+- paragraph: MAR21.9
+  find: and the only “basis” taken into account in in MAR21.54 and MAR21.55 is the bond-CDS
+  replace: and the only “basis” taken into account in $\rho_{kl}^{(\text{basis})}$ in MAR21.54 and MAR21.55 is the bond-CDS
+  source: d457faq p. 38
+- paragraph: MAR21.9
+  find: distinct risk factors under MAR21.9(1), and referenced in MAR21.54 and MAR21.55 is meant
+  replace: distinct risk factors under MAR21.9(1), and $\rho_{kl}^{(\text{basis})}$ referenced in MAR21.54 and MAR21.55 is meant
+  source: d457faq p. 39
+- paragraph: MAR21.28
+  find: '9: Since vega ( of an instrument is multiplied by its'
+  replace: '9: Since vega ( $\frac{\partial V}{\partial\sigma_i}$) of an instrument is multiplied by its'
+  source: d457faq p. 47
+- paragraph: MAR21.28
+  find: is multiplied by its implied volatility ( ), the vega risk sensitivity for that
+  replace: is multiplied by its implied volatility ( $\sigma_i$ ), the vega risk sensitivity for that
+  source: d457faq p. 47
+- paragraph: MAR21.46
+  find: The delta GIRR correlation parameters ( ) set out in Table 2 is determined by
+  replace: The delta GIRR correlation parameters ( $\rho_{kl}$ ) set out in Table 2 is determined by
+  source: d457faq p. 52
+- paragraph: MAR21.46
+  find: ) set out in Table 2 is determined by , where Tk (respectively Tl) is the tenor
+  replace: ) set out in Table 2 is determined by $\max\left[e^{\left(-\theta\cdot\frac{\left|T_k-T_l\right|}{\min\left\{T_k;T_l\right\}}\right)};40\%\right]$ , where Tk (respectively Tl) is the tenor
+  source: d457faq p. 52
+- paragraph: MAR21.46
+  find: Tl) is the tenor that relates to (respectively
+  replace: Tl) is the tenor that relates to $\mathrm{WS}_k$ (respectively
+  source: d457faq p. 52
+- paragraph: MAR21.46
+  find: Tl) is the tenor that relates to $\mathrm{WS}_k$ (respectively ); and
+  replace: Tl) is the tenor that relates to $\mathrm{WS}_k$ (respectively $\mathrm{WS}_l$ ); and
+  source: d457faq p. 52
+- paragraph: MAR21.46
+  find: (respectively $\mathrm{WS}_l$ ); and is set at 3%. For example, the correlation
+  replace: (respectively $\mathrm{WS}_l$ ); and $\theta$ is set at 3%. For example, the correlation
+  source: d457faq p. 52
+- paragraph: MAR21.46
+  find: the Eonia swap curve in the same currency is .
+  replace: the Eonia swap curve in the same currency is $\max\left[e^{\left(-3\%\cdot\frac{\left|1-5\right|}{\min\left\{1;5\right\}}\right)};40\%\right]=88.69\%$ .
+  source: d457faq p. 52
+- paragraph: MAR21.47
+  find: Euribor swap curve in the same currency is .
+  replace: Euribor swap curve in the same currency is $(88.69\%)\cdot(0.999)=88.60\%$ .
+  source: d457faq p. 52
+- paragraph: MAR21.54
+  find: 'to the 10-year Google CDS curve would be: .'
+  replace: 'to the 10-year Google CDS curve would be: $35\%\cdot 65\%\cdot 99.90\%=22.73\%$ .'
+  source: d457faq p. 55
+- paragraph: MAR21.54
+  find: and the only “basis” taken into account in in MAR21.54 and MAR21.55 is the bond-CDS
+  replace: and the only “basis” taken into account in $\rho_{kl}^{(\text{basis})}$ in MAR21.54 and MAR21.55 is the bond-CDS
+  source: d457faq p. 56
+- paragraph: MAR21.54
+  find: distinct risk factors under MAR21.9(1), and referenced in MAR21.54 and MAR21.55 is meant
+  replace: distinct risk factors under MAR21.9(1), and $\rho_{kl}^{(\text{basis})}$ referenced in MAR21.54 and MAR21.55 is meant
+  source: d457faq p. 56
+- paragraph: MAR21.68
+  find: 'FAQ1: MAR21.68 includes , which equals 1 where the two sensitivities'
+  replace: 'FAQ1: MAR21.68 includes $\rho_{kl}^{(\text{tranche})}$ , which equals 1 where the two sensitivities'
+  source: d457faq p. 60
+- paragraph: MAR21.83
+  find: five-year tenor, for delivery in Oklahoma is .
+  replace: five-year tenor, for delivery in Oklahoma is $95\%\cdot 99.00\%\cdot 99.90\%=93.96\%$ .
+  source: d457faq p. 66
+- paragraph: MAR21.92
+  find: risk weight for a given vega risk factor k is determined by
+  replace: risk weight for a given vega risk factor k $(\mathrm{RW}_k)$ is determined by
+  source: d457faq p. 68
+- paragraph: MAR21.92
+  find: risk weight for a given vega risk factor k $(\mathrm{RW}_k)$ is determined by ,where
+  replace: risk weight for a given vega risk factor k $(\mathrm{RW}_k)$ is determined by $\mathrm{RW}_k=\min\left[\mathrm{RW}_{\sigma}\cdot\frac{\sqrt{\mathrm{LH}_{\text{risk class}}}}{\sqrt{10}};100\%\right]$ ,where
+  source: d457faq p. 68
+- paragraph: MAR21.92
+  find: is determined by $\mathrm{RW}_k=\min\left[\mathrm{RW}_{\sigma}\cdot\frac{\sqrt{\mathrm{LH}_{\text{risk class}}}}{\sqrt{10}};100\%\right]$ ,where is set at 55%; and
+  replace: is determined by $\mathrm{RW}_k=\min\left[\mathrm{RW}_{\sigma}\cdot\frac{\sqrt{\mathrm{LH}_{\text{risk class}}}}{\sqrt{10}};100\%\right]$ ,where $\mathrm{RW}_{\sigma}$ is set at 55%; and
+  source: d457faq p. 68
+- paragraph: MAR21.92
+  find: ',where $\mathrm{RW}_{\sigma}$ is set at 55%; and is specified per risk class in Table 13.'
+  replace: ',where $\mathrm{RW}_{\sigma}$ is set at 55%; and $\mathrm{LH}_{\text{risk class}}$ is specified per risk class in Table 13.'
+  source: d457faq p. 68
+- paragraph: MAR22.45
+  find: '[^2]: The procedure for the and'
+  replace: '[^2]: The procedure for the $\mathrm{DRC}_b$ and'
+  source: d457faq p. 83
+- paragraph: MAR22.45
+  find: '[^2]: The procedure for the $\mathrm{DRC}_b$ and terms accounts for the basis risk in cross'
+  replace: '[^2]: The procedure for the $\mathrm{DRC}_b$ and $\mathrm{DRC}_{\mathrm{CTP}}$ terms accounts for the basis risk in cross'
+  source: d457faq p. 83
+- paragraph: MAR22.45
+  find: first by the hedge benefit ratio HBR in , and again by the term 0.5 in the
+  replace: first by the hedge benefit ratio HBR in $\mathrm{DRC}_b$ , and again by the term 0.5 in the
+  source: d457faq p. 83
+- paragraph: MAR22.45
+  find: ', and again by the term 0.5 in the equation.'
+  replace: ', and again by the term 0.5 in the $\mathrm{DRC}_{\mathrm{CTP}}$ equation.'
+  source: d457faq p. 83
+- paragraph: MAR33.15
+  find: The formula specified in MAR33.15, , can be rewritten as
+  replace: The formula specified in MAR33.15, $\mathrm{IMCC}=\rho\left(\mathrm{IMCC}(C)\right)+(1-\rho)\left(\sum_{i=1}^{B}\mathrm{IMCC}(C_i)\right)$ , can be rewritten as
+  source: d457faq p. 116
+- paragraph: MAR33.15
+  find: ', can be rewritten as with'
+  replace: ', can be rewritten as $\mathrm{IMCC}=\rho\left(\mathrm{IMCC}(C)\right)+(1-\rho)\frac{\left(\sum_{i=1}^{B}\mathrm{IMCC}(C_i)\right)}{\left(\mathrm{IMCC}(C)\right)}\left(\mathrm{IMCC}(C)\right)$ with'
+  source: d457faq p. 116
+- paragraph: MAR33.15
+  find: ', can be rewritten as $\mathrm{IMCC}=\rho\left(\mathrm{IMCC}(C)\right)+(1-\rho)\frac{\left(\sum_{i=1}^{B}\mathrm{IMCC}(C_i)\right)}{\left(\mathrm{IMCC}(C)\right)}\left(\mathrm{IMCC}(C)\right)$ with . While ESR,S , ESF,C and ESR,C must be'
+  replace: ', can be rewritten as $\mathrm{IMCC}=\rho\left(\mathrm{IMCC}(C)\right)+(1-\rho)\frac{\left(\sum_{i=1}^{B}\mathrm{IMCC}(C_i)\right)}{\left(\mathrm{IMCC}(C)\right)}\left(\mathrm{IMCC}(C)\right)$ with $\mathrm{IMCC}(C)=\mathrm{ES}_{R,S}\frac{\mathrm{ES}_{F,C}}{\mathrm{ES}_{R,C}}$ . While ESR,S , ESF,C and ESR,C must be'
+  source: d457faq p. 116
+- paragraph: MAR33.15
+  find: IMCC(C) to diversified IMCC(C), , may be calculated on a weekly basis.
+  replace: IMCC(C) to diversified IMCC(C), $\frac{\left(\sum_{i=1}^{B}\mathrm{IMCC}(C_i)\right)}{\left(\mathrm{IMCC}(C)\right)}$ , may be calculated on a weekly basis.
+  source: d457faq p. 116
+- paragraph: MAR33.15
+  find: By defining as
+  replace: By defining $\omega$ as
+  source: d457faq p. 116
+- paragraph: MAR33.15
+  find: By defining $\omega$ as the formula for the calculation of IMCC can
+  replace: By defining $\omega$ as $\omega=\rho+(1-\rho)\cdot\frac{\left(\sum_{i=1}^{B}\mathrm{IMCC}(C_i)\right)}{\left(\mathrm{IMCC}(C)\right)}$ the formula for the calculation of IMCC can
+  source: d457faq p. 116
+- paragraph: MAR33.15
+  find: 'leading to the following expression of IMCC: . Hence, IMCC can be calculated as a'
+  replace: 'leading to the following expression of IMCC: $\mathrm{IMCC}=\omega\cdot\left(\mathrm{IMCC}(C)\right)$ . Hence, IMCC can be calculated as a'
+  source: d457faq p. 116
+- paragraph: MAR33.15
+  find: is calculated daily and the multiplier is updated weekly.
+  replace: is calculated daily and the multiplier $\omega$ is updated weekly.
+  source: d457faq p. 116
+- paragraph: MAR33.20
+  find: For example, in a Merton-type model, obligor defaults when its asset return
+  replace: For example, in a Merton-type model, obligor $i$ defaults when its asset return
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: defaults when its asset return falls below an obligor-specific threshold
+  replace: defaults when its asset return $X_i$ falls below an obligor-specific threshold
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: Systematic risk can be described via systematic regional factors
+  replace: Systematic risk can be described via $M$ systematic regional factors
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: systematic regional factors (
+  replace: systematic regional factors $Y_j^{\text{region}}$ (
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: systematic regional factors $Y_j^{\text{region}}$ ( ) and
+  replace: systematic regional factors $Y_j^{\text{region}}$ ( $j=1,\ldots,M$ ) and
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: ( $j=1,\ldots,M$ ) and systematic industry factors
+  replace: ( $j=1,\ldots,M$ ) and $N$ systematic industry factors
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: systematic industry factors (
+  replace: systematic industry factors $Y_j^{\text{industry}}$ (
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: systematic industry factors $Y_j^{\text{industry}}$ ( ). For each obligor
+  replace: systematic industry factors $Y_j^{\text{industry}}$ ( $j=1,\ldots,N$ ). For each obligor
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: ( $j=1,\ldots,N$ ). For each obligor , region factor loadings
+  replace: ( $j=1,\ldots,N$ ). For each obligor $i$ , region factor loadings
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: ', region factor loadings and industry factor loadings'
+  replace: ', region factor loadings $\beta_{i,j}^{\text{region}}$ and industry factor loadings'
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: and industry factor loadings that describe the sensitivity of the
+  replace: and industry factor loadings $\beta_{i,j}^{\text{industry}}$ that describe the sensitivity of the
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: industry type. The asset return of obligor can be represented as
+  replace: industry type. The asset return of obligor $i$ can be represented as
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: can be represented as , where
+  replace: can be represented as $X_i=\sum_{j=1}^{M}\beta_{i,j}^{\text{region}}\cdot Y_j^{\text{region}}+\sum_{j=1}^{N}\beta_{i,j}^{\text{industry}}\cdot Y_j^{\text{industry}}+\gamma_i\cdot\varepsilon_i$ , where
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: can be represented as $X_i=\sum_{j=1}^{M}\beta_{i,j}^{\text{region}}\cdot Y_j^{\text{region}}+\sum_{j=1}^{N}\beta_{i,j}^{\text{industry}}\cdot Y_j^{\text{industry}}+\gamma_i\cdot\varepsilon_i$ , where is the idiosyncratic risk factor and
+  replace: can be represented as $X_i=\sum_{j=1}^{M}\beta_{i,j}^{\text{region}}\cdot Y_j^{\text{region}}+\sum_{j=1}^{N}\beta_{i,j}^{\text{industry}}\cdot Y_j^{\text{industry}}+\gamma_i\cdot\varepsilon_i$ , where $\varepsilon_i$ is the idiosyncratic risk factor and
+  source: d457faq p. 119
+- paragraph: MAR33.20
+  find: is the idiosyncratic risk factor and is the idiosyncratic factor loading.
+  replace: is the idiosyncratic risk factor and $\gamma_i$ is the idiosyncratic factor loading.
+  source: d457faq p. 119
+- paragraph: SRP31.91
+  find: of x in the denominator of the function controls the rate of decay of the shock.
+  replace: of x in the denominator of the function $e^{\frac{-t_k}{x}}$ controls the rate of decay of the shock.
+  source: d368 p. 49
+- paragraph: SRP31.119
+  find: portfolio. In that case, it is denoted as for each time bucket k or time bucket
+  replace: portfolio. In that case, it is denoted as $\mathrm{CPR}(k)_{0,c}^{p}$ for each time bucket k or time bucket
+  source: d368 p. 31
+- paragraph: SRP31.129
+  find: repricing cash flows may vary by scenario (scenario-dependent cash flow products).
+  replace: repricing cash flows may vary by scenario $i$ (scenario-dependent cash flow products).
+  source: d368 p. 34
+- paragraph: CRE52.40
+  find: |-
+    Delta (δ)
+
+    Bought
+
+    Sold
+
+    Call options
+
+    Put options
+  replace: |-
+    | Delta (δ) | Bought | Sold |
+    |---|---|---|
+    | Call options | $+\Phi\left(\frac{\ln\left((P_i+\lambda_j)/(K_i+\lambda_j)\right)+0.5*\sigma_i^2*T_i}{\sigma_i*\sqrt{T_i}}\right)$ | $-\Phi\left(\frac{\ln\left((P_i+\lambda_j)/(K_i+\lambda_j)\right)+0.5*\sigma_i^2*T_i}{\sigma_i*\sqrt{T_i}}\right)$ |
+    | Put options | $-\Phi\left(\frac{-\ln\left((P_i+\lambda_j)/(K_i+\lambda_j)\right)-0.5*\sigma_i^2*T_i}{\sigma_i*\sqrt{T_i}}\right)$ | $+\Phi\left(\frac{-\ln\left((P_i+\lambda_j)/(K_i+\lambda_j)\right)-0.5*\sigma_i^2*T_i}{\sigma_i*\sqrt{T_i}}\right)$ |
+  source: ccrfaq p. 8

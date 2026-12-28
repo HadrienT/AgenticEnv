@@ -19,11 +19,13 @@ from kbase.config import IngestionConfig, load_kbase_config
 from kbase.evaluation import evaluate, load_queries
 from kbase.harvest.basel import (
     apply_formulas,
+    chapters_needing_pdf,
     chapters_with_formulas,
     fetch_chapter_pdfs,
     harvest_basel,
 )
 from kbase.harvest.http import PoliteClient
+from kbase.harvest.readings import load_readings
 from kbase.harvest.regulation import (
     apply_image_formulas,
     convert_images,
@@ -408,7 +410,8 @@ def _cmd_regulation_formulas(args: argparse.Namespace) -> int:
     failures: list[str] = []
     for jurisdiction in args.jurisdiction or ["eu", "uk", "us"]:
         img_dir = root / jurisdiction / "img"
-        pending = pending_images(img_dir)
+        readings = load_readings(jurisdiction)
+        pending = pending_images(img_dir, readings)
         try:
             if pending and not args.apply_only:
                 convert_images(
@@ -422,8 +425,9 @@ def _cmd_regulation_formulas(args: argparse.Namespace) -> int:
             failures.append(f"{jurisdiction}: {exc.message}")
         placed = total = 0
         for md_path in sorted((root / jurisdiction / "md").glob("*.md")):
-            text, n_placed, n_total = apply_image_formulas(md_path.read_text("utf-8"), img_dir)
-            if n_placed:
+            original = md_path.read_text("utf-8")
+            text, n_placed, n_total = apply_image_formulas(original, img_dir, readings)
+            if text != original:
                 md_path.write_text(text, encoding="utf-8")
             placed += n_placed
             total += n_total
@@ -441,6 +445,7 @@ def _cmd_basel_formulas(args: argparse.Namespace) -> int:
     config = kbase_config.basel
     documents_dir = get_settings().paths.documents_dir
     codes = args.chapter or chapters_with_formulas(documents_dir, config.md_dir)
+    readings = load_readings("basel")
     client = PoliteClient(
         user_agent=config.user_agent,
         min_interval_s=config.min_interval_s,
@@ -452,8 +457,9 @@ def _cmd_basel_formulas(args: argparse.Namespace) -> int:
         documents_dir=documents_dir,
         html_dir=config.html_dir,
         pdf_dir=config.pdf_dir,
-        codes=codes,
+        codes=chapters_needing_pdf(documents_dir, config.md_dir, codes, readings),
     )
+    report.chapters_with_formulas = codes
     if not args.fetch_only:
         pdf_parser = next(
             p for p in _build_parsers(kbase_config.ingestion) if isinstance(p, PdfParser)
@@ -466,6 +472,7 @@ def _cmd_basel_formulas(args: argparse.Namespace) -> int:
             codes=codes,
             to_markdown=pdf_parser.to_markdown,
             report=report,
+            readings=readings,
         )
     print(report.model_dump_json(indent=2))
     return _failed("basel-formulas", [f"{k}: {v}" for k, v in report.failed.items()])
