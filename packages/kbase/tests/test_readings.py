@@ -158,7 +158,7 @@ def test_the_kept_readings_load_and_cannot_break_the_markdown(name: str) -> None
 def test_a_pra_rule_that_is_only_an_image_is_kept(tmp_path: Path) -> None:
     """The decision trees of the credit risk mitigation part were dropped with their block."""
     page = """<div class="row-block"><div class="div-row"><div class="div-row__col-2">
-    <p><img src="-/media/50726aac86d143a6926c4ee3ea8bd45f.ashx" alt="diagram"></p></div></div></div>"""
+    <p><img src="-/media/50726aac86d143a6926c4ee3ea8bd45f.ashx"></p></div></div></div>"""
     conversion = convert_pra(page, title="CRM")
     assert "[formula: pra-50726aac86d143a6926c4ee3ea8bd45f.jpg]" in conversion.markdown
     assert "pra-50726aac86d143a6926c4ee3ea8bd45f.jpg" in conversion.image_urls
