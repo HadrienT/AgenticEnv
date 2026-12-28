@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from kbase.harvest.basel import FormulaReport, apply_formulas, chapters_needing_pdf
 from kbase.harvest.readings import NoteFill, Reading, Readings, fill_notes, load_readings
-from kbase.harvest.regulation import apply_image_formulas, pending_images
+from kbase.harvest.regulation import apply_image_formulas, convert_pra, pending_images
 from kbase.ingestion.completeness import check
 from kbase.ingestion.parsers.markdown import MarkdownParser
 from kbase.schemas import DocumentMeta, SourceFile
@@ -153,3 +153,12 @@ def test_the_kept_readings_load_and_cannot_break_the_markdown(name: str) -> None
         assert not re.search(r"^#", reading.text or "", re.MULTILINE), key
     for note in readings.notes:
         assert note.find != note.replace and note.replace.count("$") % 2 == 0, note.paragraph
+
+
+def test_a_pra_rule_that_is_only_an_image_is_kept(tmp_path: Path) -> None:
+    """The decision trees of the credit risk mitigation part were dropped with their block."""
+    page = """<div class="row-block"><div class="div-row"><div class="div-row__col-2">
+    <p><img src="-/media/50726aac86d143a6926c4ee3ea8bd45f.ashx" alt="diagram"></p></div></div></div>"""
+    conversion = convert_pra(page, title="CRM")
+    assert "[formula: pra-50726aac86d143a6926c4ee3ea8bd45f.jpg]" in conversion.markdown
+    assert "pra-50726aac86d143a6926c4ee3ea8bd45f.jpg" in conversion.image_urls

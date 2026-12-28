@@ -645,7 +645,8 @@ def convert_pra(html: str, *, title: str) -> Conversion:
             out.heading(2, section_heading.get_text(" "))
             continue
         text = _clean(body.get_text(" "))
-        if not text or text in _PRA_SKIP_TEXT:
+        # A block may hold nothing but an image: the decision trees of the CRM part.
+        if text in _PRA_SKIP_TEXT or not text and body.find("img") is None:
             continue
         label = number.rstrip(".")
         if article and re.fullmatch(r"\d{1,3}[a-z]?", label):

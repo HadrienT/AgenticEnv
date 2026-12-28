@@ -227,3 +227,55 @@ images:
       5. Is the exposure in scope of an *SFT VaR Method Permission* for the institution?
          - YES: Institution shall take into account the funded credit protection when determining the exposure value using the *SFT VaR Method*
          - NO: Institution shall take into account the funded credit protection when determining the exposure value using the *Financial Collateral Comprehensive Method*
+  3e8c04bb3a7a6bf4c062463df1620cd9eab85ea072783f6ed049a386d743c4c4:
+    image: pra-50726aac86d143a6926c4ee3ea8bd45f.jpg
+    text: |-
+      Decision tree, read box by box:
+
+      1. Is the funded credit protection *on-balance sheet netting*?
+         - Yes: Institution shall determine the exposure value in accordance with Article 219.
+         - No: go to 2.
+      2. Which credit risk approach does the institution apply to the exposure?
+         - Standardised Approach or Foundation IRB Approach: go to 3.
+         - Advanced IRB Approach: Institution shall take into account the effect of the funded credit protection using the *LGD Modelling Collateral Method*.
+         - Slotting Approach: Institution shall take into account the funded credit protection when determining the exposure value using the *Financial Collateral Comprehensive Method*.
+      3. Is the funded credit protection *other funded credit protection*?
+         - Yes: Institution shall take into account the effect of the funded credit protection using the *Other Funded Credit Protection Method*.
+         - No: go to 4.
+      4. Does the institution apply the *Standardised Approach* or the *Foundation IRB Approach* to the exposure?
+         - Standardised Approach: go to 5.
+         - Foundation IRB Approach: Institution shall take into account the effect of the funded credit protection using the *Foundation Collateral Method*.
+      5. Has the institution chosen to use the *Financial Collateral Simple Method* under Article 222(1)?
+         - Yes: Institution shall take into account the funded credit protection when determining the risk weight using the *Financial Collateral Simple Method*.
+         - No: Institution shall take into account the funded credit protection when determining the exposure value using the *Financial Collateral Comprehensive Method*.
+  c76ccebaf67ec18f4a7402b21b663284288d7b091f0d024fe46051890f84992f:
+    image: pra-bff62b9e406b437895d63bc898cd1912.jpg
+    text: |-
+      Decision tree, read box by box:
+
+      1. Which credit risk approach does the institution apply to the exposure?
+         - Advanced IRB Approach: go to 2.
+         - Foundation IRB Approach: go to 3.
+         - Standardised Approach or Slotting Approach: Institution shall take into account the effect of the unfunded credit protection using the *Risk-Weight Substitution Method*.
+      2. (Advanced IRB Approach) Which credit risk approach would the institution apply to a comparable direct exposure to the protection provider?
+         - Standardised Approach: Institution shall take into account the effect of the unfunded credit protection using the *Risk-Weight Substitution Method*.
+         - Foundation IRB Approach: Institution shall take into account the effect of the unfunded credit protection using the *Parameter Substitution Method*.
+         - Advanced IRB Approach: Institution shall take into account the effect of the unfunded credit protection using either the *Parameter Substitution Method* or the *LGD Adjustment Method*.
+      3. (Foundation IRB Approach) Which credit risk approach would the institution apply to a comparable direct exposure to the protection provider?
+         - Standardised Approach: Institution shall take into account the effect of the unfunded credit protection using the *Risk-Weight Substitution Method*.
+         - Foundation IRB Approach or Advanced IRB Approach: Institution shall take into account the effect of the unfunded credit protection using the *Parameter Substitution Method*.
+  2330af96e0c732721ce9104fdb6f7949b3918828962b0f8c48ad138002e43022:
+    image: pra-c4935f7007214653b11c75bc3b045196.jpg
+    text: |-
+      Decision tree, read box by box:
+
+      1. Is the institution permitted to take the unfunded credit protection into account according to the unfunded credit protection decision tree in Appendix 1 Part Three if the criteria in Article 201 are disregarded?
+         - Yes: go to 2.
+         - No: Institution shall not take the unfunded credit protection or the funded credit protection into account.
+      2. Does the institution wish to disregard the unfunded credit protection or is the institution prevented from taking the unfunded credit protection into account by Article 201, where applicable?
+         - Yes: outcome A.
+         - No: outcome B.
+
+      Outcome A. Institution shall not take the unfunded credit protection into account. Institution may take the funded credit protection into account by applying the applicable funded credit protection decision tree in Appendix 1 Part One or Part Two as if the exposure to the obligor were directly secured by the funded credit protection, except that maturity and currency mismatch adjustments for the funded credit protection shall be determined by comparing the funded credit protection to the unfunded credit protection. For exposures subject to the *Standardised Approach* or *Foundation IRB Approach*, the value of any recognised funded credit protection, after applying any applicable haircuts, shall be capped at the value of the unfunded credit protection as determined under Article 233, further adjusted for any maturity mismatch as laid down in Articles 237 to 239.
+
+      Outcome B. Institution shall take the unfunded credit protection into account using the unfunded credit protection decision tree in Appendix 1 Part Three. Institution may take the funded credit protection into account by applying the applicable funded credit protection decision tree in Appendix 1 Part One or Part Two as if the covered part of the exposure, as determined by Article 235 or 236 where relevant, were a direct exposure to the protection provider secured by the funded credit protection. Maturity and currency mismatch adjustments for the funded credit protection shall be determined by comparing the funded credit protection to the unfunded credit protection. Where an institution applies the *Risk-Weight Substitution Method* or the *Parameter Substitution Method*, the value of any recognised funded credit protection (after applying any applicable haircuts) shall be capped at the value of the unfunded credit protection as determined under Article 233, further adjusted for any maturity mismatch as laid down in Articles 237 to 239.

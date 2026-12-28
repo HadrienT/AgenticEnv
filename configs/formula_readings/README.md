@@ -29,7 +29,8 @@ as harvested, the US graphics from the Federal Register PDF of 2026-03-27 on gov
 formulas on the rendered chapter PDFs (robots.txt forbids the images themselves). The two were compared by script,
 fonts and spacing aside. No symbol differed in substance except one bracket on a cropped
 image (it has a warning); a third reading of the US tables whose layout differed found no number apart.
-Every formula parses in KaTeX. No human has checked them: check a formula against the text before
+Every formula parses in KaTeX. The three
+second trees of the UK credit risk mitigation part (Appendix 1) were read once only. No human has checked any of it: check a formula against the text before
 using it in a capital calculation.
 
 ## Adding one
