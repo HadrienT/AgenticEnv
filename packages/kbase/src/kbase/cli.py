@@ -279,7 +279,9 @@ def _cmd_verify(_args: argparse.Namespace) -> int:
             injection_allowlist=config.verify.injection_allowlist,
         )
     print(report.model_dump_json(indent=2))
-    found = {k: v for k, v in report.model_dump(exclude={"dimension_ok"}).items() if v}
+    # Text that addresses the model is a warning to read, not a defect: `ops.VerificationReport`.
+    warnings = {"injection_suspects", "injection_allowlisted"}
+    found = {k: v for k, v in report.model_dump(exclude={"dimension_ok", *warnings}).items() if v}
     if not report.dimension_ok:
         found["dimension_ok"] = False
     return _failed("verify", [f"{k}: {v}" for k, v in found.items()])
