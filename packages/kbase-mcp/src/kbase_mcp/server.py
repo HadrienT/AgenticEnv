@@ -4,6 +4,7 @@ from collections.abc import Callable
 from typing import Any
 
 from mcp.server import MCPServer
+from mcp.types import ToolAnnotations
 
 from kbase_mcp.schemas import McpServerConfig
 from kbase_mcp.tools import (
@@ -109,14 +110,22 @@ _HANDLERS: dict[str, Callable[..., dict[str, Any]]] = {
 }
 
 
-def build_server(config: McpServerConfig) -> MCPServer:
-    """Registers only the tools listed in `config.tools_allowlist` (M1/M8 boundary)."""
+# Every tool of this server only reads; Claude's connectors expect the hints.
+_READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
+
+
+def build_server(config: McpServerConfig, *, dotted_names: bool = True) -> MCPServer:
+    """Registers only the tools listed in `config.tools_allowlist` (M1/M8 boundary).
+
+    `dotted_names=False` publishes `kb.search` as `kb_search`, for clients that accept
+    only letters, digits, `_` and `-` in a tool name; the log keeps the dotted name."""
     dispatch.init(config)
     server = MCPServer(config.name)
     for name, handler in _HANDLERS.items():
         if name in config.tools_allowlist:
             description = _search_description() if name == "kb.search" else _DESCRIPTIONS[name]
-            server.tool(name=name, description=description)(handler)
+            public = name if dotted_names else name.replace(".", "_")
+            server.tool(name=public, description=description, annotations=_READ_ONLY)(handler)
     return server
 
 
@@ -140,16 +149,31 @@ def _check_embeddings(expected_dim: int, model_name: str, model_version: str) ->
         raise SystemExit(1) from exc
 
 
-def main() -> None:
+def _load(config_name: str) -> McpServerConfig:
     from corelib.config import load_yaml_config
-    from corelib.mcp_http import run_server
     from kbase.config import load_kbase_config
 
-    config = load_yaml_config("mcp/kbase.yaml", McpServerConfig)
+    config = load_yaml_config(config_name, McpServerConfig)
     embeddings = load_kbase_config().embeddings
     _check_embeddings(embeddings.dim, embeddings.model_name, embeddings.model_version)
+    return config
+
+
+def main() -> None:
+    from corelib.mcp_http import run_server
+
+    config = _load("mcp/kbase.yaml")
     server = build_server(config)
     run_server(server, transport=config.transport, host=config.host, port=config.port)
+
+
+def main_remote() -> None:
+    """The same tools as a Claude connector, behind a Cloudflare tunnel (docs/remote-kbase.md)."""
+    from corelib.mcp_http import run_published_server
+
+    config = _load("mcp/kbase-remote.yaml")
+    server = build_server(config, dotted_names=False)
+    run_published_server(server, host=config.host, port=config.port)
 
 
 if __name__ == "__main__":

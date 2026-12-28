@@ -15,6 +15,7 @@ test = ["pytest>=8.0", "pytest-cov>=5.0"]
 
 [project.scripts]
 kbase-mcp = "kbase_mcp.server:main"
+kbase-remote-mcp = "kbase_mcp.server:main_remote"
 
 [build-system]
 requires = ["hatchling"]

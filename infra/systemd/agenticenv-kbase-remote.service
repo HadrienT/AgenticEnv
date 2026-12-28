@@ -1,0 +1,29 @@
+# systemd **user** unit: the knowledge base as a Claude connector (docs/remote-kbase.md).
+# Bound to the docker0 gateway, where the cloudflared container reaches it, and to
+# nothing else. Every request needs a token signed by Cloudflare Access for an allowed
+# e-mail. Its database role reads `kb` and can write nothing but its two logs.
+#
+# Not part of `just install-services`: infra/scripts/setup-kbase-remote.sh installs it.
+[Unit]
+Description=AgenticEnv knowledge base for Claude, behind Cloudflare Access
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/AgenticEnv
+ExecStart=%h/.local/bin/uv run --frozen kbase-remote-mcp
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=AGX_MCP_HOST=172.17.0.1
+Environment=AGX_MCP_CALLER=claude-connector
+EnvironmentFile=-%h/.config/agenticenv/models.env
+# Required, no leading dash: without it the server would use the read-write database role.
+EnvironmentFile=%h/.config/agenticenv/kbase-remote.env
+NoNewPrivileges=yes
+MemoryMax=1G
+Restart=always
+RestartSec=30
+OOMScoreAdjust=100
+
+[Install]
+WantedBy=default.target

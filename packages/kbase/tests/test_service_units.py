@@ -8,7 +8,9 @@ import pytest
 from corelib.config import repo_root
 
 
-@pytest.mark.parametrize("name", ["agenticenv-embed@", "agenticenv-mcp@"])
+@pytest.mark.parametrize(
+    "name", ["agenticenv-embed@", "agenticenv-mcp@", "agenticenv-kbase-remote"]
+)
 def test_search_services_restart_after_a_clean_exit(name: str) -> None:
     unit = configparser.ConfigParser(strict=False, interpolation=None)
     unit.optionxform = str  # type: ignore[assignment,method-assign]
