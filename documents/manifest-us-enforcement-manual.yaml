@@ -1,0 +1,31 @@
+# References of issue #118 that a person has to download: sec.gov refuses automated downloads
+# from the server (HTTP 403). Not in a catalogue of configs/harvest/, so that the monthly refresh
+# does not ask for them. Open each `source_url` in a browser, put the PDF at its `path` under
+# /srv/knowledge/documents, then ingest:
+#
+#   uv run kbase ingest --target documents/manifest-us-enforcement-manual.yaml
+
+collection: regulation
+jurisdiction: us
+documents:
+- doc_key: us-sec-2013-knight-capital
+  path: regulation/us/raw/us-sec-2013-knight-capital.pdf
+  title: SEC, In the Matter of Knight Capital Americas LLC (Release 34-70694)
+  authors:
+  - Securities and Exchange Commission
+  year: 2013
+  doc_type: law
+  topic: reg-algo-trading
+  source_url: https://www.sec.gov/litigation/admin/2013/34-70694.pdf
+  license: US government work, public domain
+- doc_key: us-cftc-sec-2010-may-6
+  path: regulation/us/raw/us-cftc-sec-2010-may-6.pdf
+  title: CFTC and SEC staffs, Findings Regarding the Market Events of May 6, 2010
+  authors:
+  - Commodity Futures Trading Commission
+  - Securities and Exchange Commission
+  year: 2010
+  doc_type: guidance
+  topic: reg-algo-trading
+  source_url: https://www.sec.gov/files/marketevents-report.pdf
+  license: US government work, public domain

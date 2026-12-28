@@ -1174,3 +1174,5 @@ images:
       $$b = \left( 0.11852 - 0.05478 \times \ln(PD) \right)^2$$
 
       ¹ N(.) means the cumulative distribution function for a standard normal random variable. N⁻¹(.) means the inverse cumulative distribution function for a standard normal random variable. The symbol e refers to the base of the natural logarithms, and the function ln(.) refers to the natural logarithm of the expression within parentheses. The formulas apply when PD is greater than zero. If PD equals zero, the capital requirement K is set equal to zero.
+  er24ja20.032.png:
+    latex: '\text{Supervisory delta adjustment} = \frac{15}{(1 + 14 * A) * (1 + 14 * D)}'
