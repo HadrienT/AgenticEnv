@@ -27,8 +27,10 @@ formulas was found.
 Two Claude models each transcribed every image without seeing the other's work: the EU and UK images
 as harvested, the US graphics from the Federal Register PDF of 2026-03-27 on govinfo.gov, the Basel
 formulas on the rendered chapter PDFs (robots.txt forbids the images themselves). The two were compared by script,
-fonts and spacing aside. No symbol differed in substance except one bracket on a cropped
-image (it has a warning); a third reading of the US tables whose layout differed found no number apart.
+fonts and spacing aside. For the formulas they differed on two points: a bracket on a cropped image (it has
+a warning), and the case of one index in LEV30.16. The 53 US readings whose layout differed were settled by a third
+reading; the readers had put the same numbers, except in the haircut table (`ep27mr26.139`), where one had
+filled only the first column of the rows that hold for all columns.
 Every formula parses in KaTeX. The three
 second trees of the UK credit risk mitigation part (Appendix 1) were read once only. No human has checked any of it: check a formula against the text before
 using it in a capital calculation.
