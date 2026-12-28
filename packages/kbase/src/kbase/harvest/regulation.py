@@ -37,6 +37,7 @@ from pydantic import BaseModel, model_validator
 from kbase.harvest.basel_formulas import clean_latex
 from kbase.harvest.http import RawResponse
 from kbase.harvest.legislation import convert_legislation
+from kbase.harvest.readings import Readings, place
 from kbase.harvest.regulation_common import Conversion, article_selected
 from kbase.harvest.regulation_common import Writer as _Writer
 from kbase.harvest.regulation_common import classes as _classes
@@ -644,7 +645,8 @@ def convert_pra(html: str, *, title: str) -> Conversion:
             out.heading(2, section_heading.get_text(" "))
             continue
         text = _clean(body.get_text(" "))
-        if not text or text in _PRA_SKIP_TEXT:
+        # A block may hold nothing but an image: the decision trees of the CRM part.
+        if text in _PRA_SKIP_TEXT or not text and body.find("img") is None:
             continue
         label = number.rstrip(".")
         if article and re.fullmatch(r"\d{1,3}[a-z]?", label):
@@ -940,8 +942,12 @@ def harvest_regulation(
     if dry_run:
         return report
     latest: dict[int, date] = {}
+    no_issue_date = "no eCFR issue date for this title"
     if catalog.ecfr_date is None and any(e.source == "ecfr" for e in selected):
-        latest = ecfr_latest_issues(client)
+        try:
+            latest = ecfr_latest_issues(client)
+        except AppError as exc:  # the EU and UK documents do not depend on it
+            no_issue_date = exc.message
     cache: dict[str, str] = {}
     entries: dict[str, list[dict[str, object]]] = {}
     for entry in selected:
@@ -952,9 +958,7 @@ def harvest_regulation(
                 assert entry.cfr_title is not None
                 issue_date = catalog.ecfr_date or latest.get(entry.cfr_title)
                 if issue_date is None:
-                    raise ValidationError(
-                        f"no eCFR issue date for title {entry.cfr_title}", details={}
-                    )
+                    raise ValidationError(no_issue_date, details={"title": entry.cfr_title})
                 parts = [_fetch(client, url, "ecfr") for url in ecfr_urls(entry, issue_date)]
                 raw = "\n".join(parts)
                 conversion = convert_ecfr(raw, title=entry.title)
@@ -1011,7 +1015,11 @@ def harvest_regulation(
                 target = base / "img" / name
                 if target.exists():
                     continue
-                response = client.get(url)
+                try:
+                    response = client.get(url)
+                except DependencyError as exc:  # the text keeps its placeholder until then
+                    report.failed[f"{entry.doc_key}/{name}"] = exc.message
+                    continue
                 # A page instead of an image (the eCFR's own /graphics/ path does that).
                 if response.status == 200 and response.body.lstrip()[:1] != b"<":
                     target.write_bytes(response.body)
@@ -1040,14 +1048,17 @@ _IMAGE_PLACEHOLDER_RE = re.compile(r"\[formula: ([A-Za-z0-9_.-]+\.(?:jpg|png|gif
 _MD_FORMULA_RE = re.compile(r"\$\$\s*(.+?)\s*\$\$|\$(.+?)\$", re.DOTALL)
 
 
-def pending_images(img_dir: Path) -> list[Path]:
-    """Formula images that have no LaTeX sidecar (`<image>.tex`) yet."""
+def pending_images(img_dir: Path, readings: Readings | None = None) -> list[Path]:
+    """Formula images that have neither a kept reading (`harvest.readings`) nor a LaTeX
+    sidecar (`<image>.tex`) yet."""
     if not img_dir.is_dir():
         return []
     return sorted(
         p
         for p in img_dir.iterdir()
-        if p.suffix in {".jpg", ".png", ".gif"} and not p.with_name(p.name + ".tex").exists()
+        if p.suffix in {".jpg", ".png", ".gif"}
+        and not p.with_name(p.name + ".tex").exists()
+        and (readings is None or readings.of_file(p) is None)
     )
 
 
@@ -1068,16 +1079,22 @@ def text_from_markdown(markdown: str) -> str:
     return text if 0 < len(text) <= 200 else ""
 
 
-def apply_image_formulas(markdown: str, img_dir: Path) -> tuple[str, int, int]:
-    """Replaces each `[formula: <image>]` whose sidecar holds LaTeX by `$<latex>$`, else
-    by MinerU's plain reading (`<image>.txt`) when it has one; returns (markdown,
-    placed, placeholders)."""
+def apply_image_formulas(
+    markdown: str, img_dir: Path, readings: Readings | None = None
+) -> tuple[str, int, int]:
+    """Replaces each `[formula: <image>]` by its kept reading, else by `$<latex>$` when its
+    sidecar holds LaTeX; returns (markdown, placed, placeholders). MinerU's plain reading
+    (`<image>.txt`) is garbled as often as not (`EffNotCr Credit`): it is added inside the
+    placeholder, to be found by a search, and the formula stays unread."""
+    total = len(_IMAGE_PLACEHOLDER_RE.findall(markdown))
     placed = 0
-    total = 0
+    if readings is not None:
+        markdown, placed = place(
+            markdown, _IMAGE_PLACEHOLDER_RE, lambda name: readings.of_file(img_dir / name)
+        )
 
     def _sub(match: re.Match[str]) -> str:
-        nonlocal placed, total
-        total += 1
+        nonlocal placed
         sidecar = img_dir / f"{match.group(1)}.tex"
         latex = sidecar.read_text(encoding="utf-8").strip() if sidecar.is_file() else ""
         if latex:
@@ -1086,8 +1103,8 @@ def apply_image_formulas(markdown: str, img_dir: Path) -> tuple[str, int, int]:
         fallback = img_dir / f"{match.group(1)}.txt"
         text = fallback.read_text(encoding="utf-8").strip() if fallback.is_file() else ""
         if text:
-            placed += 1
-            return text
+            text = text.replace("[", "(").replace("]", ")")
+            return f"[formula: {match.group(1)}, unchecked reading: {text}]"
         return match.group(0)
 
     return _IMAGE_PLACEHOLDER_RE.sub(_sub, markdown), placed, total

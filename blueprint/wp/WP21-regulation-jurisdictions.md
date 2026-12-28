@@ -338,7 +338,8 @@ The script fetches every source again (Basel Framework and its chapter formulas,
 ingests every regulation manifest (unchanged files are skipped by sha256, so only what
 changed is re-embedded), then runs `kbase verify` and three evaluations
 (jurisdictions, Basel with `intl`, the quant gate). It comments on #71 with the number
-of re-ingested documents per manifest and the scores, flags any change left in the
+of re-ingested documents per manifest and the scores, names each step that failed with
+the last line it wrote (a source that does not answer fails alone), flags any change left in the
 checkout's `documents/` or `configs/`, prints the same summary for the Airflow log,
 and exits non-zero when a step failed, which fails the task.
 

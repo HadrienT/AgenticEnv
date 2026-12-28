@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import datetime
 
 from corelib.errors import ConfigError
@@ -9,6 +10,7 @@ from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from kbase.ingestion import injection
 from kbase.ingestion.writer import assert_dimension_matches
 
 
@@ -60,6 +62,11 @@ class VerificationReport(BaseModel):
     # Sections whose text was never stored (ingested before migration 0012): fixed by
     # `kbase backfill-sections`, or by re-ingesting the document.
     sections_missing_content: int = 0
+    # Chunks that address the model reading them (issue #85). Not part of `ok`: the counts
+    # above are defects a command repairs, a suspect is third-party text for a human to read.
+    # A paper quoting a prompt would otherwise fail every monthly refresh.
+    injection_suspects: list[injection.InjectionSuspect] = []
+    injection_allowlisted: int = 0
 
     @property
     def ok(self) -> bool:
@@ -79,6 +86,7 @@ def verify(
     model_name: str,
     model_version: str,
     require_section: bool,
+    injection_allowlist: Mapping[str, list[injection.PatternName]] | None = None,
 ) -> VerificationReport:
     dimension_ok = True
     try:
@@ -117,12 +125,16 @@ def verify(
         text("SELECT count(*) FROM kb.sections WHERE content IS NULL")
     ).scalar_one()
 
+    suspicious = injection.scan(session, injection_allowlist or {})
+
     return VerificationReport(
         sections_missing_content=sections_missing_content,
         dimension_ok=dimension_ok,
         chunks_missing_embeddings=chunks_missing_embeddings,
         chunks_missing_required_section=chunks_missing_required_section,
         equations_orphaned=equations_orphaned,
+        injection_suspects=suspicious.suspects,
+        injection_allowlisted=suspicious.allowlisted,
     )
 
 

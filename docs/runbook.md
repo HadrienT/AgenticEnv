@@ -77,8 +77,89 @@ llama-server process holds no VRAM.
 ## The OpenHands agent
 
 The OpenHands agent, its WebSocket bridge, the sandbox image and the OpenHands CLI setup moved to
-[`agenticenv-agent`](https://github.com/HadrienT/agenticenv-agent) on 2026-12-07 (its runbook is
-`docs/runbook.md` there). It relies on this repository's database, MCP servers and `llama-server`.
+[`agenticenv-agent`](https://github.com/HadrienT/agenticenv-agent) on 2026-12-07 (see its
+`README.md`). It relies on this repository's database, MCP servers and `llama-server`.
+
+### Memory across sessions: the check with the real models (issue #37)
+
+The tests of `agenticenv-agent` run two sessions through the real bridge and a real database, with
+stand-ins for the agent and both model servers. This is the same check with nothing replaced. It
+needs `agentmem` pinned there (`[tool.uv.sources]`) to a commit that redacts secrets, and takes two
+short agent turns.
+
+```bash
+cd ~/AgenticEnv && just migrate && just llm-use code
+curl -sf http://127.0.0.1:8000/v1/models >/dev/null && echo llm ok
+curl -sf http://127.0.0.1:8310/v1/embeddings -H 'Content-Type: application/json' \
+  -d '{"model":"bge-m3","input":["x"]}' >/dev/null && echo embeddings ok
+systemctl is-active llama-bridge.socket      # how the sandbox reaches llama-server
+cd ~/agenticenv-agent && git pull --ff-only && uv sync --all-packages --frozen
+just install-stack                    # the unit's stop timeout changed: it lets an episode finish
+systemctl --user restart agenticenv-bridge
+
+mkdir -p ~/memory-check && cd ~/memory-check && git init -q . \
+  && echo '# pricers' > README.md && git add README.md && git commit -qm init
+
+cat > /tmp/session.py <<'PY'
+"""One bridge session, one message: prints what was added to the prompt, and the answer."""
+import asyncio, json, os, pathlib, sys
+from websockets.asyncio.client import connect
+
+async def main(text):
+    state = os.environ.get("XDG_STATE_HOME") or pathlib.Path.home() / ".local/state"
+    token = (pathlib.Path(state) / "agenticenv/bridge.token").read_text()
+    headers = {"Authorization": f"Bearer {token}"}
+    async with connect("ws://127.0.0.1:8300", additional_headers=headers, max_size=None) as ws:
+        project = str(pathlib.Path.home() / "memory-check")
+        await ws.send(json.dumps({"type": "start_session", "project_path": project}))
+        async for raw in ws:
+            message = json.loads(raw)
+            if message["type"] == "session_started":
+                await ws.send(json.dumps({"type": "user_message", "text": text}))
+            elif message["type"] == "error":
+                print("ERROR", message["code"], message["message"])
+                if message["code"] in ("SESSION_BUSY", "SESSION_START_FAILED"):
+                    return
+            elif message["type"] == "event" and message["event"].get("llm_message"):
+                blocks = message["event"]["llm_message"]["content"]
+                print(message["event"]["source"], ":", *(b.get("text", "") for b in blocks))
+            elif message["type"] == "turn_finished":
+                print("turn", message["reason"])
+                return
+
+asyncio.run(main(sys.argv[1]))
+PY
+
+cd ~/agenticenv-agent
+# No file is changed: the second session can only know the rule from memory.
+uv run --frozen python /tmp/session.py "In $HOME/memory-check, pricers are registered with \
+register_pricer(name), never by editing the table. Just say you understood, change no file. \
+The API token: hunter2-not-a-real-one"
+(cd ~/AgenticEnv && uv run agentmem list)     # repeat until the episode shows, up to a minute or so
+uv run --frozen python /tmp/session.py "How do I register a new pricer here? Do not open any file."
+```
+
+It passes when:
+
+1. `agentmem list` shows one new episode, `success`, whose goal holds `~/memory-check` and
+   `[redacted]`. Start the second session only then: the summary is written after the first one ends.
+2. The second session's `user :` text starts with `<past_experience>` and its answer names
+   `register_pricer`. Without that section, the similarity is below `min_similarity`
+   (`configs/agentmem.yaml`), or the recall failed: `journalctl --user -u agenticenv-bridge`.
+3. No secret was stored; this prints `0`:
+
+```bash
+docker exec agenticenv-postgres psql -U postgres -d agenticenv -Atc \
+  "SELECT count(*) FROM mem.episodes e WHERE to_jsonb(e)::text ~ 'hunter2|/home/'"
+```
+
+Then stop the bridge with a session open, which must also leave an episode: start a third session,
+run `systemctl --user stop agenticenv-bridge` from another terminal during its turn, and look for an
+`abandoned` episode. Clean up with `uv run agentmem forget <id>` and `rm -r ~/memory-check`.
+
+What to know: a session in read-only mode neither records nor recalls. In a project, only episodes
+tagged with its folder's name are recalled, so one written with `mem.remember` needs that tag. An
+episode is lost when `llama-server` does not answer, with a warning in the bridge's journal.
 
 ## Incidents
 
@@ -201,3 +282,32 @@ comments on issue #71. It runs as a user service, not in the terminal; its log i
 
 Measure a change to search with `uv run kbase eval --label <name>`, on a copy of the
 database (`AGX_DB_NAME=agenticenv_eval`).
+
+The copy is a restore of the last dump, as in "Backups" above, under the name `agenticenv_eval`.
+The measurements still open in issue #85 run in one command, which refuses any other
+database, starts and stops no service, and ends with one table:
+
+```bash
+AGX_DB_NAME=agenticenv_eval bash ~/AgenticEnv/infra/scripts/kbase-eval-open.sh
+```
+
+Its reports go to `$AGX_PATHS_DOCUMENTS_DIR/logs/eval-85-<date>`; copy the ones a decision rests
+on to `benchmarks/retrieval/results`. It loads the reranker the live search uses: run it when
+nobody searches, or the latencies mean little.
+
+## Text that addresses the model
+
+`uv run kbase verify` lists under `injection_suspects` the chunks whose text speaks to the model
+that reads it ("ignore previous instructions", chat markup, "do not tell the user"), with the
+document, the chunk and the words found. It is a warning: the command still exits 0, and the
+monthly refresh reports the count without failing. Read each one:
+
+```bash
+uv run kbase verify | jq '.injection_suspects'
+```
+
+- a paper that quotes a prompt: add the document **and** the pattern to
+  `verify.injection_allowlist` in `configs/kbase.yaml`; the other patterns stay watched in it;
+- anything else: `uv run kbase delete --doc-key <key>`, and remove it from its manifest.
+
+The patterns are literal: a hidden instruction worded another way is not found.

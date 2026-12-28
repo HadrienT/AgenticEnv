@@ -49,7 +49,7 @@ modes:
   quick_max_seconds: 60
   standard_max_seconds: 600
 
-# Which function of the `quantmodeling` module (quant-modeling/src/module.cpp) prices
+# Which function of the `quantmodeling` module (quant-modeling's bindings/python/bind_*.cpp) prices
 # what. Inputs are set as attributes of `input_class`. Since quant-modeling's WP 36 lot 6
 # the only hand-written Monte Carlo left is the European's: the barrier, lookback and
 # American Monte Carlos are the product library's templates, outside this table.

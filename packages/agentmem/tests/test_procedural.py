@@ -61,6 +61,17 @@ def test_sync_from_git_removes_deleted_procedures(tmp_path: Path, clean_mem_tabl
         get_procedure("example-procedure")
 
 
+def test_sync_from_git_drops_the_version_a_bump_replaced(
+    tmp_path: Path, clean_mem_tables: None
+) -> None:
+    _write_procedure(tmp_path, "example.yaml", version="1")
+    sync_from_git(tmp_path)
+    _write_procedure(tmp_path, "example.yaml", version="2")
+
+    assert sync_from_git(tmp_path).removed == 1
+    assert [s.version for s in list_procedures()] == ["2"]
+
+
 def test_sync_from_git_collects_errors_for_a_malformed_file(
     tmp_path: Path, clean_mem_tables: None
 ) -> None:

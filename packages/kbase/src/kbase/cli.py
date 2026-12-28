@@ -19,11 +19,13 @@ from kbase.config import IngestionConfig, load_kbase_config
 from kbase.evaluation import evaluate, load_queries
 from kbase.harvest.basel import (
     apply_formulas,
+    chapters_needing_pdf,
     chapters_with_formulas,
     fetch_chapter_pdfs,
     harvest_basel,
 )
 from kbase.harvest.http import PoliteClient
+from kbase.harvest.readings import load_readings
 from kbase.harvest.regulation import (
     apply_image_formulas,
     convert_images,
@@ -50,6 +52,17 @@ from kbase.schemas import (
     IncompleteDocument,
     IngestionRequest,
 )
+
+
+def _failed(command: str, failures: list[str]) -> int:
+    """Exit code of a command, with what failed as the last line of its output: the monthly
+    refresh quotes that line in its comment, and a report ends with a brace."""
+    if not failures:
+        return 0
+    shown = "; ".join(failures[:5]) + (f"; {len(failures) - 5} more" * (len(failures) > 5))
+    sys.stdout.flush()
+    print(f"{command} failed: {shown}", file=sys.stderr)
+    return 1
 
 
 def _build_parsers(config: IngestionConfig) -> list[Parser]:
@@ -106,10 +119,10 @@ def _cmd_ingest(args: argparse.Namespace) -> int:
             contextual_embeddings=config.embeddings.contextual,
         )
     except AppError as exc:
-        print(f"ingestion failed: {exc.code}: {exc.message}")
-        return 1
+        return _failed("ingest", [f"{exc.code}: {exc.message}"])
     print(report.model_dump_json(indent=2))
-    return 0 if report.status != "failed" else 1
+    code = _failed("ingest", [e.message for e in report.errors])
+    return code if report.status == "failed" else 0
 
 
 def _cmd_check_sources(args: argparse.Namespace) -> int:
@@ -263,9 +276,13 @@ def _cmd_verify(_args: argparse.Namespace) -> int:
             model_name=config.embeddings.model_name,
             model_version=config.embeddings.model_version,
             require_section=config.provenance.require_section,
+            injection_allowlist=config.verify.injection_allowlist,
         )
     print(report.model_dump_json(indent=2))
-    return 0 if report.ok else 1
+    found = {k: v for k, v in report.model_dump(exclude={"dimension_ok"}).items() if v}
+    if not report.dimension_ok:
+        found["dimension_ok"] = False
+    return _failed("verify", [f"{k}: {v}" for k, v in found.items()])
 
 
 def _cmd_search(args: argparse.Namespace) -> int:
@@ -358,7 +375,7 @@ def _cmd_harvest_basel(args: argparse.Namespace) -> int:
         print(f"harvest-basel failed: {exc.code}: {exc.message}")
         return 1
     print(report.model_dump_json(indent=2))
-    return 0 if not report.failed else 1
+    return _failed("harvest-basel", [f"{k}: {v}" for k, v in report.failed.items()])
 
 
 def _cmd_harvest_regulation(args: argparse.Namespace) -> int:
@@ -383,16 +400,18 @@ def _cmd_harvest_regulation(args: argparse.Namespace) -> int:
         print(f"harvest-regulation failed: {exc.code}: {exc.message}")
         return 1
     print(report.model_dump_json(indent=2))
-    return 0 if not report.failed else 1
+    return _failed("harvest-regulation", [f"{k}: {v}" for k, v in report.failed.items()])
 
 
 def _cmd_regulation_formulas(args: argparse.Namespace) -> int:
     config = load_kbase_config()
     root = get_settings().paths.documents_dir / config.regulation_harvest.root_dir
     summary: dict[str, dict[str, int]] = {}
+    failures: list[str] = []
     for jurisdiction in args.jurisdiction or ["eu", "uk", "us"]:
         img_dir = root / jurisdiction / "img"
-        pending = pending_images(img_dir)
+        readings = load_readings(jurisdiction)
+        pending = pending_images(img_dir, readings)
         try:
             if pending and not args.apply_only:
                 convert_images(
@@ -401,12 +420,14 @@ def _cmd_regulation_formulas(args: argparse.Namespace) -> int:
                     timeout_s=config.ingestion.pdf_timeout_s,
                 )
         except AppError as exc:
-            print(f"regulation-formulas failed: {exc.code}: {exc.message}")
-            return 1
+            # The harvest wrote placeholders again: the formulas already read must go back
+            # in, or `kbase ingest` would replace good texts by texts without formulas.
+            failures.append(f"{jurisdiction}: {exc.message}")
         placed = total = 0
         for md_path in sorted((root / jurisdiction / "md").glob("*.md")):
-            text, n_placed, n_total = apply_image_formulas(md_path.read_text("utf-8"), img_dir)
-            if n_placed:
+            original = md_path.read_text("utf-8")
+            text, n_placed, n_total = apply_image_formulas(original, img_dir, readings)
+            if text != original:
                 md_path.write_text(text, encoding="utf-8")
             placed += n_placed
             total += n_total
@@ -416,7 +437,7 @@ def _cmd_regulation_formulas(args: argparse.Namespace) -> int:
             "placeholders": total,
         }
     print(json.dumps(summary, indent=2))
-    return 0
+    return _failed("regulation-formulas", failures)
 
 
 def _cmd_basel_formulas(args: argparse.Namespace) -> int:
@@ -424,6 +445,7 @@ def _cmd_basel_formulas(args: argparse.Namespace) -> int:
     config = kbase_config.basel
     documents_dir = get_settings().paths.documents_dir
     codes = args.chapter or chapters_with_formulas(documents_dir, config.md_dir)
+    readings = load_readings("basel")
     client = PoliteClient(
         user_agent=config.user_agent,
         min_interval_s=config.min_interval_s,
@@ -435,8 +457,9 @@ def _cmd_basel_formulas(args: argparse.Namespace) -> int:
         documents_dir=documents_dir,
         html_dir=config.html_dir,
         pdf_dir=config.pdf_dir,
-        codes=codes,
+        codes=chapters_needing_pdf(documents_dir, config.md_dir, codes, readings),
     )
+    report.chapters_with_formulas = codes
     if not args.fetch_only:
         pdf_parser = next(
             p for p in _build_parsers(kbase_config.ingestion) if isinstance(p, PdfParser)
@@ -449,9 +472,10 @@ def _cmd_basel_formulas(args: argparse.Namespace) -> int:
             codes=codes,
             to_markdown=pdf_parser.to_markdown,
             report=report,
+            readings=readings,
         )
     print(report.model_dump_json(indent=2))
-    return 0 if not report.failed else 1
+    return _failed("basel-formulas", [f"{k}: {v}" for k, v in report.failed.items()])
 
 
 def _build_arg_parser() -> argparse.ArgumentParser:
@@ -540,7 +564,14 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     usage_parser.add_argument("--json", action="store_true")
     usage_parser.set_defaults(func=_cmd_usage)
 
-    verify_parser = subparsers.add_parser("verify", help="Check provenance and consistency")
+    verify_parser = subparsers.add_parser(
+        "verify",
+        help="Check provenance and consistency",
+        description=(
+            "Exits 1 on a defect of the base. `injection_suspects` lists chunks whose text "
+            "addresses the model that reads it (prompt injection): a warning, exit 0."
+        ),
+    )
     verify_parser.set_defaults(func=_cmd_verify)
 
     search_parser = subparsers.add_parser("search", help="Hybrid retrieval over the kbase")

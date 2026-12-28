@@ -1,24 +1,49 @@
 name: investigate-regression
-version: "1"
+version: "2"
 description: >-
-  Find why a price changed in quant-modeling between two builds, using the numerical
+  Find why a price changed in quant-modeling between two commits, using the numerical
   harness first and the debugger last.
 preconditions:
-  - two builds exist whose reports can be compared
+  - a good and a bad commit are known, and both build on this machine with the same compiler and options
+  - "a worktree of quant-modeling is free for the search: it checks out and rebuilds several commits. `scripts/dev_install.sh` has run in it"
 tags:
   - quant-modeling
   - regression
   - debugging
 steps:
-  - objective: Run qm.run in full mode on both builds, with the reports persisted.
-    verification: both reports exist and share the same compiler and optimization level
-  - objective: Run qm.compare to list the cases that moved.
-    verification: the comparison is accepted as comparable, and names the cases
-  - objective: Decide whether the move is numerical noise or a real change, from the size of the drift against the standard error.
-    verification: every moved case is classified, with its numbers
-  - objective: Narrow the change with git log and a build of the commits in between.
-    verification: one commit is identified as the first with the new value
-  - objective: Write a failing test that pins the correct value, before fixing anything.
+  - objective: >-
+      At each of the two commits, rebuild with `.venv/bin/python -c 'import quantmodeling'`, then run
+      `uv run qm run --root ~/quant-modeling --mode standard --persist` from AgenticEnv. Commit or stash
+      first: the report records HEAD, not the changes on top of it.
+    verification: >-
+      each report names its own commit and a different module sha256, and warns about no module older
+      than its sources. Standard mode is enough: `qm.compare` reads golden prices, and full mode adds none
+  - objective: Run `qm.compare` on the two run ids to list the cases that moved.
+    verification: >-
+      the comparison is accepted (same preset, compiler, compiler version and optimization) and names
+      the cases. Check its number of shared cases: a case without a price in one of the runs, such as a
+      timeout, and most invariant, greeks, convergence and statistics cases are left out without a
+      message. Read those in each report
+  - objective: >-
+      Decide whether each move is a real change. A tree, a PDE, a closed form or a Monte Carlo with a fixed
+      seed gives the same price on the same code, so any drift above 1e-10 needs an explanation. Only a
+      change of seed, paths or sampler makes a move noise, to be judged against std_error.
+    verification: >-
+      every moved case is classified, with its drift, and its std_error if it has one. Both runs can be
+      all pass: the golden tolerance is the reference's own precision, often wider than the drift
+  - objective: >-
+      Find the commit with `git bisect start <bad> <good>` and `git bisect run <script>`. The script
+      rebuilds, writes `uv run qm run --root ~/quant-modeling --mode quick --json` to a file, and ends with
+      the exit code of `uv run qm compare --baseline-run-id <good run> --candidate-report <file>`
+      (0 same prices, 1 a price moved). It exits 125 when the build fails or the file is not JSON.
+      Quick mode only holds the cheap cases: use standard if the moved ones are not in it.
+    verification: >-
+      git names the first bad commit, and `git show` on it explains the cases that moved
+  - objective: >-
+      Write a failing test for the right value before fixing anything: a property or a published value if
+      its tolerance is below the drift, else the last good build's price, said to be so in a comment.
     verification: the test fails on the bad commit
-  - objective: Fix the cause and rerun the full harness.
-    verification: the new test passes and qm.compare shows no other case moved
+  - objective: Fix the cause, rebuild, and rerun the harness in the mode of the first step.
+    verification: >-
+      the new test passes, and `qm.compare` against the good run shows 0 regressions over the same number
+      of shared cases

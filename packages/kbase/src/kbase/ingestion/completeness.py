@@ -43,6 +43,9 @@ _PLACEHOLDER_RE = re.compile(r"\[formula(?:: [^\]]*)?\]")
 _FORMULA_RE = re.compile(
     r"\\\[.+?\\\]|\$\$.+?\$\$|\$(?![\s$])(?:(?:[^$\n]|\n(?!\n))*[^\s$])?\$(?!\d)", re.DOTALL
 )
+# A table, prose or a diagram read from an image (`harvest.readings`): one image, whatever
+# formulas it holds.
+_IMAGE_TEXT_RE = re.compile(r"\[read from image ([^\]]+)\].*?\[end of image \1\]", re.DOTALL)
 # PDF formulas `basel_formulas` could not place: listed after the paragraph, on top of the
 # placeholders they may belong to.
 _LISTED_RE = re.compile(r"^Formulas of this paragraph \(from the PDF\):.*$", re.MULTILINE)
@@ -73,10 +76,10 @@ def _squash(text: str) -> str:
 
 
 def _read(text: str) -> _Text:
-    text = _LISTED_RE.sub("", text)
+    text, images = _IMAGE_TEXT_RE.subn(" ", _LISTED_RE.sub("", text))
     unread = len(_PLACEHOLDER_RE.findall(text))
     text, formulas = _FORMULA_RE.subn(" ", _PLACEHOLDER_RE.sub(" ", text))
-    return _Text(unread, formulas, _squash(_NOTE_MARK_RE.sub(" ", text)))
+    return _Text(unread, images + formulas, _squash(_NOTE_MARK_RE.sub(" ", text)))
 
 
 def _markdown_units(markdown: str) -> dict[str, str]:
@@ -272,8 +275,10 @@ def _compare(where: str, source: _Unit, markdown: str) -> list[ConversionIssue]:
     missing = source.formulas - text.unread - text.formulas
     if missing > 0:
         issues.append(ConversionIssue(kind="missing_formula", where=where, count=missing))
-    if source.gaps:
-        issues.append(ConversionIssue(kind="source_gap", where=where, count=source.gaps))
+    # Formulas beyond those of the page fill its blanks (`harvest.readings.fill_notes`).
+    gaps = source.gaps - max(0, -missing)
+    if gaps > 0:
+        issues.append(ConversionIssue(kind="source_gap", where=where, count=gaps))
     absent = [p for p in source.passages if _squash(p) not in text.words]
     if not absent and where.startswith("ANNEX") and text.words == _squash(where):
         absent = [f"{where}: a heading and nothing under it"]

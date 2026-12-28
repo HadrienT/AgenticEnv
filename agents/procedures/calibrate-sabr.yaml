@@ -1,31 +1,60 @@
 name: calibrate-sabr
-version: "1"
+version: "2"
 description: >-
-  Calibrate a SABR model on one implied volatility slice with
-  quantmodeling.calibrate_sabr_slice, producing a reproducible calibration run.
+  Calibrate a SABR model (alpha, rho, nu, with beta fixed) on one implied volatility slice with
+  `quantmodeling.calibrate_sabr_slice`, and keep a record that reproduces it.
 preconditions:
-  - the input surface has at least 3 strikes per expiry
-  - the forward rate is known or derivable from the discount curve
+  - the slice has one expiry and at least 4 strikes on both sides of the forward. Three quotes fit the three parameters exactly, whatever their noise, and fewer give one solution among many; the function refuses neither
+  - the vols are Black (lognormal) vols, as decimals
+  - the spot, the discount rate and the dividend yield are known, or a call and a put at the same strike
 tags:
   - calibration
   - sabr
   - volatility
 steps:
-  - objective: Validate the input surface is arbitrage-free and has no missing quotes.
-    verification: no arbitrage violation is reported on the raw surface
-  - objective: Compute the forward from the discount/forward curve.
-    verification: the computed forward is strictly positive
-  - objective: Set initial parameter guesses (alpha, beta, rho, nu) within domain bounds.
-    verification: initial guesses satisfy the model's parameter bounds (e.g. |rho| < 1)
-  - objective: Apply parameter bounds before launching the optimizer.
-    verification: the optimizer's search space excludes out-of-bounds guesses
-  - objective: Run the optimizer (a global search, then a local polish).
-    verification: the optimizer reports convergence
-  - objective: Check the calibration residual against the configured tolerance.
-    verification: the RMSE is within the configured warning threshold
-  - objective: Check the calibrated surface is still arbitrage-free.
-    verification: no arbitrage violation is reported on the calibrated surface
-  - objective: Store the calibration with a reproducible run record.
-    verification: the stored run captures model, method, parameters, seed and code commit
+  - objective: >-
+      Check the quotes. The function does not: a zero vol gives a wrong fit that says converged, a NaN
+      gives an rmse of NaN.
+    verification: every strike and every vol is finite and above 0
+  - objective: >-
+      Compute the forward, spot * exp((rate - dividend) * ttm), or from parity,
+      strike + exp(rate * ttm) * (call - put).
+    verification: the forward is above 0, and the two formulas agree when both can be computed
+  - objective: >-
+      Check the slice for static arbitrage. No bound function takes raw quotes of one slice: price
+      undiscounted calls at the strikes with `quantmodeling.price_vanilla_bs_analytic` (spot = forward,
+      rate = dividend = 0) and add the point (strike 0, price = forward).
+    verification: >-
+      the slopes between consecutive calls lie in [-1, 0] and never decrease; a quote that breaks this is
+      removed or explained
+  - objective: >-
+      Choose beta (0.5 by default). It is an input: one smile does not identify alpha and beta together.
+      There is no starting point or bound to give: the function starts Levenberg-Marquardt from 20 points
+      inside its own bounds and keeps the lowest rmse.
+    verification: beta is in [0, 1] and is written in the run record
+  - objective: >-
+      Build one `quantmodeling.SABRSliceQuote` (strike, market_iv, weight) per quote and call
+      `quantmodeling.calibrate_sabr_slice` with quotes, forward, ttm and beta.
+    verification: >-
+      converged is True, alpha is above 0, rho is not at -0.999 or 0.999, and nu is not at 0 or 5 (the
+      bounds)
+  - objective: >-
+      Check the residuals, rmse and worst_residual, in vol points (0.001 is 10 bp). No threshold is
+      configured anywhere: compare them with the quotes' own uncertainty, such as half the bid-ask spread.
+    verification: >-
+      worst_residual is below that uncertainty; if not, the strike it comes from is named, by comparing
+      the quotes with hagan_iv of `quantmodeling.sabr_reference_smile`
+  - objective: >-
+      Check the fitted smile. The fit uses Hagan's expansion, which is not arbitrage-free by construction:
+      take hagan_iv from `quantmodeling.sabr_reference_smile` on a strike grid wider than the quotes, and
+      rerun it with pde=True on the quoted strikes.
+    verification: >-
+      the test of step 3 holds on the wide grid, and the gap between hagan_iv and pde_iv is reported. When
+      the gap matters, price with the PDE, not with the expansion
+  - objective: >-
+      Write a JSON record: strikes, vols, weights, forward, ttm, beta, the returned dictionary,
+      `quantmodeling.build_sha` and the quant-modeling commit. There is no seed: the calibration is
+      deterministic. Nothing stores it for you.
+    verification: calling the function again on the inputs read from the record returns the same numbers
 postconditions:
-  - the calibration result and its run record are persisted
+  - the run record exists, and replaying it gives the same parameters

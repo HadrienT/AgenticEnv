@@ -28,20 +28,31 @@ exec 3>&1            # the caller's output (Airflow's SSH task): the summary goe
 exec >>"$log" 2>&1
 
 status=0
+failures=""          # one line per failed step, for the comment: which one, and why
+last="$(mktemp)"     # output of the running step
+trap 'rm -f "$last"' EXIT
+failed() {  # name of the step; its reason is the last line it wrote
+  local reason
+  reason="$(grep -v '^[[:space:]]*$' "$last" | tail -n 1 | cut -c 1-400)"
+  echo "!!! failed: $1"
+  failures+="  - \`$1\`: ${reason:-no output}"$'\n'
+  status=1
+}
 step() {
-  echo "=== $(date -Is) $*"
-  if ! "$@"; then
-    echo "!!! failed: $*"
-    status=1
-  fi
+  local name="$*"
+  echo "=== $(date -Is) $name"
+  "$@" 2>&1 | tee "$last" || failed "${name#uv run }"
 }
 ingested() {  # documents re-ingested by one manifest (the others were unchanged)
-  local manifest="$1" out
+  local manifest="$1" out code
   echo "=== $(date -Is) ingest $manifest"
-  if ! out="$(uv run kbase ingest --target "$manifest")"; then
-    echo "$out"; echo "!!! failed: ingest $manifest"; status=1; return
-  fi
+  out="$(uv run kbase ingest --target "$manifest" 2>"$last")"
+  code=$?
+  cat "$last"
   echo "$out"
+  # A document that fails among others that pass leaves the exit code at 0.
+  if [ $code != 0 ] || grep -q '^ingest failed: ' "$last"; then failed "kbase ingest $manifest"; fi
+  [ $code = 0 ] || return
   printf '%s' "$out" | uv run python -c \
     'import json,sys; t=sys.stdin.read(); d=json.loads(t[t.find("{"):]); print(d["documents_ingested"])' \
     > "$logs/.refresh-$stamp-$(basename "$manifest" .yaml)"
@@ -63,6 +74,7 @@ for manifest in documents/manifest-regulation.yaml documents/manifest-regulation
   [ -f "$manifest" ] && ingested "$manifest"
 done
 step uv run kbase verify
+cp "$last" "$logs/verify-$stamp.log"
 step uv run kbase eval --queries benchmarks/retrieval/queries-jurisdictions.yaml \
   --label "refresh-$stamp-jurisdictions" --details --output "$logs/eval-$stamp-jurisdictions.json"
 step uv run kbase eval --queries benchmarks/retrieval/queries-regulation.yaml --jurisdiction intl \
@@ -90,6 +102,16 @@ for name in ("jurisdictions", "basel", "quant"):
     if m.get("section_recall_at_10") is not None:
         part += f", paragraph recall@10 {m['section_recall_at_10']:.3f}"
     lines.append(part)
+# A warning, never a failure: names and counts only, the text stays out of the comment.
+try:
+    output = (logs / f"verify-{stamp}.log").read_text()   # the report, then what failed
+    report, _ = json.JSONDecoder().raw_decode(output[output.index("{"):])
+    suspects = report["injection_suspects"]
+    names = ", ".join(sorted({s["doc_key"] for s in suspects}))
+    lines.append(f"- text that addresses the model (prompt injection?): {len(suspects)} chunk matches"
+                 + (f" to read, in {names}" if suspects else ""))
+except (OSError, ValueError, KeyError):
+    lines.append("- text that addresses the model (prompt injection?): not checked")
 print("\n".join(lines))
 PY
 )"
@@ -105,7 +127,8 @@ dirty="$(git status --porcelain -- documents/ configs/)"
 - the checkout has changes to review (new manifest entries?): $(echo "$dirty" | tr '\n' ' ')"
 
 body="Monthly regulation refresh \`$stamp\` (infra/scripts/kbase-regulation-refresh.sh): status $([ $status = 0 ] && echo OK || echo FAILED).
-$summary
+${failures:+- failed steps:
+$failures}$summary
 Log: \`$log\`"
 gh issue comment 71 --repo HadrienT/AgenticEnv --body "$body" || echo "could not comment on #71"
 printf '%s\n' "$body" >&3

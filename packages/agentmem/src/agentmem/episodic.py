@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 
 from agentmem.embeddings import Embedder
 from agentmem.schemas import Artifact, Episode, EpisodeAction, EpisodeSummary
-from agentmem.secrets import find_forbidden_patterns
+from agentmem.secrets import redact_value
 
 _VECTOR_DIM_RE = re.compile(r"vector\((\d+)\)")
 
@@ -54,17 +54,11 @@ def assert_dimension_matches(session: Session, expected_dim: int) -> None:
 
 
 def _validate(episode: Episode) -> None:
-    """A2 (summary/lessons mandatory) and A4 (no secret, no host path)."""
+    """A2: summary and lessons are mandatory."""
     if not episode.summary.strip():
         raise ValidationError("episode.summary must not be empty", details={})
     if not episode.lessons or not all(lesson.strip() for lesson in episode.lessons):
         raise ValidationError("episode.lessons must be non-empty", details={})
-    findings = find_forbidden_patterns(episode.goal, episode.summary, *episode.lessons)
-    if findings:
-        raise ValidationError(
-            "episode content matched a forbidden pattern (secret or host path)",
-            details={"patterns": findings},
-        )
 
 
 def embedding_model_id(embedder: Embedder) -> str:
@@ -134,9 +128,12 @@ def _insert_action(session: Session, episode_id: str, action: EpisodeAction) -> 
 
 
 def remember(episode: Episode, *, embedder: Embedder, embed_summary: bool = True) -> str:
-    """Writes one episode + its actions/artifacts in a single transaction (A1/A2/A4/A5).
+    """Writes one episode + its actions/artifacts in a single transaction (A1/A2/A5).
+    Secrets and host paths are redacted in every field first (A4), so neither the row, the
+    action trace nor the vector holds them.
     The embedding (when `embed_summary`) covers `goal + summary + lessons` only (A3),
     never the action trace."""
+    episode = Episode.model_validate(redact_value(episode.model_dump()))
     _validate(episode)
 
     embedding: list[float] | None = None

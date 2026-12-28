@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from pathlib import Path
 from typing import Protocol
@@ -29,6 +29,7 @@ from pydantic import BaseModel
 
 from kbase.harvest.basel_formulas import merge_formulas
 from kbase.harvest.http import RawResponse
+from kbase.harvest.readings import Readings, fill_notes, place
 
 BIS_ROOT = "https://www.bis.org"
 _CHAPTER_HREF_RE = re.compile(
@@ -468,6 +469,47 @@ class _Getter(Protocol):
     def get(self, url: str) -> RawResponse: ...
 
 
+def _known_urls(manifest: Path) -> dict[str, str]:
+    """doc_key -> address of the publication the manifest holds."""
+    raw = yaml.safe_load(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None
+    documents = (raw.get("documents") or []) if isinstance(raw, dict) else []
+    return {d["doc_key"]: str(d.get("source_url", "")) for d in documents if isinstance(d, dict)}
+
+
+def _latest_known(ref: ChapterRef, known_url: str) -> ChapterRef:
+    """`ref`, or the later publication of the same version that the manifest holds: bis.org's
+    navigation links CAP10's of 2020-06-05 on some days and 2019-12-15's on others, and going
+    back would lose an FAQ, then rewrite the entry at the next refresh."""
+    match = _CHAPTER_HREF_RE.match(known_url.removeprefix(BIS_ROOT))
+    if match is None or match["inforce"] != ref.in_force.isoformat():
+        return ref
+    published = date.fromisoformat(match["published"])
+    return replace(ref, url=known_url, published=published) if published > ref.published else ref
+
+
+# A dead site costs up to 5 minutes a chapter in retries: give up on it, not on the run.
+_MAX_UNANSWERED = 3
+
+
+def _fetch_chapter(client: _Getter, ref: ChapterRef) -> tuple[ChapterRef, str] | int:
+    """The chapter's page and the publication it is, or the HTTP status of a refusal."""
+    response = client.get(ref.url)
+    if response.status != 200:
+        return response.status
+    html = response.body.decode("utf-8", errors="replace")
+    # The seed may link an older publication of the chapter than the chapter's own
+    # page does (CAP10: 2019-12-15 on the seed, 2020-06-05 on its page).
+    newer = next(
+        (r for r in chapter_refs(html) if r.code == ref.code and r.published > ref.published),
+        None,
+    )
+    if newer is not None and newer.in_force <= date.today():
+        again = client.get(newer.url)
+        if again.status == 200:
+            return newer, again.body.decode("utf-8", errors="replace")
+    return ref, html
+
+
 def harvest_basel(
     client: _Getter,
     *,
@@ -497,23 +539,27 @@ def harvest_basel(
         report.requests = client.requests_made
         return report
 
+    known = _known_urls(manifest)
     entries: list[dict[str, object]] = []
+    unanswered = 0  # chapters in a row bis.org did not answer for, every retry used
     for ref in selected:
-        response = client.get(ref.url)
-        if response.status != 200:
-            report.failed[ref.code] = f"HTTP {response.status}"
+        if unanswered >= _MAX_UNANSWERED:
+            report.failed[ref.code] = "not asked: bis.org stopped answering"
             continue
-        html = response.body.decode("utf-8", errors="replace")
-        # The seed may link an older publication of the chapter than the chapter's own
-        # page does (CAP10: 2019-12-15 on the seed, 2020-06-05 on its page).
-        newer = next(
-            (r for r in chapter_refs(html) if r.code == ref.code and r.published > ref.published),
-            None,
-        )
-        if newer is not None and newer.in_force <= date.today():
-            again = client.get(newer.url)
-            if again.status == 200:
-                ref, html = newer, again.body.decode("utf-8", errors="replace")
+        try:
+            latest = _latest_known(ref, known.get(doc_key_for(ref.code), ""))
+            fetched = _fetch_chapter(client, latest)
+            if isinstance(fetched, int) and latest != ref:  # withdrawn since
+                fetched = _fetch_chapter(client, ref)
+        except DependencyError as exc:
+            unanswered += 1
+            report.failed[ref.code] = exc.message
+            continue
+        unanswered = 0
+        if isinstance(fetched, int):
+            report.failed[ref.code] = f"HTTP {fetched}"
+            continue
+        ref, html = fetched
         try:
             conversion = convert_chapter(html, ref.code, ref.url)
         except ValueError as exc:
@@ -542,12 +588,17 @@ _PDF_HREF_RE = re.compile(
     r'href="(/committees/bcbs/basel-framework/\d+/chapter-no-footnotes\.pdf)"'
 )
 _PLACEHOLDER = "[formula"
+_NAMED_PLACEHOLDER_RE = re.compile(r"\[formula: ([^\]]+)\]")
 
 
 class FormulaReport(BaseModel):
     chapters_with_formulas: list[str] = []
     pdfs_fetched: list[str] = []
-    merged: dict[str, str] = {}  # code -> "placed/placeholders (listed)"
+    merged: dict[str, str] = {}  # code -> "placed/placeholders (listed)", from the PDF
+    read: dict[str, int] = {}  # code -> formulas that had a kept reading
+    notes_filled: dict[str, int] = {}  # code -> blanks of the notes filled
+    # Notes whose passage is no longer in the page: their fills are to be looked at.
+    notes_not_found: list[str] = []
     failed: dict[str, str] = {}
     requests: int = 0
 
@@ -564,6 +615,23 @@ def chapters_with_formulas(documents_dir: Path, md_dir: str) -> list[str]:
     return sorted(p.stem for p in folder.glob("*.md") if _PLACEHOLDER in p.read_text("utf-8"))
 
 
+def _apply_readings(markdown: str, readings: Readings) -> tuple[str, int]:
+    return place(markdown, _NAMED_PLACEHOLDER_RE, readings.images.get)
+
+
+def chapters_needing_pdf(
+    documents_dir: Path, md_dir: str, codes: list[str], readings: Readings
+) -> list[str]:
+    """Those with a formula that has no kept reading: a new or changed one."""
+    out: list[str] = []
+    for code in codes:
+        path = documents_dir / md_dir / f"{code}.md"
+        text = path.read_text("utf-8") if path.is_file() else _PLACEHOLDER
+        if _PLACEHOLDER in _apply_readings(text, readings)[0]:
+            out.append(code)
+    return out
+
+
 def fetch_chapter_pdfs(
     client: _Getter, *, documents_dir: Path, html_dir: str, pdf_dir: str, codes: list[str]
 ) -> FormulaReport:
@@ -578,7 +646,11 @@ def fetch_chapter_pdfs(
         if url is None:
             report.failed[code] = "no PDF link in the saved chapter page"
             continue
-        response = client.get(url)
+        try:
+            response = client.get(url)
+        except DependencyError as exc:
+            report.failed[code] = exc.message
+            continue
         if response.status != 200 or not response.body.startswith(b"%PDF"):
             report.failed[code] = f"HTTP {response.status} for {url}"
             continue
@@ -598,24 +670,39 @@ def apply_formulas(
     codes: list[str],
     to_markdown: Callable[[Path], Path],
     report: FormulaReport,
+    readings: Readings | None = None,
 ) -> FormulaReport:
-    """Rebuilds each chapter's Markdown from its saved page and fills in the formulas
-    from its PDF (MinerU). Always starts from the page, so running it twice is safe."""
+    """Rebuilds each chapter's Markdown from its saved page, puts in the kept readings,
+    and fills in what they lack from its PDF (MinerU). Always starts from the page, so
+    running it twice is safe."""
+    readings = readings or Readings()
 
     for code in codes:
         html_path = documents_dir / html_dir / f"{code}.html"
         pdf_path = documents_dir / pdf_dir / f"{code}.pdf"
-        if not html_path.is_file() or not pdf_path.is_file():
-            report.failed.setdefault(code, "page or PDF missing")
+        if not html_path.is_file():
+            report.failed.setdefault(code, "page missing")
             continue
         try:
-            html = html_path.read_text("utf-8")
-            pristine = convert_chapter(html, code).markdown
-            pdf_markdown = to_markdown(pdf_path).read_text("utf-8")
+            markdown = convert_chapter(html_path.read_text("utf-8"), code).markdown
         except (ValueError, AppError) as exc:
             report.failed[code] = str(exc)
             continue
-        merged, stats = merge_formulas(pristine, pdf_markdown)
-        (documents_dir / md_dir / f"{code}.md").write_text(merged, encoding="utf-8")
-        report.merged[code] = f"{stats.placed}/{stats.placeholders} ({stats.listed} listed)"
+        markdown, report.read[code] = _apply_readings(markdown, readings)
+        markdown, fills = fill_notes(markdown, readings.notes)
+        if fills.filled:
+            report.notes_filled[code] = fills.filled
+        report.notes_not_found += [f"{p}: {n}" for p, n in fills.not_found.items()]
+        if _PLACEHOLDER in markdown:
+            # Whatever the PDF gives, the kept readings are written.
+            try:
+                if not pdf_path.is_file():
+                    raise ValueError("PDF missing")
+                pdf_markdown = to_markdown(pdf_path).read_text("utf-8")
+            except (ValueError, AppError) as exc:
+                report.failed.setdefault(code, str(exc))
+            else:
+                markdown, stats = merge_formulas(markdown, pdf_markdown)
+                report.merged[code] = f"{stats.placed}/{stats.placeholders} ({stats.listed} listed)"
+        (documents_dir / md_dir / f"{code}.md").write_text(markdown, encoding="utf-8")
     return report

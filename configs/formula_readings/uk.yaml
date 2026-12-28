@@ -1,0 +1,281 @@
+# Readings of the images of the PRA Rulebook, by SHA-256 of the image.
+# See README.md in this folder.
+images:
+  76ee6ac561fab367b9dcc95aac176e1ca803a8da4abb076862dd679a76b5c873:
+    image: pra-27cc8d666e6a46d7967e6407cad7d37b.jpg
+    latex: \mathrm{RC} = \max\left\{ \sum_{i} \max\{\mathrm{CMV}_{i}, 0\} - \max\{\mathrm{VM}_{\mathrm{MA}} + \mathrm{NICA}_{\mathrm{MA}}, 0\}, 0 \right\} + \max\left\{ \sum_{i} \min\{\mathrm{CMV}_{i}, 0\} - \min\{\mathrm{VM}_{\mathrm{MA}} + \mathrm{NICA}_{\mathrm{MA}}, 0\}, 0 \right\}
+  2355b3bd5aad663eca413ede2fd3602a7aa8cce4c6f0d77ea71246c0e432c6cd:
+    image: pra-81598143907a4f53b10c14a5361dccb7.jpg
+    latex: \text{multiplier} = \begin{cases} 1 & \text{if } z \geq 0 \\ \min\left\{ 1, \mathrm{Floor}_{m} + (1 - \mathrm{Floor}_{m}) \cdot \exp\left( \frac{z}{y} \right) \right\} & \text{if } z < 0 \end{cases}
+  5730878d147e589a4b451db36daa09d41e956664557c2d11ef3bd9c3e602a6ed:
+    image: pra-45d8b45acabc48f891d80527c0917d68.jpg
+    latex: \begin{cases} \mathrm{CMV} - \mathrm{NICA} & \text{for the netting sets referred to in Article 275(1)} \\ \mathrm{CMV} - \mathrm{VM} - \mathrm{NICA} & \text{for the netting sets referred to in Article 275(2)} \\ \mathrm{CMV}_{i} - \mathrm{NICA}_{i} & \text{for the netting sets referred to in Article 275(3)} \end{cases}
+  253a7c6d7ecaad6e33f1a735f59015f1b6f013a23cdc6c97cf234268dd88e696:
+    image: pra-2ef8e598ba914df8a1de6b9b122e9f0f.jpg
+    latex: \delta = \text{sign} \cdot N\left( \text{type} \cdot \frac{(\ln((P + \lambda)/(K + \lambda)) + 0.5 \cdot \sigma^{2} \cdot T}{\sigma \cdot \sqrt{T}} \right)
+    warning: the parenthesis that opens the numerator is never closed in the print
+  4ba445d4ec119bdba9200945f9df0b3c95dab474c366d774843b3ec76c2256f8:
+    image: pra-b890b278cd724d9b96a53a2d6db0d236.jpg
+    latex: \delta = \text{sign} \cdot \frac{15}{(1 + 14 \cdot A) \cdot (1 + 14 \cdot D)}
+  85bed6f448b41ac6ab159811a93df8546851db1629901eb1e172e486b0b3883c:
+    image: pra-67a037a6174042c8b0771a2bc5cb7d00.jpg
+    latex: \text{sign} = \begin{cases} +1 & \text{where credit protection has been obtained through the transaction} \\ -1 & \text{where credit protection has been provided through the transaction} \end{cases}
+  3cf97511109a14177dee9921483a6347aabab83d9bd69e1808417b721ec86d8b:
+    image: pra-4fe6e6dce2f1467c9bca3b57494049de.jpg
+    latex: \delta = \begin{cases} +1 & \text{if the transaction is a long position in the primary risk driver or in the most material risk driver in the given risk category} \\ -1 & \text{if the transaction is a short position in the primary risk driver or in the most material risk driver in the given risk category} \end{cases}
+  9c6fa1c20d1a6e84da472a96d39f58156e27c1799445d409e90658be5774098b:
+    image: pra-486de74e59cd49a1811204fbd7a7113c.jpg
+    latex: \text{supervisory duration factor} = \max\left\{ \frac{\exp(-R \cdot S) - \exp(-R \cdot E)}{R} ; 10/\mathrm{OneBusinessYear} \right\}
+  4863fd48b9384f604de75943fdda3def6d6586e6ccae131ed72d63301bae4ecf:
+    image: pra-a935053b2bfb4803ac28f16303c7dac8.jpg
+    latex: \mathrm{MF} = \sqrt{\min\{\max\{M, 10/\mathrm{OneBusinessYear}\}, 1\}}
+  9e64f0e3e030d9cb567e354a24a8878d5f7b96a2933ffca1de5de1414daca064:
+    image: pra-312b04401a524ef6999c0a7165d78337.jpg
+    latex: \mathrm{MF} = \frac{3}{2} \sqrt{\frac{\mathrm{MPOR}}{\mathrm{OneBusinessYear}}}
+  7753fefe6887f75c7111bd8da76111eb32b6489fbd78af000be0dc3894926cde:
+    image: pra-ea11945c39214033acf52303eb5f06a5.jpg
+    latex: \mathrm{AddOn}^{\mathrm{IR}} = \sum_{j} \mathrm{AddOn}_{j}^{\mathrm{IR}}
+  fbbb08923b29df21dd20d50cbc177779f6e8ea4c80df3028bc0600eb7fb5feb1:
+    image: pra-e8db3a0975d8421b8d354734dc7d34d4.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{IR}}
+  073b13cea9f0730e62b5c469471689445b2d3637eb747d38d46bc52dd534cdaa:
+    image: pra-675c736c094a434b958f8d17424918fe.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{IR}} = \varepsilon_{j} \cdot \mathrm{SF}^{\mathrm{IR}} \cdot \mathrm{EffNot}_{j}^{\mathrm{IR}}
+  0460142bbcf889f1816ab5d63d26e149fc15644ee9648c5acb08469c199b8355:
+    image: pra-372cb9f3f9804a09b737f821ee934db1.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{IR}} = \sqrt{\left[ (D_{j,1})^{2} + (D_{j,2})^{2} + (D_{j,3})^{2} + 1.4 \cdot D_{j,1} \cdot D_{j,2} + 1.4 \cdot D_{j,2} \cdot D_{j,3} + 0.6 \cdot D_{j,1} \cdot D_{j,3} \right]}
+  69107e33ceab792a62d30c614f0515223d8536ae65a962f130e42fe345b2a63d:
+    image: pra-a04a646857c44348977c5e4a2685d513.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{IR}}
+  f2f801cf2a22d2e8e23d22bbca29548846320157cf497f84175ad1248565abf1:
+    image: pra-bf941b7fc6934225b82a32e4a26a219e.jpg
+    latex: D_{j,k} = \sum_{1 \, \varepsilon \, \text{Bucket } k} \mathrm{RiskPosition}_{l}
+    warning: the print has "1 epsilon" under the sum where "l in" is meant
+  bb7fa0c2fceb5f9c1d1ed873c95909516f38968ff087bb36b34d56af1b9ee02e:
+    image: pra-5a33eda886cd46009b8c0a9379a09ada.jpg
+    latex: \mathrm{AddOn}^{\mathrm{FX}} = \sum_{j} \mathrm{AddOn}_{j}^{\mathrm{FX}}
+  ce9d9d921db1b2b3aad2a736b9eb25b82d2ec768deeca9e8ec6274310bdab0a2:
+    image: pra-187a8f1e193a41fa8d1395fa32f6c12f.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{FX}}
+  67a4e0146e221e33d5e01fcd2bfb6290fa22ab0262ba6c34d8a50c16a2613a38:
+    image: pra-080c2fb944424851a5584a7fa697003c.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{FX}} = \varepsilon_{j} \cdot \mathrm{SF}^{\mathrm{FX}} \cdot \left| \mathrm{EffNot}_{j}^{\mathrm{FX}} \right|
+  a736e8740369013501d70e62951f24b9e802ef68edc23d7fbaa4d6c941ecd09c:
+    image: pra-c6500f6adcc44c6ab4b72f8749b67b03.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{FX}}
+  f8af4821e2bbf8b59ba9143f804982c8e1417b9bbbf3d2c1ca628148cc23d0ac:
+    image: pra-6cad1d7700ba4a2395dcb87e167983d7.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{FX}} = \sum_{l \in \text{Hedging set } j} \mathrm{RiskPosition}_{l}
+  4c6bd8dd329c274fc33f65891276ead71d90d5179be11f05a8834ef6da9d1a22:
+    image: pra-28db114877d84d5dba59ce236382ff16.jpg
+    latex: \mathrm{AddOn}^{\mathrm{Credit}} = \sum_{j} \mathrm{AddOn}_{j}^{\mathrm{Credit}}
+  de5ce4f42e1b4aa86f63a04a8bd0e7af2d7d4402e443a2e7f8637525a7d8bdf1:
+    image: pra-459d132203ac46ee9dc5cb291bee72c6.jpg
+    latex: \mathrm{AddOn}^{\mathrm{Credit}}
+  a9223186002a54099b00453714d1a2ff1ac5fe5dc585222ca9ccc9fc1bbe4e82:
+    image: pra-35a193bf0733494db4fd0d78aaa65497.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Credit}}
+  ac12991632a39db7c17005b1fdac75e830410646b223515ce1ee5501bce612d7:
+    image: pra-6c97ec1ec0b04586892c250ba47d3e19.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Credit}} = \varepsilon_{j} \sqrt{\left( \sum k \rho_{k}^{\mathrm{Credit}} \cdot \mathrm{AddOn}(\mathrm{Entity}_{k}) \right)^{2} + \sum_{k} \left( 1 - (\rho_{k}^{\mathrm{Credit}})^{2} \right) \cdot \left( \mathrm{AddOn}(\mathrm{Entity}_{k}) \right)^{2}}
+    warning: the k of the first sum is printed beside it, not as its index
+  355e6b5b020cd4c0110b76356e8830b5283b4658529160e6db85ed2f9346f013:
+    image: pra-33a16c16455f40338cf2327ac66611ac.jpg
+    latex: \rho_{k}^{\mathrm{Credit}}
+  3539bdb1ecd3092634e2b050c6c99aa6d5efd8179fd6bdebaaa006b6e2c355df:
+    image: pra-fb694bc808db4c9694cca283b7b27c84.jpg
+    latex: \mathrm{AddOn}(\mathrm{Entity}_{k}) = \mathrm{EffNot}_{k}^{\mathrm{Credit}}
+  181e533d6734c7c0197e30a02ddfcc80b11167799108b3ed3d056f38075323da:
+    image: pra-b7be88e5ccd243b08fd307e371e010d0.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Credit}}
+  0401bb2127667a14a8f1f0a1a894e4f25054d244f1b16865c815139f9e258777:
+    image: pra-eec9a98def674057a380ca54340ab558.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Credit}} = \sum_{1 \, \varepsilon \, \text{Credit reference entity } k} \mathrm{SF}_{k,l}^{\mathrm{Credit}} \cdot \mathrm{RiskPosition}_{l}
+    warning: the print has "1 epsilon" under the sum where "l in" is meant
+  9a77c354c5ea3e76bbe9a77d83422f03150e6819b252e1eb7fa62c7b0b3dbfd7:
+    image: pra-54cc3f0726014b43aaba3bfb73b58bcf.jpg
+    latex: \mathrm{SF}_{k,l}^{\mathrm{Credit}}
+  9839dce57343961363c2e5757eaaab725b7d4b7e0f096cd94408ab5692a95112:
+    image: pra-a1c3483e3478493695c964e1eaf2d866.jpg
+    latex: \mathrm{AddOn}^{\mathrm{Equity}} = \sum_{j} \mathrm{AddOn}_{j}^{\mathrm{Equity}}
+  af9e09a01e8ba2ebd6c73b1ef8071daf92d96e3506732729311f80b03eb192b9:
+    image: pra-e36e27bceb4f41c089679f767ce43d73.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Equity}}
+  aad2d95f34611b2f131b7935e3917db9c4cf3f669207b5e136d9f7317c150ae7:
+    image: pra-6810f4c003f547a0a41ea305bcbe1339.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Equity}} = \varepsilon_{j} \sqrt{\left( \sum_{k} \rho_{k}^{\mathrm{Equity}} \cdot \mathrm{AddOn}(\mathrm{Entity}_{k}) \right)^{2} + \sum_{k} \left( 1 - (\rho_{k}^{\mathrm{Equity}})^{2} \right) \cdot \left( \mathrm{AddOn}(\mathrm{Entity}_{k}) \right)^{2}}
+  66db518a8ab140506dd187c3777dce0cf3adb3bb7c0343d56d4bcb47d59c4a27:
+    image: pra-a849b4563be143e7a506ba9ab9c5945c.jpg
+    latex: \rho_{k}^{\mathrm{Equity}}
+  af95ea0f25891754bb579fe9664daa17d0b940de2cd1ceb45e40e083cf170ac3:
+    image: pra-72003556fb71421b967421c00f033545.jpg
+    latex: \mathrm{AddOn}(\mathrm{Entity}_{k}) = \mathrm{SF}_{k}^{\mathrm{Equity}} \cdot \mathrm{EffNot}_{k}^{\mathrm{Equity}}
+  5222133f38ff55d731f0ae157b8772eed1bc7107f29a115947f0a5f433ba6e75:
+    image: pra-ae9d5910b5084b348b589db13dfda91f.jpg
+    latex: \mathrm{SF}_{k}^{\mathrm{Equity}}
+  1d5ac42938960f6d8bb2d6f698c716fc777b8912ee150b62f085b2d5f40979c6:
+    image: pra-aa16925fe8664ed4b2d6565385cd6c45.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Equity}}
+  122db21baea067a169501c1265e6f855f880abbe3080f15bb68203db1af85893:
+    image: pra-a925d8db83d647558188f371ef0b9e20.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Equity}} = \sum_{l \in \text{Equity reference entity } k} \mathrm{RiskPosition}_{l}
+  e6defe950ff4853b47daec4c7bd5d1b7d8758e0653d6dc03d1284ed29bbea8fa:
+    image: pra-5c087465b85a4d02ba2407327b24324c.jpg
+    latex: \mathrm{AddOn}^{\mathrm{Com}} = \sum_{j} \mathrm{AddOn}_{j}^{\mathrm{Com}}
+  cb618b3e9f8efc3a19a36d678bedebc87761506c76565909dfde130ff39e3b2d:
+    image: pra-5667a02a99e540a2bb706c953551edd2.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Com}}
+  2cbda0ea932ac9e631055012758637cb689dd7f5c5c4db966a7eecb337964987:
+    image: pra-8d1be6ea463b4dbf9ce10cc8accdc2f9.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Com}} = \varepsilon_{j} \sqrt{\left( \rho^{\mathrm{Com}} \cdot \sum_{k} \mathrm{AddOn}(\mathrm{Type}_{k}^{j}) \right)^{2} + \left( 1 - \left( \rho^{\mathrm{Com}} \right)^{2} \right) \cdot \sum_{k} \left( \mathrm{AddOn}(\mathrm{Type}_{k}^{j}) \right)^{2}}
+  4e28d06e5ece43d4f6d27e96dadfe1701a9acf10a65c6b68867fab108375c669:
+    image: pra-6993e066f35e4972b59ea7cecd829d6e.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Com}}
+  c626b2e47663adfc3d68ced78be3ab0106f538999e1292a74ba63e12c7947e5e:
+    image: pra-c43a393e994240a380c8fc79934d449a.jpg
+    latex: \rho^{\mathrm{Com}}
+  ff29cefa34e405931f37a75f0daefa0bbab0447136694f09f8754b4cc78e52d9:
+    image: pra-2c79cb02ec014f84bc52f922b786e247.jpg
+    latex: (\mathrm{AddOn}(\mathrm{Type}_{k}^{j}))
+    warning: the image is cropped; the text defines AddOn(Type_k^j) without the outer brackets
+  30cbb7ee124a0c138b5dcf926073551c15be13faae5dd76b07db274031713091:
+    image: pra-a01c79c2441a47488e4292395ee609e8.jpg
+    latex: \mathrm{AddOn}(\mathrm{Type}_{k}^{j}) = \mathrm{SF}_{k}^{\mathrm{Com}} \cdot \mathrm{EffNot}_{k}^{\mathrm{Com}}
+  218a844ece43327d548e3c86c79481deadf0a8ac8902c7a2546c28fd8293b758:
+    image: pra-9558a898e2b8455abeb50c93d992995c.jpg
+    latex: \mathrm{AddOn}(\mathrm{Type}_{k}^{j})
+  588da042b1d88840bb08adb75193582660bb6b6776f237f10d80a42f948be13c:
+    image: pra-23dc88444c9e4c26a078b2d2e15972ad.jpg
+    latex: \mathrm{SF}_{k}^{\mathrm{Com}}
+  3f2d00958643ac1f0d75a693ac9deb4dae8c768a4b124d992138373248bb8cd2:
+    image: pra-7595019ee762467484e0bdbc3b3a2612.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Com}}
+  c8d8a3bdf055fa507b93e52e2b69c9076dfd2285c3473fb1c8d62aab27de0f05:
+    image: pra-71c2ca96c28649abb79d8b8a09ff5c8c.jpg
+    latex: \mathrm{EffNot}_{k}^{\mathrm{Com}} = \sum_{1 \, \varepsilon \, \text{Commodity reference type } k} \mathrm{RiskPosition}_{l}
+    warning: the print has "1 epsilon" under the sum where "l in" is meant
+  b1535ac2cc15a1ae820323b1895f725eaba65d1cd22fa79ec0d7b75a1832d55e:
+    image: pra-ec73b36cfd06432ab916824d0769d73e.jpg
+    latex: \mathrm{AddOn}^{\mathrm{Other}} = \sum_{j} \mathrm{AddOn}_{j}^{\mathrm{Other}}
+  246d61005f52ddcad4a3cc13ed313c58d217be3cf70b33d8e0f40d2bad466caa:
+    image: pra-d1a87ce7a0b548db86a3998aeb3cceaf.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Other}}
+  c8a059b57a99d987215ecb37cf3a3cffff12e906a39b6c1b56de44ecd530a67c:
+    image: pra-b697f15d807d48569108b7ce6dd9769c.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Other}} = \varepsilon_{j} \cdot \mathrm{SF}^{\mathrm{Other}} \cdot \left| \mathrm{EffNot}_{j}^{\mathrm{Other}} \right|
+  2a38d146495ea98619a29c1dd6941214b2d1aa4aad328321bd4659f6ac7b0fe8:
+    image: pra-35441bae95b34089bc0dba64831331a0.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{Other}}
+  d1085b9820e7f9c6acbebfd0b1a8b4788a1cf5d2d89c7d32c9a3d30b5cea416e:
+    image: pra-719f8084d4df4181a1c74b2154eb840e.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{Other}} = \sum_{1 \, \varepsilon \, \text{Hedging set } j} \mathrm{RiskPosition}_{l}
+    warning: the print has "1 epsilon" under the sum where "l in" is meant
+  90625914dba089992d196ec096bf382119d662536bd0bffaeb75d08235c77efc:
+    image: pra-3b669104629f4fa691b924f0b2e27442.jpg
+    latex: \mathrm{PFE} = \sum_{a} \mathrm{AddOn}^{(a)}
+  7fdbd8360261119795c4255da084be747f2b4a025ad2429600dbf17337f52657:
+    image: pra-0393b58a7e9742b6bf10cf3aada01b25.jpg
+    latex: \begin{cases} +1 \text{ where the transaction is a long position in the primary risk driver} \\ -1 \text{ where the transaction is a short position in the primary risk driver} \end{cases}
+  ed4753baf2e9236d861436081380f1cb4523cbbe42467f8f7292633273cbc311:
+    image: pra-a091fed218364d5f99dfd95acab8800b.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{lR}} = \left| D_{j,1} \right| + \left| D_{j,2} \right| + \left| D_{j,3} \right|
+    warning: the superscript is printed lR, IR (interest rate) is meant
+  3b57c07db667ae0133604cb99f50cf69c2148e9db824d972b9bde3421325bc5c:
+    image: pra-54192280d1c24a9ea82ac291ba2f2111.jpg
+    latex: \mathrm{EffNot}_{j}^{\mathrm{lR}}
+    warning: the superscript is printed lR, IR (interest rate) is meant
+  c54c2d437ddc0873cffeeface06d15a80b5e1e56b6679054afe14cc14b5daa4b:
+    image: pra-e6ebd77da02a4606b39939aa6b58f997.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Credit}} = \sum_{k} \left| \mathrm{AddOn}(\mathrm{Entity}_{k}) \right|
+  10f0d247799753dccb876b2cd50e6d2a7f5d3bd8590ee84080fe9d1879e8a514:
+    image: pra-4cd664e5a5bc4f3cafcb3ed7c568025f.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Credit}}
+  677c31c7bde727ded343416ebc8cfb663f10ce9a6fa86cad4177ba0b5232d30e:
+    image: pra-141dc2d30c92438fa83f30a1640d0fc4.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Equity}} = \sum_{k} \left| \mathrm{AddOn}(\mathrm{Entity}_{k}) \right|
+  d191cd3f46e1d58669005f340d733f9b5d141dc7043afecb3f2bd6b22cebdd64:
+    image: pra-1a5f31cd9ed146848db0a7564c78c88f.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Equity}}
+  8e05574a6629bd9d77a2a4fc0f58deaeba03d12ba28adfee5bf677e0c291360f:
+    image: pra-702dd8da070d475e98819c2e57a5bb23.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Com}} = \sum_{k} \left| \mathrm{AddOn}(\mathrm{Type}_{k}^{j}) \right|
+  f8d6c79353b8dcfd2a2875d635b5ffa2087cb3ed0372bf84108f1d29bd258f71:
+    image: pra-49249baac24643fdbb43471aa46ade5f.jpg
+    latex: \mathrm{AddOn}_{j}^{\mathrm{Com}}
+  5f7998b502a000034270c18a05dd12c0581ad15531b927443523a8d8bff8147c:
+    image: pra-a6da19d0db95458ea5c2e3e1d23774e4.jpg
+    latex: \mathrm{AddOn}(\mathrm{Type}_{k}^{j})
+  a61f3a5a529e55723fab54f6f89841c0bd143fb7aefdca4e8b90e342a392b1d5:
+    image: pra-b0594c09f1784318810b379c8da69dc5.jpg
+    latex: K_{i} = \max \left\{ K_{\mathrm{CCP}} \cdot \frac{\mathrm{DF}_{i}}{\mathrm{DF}_{\mathrm{CCP}} + \mathrm{DF}_{\mathrm{CM}}} , 8\% \,.\, 2\% \,.\, \mathrm{DF}_{i} \right\}
+    warning: the products are printed with full stops
+  d53024b956bd276fb622ad27f4a742410cec71f9757e015dbe525523cbd6a052:
+    image: pra-6b3da12efffa4b07acda2077ed592e6d.jpg
+    text: |-
+      1. Is the exposure in scope of an *IMM Permission* granted to the institution?
+         - YES: Institution shall take into account the funded credit protection when determining the exposure value using the *IMM* to the full extent of the *IMM Permission* granted
+         - NO: go to 2
+      2. Does the funded credit protection cover an exposure arising from either (a) a derivative instrument listed in Annex 1 of Chapter 3 of the Counterparty Credit Risk (CRR) Part or (b) a long settlement transaction in respect of which the institution applies Chapter 6 of Title II of Part Three of *CRR* and Chapter 3 of Counterparty Credit Risk (CRR) Part in accordance with Counterparty Credit Risk (CRR) Part Article 271(2)?
+         - YES: Institution shall reflect the effect of the funded credit protection in accordance with Chapter 3 of the Counterparty Credit Risk (CRR) Part when determining the exposure value
+         - NO: go to 3
+      3. Does the institution apply the *Standardised Approach* or the *IRB Approach* to the exposure?
+         - *Standardised Approach*: go to 4
+         - *IRB Approach*: go to 5
+      4. Has the institution chosen to use the *Financial Collateral Simple Method* under Article 222(1)?
+         - YES: Institution shall take into account the funded credit protection when determining the risk weight using the *Financial Collateral Simple Method* but the institution shall not recognise the effect of any *master netting agreement* for the purpose of determining the risk weight
+         - NO: Institution shall take into account the funded credit protection when determining the exposure value using the *Financial Collateral Comprehensive Method*
+      5. Is the exposure in scope of an *SFT VaR Method Permission* for the institution?
+         - YES: Institution shall take into account the funded credit protection when determining the exposure value using the *SFT VaR Method*
+         - NO: Institution shall take into account the funded credit protection when determining the exposure value using the *Financial Collateral Comprehensive Method*
+  3e8c04bb3a7a6bf4c062463df1620cd9eab85ea072783f6ed049a386d743c4c4:
+    image: pra-50726aac86d143a6926c4ee3ea8bd45f.jpg
+    text: |-
+      Decision tree, read box by box:
+
+      1. Is the funded credit protection *on-balance sheet netting*?
+         - Yes: Institution shall determine the exposure value in accordance with Article 219.
+         - No: go to 2.
+      2. Which credit risk approach does the institution apply to the exposure?
+         - Standardised Approach or Foundation IRB Approach: go to 3.
+         - Advanced IRB Approach: Institution shall take into account the effect of the funded credit protection using the *LGD Modelling Collateral Method*.
+         - Slotting Approach: Institution shall take into account the funded credit protection when determining the exposure value using the *Financial Collateral Comprehensive Method*.
+      3. Is the funded credit protection *other funded credit protection*?
+         - Yes: Institution shall take into account the effect of the funded credit protection using the *Other Funded Credit Protection Method*.
+         - No: go to 4.
+      4. Does the institution apply the *Standardised Approach* or the *Foundation IRB Approach* to the exposure?
+         - Standardised Approach: go to 5.
+         - Foundation IRB Approach: Institution shall take into account the effect of the funded credit protection using the *Foundation Collateral Method*.
+      5. Has the institution chosen to use the *Financial Collateral Simple Method* under Article 222(1)?
+         - Yes: Institution shall take into account the funded credit protection when determining the risk weight using the *Financial Collateral Simple Method*.
+         - No: Institution shall take into account the funded credit protection when determining the exposure value using the *Financial Collateral Comprehensive Method*.
+  c76ccebaf67ec18f4a7402b21b663284288d7b091f0d024fe46051890f84992f:
+    image: pra-bff62b9e406b437895d63bc898cd1912.jpg
+    text: |-
+      Decision tree, read box by box:
+
+      1. Which credit risk approach does the institution apply to the exposure?
+         - Advanced IRB Approach: go to 2.
+         - Foundation IRB Approach: go to 3.
+         - Standardised Approach or Slotting Approach: Institution shall take into account the effect of the unfunded credit protection using the *Risk-Weight Substitution Method*.
+      2. (Advanced IRB Approach) Which credit risk approach would the institution apply to a comparable direct exposure to the protection provider?
+         - Standardised Approach: Institution shall take into account the effect of the unfunded credit protection using the *Risk-Weight Substitution Method*.
+         - Foundation IRB Approach: Institution shall take into account the effect of the unfunded credit protection using the *Parameter Substitution Method*.
+         - Advanced IRB Approach: Institution shall take into account the effect of the unfunded credit protection using either the *Parameter Substitution Method* or the *LGD Adjustment Method*.
+      3. (Foundation IRB Approach) Which credit risk approach would the institution apply to a comparable direct exposure to the protection provider?
+         - Standardised Approach: Institution shall take into account the effect of the unfunded credit protection using the *Risk-Weight Substitution Method*.
+         - Foundation IRB Approach or Advanced IRB Approach: Institution shall take into account the effect of the unfunded credit protection using the *Parameter Substitution Method*.
+  2330af96e0c732721ce9104fdb6f7949b3918828962b0f8c48ad138002e43022:
+    image: pra-c4935f7007214653b11c75bc3b045196.jpg
+    text: |-
+      Decision tree, read box by box:
+
+      1. Is the institution permitted to take the unfunded credit protection into account according to the unfunded credit protection decision tree in Appendix 1 Part Three if the criteria in Article 201 are disregarded?
+         - Yes: go to 2.
+         - No: Institution shall not take the unfunded credit protection or the funded credit protection into account.
+      2. Does the institution wish to disregard the unfunded credit protection or is the institution prevented from taking the unfunded credit protection into account by Article 201, where applicable?
+         - Yes: outcome A.
+         - No: outcome B.
+
+      Outcome A. Institution shall not take the unfunded credit protection into account. Institution may take the funded credit protection into account by applying the applicable funded credit protection decision tree in Appendix 1 Part One or Part Two as if the exposure to the obligor were directly secured by the funded credit protection, except that maturity and currency mismatch adjustments for the funded credit protection shall be determined by comparing the funded credit protection to the unfunded credit protection. For exposures subject to the *Standardised Approach* or *Foundation IRB Approach*, the value of any recognised funded credit protection, after applying any applicable haircuts, shall be capped at the value of the unfunded credit protection as determined under Article 233, further adjusted for any maturity mismatch as laid down in Articles 237 to 239.
+
+      Outcome B. Institution shall take the unfunded credit protection into account using the unfunded credit protection decision tree in Appendix 1 Part Three. Institution may take the funded credit protection into account by applying the applicable funded credit protection decision tree in Appendix 1 Part One or Part Two as if the covered part of the exposure, as determined by Article 235 or 236 where relevant, were a direct exposure to the protection provider secured by the funded credit protection. Maturity and currency mismatch adjustments for the funded credit protection shall be determined by comparing the funded credit protection to the unfunded credit protection. Where an institution applies the *Risk-Weight Substitution Method* or the *Parameter Substitution Method*, the value of any recognised funded credit protection (after applying any applicable haircuts) shall be capped at the value of the unfunded credit protection as determined under Article 233, further adjusted for any maturity mismatch as laid down in Articles 237 to 239.

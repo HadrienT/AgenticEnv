@@ -56,6 +56,28 @@ def test_build_fingerprint_raises_without_cmake_cache(tmp_path: Path) -> None:
         build_fingerprint(tmp_path, tmp_path / "build", "release", run=lambda a, c: "")
 
 
+def test_build_fingerprint_reads_the_cache_of_the_module_s_own_build_tree(tmp_path: Path) -> None:
+    # quant-modeling: `build/` is the C++ preset's tree, `build/pypkg` the editable install's.
+    build_dir = tmp_path / "build"
+    _write_cmake_cache(build_dir / "pypkg")
+    (build_dir / "CMakeCache.txt").write_text(
+        "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/other\nCMAKE_BUILD_TYPE:STRING=Debug\n",
+        encoding="utf-8",
+    )
+    module_file = build_dir / "pypkg" / "install" / "platlib" / _MODULE_NAME
+    module_file.parent.mkdir(parents=True)
+    module_file.write_bytes(b"")
+
+    def fingerprint() -> tuple[str, str]:
+        found = build_fingerprint(tmp_path, build_dir, "default", run=lambda a, c: "x")
+        return found.compiler, found.optimization
+
+    assert fingerprint() == ("/usr/bin/c++", "Release")
+    # A machine where only scripts/dev_install.sh ran has no cache in `build/` itself.
+    (build_dir / "CMakeCache.txt").unlink()
+    assert fingerprint() == ("/usr/bin/c++", "Release")
+
+
 def test_build_fingerprint_raises_without_module_file(tmp_path: Path) -> None:
     build_dir = tmp_path / "build"
     _write_cmake_cache(build_dir)
