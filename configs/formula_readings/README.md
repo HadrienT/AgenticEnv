@@ -9,7 +9,7 @@ has none, typically a new one.
 |---|---|---|
 | `eu.yaml` | consolidated EU regulations | SHA-256 of the image: images are numbered by position, so a name moves |
 | `uk.yaml` | PRA Rulebook | SHA-256 of the image |
-| `us.yaml` | Federal Register, 2026 Basel III proposal, subparts E and F | graphic number (`ep27mr26.120.png`) |
+| `us.yaml` | Federal Register: 2026 Basel III proposal, subparts E and F; 2013 rule, Table 1 to § __.131 (12 CFR 217.131) | graphic number (`ep27mr26.120.png`) |
 | `basel.yaml` | Basel Framework chapters | image name (`MAR21_20220101_54.svg`) |
 
 An entry holds `latex` (one formula, no `$`) or `text` (Markdown: a table, prose, a diagram as a list), and
@@ -32,7 +32,8 @@ a warning), and the case of one index in LEV30.16. The 53 US readings whose layo
 reading; the readers had put the same numbers, except in the haircut table (`ep27mr26.139`), where one had
 filled only the first column of the rows that hold for all columns.
 Every formula parses in KaTeX. The three
-second trees of the UK credit risk mitigation part (Appendix 1) were read once only. No human has checked any of it: check a formula against the text before
+second trees of the UK credit risk mitigation part (Appendix 1) were read once only. So were the two halves of
+Table 1 to § __.131 (`er11oc13.028` and `.029`, 78 FR 62213 and 62214). No human has checked any of it: check a formula against the text before
 using it in a capital calculation.
 
 ## Adding one
