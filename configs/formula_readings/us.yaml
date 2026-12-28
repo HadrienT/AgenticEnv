@@ -1128,3 +1128,49 @@ images:
       | 10 | Forestry and other agriculturals | Cocoa; coffee (such as arabica and robusta); tea; citrus and orange juice; potatoes; sugar; cotton; wool; lumber and pulp; and rubber | 35% |
       | 11 | Other commodity | Industrial minerals (such as potash, fertilizer, and phosphate rocks), rare earths, terephthalic acid, and flat glass | 50% |
       | 12 | Commodity Index |  | 30% |
+  er11oc13.028.png:
+    text: |-
+      Table 1 to § __.131—IRB Risk-Based Capital Formulas for Wholesale Exposures to Non-Defaulted Obligors and Segments of Non-Defaulted Retail Exposures¹
+
+      **Retail**
+
+      Capital Requirement (K), Non-Defaulted Exposures:
+
+      $$K = \left[ LGD \times N\left( \frac{N^{-1}(PD) + \sqrt{R} \times N^{-1}(0.999)}{\sqrt{1 - R}} \right) - (LGD \times PD) \right]$$
+
+      Correlation Factor (R):
+
+      - For residential mortgage exposures: $R = 0.15$
+      - For qualifying revolving exposures: $R = 0.04$
+      - For other retail exposures: $R = 0.03 + 0.13 \times e^{-35 \times PD}$
+
+      **Wholesale**
+
+      Capital Requirement (K), Non-Defaulted Exposures:
+
+      $$K = \left[ LGD \times N\left( \frac{N^{-1}(PD) + \sqrt{R} \times N^{-1}(0.999)}{\sqrt{1 - R}} \right) - (LGD \times PD) \right] \times \left( \frac{1 + (M - 2.5) \times b}{1 - 1.5 \times b} \right)$$
+
+      Correlation Factor (R):
+
+      For HVCRE exposures:
+
+      $$R = 0.12 + 0.18 \times e^{-50 \times PD}$$
+
+      For wholesale exposures to unregulated financial institutions:
+  er11oc13.029.png:
+    text: |-
+      $$R = 1.25 \times \left( 0.12 + 0.12 \times e^{-50 \times PD} \right)$$
+
+      For wholesale exposures to regulated financial institutions with total assets greater than or equal to \$100 billion:
+
+      $$R = 1.25 \times \left( 0.12 + 0.12 \times e^{-50 \times PD} \right)$$
+
+      For wholesale exposures other than HVCRE exposures, unregulated financial institutions, and regulated financial institutions with total assets greater than or equal to \$100 billion:
+
+      $$R = 0.12 + 0.12 \times e^{-50 \times PD}$$
+
+      Maturity Adjustment (b):
+
+      $$b = \left( 0.11852 - 0.05478 \times \ln(PD) \right)^2$$
+
+      ¹ N(.) means the cumulative distribution function for a standard normal random variable. N⁻¹(.) means the inverse cumulative distribution function for a standard normal random variable. The symbol e refers to the base of the natural logarithms, and the function ln(.) refers to the natural logarithm of the expression within parentheses. The formulas apply when PD is greater than zero. If PD equals zero, the capital requirement K is set equal to zero.
