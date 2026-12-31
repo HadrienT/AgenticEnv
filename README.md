@@ -114,5 +114,12 @@ stack on every change.
 
 ## License
 
-Released under the [MIT License](LICENSE). This covers the code in this repository, not the
-third-party models it serves, which keep their own licenses.
+The author's own code is under the [MIT licence](LICENSE). The licence covers that code only, and the author
+claims no right over anything else found here:
+
+- **Models** served by this platform keep their own licences.
+- **Market data**, and the figures computed from them, are not under the MIT licence. The data belong to their
+  providers or owners, whose terms apply.
+- **Papers, books and regulatory texts** cited, quoted or indexed belong to their authors and publishers.
+- **Names and trademarks** belong to their owners.
+- **Third-party software** keeps its own licence.
