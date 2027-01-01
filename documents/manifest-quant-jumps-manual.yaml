@@ -1,0 +1,70 @@
+# References on models with jumps and on several underlyings (HadrienT/quant-modeling#1071),
+# supplied by the maintainer as PDFs on 2027-01-01. Converted with the steps of
+# documents/oracles_pipeline/run_all.sh on /srv/knowledge/documents/_staging/jumps-2027-01;
+# pdf/ and md/ copied to /srv/knowledge/documents/jumps/.
+# Corrected by hand before ingestion (md-before-fixes/ keeps the converter's output):
+# Xu & Zheng's tables 1 to 4, merged into one by the converter, are separate again; the
+# publisher's footer is removed from every page of the book; table 11.1's last row is fixed.
+# The book's table 4.3 prints Merton's c4 with 3*delta^3: a misprint for 3*delta^4, kept as is.
+#
+#   uv run kbase ingest --target documents/manifest-quant-jumps-manual.yaml
+
+collection: quant
+
+documents:
+
+  - doc_key: cont-tankov-2004-nonparametric-calibration-jump-diffusion
+    path: jumps/md/cont-tankov-2004-nonparametric-calibration-jump-diffusion.md
+    title: "Non-parametric calibration of jump-diffusion option pricing models"
+    authors: ["Rama Cont", "Peter Tankov"]
+    year: 2004
+    doc_type: research_paper
+    topic: numerical-calibration
+    asset_class: options
+    source_url: https://hal.science/hal-00002694v1
+    license: "author version on HAL (Journal of Computational Finance 7(3), 2004); local copy, not redistributed"
+
+  # Secured copy rebuilt with scrub.py: the PDF held one launch action, without a target.
+  - doc_key: cont-tankov-2004-financial-modelling-jump-processes
+    path: jumps/md/cont-tankov-2004-financial-modelling-jump-processes.md
+    title: "Financial Modelling with Jump Processes"
+    authors: ["Rama Cont", "Peter Tankov"]
+    year: 2004
+    doc_type: book
+    topic: stochastic-calculus
+    asset_class: multi-asset
+    source_url: https://doi.org/10.1201/9780203485217
+    license: "Chapman & Hall/CRC, all rights reserved; local copy supplied by the maintainer, not redistributed"
+
+  - doc_key: dimitroff-lorenz-szimayer-2011-parsimonious-multi-asset-heston
+    path: jumps/md/dimitroff-lorenz-szimayer-2011-parsimonious-multi-asset-heston.md
+    title: "A Parsimonious Multi-Asset Heston Model: Calibration and Derivative Pricing"
+    authors: ["Georgi Dimitroff", "Stefan Lorenz", "Alexander Szimayer"]
+    year: 2011
+    doc_type: research_paper
+    topic: volatility-heston
+    asset_class: multi-asset
+    source_url: https://doi.org/10.1142/s021902491100653x
+    license: "the text here is the working paper of 16 July 2009 (Fraunhofer ITWM report 171), not the version published in IJTAF 14(8), 2011; local copy, not redistributed"
+
+  - doc_key: lindskog-mcneil-2003-common-poisson-shock
+    path: jumps/md/lindskog-mcneil-2003-common-poisson-shock.md
+    title: "Common Poisson Shock Models: Applications to Insurance and Credit Risk Modelling"
+    authors: ["Filip Lindskog", "Alexander J. McNeil"]
+    year: 2003
+    doc_type: research_paper
+    topic: credit
+    asset_class: multi-asset
+    source_url: https://doi.org/10.3929/ethz-b-000422519
+    license: "ETH Zurich Research Collection, in copyright, non-commercial use permitted (ASTIN Bulletin 33(2), 2003); local copy, not redistributed"
+
+  - doc_key: xu-zheng-2009-approximate-basket-options-jump-diffusion
+    path: jumps/md/xu-zheng-2009-approximate-basket-options-jump-diffusion.md
+    title: "Approximate basket options valuation for a jump-diffusion model"
+    authors: ["Guoping Xu", "Harry Zheng"]
+    year: 2009
+    doc_type: research_paper
+    topic: exotics-multi-asset
+    asset_class: multi-asset
+    source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1541544
+    license: "SSRN working paper (Insurance: Mathematics and Economics 45(2), 2009); local copy, not redistributed"
