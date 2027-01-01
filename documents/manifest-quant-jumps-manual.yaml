@@ -5,7 +5,9 @@
 # Corrected by hand before ingestion (md-before-fixes/ keeps the converter's output):
 # Xu & Zheng's tables 1 to 4, merged into one by the converter, are separate again; the
 # publisher's footer is removed from every page of the book; table 11.1's last row is fixed.
-# The book's table 4.3 prints Merton's c4 with 3*delta^3: a misprint for 3*delta^4, kept as is.
+# Four misprints of the book's table 4.3 are corrected, each marked in its cell and checked by
+# differentiating the characteristic exponents: Merton's c4 (3*delta^4, printed 3*delta^3) and
+# Kou's variance, c3 and c4 (factors 2, 6 and 24 omitted).
 #
 #   uv run kbase ingest --target documents/manifest-quant-jumps-manual.yaml
 
