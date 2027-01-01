@@ -70,3 +70,16 @@ documents:
     asset_class: multi-asset
     source_url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1541544
     license: "SSRN working paper (Insurance: Mathematics and Economics 45(2), 2009); local copy, not redistributed"
+
+  # Not about jumps: added to the same drop folder the same day.
+  # Converted in _staging/jumps-2027-01b; table 5.3's caption separated from a line of text.
+  - doc_key: arxiv-1505.04648
+    path: jumps/md/arxiv-1505.04648.md
+    title: "Chebyshev Interpolation for Parametric Option Pricing"
+    authors: ["Maximilian Gaß", "Kathrin Glau", "Mirco Mahlstedt", "Maximilian Mair"]
+    year: 2018
+    doc_type: research_paper
+    topic: numerical-calibration
+    asset_class: options
+    source_url: https://arxiv.org/abs/1505.04648v2
+    license: "arXiv preprint v2 of July 2016 (the text here), published in Finance and Stochastics 22(3), 2018; local copy, not redistributed"
