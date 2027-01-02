@@ -1,0 +1,202 @@
+# lot|doc_key|first author|year|topic|title|known addresses (nber:<n>, feds:<path> or URL), space separated
+1|suhonen-lennkh-perez-2017-quantifying-backtest-overfitting|Suhonen|2017|backtest-overfitting|Quantifying Backtest Overfitting in Alternative Beta Strategies|
+1|muravyev-pearson-pollet-anomalies-short-sale-costs|Muravyev|2025|backtest-costs|Anomalies and Their Short-Sale Costs|https://conference.nber.org/conf_papers/f184100/f184100.pdf
+1|khandani-lo-2011-quants-august-2007|Khandani|2011|backtest-risk-models|What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data|nber:14465
+1|goyal-welch-zafirov-2024-comprehensive-2022-look|Goyal|2024|backtest-overfitting|A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction|https://academic.oup.com/rfs/article-pdf/37/11/3490/7749383
+2|wiecki-et-al-2016-all-that-glitters-is-not-gold|Wiecki|2016|backtest-overfitting|All That Glitters Is Not Gold: Comparing Backtest and Out-of-Sample Performance on a Large Cohort of Trading Algorithms|
+2|menkveld-et-al-2024-nonstandard-errors|Menkveld|2024|backtest-overfitting|Nonstandard Errors|https://wrap.warwick.ac.uk/176566
+2|lou-polk-2022-comomentum|Lou|2022|backtest-strategies|Comomentum: Inferring Arbitrage Activity from Return Correlations|https://personal.lse.ac.uk/polk/research/hhab117.pdf
+2|shleifer-vishny-1997-limits-of-arbitrage|Shleifer|1997|backtest-strategies|The Limits of Arbitrage|nber:5167
+2|brunnermeier-pedersen-2009-market-liquidity-funding-liquidity|Brunnermeier|2009|backtest-costs|Market Liquidity and Funding Liquidity|nber:12939
+2|asness-et-al-2023-fact-fiction-factor-investing|Aghassi|2023|backtest-strategies|Fact, Fiction, and Factor Investing|https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/AQRJPMQuant23FactFictionandFactorInvesting.pdf
+3|grossman-stiglitz-1980-impossibility-informationally-efficient-markets|Grossman|1980|backtest-strategies|On the Impossibility of Informationally Efficient Markets|
+3|landier-simon-thesmar-2015-capacity-trading-strategies|Landier|2015|backtest-costs|The Capacity of Trading Strategies|
+3|cochrane-2011-discount-rates|Cochrane|2011|backtest-strategies|Presidential Address: Discount Rates|nber:16972
+3|gabaix-koijen-2021-inelastic-markets-hypothesis|Gabaix|2021|backtest-strategies|In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis|nber:28967
+3|soebhag-van-vliet-verwijmeren-2024-non-standard-errors-asset-pricing|Soebhag|2024|backtest-overfitting|Non-Standard Errors in Asset Pricing: Mind Your Sorts|
+1|clarke-de-silva-thorley-2002-portfolio-constraints-fundamental-law|Clarke|2002|backtest-construction|Portfolio Constraints and the Fundamental Law of Active Management|
+1|demiguel-et-al-2020-transaction-cost-perspective-characteristics|DeMiguel|2020|backtest-construction|A Transaction-Cost Perspective on the Multitude of Firm Characteristics|https://eprints.lancs.ac.uk/id/eprint/133724
+1|jensen-et-al-ml-implementable-efficient-frontier|Jensen|2022|backtest-construction|Machine Learning and the Implementable Efficient Frontier|
+1|cederburg-et-al-2020-performance-volatility-managed-portfolios|Cederburg|2020|backtest-construction|On the performance of volatility-managed portfolios|https://www.lehigh.edu/~xuy219/research/COWY.pdf
+2|grinold-1989-fundamental-law-active-management|Grinold|1989|backtest-construction|The fundamental law of active management|
+2|ledoit-wolf-2020-analytical-nonlinear-shrinkage|Ledoit|2020|backtest-construction|Analytical nonlinear shrinkage of large-dimensional covariance matrices|https://www.uzh.ch/cmsssl/econ/dam/jcr:87976d27-67fa-442b-bceb-8af7a0681ba2/annals_2020.pdf https://econ.uzh.ch/apps/workingpapers/wp/econwp264.pdf
+2|harvey-et-al-2019-best-strategies-worst-times|Harvey|2019|backtest-strategies|The Best of Strategies for the Worst of Times: Can Portfolios Be Crisis Proofed?|https://people.duke.edu/~charvey/Research/Published_Papers/P140_The_best_of.pdf
+3|engle-ledoit-wolf-2019-large-dynamic-covariance-matrices|Engle|2019|backtest-construction|Large Dynamic Covariance Matrices|https://www.econ.uzh.ch/apps/workingpapers/wp/econwp231.pdf
+3|engle-2002-dynamic-conditional-correlation|Engle|2002|backtest-construction|Dynamic Conditional Correlation: A Simple Class of Multivariate Generalized Autoregressive Conditional Heteroskedasticity Models|nber:8554
+3|rockafellar-uryasev-2000-optimization-conditional-value-at-risk|Rockafellar|2000|backtest-construction|Optimization of conditional value-at-risk|https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf
+3|thorp-2006-kelly-criterion-blackjack-sports-stock-market|Thorp|2006|backtest-construction|The Kelly Criterion in Blackjack Sports Betting, and the Stock Market|http://www.edwardothorp.com/wp-content/uploads/2016/11/TheKellyCriterionInBlackjackSportsBettingAndTheStockMarket.pdf
+3|maclean-thorp-ziemba-2010-good-bad-properties-kelly|MacLean|2010|backtest-construction|Long-term capital growth: the good and bad properties of the Kelly and fractional Kelly capital growth criteria|
+3|timmermann-2006-forecast-combinations|Timmermann|2006|backtest-construction|Forecast Combinations|
+3|roll-1992-mean-variance-analysis-tracking-error|Roll|1992|backtest-construction|A Mean/Variance Analysis of Tracking Error|
+3|treynor-black-1973-security-analysis-portfolio-selection|Treynor|1973|backtest-construction|How to Use Security Analysis to Improve Portfolio Selection|
+1|gu-kelly-xiu-2020-empirical-asset-pricing-machine-learning|Gu|2020|alpha-machine-learning|Empirical Asset Pricing via Machine Learning|nber:25398
+1|avramov-cheng-metzker-2023-ml-vs-economic-restrictions|Avramov|2023|alpha-machine-learning|Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability|
+1|kelly-malamud-zhou-2024-virtue-of-complexity|Kelly|2024|alpha-machine-learning|The Virtue of Complexity in Return Prediction|nber:30217
+1|nagel-2025-seemingly-virtuous-complexity|Nagel|2025|alpha-machine-learning|Seemingly Virtuous Complexity in Return Prediction|nber:34104
+2|kelly-xiu-2023-financial-machine-learning|Kelly|2023|alpha-machine-learning|Financial Machine Learning|nber:31502
+2|israel-kelly-moskowitz-2020-can-machines-learn-finance|Israel|2020|alpha-machine-learning|Can Machines "Learn" Finance?|https://www.aqr.com/Insights/Research/Journal-Article/Can-Machines-Learn-Finance
+2|kelly-pruitt-su-2019-characteristics-are-covariances|Kelly|2019|alpha-machine-learning|Characteristics are covariances: A unified model of risk and return|nber:24540
+2|kozak-nagel-santosh-2020-shrinking-cross-section|Kozak|2020|alpha-machine-learning|Shrinking the cross-section|nber:24070
+2|feng-giglio-xiu-2020-taming-factor-zoo|Feng|2020|alpha-machine-learning|Taming the Factor Zoo: A Test of New Factors|nber:25481
+3|gu-kelly-xiu-2021-autoencoder-asset-pricing-models|Gu|2021|alpha-machine-learning|Autoencoder asset pricing models|
+3|freyberger-neuhierl-weber-2020-dissecting-characteristics-nonparametrically|Freyberger|2020|alpha-machine-learning|Dissecting Characteristics Nonparametrically|nber:23227
+3|giglio-kelly-xiu-2022-factor-models-machine-learning|Giglio|2022|alpha-machine-learning|Factor Models, Machine Learning, and Asset Pricing|
+3|krauss-do-huck-2017-deep-neural-networks-gradient-boosted-trees|Krauss|2017|alpha-machine-learning|Deep neural networks, gradient-boosted trees, random forests: Statistical arbitrage on the S&P 500|
+3|kakushadze-serur-2018-151-trading-strategies|Kakushadze|2018|backtest-strategies|151 Trading Strategies|
+1|novy-marx-velikov-2022-betting-against-betting-against-beta|Novy-Marx|2022|backtest-strategies|Betting against betting against beta|https://mysimon.rochester.edu/novy-marx/research/BABAB.pdf
+1|asness-frazzini-2013-devil-in-hmls-details|Asness|2013|backtest-strategies|The Devil in HML's Details|https://www.aqr.com/Insights/Research/Journal-Article/The-Devil-in-HMLs-Details
+1|cohen-malloy-nguyen-2020-lazy-prices|Cohen|2020|backtest-strategies|Lazy Prices|nber:25084
+1|lou-polk-skouras-2019-tug-of-war|Lou|2019|backtest-strategies|A tug of war: Overnight versus intraday expected returns|https://personal.lse.ac.uk/polk/research/TugOfWar.pdf
+1|bernard-thomas-1989-post-earnings-announcement-drift|Bernard|1989|backtest-strategies|Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?|
+1|do-faff-2010-does-simple-pairs-trading-still-work|Do|2010|backtest-strategies|Does Simple Pairs Trading Still Work?|
+2|sloan-1996-stock-prices-accruals-cash-flows|Sloan|1996|backtest-strategies|Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings?|
+2|cooper-gulen-schill-2008-asset-growth-cross-section|Cooper|2008|backtest-strategies|Asset Growth and the Cross-Section of Stock Returns|
+2|piotroski-2000-value-investing-financial-statement|Piotroski|2000|backtest-strategies|Value Investing: The Use of Historical Financial Statement Information to Separate Winners from Losers|
+2|ehsani-linnainmaa-2022-factor-momentum|Ehsani|2022|backtest-strategies|Factor Momentum and the Momentum Factor|nber:25551
+2|nagel-2012-evaporating-liquidity|Nagel|2012|backtest-strategies|Evaporating Liquidity|nber:17653
+2|loughran-mcdonald-2011-liability-not-a-liability|Loughran|2011|backtest-strategies|When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks|
+2|greenwood-sammon-2025-disappearing-index-effect|Greenwood|2025|backtest-strategies|The Disappearing Index Effect|nber:30748
+2|martin-2017-expected-return-on-the-market|Martin|2017|options-trading|What is the Expected Return on the Market?|https://eprints.lse.ac.uk/67036
+2|martin-wagner-2019-expected-return-on-a-stock|Martin|2019|options-trading|What Is the Expected Return on a Stock?|https://personal.lse.ac.uk/martiniw/SVIXi.pdf
+2|krauss-2017-statistical-arbitrage-pairs-trading-review|Krauss|2017|backtest-strategies|Statistical arbitrage pairs trading strategies: Review and outlook|https://www.iwf.rw.fau.de/files/2016/03/09-2015.pdf
+3|jegadeesh-1990-evidence-predictable-behavior|Jegadeesh|1990|backtest-strategies|Evidence of Predictable Behavior of Security Returns|
+3|fama-french-1992-cross-section-expected-stock-returns|Fama|1992|backtest-attribution|The Cross-Section of Expected Stock Returns|
+3|fama-french-2008-dissecting-anomalies|Fama|2008|backtest-strategies|Dissecting Anomalies|
+3|novy-marx-2012-is-momentum-really-momentum|Novy-Marx|2012|backtest-strategies|Is momentum really momentum?|
+3|blitz-huij-martens-2011-residual-momentum|Blitz|2011|backtest-strategies|Residual momentum|
+3|gupta-kelly-2019-factor-momentum-everywhere|Gupta|2019|backtest-strategies|Factor Momentum Everywhere|https://www.aqr.com/Insights/Research/Journal-Article/Factor-Momentum-Everywhere
+3|bali-cakici-whitelaw-2011-maxing-out|Bali|2011|backtest-strategies|Maxing out: Stocks as lotteries and the cross-section of expected returns|nber:14804
+3|cohen-frazzini-2008-economic-links-predictable-returns|Cohen|2008|backtest-strategies|Economic Links and Predictable Returns|
+3|cohen-malloy-pomorski-2012-decoding-inside-information|Cohen|2012|backtest-strategies|Decoding Inside Information|nber:16454
+3|tetlock-2007-giving-content-investor-sentiment|Tetlock|2007|backtest-strategies|Giving Content to Investor Sentiment: The Role of Media in the Stock Market|
+3|ke-kelly-xiu-2019-predicting-returns-text-data|Ke|2019|alpha-machine-learning|Predicting Returns With Text Data|nber:26186
+3|heston-sadka-2008-seasonality-cross-section|Heston|2008|backtest-strategies|Seasonality in the cross-section of stock returns|
+3|rapach-ringgenberg-zhou-2016-short-interest|Rapach|2016|backtest-strategies|Short interest and aggregate stock returns|
+3|engelberg-mclean-pontiff-2018-anomalies-and-news|Engelberg|2018|backtest-strategies|Anomalies and News|
+3|stambaugh-yu-yuan-2015-arbitrage-asymmetry|Stambaugh|2015|backtest-strategies|Arbitrage Asymmetry and the Idiosyncratic Volatility Puzzle|nber:18560
+3|hou-mo-xue-zhang-2021-augmented-q-factor-model|Hou|2021|backtest-attribution|An Augmented q-Factor Model with Expected Growth|nber:24709
+3|frazzini-kabiller-pedersen-2018-buffetts-alpha|Frazzini|2018|backtest-strategies|Buffett's Alpha|nber:19681
+3|mitchell-pulvino-2001-risk-return-risk-arbitrage|Mitchell|2001|backtest-strategies|Characteristics of Risk and Return in Risk Arbitrage|
+3|lucca-moench-2015-pre-fomc-announcement-drift|Lucca|2015|backtest-strategies|The Pre-FOMC Announcement Drift|https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr512.pdf
+3|savor-wilson-2013-how-much-do-investors-care|Savor|2013|backtest-strategies|How Much Do Investors Care About Macroeconomic Risk? Evidence from Scheduled Economic Announcements|
+3|engle-granger-1987-cointegration-error-correction|Engle|1987|financial-time-series|Co-Integration and Error Correction: Representation, Estimation, and Testing|
+3|johansen-1991-cointegration-vectors-gaussian-var|Johansen|1991|financial-time-series|Estimation and Hypothesis Testing of Cointegration Vectors in Gaussian Vector Autoregressive Models|
+3|lo-mackinlay-1988-stock-prices-random-walks|Lo|1988|financial-time-series|Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test|nber:2168
+3|hamilton-1989-new-approach-nonstationary-time-series|Hamilton|1989|financial-time-series|A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle|
+3|ang-bekaert-2002-international-asset-allocation-regime-shifts|Ang|2002|backtest-construction|International Asset Allocation With Regime Shifts|
+1|huang-et-al-2020-time-series-momentum-is-it-there|Huang|2020|backtest-strategies|Time series momentum: Is it there?|https://core.ac.uk/download/287750773.pdf
+1|gorton-hayashi-rouwenhorst-2013-fundamentals-commodity-futures|Gorton|2013|commodity|The Fundamentals of Commodity Futures Returns|nber:13249
+2|lustig-roussanov-verdelhan-2011-common-risk-factors-currency|Lustig|2011|fx-carry|Common Risk Factors in Currency Markets|https://dspace.mit.edu/bitstream/1721.1/66103/1/Verdelhan_Common%20Risk.pdf nber:14082
+2|brunnermeier-nagel-pedersen-2008-carry-trades-currency-crashes|Brunnermeier|2008|fx-carry|Carry Trades and Currency Crashes|nber:14473 https://www.nber.org/system/files/chapters/c7288/c7288.pdf
+2|du-tepper-verdelhan-2018-deviations-covered-interest-parity|Du|2018|fx-carry|Deviations from Covered Interest Rate Parity|nber:23170
+3|asness-2016-contrarian-factor-timing|Asness|2017|backtest-strategies|Contrarian Factor Timing is Deceptively Difficult|https://www.aqr.com/Insights/Research/Journal-Article/Contrarian-Factor-Timing-is-Deceptively-Difficult
+3|erb-harvey-2006-strategic-tactical-value-commodity-futures|Erb|2006|commodity|The Strategic and Tactical Value of Commodity Futures|nber:11222 https://people.duke.edu/~charvey/Research/Published_Papers/P91_The_strategic_and.pdf
+3|gorton-rouwenhorst-2006-facts-fantasies-commodity-futures|Gorton|2006|commodity|Facts and Fantasies about Commodity Futures|nber:10595
+3|szymanowska-et-al-2014-anatomy-commodity-futures-risk-premia|Szymanowska|2014|commodity|An Anatomy of Commodity Futures Risk Premia|
+3|menkhoff-et-al-2012-carry-trades-global-fx-volatility|Menkhoff|2012|fx-carry|Carry Trades and Global Foreign Exchange Volatility|
+3|fung-hsieh-2001-risk-hedge-fund-strategies-trend-followers|Fung|2001|backtest-attribution|The Risk in Hedge Fund Strategies: Theory and Evidence from Trend Followers|
+3|baltas-kosowski-2020-demystifying-time-series-momentum|Baltas|2020|backtest-strategies|Demystifying Time-Series Momentum Strategies: Volatility Estimators, Trading Rules and Pairwise Correlations|
+3|babu-et-al-2020-trends-everywhere|Babu|2020|backtest-strategies|Trends Everywhere|https://www.aqr.com/Insights/Research/Journal-Article/Trends-Everywhere
+3|levine-pedersen-2016-which-trend-is-your-friend|Levine|2016|backtest-strategies|Which Trend Is Your Friend?|https://www.aqr.com/Insights/Research/Journal-Article/Which-Trend-is-Your-Friend
+3|goulding-harvey-mazzoleni-2023-momentum-turning-points|Goulding|2023|backtest-strategies|Momentum turning points|https://people.duke.edu/~charvey/Research/Published_Papers/P165_Momentum_turning_points.pdf
+3|ilmanen-et-al-2021-factor-premia-vary-over-time|Ilmanen|2021|backtest-strategies|How Do Factor Premia Vary Over Time? A Century of Evidence|https://www.aqr.com/Insights/Research/Journal-Article/How-Do-Factor-Premia-Vary-Over-Time-A-Century-of-Evidence
+1|duarte-longstaff-yu-2007-fixed-income-arbitrage|Duarte|2007|bond-returns|Risk and Return in Fixed-Income Arbitrage: Nickels in Front of a Steamroller?|https://escholarship.org/uc/item/6zx6m7fp https://escholarship.org/content/qt6zx6m7fp/qt6zx6m7fp.pdf
+1|cochrane-piazzesi-2005-bond-risk-premia|Cochrane|2005|bond-returns|Bond Risk Premia|nber:9178
+2|adrian-crump-moench-2013-pricing-term-structure|Adrian|2013|bond-returns|Pricing the term structure with linear regressions|https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr340.pdf
+2|gurkaynak-sack-wright-2007-us-treasury-yield-curve|Gürkaynak|2007|bond-returns|The U.S. Treasury yield curve: 1961 to the present|https://www.federalreserve.gov/pubs/feds/2006/200628/200628pap.pdf
+2|hu-pan-wang-2013-noise-as-information-illiquidity|Hu|2013|bond-returns|Noise as Information for Illiquidity|nber:16468
+2|litterman-scheinkman-1991-common-factors-bond-returns|Litterman|1991|bond-returns|Common Factors Affecting Bond Returns|
+2|israel-palhares-richardson-2018-common-factors-corporate-bond|Israel|2018|bond-returns|Common Factors in Corporate Bond Returns|https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Common-Factors-in-Corporate-Bond-Returns.pdf
+3|kelly-palhares-pruitt-2023-modeling-corporate-bond-returns|Kelly|2023|bond-returns|Modeling Corporate Bond Returns|
+3|campbell-shiller-1991-yield-spreads-interest-rate-movements|Campbell|1991|bond-returns|Yield Spreads and Interest Rate Movements: A Bird's Eye View|nber:3153
+3|fama-bliss-1987-information-long-maturity-forward-rates|Fama|1987|bond-returns|The Information in Long-Maturity Forward Rates|
+3|diebold-li-2006-forecasting-term-structure|Diebold|2006|bond-returns|Forecasting the term structure of government bond yields|nber:10048
+3|krishnamurthy-2002-bond-old-bond-spread|Krishnamurthy|2002|bond-returns|The bond/old-bond spread|
+3|fleckenstein-longstaff-lustig-2014-tips-treasury-bond-puzzle|Fleckenstein|2014|bond-returns|The TIPS-Treasury Bond Puzzle|nber:16358
+3|jermann-2020-negative-swap-spreads-limited-arbitrage|Jermann|2020|bond-returns|Negative Swap Spreads and Limited Arbitrage|
+3|barth-kahn-hedge-funds-treasury-cash-futures-disconnect|Barth|2021|bond-returns|Hedge Funds and the Treasury Cash-Futures Disconnect|https://www.financialresearch.gov/working-papers/files/OFRwp-21-01-hedge-funds-and-the-treasury-cash-futures-disconnect.pdf
+3|gilchrist-zakrajsek-2012-credit-spreads-business-cycle|Gilchrist|2012|bond-returns|Credit Spreads and Business Cycle Fluctuations|nber:17021
+3|collin-dufresne-goldstein-martin-2001-credit-spread-changes|Collin-Dufresne|2001|bond-returns|The Determinants of Credit Spread Changes|
+1|dew-becker-giglio-2025-decline-variance-risk-premium|Dew-Becker|2025|options-trading|The Decline of the Variance Risk Premium: Evidence from Traded and Synthetic Options|https://www.chicagofed.org/publications/working-papers/2025/2025-17 https://www.chicagofed.org/-/media/publications/working-papers/2025/wp2025-17.pdf
+1|duarte-jones-wang-very-noisy-option-prices|Duarte|2024|options-trading|Very Noisy Option Prices and Inference Regarding the Volatility Risk Premium|
+1|santa-clara-saretto-2009-option-strategies-margin-calls|Santa-Clara|2009|options-trading|Option strategies: Good deals and margin calls|https://escholarship.org/content/qt0499w44p/qt0499w44p.pdf
+1|carr-wu-2020-option-profit-loss-attribution|Carr|2020|options-trading|Option Profit and Loss Attribution and Pricing: A New Framework|
+1|muravyev-pearson-pollet-2025-options-market-information|Muravyev|2025|options-trading|Why does options market information predict stock returns?|
+1|corsi-2009-simple-approximate-long-memory-model|Corsi|2009|volatility-forecasting|A Simple Approximate Long-Memory Model of Realized Volatility|https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf
+1|baltussen-et-al-2021-hedging-demand-intraday-momentum|Baltussen|2021|options-trading|Hedging demand and market intraday momentum|https://www3.nd.edu/~zda/EOD.pdf
+2|bollerslev-tauchen-zhou-2009-expected-returns-variance-risk-premia|Bollerslev|2009|options-trading|Expected Stock Returns and Variance Risk Premia|https://www.federalreserve.gov/pubs/feds/2007/200711/200711pap.pdf
+2|andersen-et-al-2003-modeling-forecasting-realized-volatility|Andersen|2003|volatility-forecasting|Modeling and Forecasting Realized Volatility|nber:8160
+2|patton-2011-volatility-forecast-comparison|Patton|2011|volatility-forecasting|Volatility forecast comparison using imperfect volatility proxies|https://public.econ.duke.edu/~ap172/Patton_robust_forecast_evaluation_JoE_2011.pdf
+2|bali-et-al-2023-option-return-predictability-machine-learning|Bali|2023|options-trading|Option Return Predictability with Machine Learning and Big Data|https://libra.unine.ch/server/api/core/bitstreams/22f02a64-96bf-4bdb-801d-6734fce4f7c7/content
+2|vasquez-2017-equity-volatility-term-structures|Vasquez|2017|options-trading|Equity Volatility Term Structures and the Cross Section of Option Returns|
+2|driessen-maenhout-vilkov-2009-price-correlation-risk|Driessen|2009|options-trading|The Price of Correlation Risk: Evidence from Equity Options|https://personal.utdallas.edu/~axs125732/OptionsJFM2009.pdf
+2|cheng-2019-vix-premium|Cheng|2019|options-trading|The VIX Premium|
+2|xing-zhang-zhao-2010-option-volatility-smirk|Xing|2010|options-trading|What Does the Individual Option Volatility Smirk Tell Us About Future Equity Returns?|
+2|cremers-weinbaum-2010-deviations-put-call-parity|Cremers|2010|options-trading|Deviations from Put-Call Parity and Stock Return Predictability|
+2|bakshi-kapadia-madan-2003-stock-return-characteristics-skew-laws|Bakshi|2003|options-trading|Stock Return Characteristics, Skew Laws, and the Differential Pricing of Individual Equity Options|
+2|ni-pearson-poteshman-white-2021-option-trading-pervasive-impact|Ni|2021|options-trading|Does Option Trading Have a Pervasive Impact on Underlying Stock Prices?|
+3|bollerslev-patton-quaedvlieg-2016-exploiting-errors|Bollerslev|2016|volatility-forecasting|Exploiting the errors: A simple approach for improved volatility forecasting|https://public.econ.duke.edu/~ap172/BPQ_HARQ_JoE_2016.pdf
+3|hansen-lunde-2005-forecast-comparison-garch11|Hansen|2005|volatility-forecasting|A forecast comparison of volatility models: does anything beat a GARCH(1,1)?|
+3|patton-sheppard-2015-good-volatility-bad-volatility|Patton|2015|volatility-forecasting|Good Volatility, Bad Volatility: Signed Jumps and The Persistence of Volatility|
+3|dew-becker-et-al-2017-price-of-variance-risk|Dew-Becker|2017|options-trading|The price of variance risk|nber:21182
+3|eraker-wu-2017-negative-returns-vix-futures-etns|Eraker|2017|options-trading|Explaining the negative returns to volatility claims: An equilibrium approach|
+3|simon-campasano-2014-vix-futures-basis|Simon|2014|options-trading|The VIX Futures Basis: Evidence and Trading Strategies|
+3|johnson-2017-risk-premia-vix-term-structure|Johnson|2017|options-trading|Risk Premia and the VIX Term Structure|
+3|heston-et-al-2023-option-momentum|Heston|2023|options-trading|Option Momentum|
+3|gao-xing-zhang-2018-anticipating-uncertainty-straddles|Gao|2018|options-trading|Anticipating Uncertainty: Straddles around Earnings Announcements|
+3|muravyev-pearson-pollet-2022-risk-premium-stock-lending|Muravyev|2022|options-trading|Is There a Risk Premium in the Stock Lending Market? Evidence from Equity Options|
+3|an-ang-bali-cakici-2014-joint-cross-section-stocks-options|An|2014|options-trading|The Joint Cross Section of Stocks and Options|nber:19590
+3|pan-poteshman-2006-information-option-volume|Pan|2006|options-trading|The Information in Option Volume for Future Stock Prices|nber:10925
+3|conrad-dittmar-ghysels-2013-ex-ante-skewness|Conrad|2013|options-trading|Ex Ante Skewness and Expected Stock Returns|
+3|gao-han-li-zhou-2018-market-intraday-momentum|Gao|2018|backtest-strategies|Market intraday momentum|
+3|dim-eraker-vilkov-2024-0dtes-trading-gamma-risk|Dim|2024|options-trading|0DTEs: Trading, Gamma Risk and Volatility Propagation|
+3|bandi-fusari-reno-2023-0dte-option-pricing|Bandi|2023|options-trading|0DTE Option Pricing|
+3|bryzgalova-pavlova-sikorskaya-2023-retail-trading-options|Bryzgalova|2023|options-trading|Retail Trading in Options and the Rise of the Big Three Wholesalers|
+1|avellaneda-stoikov-2008-high-frequency-trading-limit-order-book|Avellaneda|2008|market-making|High-frequency trading in a limit order book|https://math.nyu.edu/~avellane/HighFrequencyTrading.pdf
+1|stoikov-2018-micro-price|Stoikov|2018|market-making|The micro-price: a high-frequency estimator of future prices|
+1|cartea-donnelly-jaimungal-2018-order-book-signals|Cartea|2018|market-making|Enhancing trading strategies with order book signals|https://ora.ox.ac.uk/objects/uuid:006addde-3a03-4d75-89c1-04b59026e1c0/files/me4008e0ecca779b45d59231ebca3e69c
+1|moallemi-yuan-2016-queue-position-valuation|Moallemi|2016|market-making|A Model for Queue Position Valuation in a Limit Order Book|https://moallemi.com/ciamac/papers/queue-value-2016.pdf
+2|kolm-turiel-westray-2023-deep-order-flow-imbalance|Kolm|2023|market-microstructure|Deep order flow imbalance: Extracting alpha at multiple horizons from the limit order book|
+2|glosten-milgrom-1985-bid-ask-transaction-prices|Glosten|1985|market-making|Bid, ask and transaction prices in a specialist market with heterogeneously informed traders|
+3|cont-stoikov-talreja-2010-stochastic-model-order-book-dynamics|Cont|2010|market-microstructure|A Stochastic Model for Order Book Dynamics|
+3|gatheral-2010-no-dynamic-arbitrage-market-impact|Gatheral|2010|backtest-costs|No-dynamic-arbitrage and market impact|
+3|obizhaeva-wang-2013-optimal-trading-strategy-supply-demand|Obizhaeva|2013|backtest-costs|Optimal trading strategy and supply/demand dynamics|nber:11444
+3|almgren-2003-optimal-execution-nonlinear-impact|Almgren|2003|backtest-costs|Optimal execution with nonlinear impact functions and trading-enhanced risk|https://cims.nyu.edu/~almgren/papers/nonlin.pdf
+3|hasbrouck-1991-measuring-information-content-stock-trades|Hasbrouck|1991|market-microstructure|Measuring the Information Content of Stock Trades|
+3|hasbrouck-1995-one-security-many-markets|Hasbrouck|1995|market-microstructure|One Security, Many Markets: Determining the Contributions to Price Discovery|
+3|lee-ready-1991-inferring-trade-direction|Lee|1991|market-microstructure|Inferring Trade Direction from Intraday Data|
+3|zhang-mykland-ait-sahalia-2005-tale-of-two-time-scales|Zhang|2005|market-microstructure|A Tale of Two Time Scales: Determining Integrated Volatility With Noisy High-Frequency Data|nber:10111
+3|barndorff-nielsen-et-al-2008-designing-realized-kernels|Barndorff-Nielsen|2008|market-microstructure|Designing Realized Kernels to Measure the ex post Variation of Equity Prices in the Presence of Noise|
+3|easley-lopez-de-prado-ohara-2012-flow-toxicity-liquidity|Easley|2012|market-microstructure|Flow Toxicity and Liquidity in a High-frequency World|
+3|andersen-bondarenko-2014-vpin-and-the-flash-crash|Andersen|2014|market-microstructure|VPIN and the flash crash|
+3|huang-stoll-1997-components-bid-ask-spread|Huang|1997|market-microstructure|The Components of the Bid-Ask Spread: A General Approach|
+3|ho-stoll-1981-optimal-dealer-pricing|Ho|1981|market-making|Optimal dealer pricing under transactions and return uncertainty|
+3|epps-1979-comovements-stock-prices-short-run|Epps|1979|market-microstructure|Comovements in Stock Prices in the Very Short Run|
+3|menkveld-2013-high-frequency-trading-new-market-makers|Menkveld|2013|market-making|High frequency trading and the new market makers|
+3|budish-cramton-shim-2015-high-frequency-trading-arms-race|Budish|2015|market-microstructure|The High-Frequency Trading Arms Race: Frequent Batch Auctions as a Market Design Response|
+3|stoikov-saglam-2009-option-market-making-inventory-risk|Stoikov|2009|market-making|Option market making under inventory risk|
+1|schmeling-schrimpf-todorov-2023-crypto-carry|Schmeling|2023|crypto-markets|Crypto Carry|https://www.bis.org/publ/work1087.pdf
+1|burgi-deng-whelan-2025-makers-takers-kalshi|Bürgi|2025|prediction-markets|Makers and Takers: The Economics of the Kalshi Prediction Market|https://www.ifo.de/DocDL/cesifo1_wp12122.pdf
+1|diercks-katz-wright-2026-kalshi-macro-markets|Diercks|2026|prediction-markets|Kalshi and the Rise of Macro Markets|https://www.federalreserve.gov/econres/feds/files/2026010pap.pdf
+2|liu-tsyvinski-wu-2022-common-risk-factors-cryptocurrency|Liu|2022|crypto-markets|Common Risk Factors in Cryptocurrency|nber:25882
+2|makarov-schoar-2020-trading-arbitrage-cryptocurrency|Makarov|2020|crypto-markets|Trading and arbitrage in cryptocurrency markets|
+2|wolfers-zitzewitz-2004-prediction-markets|Wolfers|2004|prediction-markets|Prediction Markets|nber:10504
+3|liu-tsyvinski-2021-risks-returns-cryptocurrency|Liu|2021|crypto-markets|Risks and Returns of Cryptocurrency|nber:24877
+3|snowberg-wolfers-2010-favorite-long-shot-bias|Snowberg|2010|prediction-markets|Explaining the Favorite-Long Shot Bias: Is it Risk-Love or Misperceptions?|nber:15923
+M|muravyev-pearson-2020-options-trading-costs-lower|Muravyev|2020|options-trading|Options Trading Costs Are Lower than You Think|
+M|muravyev-2016-order-flow-expected-option-returns|Muravyev|2016|options-trading|Order Flow and Expected Option Returns|
+M|garleanu-pedersen-poteshman-2009-demand-based-option-pricing|Garleanu|2009|options-trading|Demand-Based Option Pricing|nber:11843
+M|coval-shumway-2001-expected-option-returns|Coval|2001|options-trading|Expected Option Returns|
+M|goyal-saretto-2009-cross-section-option-returns|Goyal|2009|options-trading|Cross-section of option returns and volatility|https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1054&context=ciberwp
+M|cao-han-2013-option-returns-idiosyncratic-volatility|Cao|2013|options-trading|Cross section of option returns and idiosyncratic stock volatility|
+M|bondarenko-2014-why-put-options-expensive|Bondarenko|2014|options-trading|Why Are Put Options So Expensive?|
+M|frazzini-pedersen-2022-embedded-leverage|Frazzini|2022|options-trading|Embedded Leverage|nber:18558
+M|demiguel-garlappi-uppal-2009-optimal-vs-naive-diversification|DeMiguel|2009|backtest-construction|Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?|https://conference.nber.org/confer/2006/si2006/ap/uppal.pdf
+M|memmel-2003-sharpe-ratio-hypothesis-testing|Memmel|2003|backtest-inference|Performance Hypothesis Testing with the Sharpe Ratio|
+M|almgren-thum-hauptmann-li-2005-direct-estimation-equity-market|Almgren|2005|backtest-costs|Direct Estimation of Equity Market Impact|https://cims.nyu.edu/~almgren/papers/costestim.pdf
+M|ahmad-wilmott-2005-which-free-lunch-would|Ahmad|2005|backtest-hedging|Which Free Lunch Would You Like Today, Sir?: Delta Hedging, Volatility Arbitrage and Optimal Portfolios|
+M|cario-1999-combining-attribution-effects-over|Cariño|1999|backtest-attribution|Combining Attribution Effects Over Time|
+M|keating-shadwick-2002-universal-performance-measure|Keating|2002|backtest-metrics|A Universal Performance Measure|
+M|menchero-orr-wang-2011-barra-us-equity-model|Menchero|2011|backtest-attribution|The Barra US Equity Model (USE4): Methodology Notes|
+M|ruiz-2014-backtesting-counterparty-risk-good|Ruiz|2014|backtest-risk-models|Backtesting counterparty risk: how good is your model?|
+M|treynor-mazuy-1966-can-mutual-funds-outguess|Treynor|1966|backtest-metrics|Can Mutual Funds Outguess the Market?|
