@@ -1,0 +1,56 @@
+# First buy-side arXiv wave (2027-01-02): where an edge may come from, and what is left of it
+# after publication and costs. Every id was checked on its arXiv page (title and authors) and
+# is absent from the manifests. The other references of the list are not on arXiv: see
+# documents/manifest-quant-buy-side.yaml.
+#
+#   uv run kbase harvest --profile configs/harvest/buy-side-wave1.yaml --dry-run
+#   uv run kbase harvest --profile configs/harvest/buy-side-wave1.yaml
+#   uv run kbase ingest --target documents/manifest-arxiv.yaml
+name: buy-side-wave1
+sort_by: relevance
+queries:
+  - topic: backtest-overfitting
+    query: 'id:2607.06502 OR id:2105.01380 OR id:2212.10317 OR id:2006.04269'
+    max_results: 4
+  - topic: backtest-strategies
+    query: 'id:1707.01457 OR id:2001.04185 OR id:1601.00991 OR id:2106.04028 OR id:1411.5062'
+    max_results: 5
+  - topic: backtest-strategies
+    query: 'id:2402.05272 OR id:1404.3274 OR id:1409.7720'
+    max_results: 3
+  - topic: backtest-construction
+    query: 'id:1705.00109 OR id:1610.08104 OR id:2401.05080'
+    max_results: 3
+  - topic: alpha-machine-learning
+    query: 'id:1904.00745 OR id:1904.04912 OR id:2207.08815 OR id:2610.15144'
+    max_results: 4
+  - topic: alpha-llm
+    query: 'id:2504.14765 OR id:2612.42080 OR id:2609.27051 OR id:2309.17322 OR id:2304.07619'
+    max_results: 5
+  - topic: alpha-llm
+    query: 'id:2612.10760 OR id:2605.19337 OR id:2602.18481 OR id:2608.12841 OR id:2602.00196'
+    max_results: 5
+  - topic: bond-returns
+    query: 'id:2604.05699 OR id:2604.07880'
+    max_results: 2
+  - topic: options-trading
+    query: 'id:2608.26115'
+    max_results: 1
+  - topic: market-making
+    query: 'id:1105.3115 OR id:1907.12433 OR id:1810.04383 OR id:1804.04216'
+    max_results: 4
+  - topic: market-microstructure
+    query: 'id:1011.6402 OR id:2112.13213 OR id:1512.03492 OR id:2411.13965 OR id:cond-mat/0307332'
+    max_results: 5
+  - topic: market-microstructure
+    query: 'id:cond-mat/0311053 OR id:cond-mat/0210475 OR id:1312.0563 OR id:1502.04592 OR id:1507.02822'
+    max_results: 5
+  - topic: market-microstructure
+    query: 'id:1201.3572 OR id:1808.03668 OR id:1803.06917 OR id:2504.20349 OR id:1811.05230'
+    max_results: 5
+  - topic: market-microstructure
+    query: 'id:1901.05332 OR id:1412.0141'
+    max_results: 2
+  - topic: crypto-markets
+    query: 'id:2212.06888 OR id:2310.11771 OR id:2410.15195 OR id:2510.14435 OR id:2108.10984'
+    max_results: 5
