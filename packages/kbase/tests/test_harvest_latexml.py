@@ -75,3 +75,26 @@ def test_output_parses_with_equation_numbers(tmp_path: Path) -> None:
     numbers = [b.equation.equation_number for b in parsed.blocks if b.equation is not None]
     assert numbers == ["1", "2a", None]
     assert [s.title for s in parsed.sections][:3] == ["API Title", "Abstract", "1 Introduction"]
+
+
+def _span_table(rows: list[list[str]]) -> str:
+    cells = ["".join(f'<span class="ltx_td">{c}</span>' for c in row) for row in rows]
+    body = "".join(f'<span class="ltx_tr">{c}</span>' for c in cells)
+    return f'<span class="ltx_tabular"><span class="ltx_tbody">{body}</span></span>'
+
+
+def test_boxed_tables_made_of_spans_stay_tables() -> None:
+    line_break = _span_table([["Mean"], ["return"]])
+    boxed = _span_table([["Factor", line_break], ["HML", "0.28"]])
+    markdown = convert(
+        '<article class="ltx_document">'
+        '<figure class="ltx_table"><figcaption>Table 1: Stats</figcaption>'
+        f'<p class="ltx_p">{boxed}</p></figure>'
+        f'<p class="ltx_p">Before <span class="ltx_inline-block">{boxed}</span> after.</p>'
+        "</article>",
+        title="T",
+    ).markdown
+    table = "| Factor | Meanreturn |\n|---|---|\n| HML | 0.28 |"
+    assert markdown.count(table) == 2
+    assert "Table 1: Stats\n\n" + table in markdown
+    assert "Before\n\n" + table + "\n\nafter." in markdown

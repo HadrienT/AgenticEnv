@@ -136,6 +136,31 @@ def _table_md(table: Tag) -> str | None:
     return "\n".join(lines)
 
 
+def _is_data_table(el: Tag) -> bool:
+    return el.name == "table" and "ltx_tabular" in _classes(el)
+
+
+def _restore_span_tables(root: Tag) -> None:
+    """A table inside a box (`\\resizebox`, `\\scalebox`) comes as nested spans, which would
+    read as one line of prose, or vanish in a figure: give it its table tags back. A
+    one-column or one-row span is only a line break inside a cell, and stays text."""
+    for table in root.find_all("span", class_="ltx_tabular"):
+        if not isinstance(table, Tag) or table.find_parent(class_="ltx_tabular"):
+            continue
+        rows = [
+            (row, [c for c in row.find_all(class_="ltx_td", recursive=False) if isinstance(c, Tag)])
+            for row in table.find_all(class_="ltx_tr")
+            if isinstance(row, Tag) and row.find_parent(class_="ltx_tabular") is table
+        ]
+        if len(rows) < 2 or max(len(cells) for _, cells in rows) < 2:
+            continue
+        table.name = "table"
+        for row, cells in rows:
+            row.name = "tr"
+            for cell in cells:
+                cell.name = "td"
+
+
 class _Writer:
     def __init__(self) -> None:
         self.blocks: list[str] = []
@@ -231,7 +256,7 @@ def _block(el: Tag, out: _Writer) -> None:
 
 
 def _paragraph_with_math(el: Tag, out: _Writer) -> None:
-    """A `<p>` is prose, but LaTeXML sometimes nests display equations inside one."""
+    """A `<p>` is prose, but LaTeXML sometimes nests display equations or tables in one."""
     buffer: list[str] = []
     for child in el.children:
         if (
@@ -242,6 +267,15 @@ def _paragraph_with_math(el: Tag, out: _Writer) -> None:
             out.text("".join(buffer))
             buffer.clear()
             _block(child, out)
+        elif isinstance(child, Tag) and (
+            _is_data_table(child) or child.find(_is_data_table) is not None
+        ):
+            out.text("".join(buffer))
+            buffer.clear()
+            if _is_data_table(child):
+                _block(child, out)
+            else:
+                _paragraph_with_math(child, out)
         else:
             buffer.append(_inline(child))
     out.text("".join(buffer))
@@ -257,6 +291,7 @@ def convert(html: str, *, title: str, abstract: str | None = None) -> Conversion
         for h1 in root.find_all("h1"):
             if isinstance(h1, Tag):
                 h1.decompose()  # the API title is already the document heading
+        _restore_span_tables(root)
         _walk(root, out)
     if not out.has_abstract and abstract:
         out.blocks.insert(1, "## Abstract")
