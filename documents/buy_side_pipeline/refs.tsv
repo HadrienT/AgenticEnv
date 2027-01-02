@@ -2,16 +2,16 @@
 1|suhonen-lennkh-perez-2017-quantifying-backtest-overfitting|Suhonen|2017|backtest-overfitting|Quantifying Backtest Overfitting in Alternative Beta Strategies|
 1|muravyev-pearson-pollet-anomalies-short-sale-costs|Muravyev|2025|backtest-costs|Anomalies and Their Short-Sale Costs|https://conference.nber.org/conf_papers/f184100/f184100.pdf
 1|khandani-lo-2011-quants-august-2007|Khandani|2011|backtest-risk-models|What Happened to the Quants in August 2007? Evidence from Factors and Transactions Data|nber:14465
-1|goyal-welch-zafirov-2024-comprehensive-2022-look|Goyal|2024|backtest-overfitting|A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction|https://academic.oup.com/rfs/article-pdf/37/11/3490/7749383
+1|goyal-welch-zafirov-2024-comprehensive-2022-look|Goyal|2024|backtest-overfitting|A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction|https://academic.oup.com/rfs/article-pdf/37/11/3490/7749383 !https://repec.som.yale.edu/icfpub/publications/2412.pdf !https://papers.nber.org/papers/w10483.pdf !https://www.nber.org/system/files/working_papers/w10483/w10483.pdf
 2|wiecki-et-al-2016-all-that-glitters-is-not-gold|Wiecki|2016|backtest-overfitting|All That Glitters Is Not Gold: Comparing Backtest and Out-of-Sample Performance on a Large Cohort of Trading Algorithms|
 2|menkveld-et-al-2024-nonstandard-errors|Menkveld|2024|backtest-overfitting|Nonstandard Errors|https://wrap.warwick.ac.uk/176566
 2|lou-polk-2022-comomentum|Lou|2022|backtest-strategies|Comomentum: Inferring Arbitrage Activity from Return Correlations|https://personal.lse.ac.uk/polk/research/hhab117.pdf
-2|shleifer-vishny-1997-limits-of-arbitrage|Shleifer|1997|backtest-strategies|The Limits of Arbitrage|nber:5167
+2|shleifer-vishny-1997-limits-of-arbitrage|Shleifer|1997|backtest-strategies|The Limits of Arbitrage|=https://www.nber.org/system/files/working_papers/w5167/w5167.pdf nber:5167
 2|brunnermeier-pedersen-2009-market-liquidity-funding-liquidity|Brunnermeier|2009|backtest-costs|Market Liquidity and Funding Liquidity|nber:12939
 2|asness-et-al-2023-fact-fiction-factor-investing|Aghassi|2023|backtest-strategies|Fact, Fiction, and Factor Investing|https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/AQRJPMQuant23FactFictionandFactorInvesting.pdf
-3|grossman-stiglitz-1980-impossibility-informationally-efficient-markets|Grossman|1980|backtest-strategies|On the Impossibility of Informationally Efficient Markets|
+3|grossman-stiglitz-1980-impossibility-informationally-efficient-markets|Grossman|1980|backtest-strategies|On the Impossibility of Informationally Efficient Markets|!http://www.dklevine.com/archive/refs41908.pdf
 3|landier-simon-thesmar-2015-capacity-trading-strategies|Landier|2015|backtest-costs|The Capacity of Trading Strategies|
-3|cochrane-2011-discount-rates|Cochrane|2011|backtest-strategies|Presidential Address: Discount Rates|nber:16972
+3|cochrane-2011-discount-rates|Cochrane|2011|backtest-strategies|Presidential Address: Discount Rates|=https://www.nber.org/system/files/working_papers/w16972/w16972.pdf nber:16972
 3|gabaix-koijen-2021-inelastic-markets-hypothesis|Gabaix|2021|backtest-strategies|In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis|nber:28967
 3|soebhag-van-vliet-verwijmeren-2024-non-standard-errors-asset-pricing|Soebhag|2024|backtest-overfitting|Non-Standard Errors in Asset Pricing: Mind Your Sorts|
 1|clarke-de-silva-thorley-2002-portfolio-constraints-fundamental-law|Clarke|2002|backtest-construction|Portfolio Constraints and the Fundamental Law of Active Management|
@@ -22,11 +22,11 @@
 2|ledoit-wolf-2020-analytical-nonlinear-shrinkage|Ledoit|2020|backtest-construction|Analytical nonlinear shrinkage of large-dimensional covariance matrices|https://www.uzh.ch/cmsssl/econ/dam/jcr:87976d27-67fa-442b-bceb-8af7a0681ba2/annals_2020.pdf https://econ.uzh.ch/apps/workingpapers/wp/econwp264.pdf
 2|harvey-et-al-2019-best-strategies-worst-times|Harvey|2019|backtest-strategies|The Best of Strategies for the Worst of Times: Can Portfolios Be Crisis Proofed?|https://people.duke.edu/~charvey/Research/Published_Papers/P140_The_best_of.pdf
 3|engle-ledoit-wolf-2019-large-dynamic-covariance-matrices|Engle|2019|backtest-construction|Large Dynamic Covariance Matrices|https://www.econ.uzh.ch/apps/workingpapers/wp/econwp231.pdf
-3|engle-2002-dynamic-conditional-correlation|Engle|2002|backtest-construction|Dynamic Conditional Correlation: A Simple Class of Multivariate Generalized Autoregressive Conditional Heteroskedasticity Models|nber:8554
+3|engle-2002-dynamic-conditional-correlation|Engle|2002|backtest-construction|Dynamic Conditional Correlation: A Simple Class of Multivariate Generalized Autoregressive Conditional Heteroskedasticity Models|https://archive.nyu.edu/bitstream/2451/26879/2/S-DRP-02-01.pdf nber:8554
 3|rockafellar-uryasev-2000-optimization-conditional-value-at-risk|Rockafellar|2000|backtest-construction|Optimization of conditional value-at-risk|https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf
 3|thorp-2006-kelly-criterion-blackjack-sports-stock-market|Thorp|2006|backtest-construction|The Kelly Criterion in Blackjack Sports Betting, and the Stock Market|http://www.edwardothorp.com/wp-content/uploads/2016/11/TheKellyCriterionInBlackjackSportsBettingAndTheStockMarket.pdf
 3|maclean-thorp-ziemba-2010-good-bad-properties-kelly|MacLean|2010|backtest-construction|Long-term capital growth: the good and bad properties of the Kelly and fractional Kelly capital growth criteria|
-3|timmermann-2006-forecast-combinations|Timmermann|2006|backtest-construction|Forecast Combinations|
+3|timmermann-2006-forecast-combinations|Timmermann|2006|backtest-construction|Forecast Combinations|!https://repec.econ.au.dk/repec/creates/rp/10/rp10_21.pdf !https://www.econstor.eu/bitstream/10419/83750/1/635756137.pdf
 3|roll-1992-mean-variance-analysis-tracking-error|Roll|1992|backtest-construction|A Mean/Variance Analysis of Tracking Error|
 3|treynor-black-1973-security-analysis-portfolio-selection|Treynor|1973|backtest-construction|How to Use Security Analysis to Improve Portfolio Selection|
 1|gu-kelly-xiu-2020-empirical-asset-pricing-machine-learning|Gu|2020|alpha-machine-learning|Empirical Asset Pricing via Machine Learning|nber:25398

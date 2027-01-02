@@ -13,6 +13,9 @@ its official address.
 
 Resumable: a reference whose PDF exists, or whose status in the report is final, is skipped.
 Writes <report>/results.json.
+
+In refs.tsv, `=URL` is an address whose file a person looked at and accepted (a scan, a
+title that differs), and `!URL` one they rejected (another paper, a third party's copy).
 """
 
 from __future__ import annotations
@@ -78,11 +81,11 @@ def get(url: str, interval: float = 3.0) -> tuple[bytes, str]:
             _last[host] = time.monotonic()
 
 
-def api(url: str) -> Any:
+def api(url: str, pauses: tuple[int, ...] = (0, 5, 15, 30)) -> Any:
     """Decoded JSON, {} on 404. Raises when the service keeps refusing: a lookup that did
     not happen must not read as "nothing found"."""
     last: urllib.error.HTTPError | None = None
-    for pause in (0, 5, 15, 30):
+    for pause in pauses:
         time.sleep(pause)
         try:
             return json.loads(get(url, 1.2)[0])
@@ -139,7 +142,8 @@ def lookup(ref: dict[str, Any]) -> dict[str, Any]:
     try:
         s2 = api(
             "https://api.semanticscholar.org/graph/v1/paper/search/match?query="
-            f"{q}&fields=title,authors,openAccessPdf,externalIds"
+            f"{q}&fields=title,authors,openAccessPdf,externalIds",
+            (0, 4),  # often refuses without a key, and the other two cover most of it
         )
         for p in s2.get("data", []):
             names = [a["name"] for a in p.get("authors", [])]
@@ -221,7 +225,9 @@ def pdf_links(body: bytes, base: str) -> list[str]:
 def fetch(ref: dict[str, Any], out: Path, use_lookup: bool) -> dict[str, Any]:
     result: dict[str, Any] = {**ref, "status": "missing", "tried": []}
     queue: list[str] = []
-    for seed in ref["seeds"]:
+    rejected = {s[1:] for s in ref["seeds"] if s.startswith("!")}
+    checked = {s[1:] for s in ref["seeds"] if s.startswith("=")}
+    for seed in (s.lstrip("=") for s in ref["seeds"] if not s.startswith("!")):
         if seed.startswith("nber:"):
             n = seed[5:]
             result["nber"] = f"https://www.nber.org/papers/w{n}"
@@ -232,8 +238,8 @@ def fetch(ref: dict[str, Any], out: Path, use_lookup: bool) -> dict[str, Any]:
         found = lookup(ref)
         result.update({k: v for k, v in found.items() if k not in ("urls", "pages")})
         queue += found["urls"] + found["pages"]
-    seen: set[str] = set()
-    while queue and len(seen) < 14:
+    seen = set(rejected)
+    while queue and len(seen) < 14 + len(rejected):
         url = queue.pop(0)
         if url in seen:
             continue
@@ -252,6 +258,8 @@ def fetch(ref: dict[str, Any], out: Path, use_lookup: bool) -> dict[str, Any]:
             result["tried"].append([url, f"page, {len(extra)} PDF links"])
             continue
         verdict, pages = check(body, ref)
+        if url in checked and pages:
+            verdict = "ok"
         result["tried"].append([url, f"{verdict}, {pages} pages"])
         if verdict == "ok" or (verdict == "no_text" and result["status"] == "missing"):
             (out / f"{ref['key']}.pdf").write_bytes(body)
