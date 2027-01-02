@@ -2,6 +2,8 @@
 # after publication and costs. Every id was checked on its arXiv page (title and authors) and
 # is absent from the manifests. The other references of the list are not on arXiv: see
 # documents/manifest-quant-buy-side.yaml.
+# Old-style ids are written `cond-mat?NNNNNNN`: the API's `id:` field finds nothing for
+# `cond-mat/NNNNNNN`, and `?` stands for the slash.
 #
 #   uv run kbase harvest --profile configs/harvest/buy-side-wave1.yaml --dry-run
 #   uv run kbase harvest --profile configs/harvest/buy-side-wave1.yaml
@@ -40,10 +42,10 @@ queries:
     query: 'id:1105.3115 OR id:1907.12433 OR id:1810.04383 OR id:1804.04216'
     max_results: 4
   - topic: market-microstructure
-    query: 'id:1011.6402 OR id:2112.13213 OR id:1512.03492 OR id:2411.13965 OR id:cond-mat/0307332'
+    query: 'id:1011.6402 OR id:2112.13213 OR id:1512.03492 OR id:2411.13965 OR id:cond-mat?0307332'
     max_results: 5
   - topic: market-microstructure
-    query: 'id:cond-mat/0311053 OR id:cond-mat/0210475 OR id:1312.0563 OR id:1502.04592 OR id:1507.02822'
+    query: 'id:cond-mat?0311053 OR id:cond-mat?0210475 OR id:1312.0563 OR id:1502.04592 OR id:1507.02822'
     max_results: 5
   - topic: market-microstructure
     query: 'id:1201.3572 OR id:1808.03668 OR id:1803.06917 OR id:2504.20349 OR id:1811.05230'

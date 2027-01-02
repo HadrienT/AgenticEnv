@@ -6784,3 +6784,692 @@ documents:
   topic: volatility-local
   source_url: https://arxiv.org/abs/1609.00232v1
   license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2006.04269
+  path: arxiv/md/2006.04269.md
+  title: False (and Missed) Discoveries in Financial Economics
+  authors:
+  - Campbell R. Harvey
+  - Yan Liu
+  year: 2020
+  doc_type: research_paper
+  topic: backtest-overfitting
+  source_url: https://arxiv.org/abs/2006.04269v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2105.01380
+  path: arxiv/md/2105.01380.md
+  title: Why and how systematic strategies decay
+  authors:
+  - Antoine Falck
+  - Adam Rej
+  - David Thesmar
+  year: 2021
+  doc_type: research_paper
+  topic: backtest-overfitting
+  source_url: https://arxiv.org/abs/2105.01380v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2212.10317
+  path: arxiv/md/2212.10317.md
+  title: Does Peer-Reviewed Research Help Predict Stock Returns?
+  authors:
+  - Andrew Y. Chen
+  - Alejandro Lopez-Lira
+  - Tom Zimmermann
+  year: 2022
+  doc_type: research_paper
+  topic: backtest-overfitting
+  source_url: https://arxiv.org/abs/2212.10317v7
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2001.04185
+  path: arxiv/md/2001.04185.md
+  title: Zooming In on Equity Factor Crowding
+  authors:
+  - Valerio Volpati
+  - Michael Benzaquen
+  - Zoltan Eisler
+  - Iacopo Mastromatteo
+  - Bence Toth
+  - Jean-Philippe Bouchaud
+  year: 2020
+  doc_type: research_paper
+  topic: backtest-strategies
+  source_url: https://arxiv.org/abs/2001.04185v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2106.04028
+  path: arxiv/md/2106.04028.md
+  title: Deep Learning Statistical Arbitrage
+  authors:
+  - Jorge Guijarro-Ordonez
+  - Markus Pelger
+  - Greg Zanotti
+  year: 2021
+  doc_type: research_paper
+  topic: backtest-strategies
+  source_url: https://arxiv.org/abs/2106.04028v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1707.01457
+  path: arxiv/md/1707.01457.md
+  title: You are in a drawdown. When should you start worrying?
+  authors:
+  - Adam Rej
+  - Philip Seager
+  - Jean-Philippe Bouchaud
+  year: 2017
+  doc_type: research_paper
+  topic: backtest-strategies
+  source_url: https://arxiv.org/abs/1707.01457v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1411.5062
+  path: arxiv/md/1411.5062.md
+  title: Optimal Mean Reversion Trading with Transaction Costs and Stop-Loss Exit
+  authors:
+  - Tim Leung
+  - Xin Li
+  year: 2014
+  doc_type: research_paper
+  topic: backtest-strategies
+  source_url: https://arxiv.org/abs/1411.5062v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2402.05272
+  path: arxiv/md/2402.05272.md
+  title: 'Downside Risk Reduction Using Regime-Switching Signals: A Statistical Jump Model Approach'
+  authors:
+  - Yizhan Shu
+  - Chenyu Yu
+  - John M. Mulvey
+  year: 2024
+  doc_type: research_paper
+  topic: backtest-strategies
+  source_url: https://arxiv.org/abs/2402.05272v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1409.7720
+  path: arxiv/md/1409.7720.md
+  title: 'Risk Premia: Asymmetric Tail Risks and Excess Returns'
+  authors:
+  - Y. Lempérière
+  - C. Deremble
+  - T. T. Nguyen
+  - P. Seager
+  - M. Potters
+  - J. P. Bouchaud
+  year: 2014
+  doc_type: research_paper
+  topic: backtest-strategies
+  source_url: https://arxiv.org/abs/1409.7720v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1404.3274
+  path: arxiv/md/1404.3274.md
+  title: Two centuries of trend following
+  authors:
+  - Y. Lempérière
+  - C. Deremble
+  - P. Seager
+  - M. Potters
+  - J. P. Bouchaud
+  year: 2014
+  doc_type: research_paper
+  topic: backtest-strategies
+  source_url: https://arxiv.org/abs/1404.3274v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2401.05080
+  path: arxiv/md/2401.05080.md
+  title: Markowitz Portfolio Construction at Seventy
+  authors:
+  - Stephen Boyd
+  - Kasper Johansson
+  - Ronald Kahn
+  - Philipp Schiele
+  - Thomas Schmelzer
+  year: 2024
+  doc_type: research_paper
+  topic: backtest-construction
+  source_url: https://arxiv.org/abs/2401.05080v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1610.08104
+  path: arxiv/md/1610.08104.md
+  title: 'Cleaning large correlation matrices: tools from random matrix theory'
+  authors:
+  - Joël Bun
+  - Jean-Philippe Bouchaud
+  - Marc Potters
+  year: 2016
+  doc_type: research_paper
+  topic: backtest-construction
+  source_url: https://arxiv.org/abs/1610.08104v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1705.00109
+  path: arxiv/md/1705.00109.md
+  title: Multi-Period Trading via Convex Optimization
+  authors:
+  - Stephen Boyd
+  - Enzo Busseti
+  - Steven Diamond
+  - Ronald N. Kahn
+  - Kwangmoo Koh
+  - Peter Nystrup
+  - Jan Speth
+  year: 2017
+  doc_type: research_paper
+  topic: backtest-construction
+  source_url: https://arxiv.org/abs/1705.00109v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2207.08815
+  path: arxiv/md/2207.08815.md
+  title: Why do tree-based models still outperform deep learning on tabular data?
+  authors:
+  - Léo Grinsztajn
+  - Edouard Oyallon
+  - Gaël Varoquaux
+  year: 2022
+  doc_type: research_paper
+  topic: alpha-machine-learning
+  source_url: https://arxiv.org/abs/2207.08815v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1904.04912
+  path: arxiv/md/1904.04912.md
+  title: Enhancing Time Series Momentum Strategies Using Deep Neural Networks
+  authors:
+  - Bryan Lim
+  - Stefan Zohren
+  - Stephen Roberts
+  year: 2019
+  doc_type: research_paper
+  topic: alpha-machine-learning
+  source_url: https://arxiv.org/abs/1904.04912v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2610.15144
+  path: arxiv/md/2610.15144.md
+  title: From Economic Explanation to Performance Improvement in Machine-Learning Portfolios
+  authors:
+  - Yunqi Liang
+  - Stefan Zohren
+  - Mihai Cucuringu
+  year: 2026
+  doc_type: research_paper
+  topic: alpha-machine-learning
+  source_url: https://arxiv.org/abs/2610.15144v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1904.00745
+  path: arxiv/md/1904.00745.md
+  title: Deep Learning in Asset Pricing
+  authors:
+  - Luyang Chen
+  - Markus Pelger
+  - Jason Zhu
+  year: 2019
+  doc_type: research_paper
+  topic: alpha-machine-learning
+  source_url: https://arxiv.org/abs/1904.00745v6
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2504.14765
+  path: arxiv/md/2504.14765.md
+  title: 'The Memorization Problem: Can We Trust LLMs'' Economic Forecasts?'
+  authors:
+  - Alejandro Lopez-Lira
+  - Yuehua Tang
+  - Mingyin Zhu
+  year: 2025
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2504.14765v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2609.27051
+  path: arxiv/md/2609.27051.md
+  title: 'Propose, Don''t Judge: An Anytime-Valid Referee for LLM Agents That Mine Investment Factors'
+  authors:
+  - Bo Qu
+  - Mingguang Chen
+  - Licheng Wang
+  year: 2026
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2609.27051v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2612.42080
+  path: arxiv/md/2612.42080.md
+  title: 'AlphaCheck: What Standard Evaluations Miss in LLM-Based Alpha Mining'
+  authors:
+  - Zhao
+  - Wang
+  year: 2026
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2612.42080v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2309.17322
+  path: arxiv/md/2309.17322.md
+  title: Assessing Look-Ahead Bias in Stock Return Predictions Generated By GPT Sentiment Analysis
+  authors:
+  - Paul Glasserman
+  - Caden Lin
+  year: 2023
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2309.17322v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2304.07619
+  path: arxiv/md/2304.07619.md
+  title: Can ChatGPT Forecast Stock Price Movements? Return Predictability and Large Language Models
+  authors:
+  - Alejandro Lopez-Lira
+  - Yuehua Tang
+  year: 2023
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2304.07619v6
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2602.00196
+  path: arxiv/md/2602.00196.md
+  title: Generative AI for Stock Selection
+  authors:
+  - Keywan Christian Rasekhschaffe
+  year: 2026
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2602.00196v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2605.19337
+  path: arxiv/md/2605.19337.md
+  title: 'Agentic Trading: When LLM Agents Meet Financial Markets'
+  authors:
+  - Yihan Xia
+  - Panpan You
+  - Taotao Wang
+  - Fang Liu
+  - Han Qi
+  - Xiaoxiao Wu
+  - Shengli Zhang
+  year: 2026
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2605.19337v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2612.10760
+  path: arxiv/md/2612.10760.md
+  title: 'Beyond the Final IC: Recording and Benchmarking the Process of LLM Alpha Mining with QBX'
+  authors:
+  - Yichong Bai
+  - Qi Wang
+  - Zheng Xing
+  - Xi Mao
+  year: 2026
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2612.10760v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2602.18481
+  path: arxiv/md/2602.18481.md
+  title: 'AlphaForgeBench: Benchmarking End-to-End Trading Strategy Design with Large Language Models'
+  authors:
+  - Wentao Zhang
+  - Mingxuan Zhao
+  - Jincheng Gao
+  - Jieshun You
+  - Huaiyu Jia
+  - Yilei Zhao
+  - Bo An
+  - Shuo Sun
+  year: 2026
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2602.18481v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2608.12841
+  path: arxiv/md/2608.12841.md
+  title: 'AQuA: Recursively Self-Improving Quantitative Trading Research Agents'
+  authors:
+  - Jiacheng Guo
+  - Suozhi Huang
+  - Yunlong Gao
+  - Zihao Li
+  - Jason Ge
+  - Shushu Liang
+  - Xu Kuang
+  - Mengdi Wang
+  year: 2026
+  doc_type: research_paper
+  topic: alpha-llm
+  source_url: https://arxiv.org/abs/2608.12841v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2604.07880
+  path: arxiv/md/2604.07880.md
+  title: The Corporate Bond Factor Replication Crisis
+  authors:
+  - Alexander Dickerson
+  - Cesare Robotti
+  - Giulio Rossetti
+  year: 2026
+  doc_type: research_paper
+  topic: bond-returns
+  source_url: https://arxiv.org/abs/2604.07880v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2604.05699
+  path: arxiv/md/2604.05699.md
+  title: Priced risk in corporate bonds
+  authors:
+  - Alexander Dickerson
+  - Philippe Mueller
+  - Cesare Robotti
+  year: 2026
+  doc_type: research_paper
+  topic: bond-returns
+  source_url: https://arxiv.org/abs/2604.05699v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2608.26115
+  path: arxiv/md/2608.26115.md
+  title: 'Option-Implied Signals and Crash Risk: Predictability and Machine-Learning Evidence from U.S.
+    Equity Options'
+  authors:
+  - Baichuan Li
+  - Mengxiao Wang
+  year: 2026
+  doc_type: research_paper
+  topic: options-trading
+  source_url: https://arxiv.org/abs/2608.26115v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1105.3115
+  path: arxiv/md/1105.3115.md
+  title: Dealing with the Inventory Risk. A solution to the market making problem
+  authors:
+  - Olivier Guéant
+  - Charles-Albert Lehalle
+  - Joaquin Fernandez Tapia
+  year: 2011
+  doc_type: research_paper
+  topic: market-making
+  source_url: https://arxiv.org/abs/1105.3115v5
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1804.04216
+  path: arxiv/md/1804.04216.md
+  title: Market Making via Reinforcement Learning
+  authors:
+  - Thomas Spooner
+  - John Fearnley
+  - Rahul Savani
+  - Andreas Koukorinis
+  year: 2018
+  doc_type: research_paper
+  topic: market-making
+  source_url: https://arxiv.org/abs/1804.04216v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1810.04383
+  path: arxiv/md/1810.04383.md
+  title: Closed-form approximations in multi-asset market making
+  authors:
+  - Philippe Bergault
+  - David Evangelista
+  - Olivier Guéant
+  - Douglas Vieira
+  year: 2018
+  doc_type: research_paper
+  topic: market-making
+  source_url: https://arxiv.org/abs/1810.04383v5
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1907.12433
+  path: arxiv/md/1907.12433.md
+  title: Algorithmic market making for options
+  authors:
+  - Bastien Baldacci
+  - Philippe Bergault
+  - Olivier Guéant
+  year: 2019
+  doc_type: research_paper
+  topic: market-making
+  source_url: https://arxiv.org/abs/1907.12433v7
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1512.03492
+  path: arxiv/md/1512.03492.md
+  title: Queue Imbalance as a One-Tick-Ahead Price Predictor in a Limit Order Book
+  authors:
+  - Martin D. Gould
+  - Julius Bonart
+  year: 2015
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1512.03492v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2411.13965
+  path: arxiv/md/2411.13965.md
+  title: 'Strict universality of the square-root law in price impact across stocks: a complete survey
+    of the Tokyo stock exchange'
+  authors:
+  - Yuki Sato
+  - Kiyoshi Kanazawa
+  year: 2024
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/2411.13965v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2112.13213
+  path: arxiv/md/2112.13213.md
+  title: Cross-Impact of Order Flow Imbalance in Equity Markets
+  authors:
+  - Rama Cont
+  - Mihai Cucuringu
+  - Chao Zhang
+  year: 2021
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/2112.13213v4
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1011.6402
+  path: arxiv/md/1011.6402.md
+  title: The Price Impact of Order Book Events
+  authors:
+  - Rama Cont
+  - Arseniy Kukanov
+  - Sasha Stoikov
+  year: 2010
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1011.6402v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1312.0563
+  path: arxiv/md/1312.0563.md
+  title: 'Simulating and analyzing order book data: The queue-reactive model'
+  authors:
+  - Weibing Huang
+  - Charles-Albert Lehalle
+  - Mathieu Rosenbaum
+  year: 2013
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1312.0563v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1502.04592
+  path: arxiv/md/1502.04592.md
+  title: Hawkes processes in finance
+  authors:
+  - Emmanuel Bacry
+  - Iacopo Mastromatteo
+  - Jean-François Muzy
+  year: 2015
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1502.04592v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1507.02822
+  path: arxiv/md/1507.02822.md
+  title: Hawkes Processes
+  authors:
+  - Patrick J. Laub
+  - Thomas Taimre
+  - Philip K. Pollett
+  year: 2015
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1507.02822v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1811.05230
+  path: arxiv/md/1811.05230.md
+  title: Crossover from linear to square-Root market impact
+  authors:
+  - Frédéric Bucci
+  - Michael Benzaquen
+  - Fabrizio Lillo
+  - Jean-Philippe Bouchaud
+  year: 2018
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1811.05230v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1808.03668
+  path: arxiv/md/1808.03668.md
+  title: 'DeepLOB: Deep Convolutional Neural Networks for Limit Order Books'
+  authors:
+  - Zihao Zhang
+  - Stefan Zohren
+  - Stephen Roberts
+  year: 2018
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1808.03668v6
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2504.20349
+  path: arxiv/md/2504.20349.md
+  title: 'ClusterLOB: Enhancing Trading Strategies by Clustering Orders in Limit Order Books'
+  authors:
+  - Yichi Zhang
+  - Mihai Cucuringu
+  - Alexander Y. Shestopaloff
+  - Stefan Zohren
+  year: 2025
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/2504.20349v3
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1201.3572
+  path: arxiv/md/1201.3572.md
+  title: 'Quantifying reflexivity in financial markets: towards a prediction of flash crashes'
+  authors:
+  - Vladimir Filimonov
+  - Didier Sornette
+  year: 2012
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1201.3572v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1803.06917
+  path: arxiv/md/1803.06917.md
+  title: 'Universal features of price formation in financial markets: perspectives from Deep Learning'
+  authors:
+  - Justin Sirignano
+  - Rama Cont
+  year: 2018
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1803.06917v1
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1901.05332
+  path: arxiv/md/1901.05332.md
+  title: 'Slow decay of impact in equity markets: insights from the ANcerno database'
+  authors:
+  - Frédéric Bucci
+  - Michael Benzaquen
+  - Fabrizio Lillo
+  - Jean-Philippe Bouchaud
+  year: 2019
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1901.05332v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-1412.0141
+  path: arxiv/md/1412.0141.md
+  title: A fully consistent, minimal model for non-linear market impact
+  authors:
+  - Jonathan Donier
+  - Julius Bonart
+  - Iacopo Mastromatteo
+  - Jean-Philippe Bouchaud
+  year: 2014
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/1412.0141v4
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2310.11771
+  path: arxiv/md/2310.11771.md
+  title: Perpetual Futures Pricing
+  authors:
+  - Damien Ackerer
+  - Julien Hugonnier
+  - Urban Jermann
+  year: 2023
+  doc_type: research_paper
+  topic: crypto-markets
+  source_url: https://arxiv.org/abs/2310.11771v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2212.06888
+  path: arxiv/md/2212.06888.md
+  title: Fundamentals of Perpetual Futures
+  authors:
+  - Songrun He
+  - Asaf Manela
+  - Omri Ross
+  - Victor von Wachter
+  year: 2022
+  doc_type: research_paper
+  topic: crypto-markets
+  source_url: https://arxiv.org/abs/2212.06888v7
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2410.15195
+  path: arxiv/md/2410.15195.md
+  title: Risk Premia in the Bitcoin Market
+  authors:
+  - Caio Almeida
+  - Maria Grith
+  - Ratmir Miftachov
+  - Zijin Wang
+  year: 2024
+  doc_type: research_paper
+  topic: crypto-markets
+  source_url: https://arxiv.org/abs/2410.15195v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-2510.14435
+  path: arxiv/md/2510.14435.md
+  title: 'Cryptocurrency as an Investable Asset Class: Coming of Age'
+  authors:
+  - Nicola Borri
+  - Yukun Liu
+  - Aleh Tsyvinski
+  - Xi Wu
+  year: 2025
+  doc_type: research_paper
+  topic: crypto-markets
+  source_url: https://arxiv.org/abs/2510.14435v4
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-cond-mat-0307332
+  path: arxiv/md/cond-mat_0307332.md
+  title: 'Fluctuations and response in financial markets: the subtle nature of `random'' price changes'
+  authors:
+  - Jean-Philippe Bouchaud
+  - Yuval Gefen
+  - Marc Potters
+  - Matthieu Wyart
+  year: 2003
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/cond-mat/0307332v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-cond-mat-0311053
+  path: arxiv/md/cond-mat_0311053.md
+  title: The long memory of the efficient market
+  authors:
+  - Fabrizio Lillo
+  - J. Doyne Farmer
+  year: 2003
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/cond-mat/0311053v2
+  license: arXiv preprint; terms on the abs page
+- doc_key: arxiv-cond-mat-0210475
+  path: arxiv/md/cond-mat_0210475.md
+  title: Statistical theory of the continuous double auction
+  authors:
+  - Eric Smith
+  - J. Doyne Farmer
+  - Laszlo Gillemot
+  - Supriya Krishnamurthy
+  year: 2002
+  doc_type: research_paper
+  topic: market-microstructure
+  source_url: https://arxiv.org/abs/cond-mat/0210475v1
+  license: arXiv preprint; terms on the abs page

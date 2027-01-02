@@ -75,3 +75,36 @@ documents:
     topic: numerical-pde
     source_url: https://arxiv.org/abs/0811.3427v1
     license: arXiv preprint v1 (Int. J. Numer. Anal. Model. 7(2), 2010); terms on the abs page
+
+  # Buy-side wave 1 (configs/harvest/buy-side-wave1.yaml): no HTML
+  - doc_key: arxiv-1601.00991
+    path: arxiv/pdf/1601.00991.pdf
+    title: "101 Formulaic Alphas"
+    authors: [Zura Kakushadze]
+    year: 2016
+    doc_type: research_paper
+    topic: backtest-strategies
+    source_url: https://arxiv.org/abs/1601.00991v3
+    license: arXiv preprint; terms on the abs page
+
+  # Buy-side wave 1 (configs/harvest/buy-side-wave1.yaml): no HTML
+  - doc_key: arxiv-2108.10984
+    path: arxiv/pdf/2108.10984.pdf
+    title: "Crypto Wash Trading"
+    authors: [Lin William Cong, Xi Li, Ke Tang, Yang Yang]
+    year: 2021
+    doc_type: research_paper
+    topic: crypto-markets
+    source_url: https://arxiv.org/abs/2108.10984v1
+    license: arXiv preprint; terms on the abs page
+
+  # Buy-side wave 1 (configs/harvest/buy-side-wave1.yaml): the HTML has lost its results table
+  - doc_key: arxiv-2607.06502
+    path: arxiv/pdf/2607.06502.pdf
+    title: "What Useful Alphas?"
+    authors: [Andrew Y. Chen, Ivo Welch]
+    year: 2026
+    doc_type: research_paper
+    topic: backtest-overfitting
+    source_url: https://arxiv.org/abs/2607.06502v1
+    license: arXiv preprint; terms on the abs page
